@@ -4,11 +4,13 @@
 // tool/a9_upgrade_e2e.md.
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mono_dash/core/network/dio_client.dart';
 import 'package:mono_dash/data/api/container_api.dart';
 import 'package:mono_dash/data/api/log_api.dart';
+import 'package:mono_dash/data/dto/container/container_info_dto.dart';
 
 import 'a9_safety.dart';
 
@@ -26,6 +28,7 @@ class _Host {
     required this.port,
     required this.script,
     required this.markerPath,
+    required this.fixtureRun,
   });
 
   final String executable;
@@ -33,6 +36,7 @@ class _Host {
   final String port;
   final String script;
   final String markerPath;
+  final String fixtureRun;
 
   Future<ProcessResult> _ssh(List<String> command, {String? stdinText}) async {
     final process = await Process.start(executable, [
@@ -64,6 +68,7 @@ class _Host {
       'env',
       '$a9DisposableOptInKey=$a9DisposableOptInValue',
       'A9_HOST_MARKER_FILE=$markerPath',
+      'A9_FIXTURE_RUN=$fixtureRun',
       'bash',
       '-s',
       '--',
@@ -122,6 +127,62 @@ String? _label(Map<String, dynamic> inspect, String key) {
 String? _volumeLabel(Map<String, dynamic> inspect, String key) {
   final labels = inspect['Labels'];
   return labels is Map ? labels[key]?.toString() : null;
+}
+
+String _name(Map<String, dynamic> inspect) {
+  final name = (inspect['Name'] ?? '').toString();
+  return name.startsWith('/') ? name.substring(1) : name;
+}
+
+String _hostname(Map<String, dynamic> inspect) =>
+    ((inspect['Config'] as Map?)?['Hostname'] ?? '').toString();
+
+String _configImage(Map<String, dynamic> inspect) =>
+    ((inspect['Config'] as Map?)?['Image'] ?? '').toString();
+
+List<String> _labels(Map<String, dynamic> inspect) {
+  final labels = (inspect['Config'] as Map?)?['Labels'];
+  if (labels is! Map) return const [];
+  return labels.entries.map((entry) => '${entry.key}=${entry.value}').toList();
+}
+
+A9ContainerIdentity _fixtureIdentity(Map<String, dynamic> inspect) {
+  return A9ContainerIdentity(
+    name: _name(inspect),
+    hostname: _hostname(inspect),
+    image: _configImage(inspect),
+    restartPolicy: _restart(inspect),
+    labels: _labels(inspect),
+    mounts: _mounts(inspect)
+        .map(
+          (mount) => A9MountIdentity(
+            type: mount['Type']!,
+            name: mount['Name']!,
+            source: mount['Source']!,
+            destination: mount['Destination']!,
+          ),
+        )
+        .toList(),
+  );
+}
+
+A9ContainerIdentity _apiIdentity(ContainerInfoDto info) {
+  return A9ContainerIdentity(
+    name: info.name,
+    hostname: info.hostname,
+    image: info.image,
+    restartPolicy: info.restartPolicy,
+    labels: info.labels,
+    mounts: info.volumes
+        .map(
+          (volume) => A9MountIdentity(
+            type: volume.type,
+            source: volume.sourceDir,
+            destination: volume.containerDir,
+          ),
+        )
+        .toList(),
+  );
 }
 
 /// Mounts with the full set of fields that decide what the container sees and
@@ -250,6 +311,9 @@ void main() {
       fail('A9_API_KEY is required');
     }
     final markerPath = env['A9_HOST_MARKER_FILE'] ?? a9HostMarkerDefaultPath;
+    final fixtureRun =
+        'a9-${DateTime.now().microsecondsSinceEpoch}-'
+        '${Random.secure().nextInt(0x100000000).toRadixString(16)}';
     final scriptFile = File('tool/a9_prepare_fixture.sh');
     if (!scriptFile.existsSync()) {
       fail('run from the repository root: ${scriptFile.path} is missing');
@@ -260,6 +324,7 @@ void main() {
       port: env['A9_SSH_PORT'] ?? '2222',
       script: scriptFile.readAsStringSync(),
       markerPath: markerPath,
+      fixtureRun: fixtureRun,
     );
     final client = DioClient(
       baseUrl: env['A9_BASE_URL'] ?? 'http://127.0.0.1:10086',
@@ -298,6 +363,7 @@ void main() {
       'ssh': '${host.target}:${host.port}',
       'tag': _tag,
       'failedTag': _missingTag,
+      'fixtureRun': fixtureRun,
       'checks': checks,
       'failures': failures,
     };
@@ -391,17 +457,42 @@ void main() {
       final infoBefore = await api.getContainerInfo(_container);
       evidence['apiBefore'] = {
         'name': infoBefore.name,
+        'hostname': infoBefore.hostname,
         'image': infoBefore.image,
+        'labels': infoBefore.labels,
         'restartPolicy': infoBefore.restartPolicy,
-        'volumes': infoBefore.volumes.length,
+        'volumes': infoBefore.volumes
+            .map(
+              (volume) => {
+                'type': volume.type,
+                'sourceDir': volume.sourceDir,
+                'containerDir': volume.containerDir,
+              },
+            )
+            .toList(),
       };
       stdout.writeln('A9 typed before: ${evidence['apiBefore']}');
+
+      // A9_BASE_URL/API key and A9_SSH_TARGET are independent settings. If the
+      // panel points at another Docker host, this must fail before any upgrade
+      // write. The per-run label is unique to this invocation.
+      requireA9ApiMatchesFixture(
+        api: _apiIdentity(infoBefore),
+        fixture: _fixtureIdentity(before),
+        fixtureRun: fixtureRun,
+      );
+      check('panel API sees this SSH fixture', true, true);
 
       check('fixture container is running', _running(before), true);
       check(
         'fixture container carries the ownership label',
         _label(before, a9FixtureLabelKey),
         a9ContainerLabelValue,
+      );
+      check(
+        'fixture container carries the run label',
+        _label(before, a9FixtureRunLabelKey),
+        fixtureRun,
       );
       final fixtureVolume = await host.volumeInspect('e2e-vol');
       check(
@@ -495,6 +586,16 @@ void main() {
         'unless-stopped',
       );
       check('command preserved', _command(after), _command(before));
+      check(
+        'upgrade preserves the fixture ownership label',
+        _label(after, a9FixtureLabelKey),
+        a9ContainerLabelValue,
+      );
+      check(
+        'upgrade preserves this run label',
+        _label(after, a9FixtureRunLabelKey),
+        fixtureRun,
+      );
       check(
         'upgrade label points at the old container',
         _label(after, 'io.1panel.upgrade.original-id'),

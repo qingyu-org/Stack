@@ -89,6 +89,8 @@ The fixture only deletes what it can prove it owns:
   `.featherstack-a9-fixture` with the same token;
 - an existing `a9-demo` container or `e2e-vol` volume must carry
   `com.featherstack.a9.fixture=container` / `=volume`;
+- v1 requires `A9_FIXTURE_RUN` and stamps it as
+  `com.featherstack.a9.fixture.run=<run>` on the container;
 - the `registry` container must carry `com.featherstack.a9.fixture=registry`
   before the outage scenario stops it.
 
@@ -98,6 +100,28 @@ The Dart run checks the host marker and registry label before its first fixture
 call, checks the registry label again before stopping it, and its `finally`
 only restarts the registry when that ownership check passed.
 
+### Panel API must be the SSH host
+
+`A9_BASE_URL`/`A9_API_KEY` and `A9_SSH_TARGET` are independent settings. A
+valid SSH host marker says nothing about which panel the API points at, so a
+same-named `a9-demo` on another host must not be upgraded.
+
+After creating the fixture over SSH and before any `upgradeContainer` call, the
+run reads `getContainerInfo('a9-demo')` and requires all of these to match the
+SSH `docker inspect` result:
+
+- the static fixture label and the per-run
+  `com.featherstack.a9.fixture.run=<run>` label;
+- the container name, image reference and restart policy;
+- the container hostname (when the API reports one);
+- every mount destination and source, including the bind source
+  `/srv/e2e-data` and the named volume `e2e-vol`.
+
+On any mismatch the run throws `A9SafetyRefusal` before `host.fixture(['v2'])`
+or `upgradeContainer`, so no upgrade request reaches the API target. The test
+currently cannot verify this against a second panel because no A9 host is
+available; `requireA9ApiMatchesFixture` has unit tests for the refusal paths.
+
 The acceptance run cannot be performed in this repository's normal test
 environment (no Docker/Podman/WSL or A9 host). `test/a9_safety_test.dart` covers
 the refusal path in unit tests and by invoking the real shell script with a
@@ -105,6 +129,10 @@ temporary unmarked/missing host marker; those tests do not need Docker.
 
 ## Asserted evidence
 
+- **API target identity**: before the v2 push or any upgrade, the panel's
+  `ContainerInfoDto` must match the SSH fixture on name, labels (including the
+  per-run label), image, restart policy, hostname when present, mount count,
+  mount destinations and mount sources. A mismatch aborts the run.
 - **upgrade task**: status exactly `Success`, empty `errorMsg`, typed
   `TaskLogDto` status `Success`; log contains `拉取容器镜像 <tag> 成功`,
   `创建替换容器 a9-demo 成功`, `升级容器 a9-demo 成功`, `[TASK-END]`.
@@ -141,6 +169,6 @@ temporary unmarked/missing host marker; those tests do not need Docker.
 The run writes `tool/a9_evidence/a9_run.json` with the host info and Docker
 root, full `docker inspect` before/after/both failures, all three task records
 (raw + typed), all three task logs, the registry restart state, every check
-with expected/actual, and the failure list. The committed copy is from the run
-before the ownership guard was added (68 checks); it is kept as historical
-evidence and a rerun overwrites it with the current checks.
+with expected/actual, and the failure list. The committed copy is from the
+safety-guarded rerun before the cross-endpoint target guard (70 checks); it is
+kept as historical evidence and a rerun overwrites it with the current checks.

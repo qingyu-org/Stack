@@ -9,7 +9,9 @@
 #   2. the host carries /etc/featherstack-a9-disposable with the marker token;
 #   3. each existing directory it touches carries .featherstack-a9-fixture;
 #   4. any existing a9-demo container / e2e-vol volume carries the fixture
-#      Docker label (so it is ours, not an unrelated same-named resource).
+#      Docker label (so it is ours, not an unrelated same-named resource);
+#   5. v1 stamps a caller-supplied A9_FIXTURE_RUN label on the container, so
+#      the Dart test can prove the panel API sees this exact fixture.
 # An unmarked host, directory, container or volume is left untouched and the
 # script exits 3. The Dart acceptance test applies the same checks before it
 # calls this script.
@@ -34,8 +36,10 @@ image="${A9_IMAGE:-127.0.0.1:5000/demo:latest}"
 marker_token='featherstack-a9-disposable-v1'
 marker_name='.featherstack-a9-fixture'
 label_key='com.featherstack.a9.fixture'
+run_label_key='com.featherstack.a9.fixture.run'
 container_label='container'
 volume_label='volume'
+fixture_run="${A9_FIXTURE_RUN:-}"
 
 refuse() {
   printf 'a9 fixture refusing: %s\n' "$*" >&2
@@ -67,6 +71,18 @@ ensure_fixture_dir() {
 
 # 2. Host identity. No mkdir, rm or docker command runs before this passes.
 read_marker "$host_marker" "disposable host"
+
+# v1 creates the container, so it needs a per-run identity that the Dart test
+# can match against the panel API before it sends an upgrade.
+if [ "$phase" = v1 ]; then
+  [ -n "$fixture_run" ] \
+    || refuse "A9_FIXTURE_RUN is required for v1"
+  case "$fixture_run" in
+    *[!A-Za-z0-9._-]*) refuse "A9_FIXTURE_RUN contains unsafe characters: $fixture_run" ;;
+  esac
+  [ "${#fixture_run}" -le 64 ] \
+    || refuse "A9_FIXTURE_RUN is longer than 64 characters"
+fi
 
 # 3. Directories must be ours before anything is written or removed.
 ensure_fixture_dir "$build_dir" "fixture build directory"
@@ -106,6 +122,7 @@ if [ "$phase" = v1 ]; then
   docker volume create --label "$label_key=$volume_label" "$volume" >/dev/null
   docker run -d --name "$container" --restart unless-stopped \
     --label "$label_key=$container_label" \
+    --label "$run_label_key=$fixture_run" \
     -v "$data_dir":/data -v "$volume":/vol "$image" >/dev/null
   printf 'probe-bind-1\n' > "$data_dir/probe.txt"
   docker exec "$container" sh -c 'printf "probe-vol-1\n" > /vol/probe.txt'

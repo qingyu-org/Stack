@@ -6,12 +6,17 @@ import '../tool/a9_safety.dart';
 
 String _posix(String path) => path.replaceAll(r'\', '/');
 
-Future<ProcessResult> _runFixture(Directory temp, {required bool optIn}) {
+Future<ProcessResult> _runFixture(
+  Directory temp, {
+  required bool optIn,
+  String runToken = 'test-run',
+}) {
   final env = <String, String>{
     a9DisposableOptInKey: optIn ? a9DisposableOptInValue : '',
     'A9_HOST_MARKER_FILE': _posix('${temp.path}/host-marker'),
     'A9_BUILD_DIR': _posix('${temp.path}/build'),
     'A9_DATA_DIR': _posix('${temp.path}/data'),
+    'A9_FIXTURE_RUN': runToken,
   };
   final script = _posix(File('tool/a9_prepare_fixture.sh').absolute.path);
   return Process.run('bash', [script, 'v1'], environment: env);
@@ -19,6 +24,49 @@ Future<ProcessResult> _runFixture(Directory temp, {required bool optIn}) {
 
 void _writeMarker(String path, [String content = a9HostMarkerToken]) {
   File(path).writeAsStringSync('$content\n');
+}
+
+const _runToken = 'run-123';
+
+A9ContainerIdentity _identity({
+  String name = 'a9-demo',
+  String hostname = 'abc123',
+  String image = '127.0.0.1:5000/demo:latest',
+  String restartPolicy = 'unless-stopped',
+  List<String> labels = const [
+    'com.featherstack.a9.fixture=container',
+    'com.featherstack.a9.fixture.run=run-123',
+  ],
+  List<A9MountIdentity> mounts = const [
+    A9MountIdentity(
+      type: 'bind',
+      source: '/srv/e2e-data',
+      destination: '/data',
+    ),
+    A9MountIdentity(
+      type: 'volume',
+      name: 'e2e-vol',
+      source: '/var/lib/docker/volumes/e2e-vol/_data',
+      destination: '/vol',
+    ),
+  ],
+}) {
+  return A9ContainerIdentity(
+    name: name,
+    hostname: hostname,
+    image: image,
+    restartPolicy: restartPolicy,
+    labels: labels,
+    mounts: mounts,
+  );
+}
+
+void _matches(A9ContainerIdentity api) {
+  requireA9ApiMatchesFixture(
+    api: api,
+    fixture: _identity(),
+    fixtureRun: _runToken,
+  );
 }
 
 void main() {
@@ -117,6 +165,145 @@ void main() {
     });
   });
 
+  group('A9 API target must be the SSH fixture', () {
+    test('accepts the container just created over SSH', () {
+      expect(() => _matches(_identity()), returnsNormally);
+    });
+
+    test('rejects a different container name', () {
+      expect(
+        () => _matches(_identity(name: 'not-a9-demo')),
+        throwsA(isA<A9SafetyRefusal>()),
+      );
+    });
+
+    test('rejects a different image or restart policy', () {
+      expect(
+        () => _matches(_identity(image: 'other/demo:latest')),
+        throwsA(isA<A9SafetyRefusal>()),
+      );
+      expect(
+        () => _matches(_identity(restartPolicy: 'always')),
+        throwsA(isA<A9SafetyRefusal>()),
+      );
+    });
+
+    test('rejects a different hostname when the API reports one', () {
+      expect(
+        () => _matches(_identity(hostname: 'different')),
+        throwsA(isA<A9SafetyRefusal>()),
+      );
+    });
+
+    test('requires both the fixture label and this run label', () {
+      expect(
+        () => _matches(
+          _identity(
+            labels: const [
+              'com.featherstack.a9.fixture=container',
+              'com.featherstack.a9.fixture.run=another-run',
+            ],
+          ),
+        ),
+        throwsA(isA<A9SafetyRefusal>()),
+      );
+      expect(
+        () => _matches(
+          _identity(labels: const ['com.featherstack.a9.fixture.run=run-123']),
+        ),
+        throwsA(isA<A9SafetyRefusal>()),
+      );
+      expect(
+        () => requireA9ApiMatchesFixture(
+          api: _identity(),
+          fixture: _identity(
+            labels: const ['com.featherstack.a9.fixture=container'],
+          ),
+          fixtureRun: _runToken,
+        ),
+        throwsA(isA<A9SafetyRefusal>()),
+      );
+    });
+
+    test('rejects a different mount set or bind source', () {
+      expect(
+        () => _matches(
+          _identity(
+            mounts: const [
+              A9MountIdentity(
+                type: 'bind',
+                source: '/srv/e2e-data',
+                destination: '/data',
+              ),
+            ],
+          ),
+        ),
+        throwsA(isA<A9SafetyRefusal>()),
+      );
+      expect(
+        () => _matches(
+          _identity(
+            mounts: const [
+              A9MountIdentity(
+                type: 'bind',
+                source: '/srv/other-data',
+                destination: '/data',
+              ),
+              A9MountIdentity(
+                type: 'volume',
+                name: 'e2e-vol',
+                source: '/var/lib/docker/volumes/e2e-vol/_data',
+                destination: '/vol',
+              ),
+            ],
+          ),
+        ),
+        throwsA(isA<A9SafetyRefusal>()),
+      );
+    });
+
+    test('accepts a named volume reported by name or host path', () {
+      expect(
+        () => _matches(
+          _identity(
+            mounts: const [
+              A9MountIdentity(
+                type: 'bind',
+                source: '/srv/e2e-data',
+                destination: '/data',
+              ),
+              A9MountIdentity(
+                type: 'volume',
+                source: 'e2e-vol',
+                destination: '/vol',
+              ),
+            ],
+          ),
+        ),
+        returnsNormally,
+      );
+    });
+
+    test('a refused API target never reaches the upgrade call', () async {
+      var upgrades = 0;
+
+      Future<void> flow(A9ContainerIdentity api) async {
+        requireA9ApiMatchesFixture(
+          api: api,
+          fixture: _identity(),
+          fixtureRun: _runToken,
+        );
+        upgrades++;
+      }
+
+      await expectLater(
+        flow(_identity(name: 'another-panel-demo')),
+        throwsA(isA<A9SafetyRefusal>()),
+      );
+      expect(upgrades, 0);
+    });
+  });
+
   group('a9_prepare_fixture.sh refusal path', () {
     late Directory temp;
 
@@ -180,6 +367,31 @@ void main() {
 
       expect(result.exitCode, 3);
       expect(result.stderr, contains('fixture data directory marker'));
+    });
+
+    test('requires a per-run fixture token for v1', () async {
+      _writeMarker('${temp.path}/host-marker');
+
+      final result = await _runFixture(temp, optIn: true, runToken: '');
+
+      expect(result.exitCode, 3);
+      expect(result.stderr, contains('A9_FIXTURE_RUN'));
+      expect(Directory('${temp.path}/build').existsSync(), isFalse);
+      expect(Directory('${temp.path}/data').existsSync(), isFalse);
+    });
+
+    test('refuses an unsafe per-run fixture token', () async {
+      _writeMarker('${temp.path}/host-marker');
+
+      final result = await _runFixture(
+        temp,
+        optIn: true,
+        runToken: 'bad run label',
+      );
+
+      expect(result.exitCode, 3);
+      expect(result.stderr, contains('A9_FIXTURE_RUN'));
+      expect(Directory('${temp.path}/build').existsSync(), isFalse);
     });
   });
 }
