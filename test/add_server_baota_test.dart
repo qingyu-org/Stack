@@ -203,4 +203,68 @@ void main() {
     expect(notifier.savedPort, isNull);
     expect(find.text('Create'), findsOneWidget);
   });
+
+  testWidgets('a port embedded in the address wins over the field', (
+    tester,
+  ) async {
+    _useTallScreen(tester);
+    final notifier = _RecordingServersNotifier();
+    await tester.pumpWidget(
+      _app(
+        PanelType.baota,
+        overrides: [serversNotifierProvider.overrideWith(() => notifier)],
+      ),
+    );
+    await tester.pump();
+
+    final fields = find.byType(CupertinoTextField);
+    await tester.enterText(fields.at(1), 'https://example.com:9443');
+    await tester.pump();
+    // The host handler fills the field with 9443; override it to prove the
+    // address-embedded port still wins.
+    await tester.enterText(fields.at(2), '9999');
+    await tester.enterText(fields.at(3), 'api-key');
+    await tester.tap(find.text('Create'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(seconds: 5));
+
+    expect(notifier.probePort, 9443);
+    expect(notifier.savedPort, 9443);
+  });
+
+  testWidgets('port 65535 is accepted as the upper boundary', (tester) async {
+    _useTallScreen(tester);
+    final notifier = _RecordingServersNotifier();
+    await tester.pumpWidget(
+      _app(
+        PanelType.baota,
+        overrides: [serversNotifierProvider.overrideWith(() => notifier)],
+      ),
+    );
+    await tester.pump();
+
+    await _submit(tester, port: '65535');
+
+    expect(notifier.probePort, 65535);
+    expect(notifier.savedPort, 65535);
+  });
+
+  testWidgets('port 0 is rejected before probing', (tester) async {
+    _useTallScreen(tester);
+    final notifier = _RecordingServersNotifier();
+    await tester.pumpWidget(
+      _app(
+        PanelType.baota,
+        overrides: [serversNotifierProvider.overrideWith(() => notifier)],
+      ),
+    );
+    await tester.pump();
+
+    await _submit(tester, port: '0');
+
+    expect(notifier.probePort, isNull);
+    expect(notifier.savedPort, isNull);
+    expect(find.text('Create'), findsOneWidget);
+  });
 }
