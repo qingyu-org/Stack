@@ -130,6 +130,40 @@ void main() {
     expect(repo.upgradeCalls, 0);
   });
 
+  testWidgets('turning on force pull swaps the normal hint for the warning', (
+    tester,
+  ) async {
+    final repo = _FakeContainerRepository();
+    await tester.pumpWidget(_host(repo));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text(
+        'Normal update reuses the image already on the server. '
+        'It may not include upstream changes.',
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.textContaining('Force pull fetches the tag again'),
+      findsNothing,
+    );
+
+    await tester.tap(
+      find.byKey(const ValueKey('container-upgrade-force-pull')),
+    );
+    await tester.pump();
+
+    expect(
+      find.text(
+        'Force pull fetches the tag again and may change the image digest. '
+        'The container is rebuilt and briefly unavailable.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining('Normal update reuses the image'), findsNothing);
+  });
+
   testWidgets('force pull is sent only after explicitly enabling it', (
     tester,
   ) async {

@@ -3,15 +3,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mono_dash/core/localization/generated/app_localizations.dart';
 import 'package:mono_dash/core/performance/performance_mode.dart';
+import 'package:mono_dash/data/dto/common/page_result.dart';
 import 'package:mono_dash/data/dto/common/task_log_dto.dart';
 import 'package:mono_dash/data/dto/container/container_by_image_dto.dart';
 import 'package:mono_dash/data/dto/container/container_search_dto.dart';
 import 'package:mono_dash/data/dto/container/container_status_dto.dart';
 import 'package:mono_dash/data/dto/container/container_resource_stats_dto.dart';
+import 'package:mono_dash/data/dto/container/image_dtos.dart';
 import 'package:mono_dash/data/repositories_impl/container_repository_impl.dart';
 import 'package:mono_dash/domain/repositories/container_repository.dart';
 import 'package:mono_dash/presentation/common/components/task_log_sheet.dart';
 import 'package:mono_dash/presentation/features/containers/providers/container_list_provider.dart';
+import 'package:mono_dash/presentation/features/containers/providers/image_list_provider.dart';
 import 'package:mono_dash/presentation/features/containers/widgets/container_action_sheet.dart';
 import 'package:mono_dash/presentation/features/containers/widgets/container_upgrade_dialog.dart';
 import 'package:mono_dash/presentation/features/server_detail/providers/active_server_provider.dart';
@@ -19,6 +22,7 @@ import 'package:toastification/toastification.dart';
 
 class _FlowRepository implements ContainerRepository {
   int searchCalls = 0;
+  int imageSearchCalls = 0;
   int upgradeCalls = 0;
 
   @override
@@ -62,6 +66,12 @@ class _FlowRepository implements ContainerRepository {
   Future<List<ContainerByImageDto>> getContainersByImage(
     String imageName,
   ) async => const [ContainerByImageDto(name: 'web', state: 'running')];
+
+  @override
+  Future<PageResult<DockerImageInfo>> searchImages(PageImageReq req) async {
+    imageSearchCalls++;
+    return const PageResult(total: 0, items: []);
+  }
 
   @override
   Future<void> upgradeContainer({
@@ -145,6 +155,38 @@ void main() {
     await _waitForLoad(container);
 
     expect(repo.searchCalls, greaterThan(before));
+  });
+
+  test('task completion refresh also reloads the image list', () async {
+    final repo = _FlowRepository();
+    final container = ProviderContainer(
+      overrides: [
+        activeServerIdProvider.overrideWithValue(1),
+        containerRepositoryProvider.overrideWith((ref) async => repo),
+      ],
+    );
+    addTearDown(container.dispose);
+    final containerSub = container.listen(
+      containerListControllerProvider,
+      (_, _) {},
+    );
+    final imageSub = container.listen(imageListControllerProvider, (_, _) {});
+    addTearDown(containerSub.close);
+    addTearDown(imageSub.close);
+
+    await _waitForLoad(container);
+    for (var i = 0; i < 60 && repo.imageSearchCalls == 0; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+    }
+    final before = repo.imageSearchCalls;
+    expect(before, greaterThan(0));
+
+    refreshContainerListsAfterUpgrade(container);
+    for (var i = 0; i < 60 && repo.imageSearchCalls == before; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+    }
+
+    expect(repo.imageSearchCalls, greaterThan(before));
   });
 
   testWidgets('dialog returns the queued task id', (tester) async {
@@ -291,5 +333,79 @@ void main() {
 
     expect(find.text('Failed to read task logs'), findsOneWidget);
     expect(find.textContaining('log unavailable'), findsOneWidget);
+  });
+
+  testWidgets('a finished task log notifies completion exactly once', (
+    tester,
+  ) async {
+    var finished = 0;
+    const log = TaskLogDto(
+      end: true,
+      path: '/var/log/task.log',
+      total: 1,
+      taskStatus: 'Success',
+      lines: ['container recreated'],
+      scope: 'container',
+      totalLines: 1,
+    );
+    await tester.pumpWidget(
+      _wrap(
+        CupertinoPageScaffold(
+          child: Center(
+            child: Builder(
+              builder: (context) => CupertinoButton(
+                onPressed: () => showTaskLogSheet(
+                  context,
+                  title: 'Upgrade container: web',
+                  taskID: 'task-4',
+                  reader: (_) async => log,
+                  onFinished: () => finished++,
+                ),
+                child: const Text('show-log'),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('show-log'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(const Duration(milliseconds: 200));
+
+    expect(finished, 1);
+  });
+
+  testWidgets('a failed log read does not report task completion', (
+    tester,
+  ) async {
+    var finished = 0;
+    await tester.pumpWidget(
+      _wrap(
+        CupertinoPageScaffold(
+          child: Center(
+            child: Builder(
+              builder: (context) => CupertinoButton(
+                onPressed: () => showTaskLogSheet(
+                  context,
+                  title: 'Upgrade container: web',
+                  taskID: 'task-5',
+                  reader: (_) async => throw StateError('log unavailable'),
+                  onFinished: () => finished++,
+                ),
+                child: const Text('show-log'),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('show-log'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(const Duration(milliseconds: 200));
+
+    expect(finished, 0);
+    expect(find.text('Failed to read task logs'), findsOneWidget);
   });
 }

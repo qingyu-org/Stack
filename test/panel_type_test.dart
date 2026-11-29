@@ -27,6 +27,22 @@ void main() {
       expect(restored.panelType, PanelType.onePanel);
     });
 
+    test('a saved server with an unknown type falls back to 1Panel', () {
+      final restored = Server.fromJson({
+        'host': '192.168.1.10',
+        'port': 10000,
+        'panelType': 'some-future-panel',
+      });
+
+      expect(restored.panelType, PanelType.onePanel);
+    });
+
+    test('Baota storage names survive a JSON round-trip', () {
+      expect(PanelType.fromName('baota'), PanelType.baota);
+      expect(PanelType.fromName('1panel'), PanelType.onePanel);
+      expect(PanelType.fromName('baremetal'), PanelType.bareMetal);
+    });
+
     test('Baota is a supported, connectable panel type', () {
       expect(PanelType.baota.supported, isTrue);
       expect(PanelType.onePanel.supported, isTrue);

@@ -1,0 +1,280 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mono_dash/core/localization/generated/app_localizations.dart';
+import 'package:mono_dash/core/performance/performance_mode.dart';
+import 'package:mono_dash/data/dto/baota/baota_dto.dart';
+import 'package:mono_dash/domain/repositories/baota_repository.dart';
+import 'package:mono_dash/presentation/features/baota/providers/baota_providers.dart';
+import 'package:mono_dash/presentation/features/baota/tabs/baota_containers_tab.dart';
+import 'package:mono_dash/presentation/features/baota/tabs/baota_cron_tab.dart';
+import 'package:mono_dash/presentation/features/baota/tabs/baota_databases_tab.dart';
+import 'package:mono_dash/presentation/features/baota/tabs/baota_sites_tab.dart';
+import 'package:toastification/toastification.dart';
+
+class _TabRepository implements BaotaRepository {
+  _TabRepository({
+    this.sites = const [],
+    this.cronJobs = const [],
+    this.containers = const [],
+    this.failSiteListTimes = 0,
+    this.failOperations = false,
+  });
+
+  final List<BaotaSite> sites;
+  final List<BaotaCronJob> cronJobs;
+  final List<BaotaDockerContainer> containers;
+  final int failSiteListTimes;
+  final bool failOperations;
+
+  int siteListCalls = 0;
+  int siteCalls = 0;
+  bool? lastSiteRunning;
+
+  int cronCalls = 0;
+  bool? lastCronEnabled;
+
+  int dockerCalls = 0;
+  String? lastDockerOperation;
+
+  @override
+  Future<List<BaotaSite>> listSites({String search = ''}) async {
+    siteListCalls++;
+    if (siteListCalls <= failSiteListTimes) {
+      throw StateError('panel unreachable');
+    }
+    return sites;
+  }
+
+  @override
+  Future<void> setSiteRunning(BaotaSite site, bool running) async {
+    if (failOperations) throw StateError('operation rejected');
+    siteCalls++;
+    lastSiteRunning = running;
+  }
+
+  @override
+  Future<List<BaotaDatabase>> listDatabases() async => const [];
+
+  @override
+  Future<List<BaotaCronJob>> listCronJobs() async => cronJobs;
+
+  @override
+  Future<void> setCronEnabled(BaotaCronJob job, bool enabled) async {
+    if (failOperations) throw StateError('operation rejected');
+    cronCalls++;
+    lastCronEnabled = enabled;
+  }
+
+  @override
+  Future<List<BaotaDockerContainer>> listDockerContainers() async => containers;
+
+  @override
+  Future<void> operateDockerContainer(
+    BaotaDockerContainer container,
+    String operation,
+  ) async {
+    if (failOperations) throw StateError('operation rejected');
+    dockerCalls++;
+    lastDockerOperation = operation;
+  }
+
+  @override
+  Future<BaotaOverview> getOverview() async => const BaotaOverview();
+}
+
+Widget _host(Widget child, {List<Override> overrides = const []}) {
+  return ProviderScope(
+    overrides: overrides,
+    child: ToastificationWrapper(
+      child: PerformanceModeScope(
+        enabled: true,
+        child: CupertinoApp(
+          locale: const Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: child,
+        ),
+      ),
+    ),
+  );
+}
+
+Override _repo(_TabRepository repo) =>
+    baotaRepositoryProvider.overrideWith((ref, serverId) async => repo);
+
+/// Lets an auto-closing toast finish so no timer outlives the test.
+Future<void> _drainToast(WidgetTester tester) async {
+  await tester.pump(const Duration(seconds: 5));
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  testWidgets('database list empty state offers a refresh', (tester) async {
+    final repo = _TabRepository();
+    await tester.pumpWidget(
+      _host(
+        const BaotaDatabasesTab(serverId: 1),
+        overrides: [
+          _repo(repo),
+          baotaDatabasesProvider(1).overrideWith((ref) async => const []),
+        ],
+      ),
+    );
+    await tester.pump();
+
+    expect(find.text('No databases found'), findsOneWidget);
+    expect(find.text('Refresh'), findsOneWidget);
+  });
+
+  testWidgets('cron list empty state is shown', (tester) async {
+    await tester.pumpWidget(
+      _host(
+        const BaotaCronTab(serverId: 2),
+        overrides: [
+          _repo(_TabRepository()),
+          baotaCronJobsProvider(2).overrideWith((ref) async => const []),
+        ],
+      ),
+    );
+    await tester.pump();
+
+    expect(find.text('No cron jobs found'), findsOneWidget);
+    expect(find.text('Refresh'), findsOneWidget);
+  });
+
+  testWidgets('docker list empty state is shown', (tester) async {
+    await tester.pumpWidget(
+      _host(
+        const BaotaContainersTab(serverId: 3),
+        overrides: [
+          _repo(_TabRepository()),
+          baotaDockerContainersProvider(
+            3,
+          ).overrideWith((ref) async => const []),
+        ],
+      ),
+    );
+    await tester.pump();
+
+    expect(find.text('No Docker containers found'), findsOneWidget);
+    expect(find.text('Refresh'), findsOneWidget);
+  });
+
+  testWidgets('retry after a failed site load refetches and shows data', (
+    tester,
+  ) async {
+    final repo = _TabRepository(
+      failSiteListTimes: 1,
+      sites: const [BaotaSite(id: '1', name: 'example.com', status: '1')],
+    );
+    await tester.pumpWidget(
+      _host(const BaotaSitesTab(serverId: 4), overrides: [_repo(repo)]),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Failed to load Baota data'), findsOneWidget);
+    expect(repo.siteListCalls, 1);
+
+    await tester.tap(find.text('Retry'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect(repo.siteListCalls, 2);
+    expect(find.text('example.com'), findsOneWidget);
+    expect(find.text('Failed to load Baota data'), findsNothing);
+  });
+
+  testWidgets('stopping a running site calls the repository and reloads', (
+    tester,
+  ) async {
+    final repo = _TabRepository(
+      sites: const [BaotaSite(id: '1', name: 'example.com', status: '1')],
+    );
+    await tester.pumpWidget(
+      _host(const BaotaSitesTab(serverId: 5), overrides: [_repo(repo)]),
+    );
+    await tester.pumpAndSettle();
+    final listCallsBefore = repo.siteListCalls;
+
+    await tester.tap(find.text('Stop'));
+    await tester.pumpAndSettle();
+
+    expect(repo.siteCalls, 1);
+    expect(repo.lastSiteRunning, isFalse);
+    expect(repo.siteListCalls, greaterThan(listCallsBefore));
+    expect(find.text('Site stopped'), findsOneWidget);
+    await _drainToast(tester);
+  });
+
+  testWidgets('restarting a Baota container sends the restart operation', (
+    tester,
+  ) async {
+    final repo = _TabRepository(
+      containers: const [
+        BaotaDockerContainer(
+          id: 'c1',
+          name: 'nginx',
+          state: 'running',
+          image: 'nginx:1.27',
+        ),
+      ],
+    );
+    await tester.pumpWidget(
+      _host(const BaotaContainersTab(serverId: 6), overrides: [_repo(repo)]),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Restart'));
+    await tester.pumpAndSettle();
+
+    expect(repo.dockerCalls, 1);
+    expect(repo.lastDockerOperation, 'restart');
+    expect(find.text('Operation completed'), findsOneWidget);
+    await _drainToast(tester);
+  });
+
+  testWidgets('disabling an enabled cron job calls the repository', (
+    tester,
+  ) async {
+    final repo = _TabRepository(
+      cronJobs: const [
+        BaotaCronJob(id: '1', name: 'backup', status: '1', type: 'shell'),
+      ],
+    );
+    await tester.pumpWidget(
+      _host(const BaotaCronTab(serverId: 7), overrides: [_repo(repo)]),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byType(CupertinoSwitch));
+    await tester.pumpAndSettle();
+
+    expect(repo.cronCalls, 1);
+    expect(repo.lastCronEnabled, isFalse);
+    await _drainToast(tester);
+  });
+
+  testWidgets('a failed site operation surfaces an error and stays usable', (
+    tester,
+  ) async {
+    final repo = _TabRepository(
+      sites: const [BaotaSite(id: '1', name: 'example.com', status: '1')],
+      failOperations: true,
+    );
+    await tester.pumpWidget(
+      _host(const BaotaSitesTab(serverId: 8), overrides: [_repo(repo)]),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Stop'));
+    await tester.pumpAndSettle();
+
+    expect(repo.siteCalls, 0);
+    expect(find.text('Operation failed'), findsOneWidget);
+    expect(find.textContaining('operation rejected'), findsOneWidget);
+    // The card returns to its normal state so the action can be retried.
+    expect(find.text('Stop'), findsOneWidget);
+    await _drainToast(tester);
+  });
+}
