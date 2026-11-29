@@ -1,10 +1,17 @@
 {
-  "startedAt": "2026-11-29T20:16:44.981882Z",
+  "startedAt": "2026-11-29T20:43:11.530875Z",
   "endpoint": "http://127.0.0.1:10086",
   "ssh": "e2e@127.0.0.1:2222",
   "tag": "127.0.0.1:5000/demo:latest",
   "failedTag": "127.0.0.1:5000/demo:missing-a9-tag",
+  "fixtureRun": "a9-1795984991522876-bd067478",
   "checks": [
+    {
+      "name": "panel API sees this SSH fixture",
+      "ok": true,
+      "expected": true,
+      "actual": true
+    },
     {
       "name": "fixture container is running",
       "ok": true,
@@ -16,6 +23,12 @@
       "ok": true,
       "expected": "container",
       "actual": "container"
+    },
+    {
+      "name": "fixture container carries the run label",
+      "ok": true,
+      "expected": "a9-1795984991522876-bd067478",
+      "actual": "a9-1795984991522876-bd067478"
     },
     {
       "name": "fixture volume carries the ownership label",
@@ -246,10 +259,22 @@
       ]
     },
     {
+      "name": "upgrade preserves the fixture ownership label",
+      "ok": true,
+      "expected": "container",
+      "actual": "container"
+    },
+    {
+      "name": "upgrade preserves this run label",
+      "ok": true,
+      "expected": "a9-1795984991522876-bd067478",
+      "actual": "a9-1795984991522876-bd067478"
+    },
+    {
       "name": "upgrade label points at the old container",
       "ok": true,
-      "expected": "0f49846e1b51237a8327f29b5d3e8f95a6fc34d2dc78abbc9bfd73cc7e20a7a4",
-      "actual": "0f49846e1b51237a8327f29b5d3e8f95a6fc34d2dc78abbc9bfd73cc7e20a7a4"
+      "expected": "0ee8de2e66d06379689cbdcf615df310424b5d11e449ec312a84a2586ba632e0",
+      "actual": "0ee8de2e66d06379689cbdcf615df310424b5d11e449ec312a84a2586ba632e0"
     },
     {
       "name": "bind probe preserved after upgrade",
@@ -350,8 +375,8 @@
     {
       "name": "missing-tag left the container id unchanged",
       "ok": true,
-      "expected": "8e336ac3d79df2e9a955b4eb32392bb7dcf87311cc3e6923cddcfb8c786ce9e3",
-      "actual": "8e336ac3d79df2e9a955b4eb32392bb7dcf87311cc3e6923cddcfb8c786ce9e3"
+      "expected": "c2f41f594c7852d5752d2dd72f640da0dc870feda3341fe45384d525cdea78f3",
+      "actual": "c2f41f594c7852d5752d2dd72f640da0dc870feda3341fe45384d525cdea78f3"
     },
     {
       "name": "missing-tag left the container running",
@@ -494,8 +519,8 @@
     {
       "name": "registry-down left the container id unchanged",
       "ok": true,
-      "expected": "8e336ac3d79df2e9a955b4eb32392bb7dcf87311cc3e6923cddcfb8c786ce9e3",
-      "actual": "8e336ac3d79df2e9a955b4eb32392bb7dcf87311cc3e6923cddcfb8c786ce9e3"
+      "expected": "c2f41f594c7852d5752d2dd72f640da0dc870feda3341fe45384d525cdea78f3",
+      "actual": "c2f41f594c7852d5752d2dd72f640da0dc870feda3341fe45384d525cdea78f3"
     },
     {
       "name": "registry-down left the container running",
@@ -614,8 +639,8 @@
   },
   "dockerRoot": "/var/lib/docker",
   "before": {
-    "Id": "0f49846e1b51237a8327f29b5d3e8f95a6fc34d2dc78abbc9bfd73cc7e20a7a4",
-    "Created": "2026-11-29T20:16:45.450585286Z",
+    "Id": "0ee8de2e66d06379689cbdcf615df310424b5d11e449ec312a84a2586ba632e0",
+    "Created": "2026-11-29T20:43:11.812677221Z",
     "Path": "sleep",
     "Args": [
       "infinity"
@@ -627,17 +652,17 @@
       "Restarting": false,
       "OOMKilled": false,
       "Dead": false,
-      "Pid": 1483,
+      "Pid": 1444,
       "ExitCode": 0,
       "Error": "",
-      "StartedAt": "2026-11-29T20:16:45.730776686Z",
+      "StartedAt": "2026-11-29T20:43:12.089660031Z",
       "FinishedAt": "0001-01-01T00:00:00Z"
     },
     "Image": "sha256:b48c32b4d4f0a9ff97f607376be71be8097ae053187a3aac7dbbc02127efa2e1",
-    "ResolvConfPath": "/var/lib/docker/containers/0f49846e1b51237a8327f29b5d3e8f95a6fc34d2dc78abbc9bfd73cc7e20a7a4/resolv.conf",
-    "HostnamePath": "/var/lib/docker/containers/0f49846e1b51237a8327f29b5d3e8f95a6fc34d2dc78abbc9bfd73cc7e20a7a4/hostname",
-    "HostsPath": "/var/lib/docker/containers/0f49846e1b51237a8327f29b5d3e8f95a6fc34d2dc78abbc9bfd73cc7e20a7a4/hosts",
-    "LogPath": "/var/lib/docker/containers/0f49846e1b51237a8327f29b5d3e8f95a6fc34d2dc78abbc9bfd73cc7e20a7a4/0f49846e1b51237a8327f29b5d3e8f95a6fc34d2dc78abbc9bfd73cc7e20a7a4-json.log",
+    "ResolvConfPath": "/var/lib/docker/containers/0ee8de2e66d06379689cbdcf615df310424b5d11e449ec312a84a2586ba632e0/resolv.conf",
+    "HostnamePath": "/var/lib/docker/containers/0ee8de2e66d06379689cbdcf615df310424b5d11e449ec312a84a2586ba632e0/hostname",
+    "HostsPath": "/var/lib/docker/containers/0ee8de2e66d06379689cbdcf615df310424b5d11e449ec312a84a2586ba632e0/hosts",
+    "LogPath": "/var/lib/docker/containers/0ee8de2e66d06379689cbdcf615df310424b5d11e449ec312a84a2586ba632e0/0ee8de2e66d06379689cbdcf615df310424b5d11e449ec312a84a2586ba632e0-json.log",
     "Name": "/a9-demo",
     "RestartCount": 0,
     "Driver": "overlay2",
@@ -744,10 +769,10 @@
     },
     "GraphDriver": {
       "Data": {
-        "LowerDir": "/var/lib/docker/overlay2/a7dd1d62de865ce084372d0a4ed68521f60ed40bb55e5da43ce4bb1eec59cbd2-init/diff:/var/lib/docker/overlay2/a067e03004bf135a33067b40331dc03ad0358bd3ab613f245f430cd4ab3ce4e3/diff:/var/lib/docker/overlay2/cd364050d7640f7ce3fcf9bb7f73e2d88d66c9f3567e62fd18cabeff2c01fbe8/diff",
-        "MergedDir": "/var/lib/docker/overlay2/a7dd1d62de865ce084372d0a4ed68521f60ed40bb55e5da43ce4bb1eec59cbd2/merged",
-        "UpperDir": "/var/lib/docker/overlay2/a7dd1d62de865ce084372d0a4ed68521f60ed40bb55e5da43ce4bb1eec59cbd2/diff",
-        "WorkDir": "/var/lib/docker/overlay2/a7dd1d62de865ce084372d0a4ed68521f60ed40bb55e5da43ce4bb1eec59cbd2/work"
+        "LowerDir": "/var/lib/docker/overlay2/8720360cbe5b8974d1a506c76e065b20dd67f20e3f35e96e6e4a2d4b773970b9-init/diff:/var/lib/docker/overlay2/a067e03004bf135a33067b40331dc03ad0358bd3ab613f245f430cd4ab3ce4e3/diff:/var/lib/docker/overlay2/cd364050d7640f7ce3fcf9bb7f73e2d88d66c9f3567e62fd18cabeff2c01fbe8/diff",
+        "MergedDir": "/var/lib/docker/overlay2/8720360cbe5b8974d1a506c76e065b20dd67f20e3f35e96e6e4a2d4b773970b9/merged",
+        "UpperDir": "/var/lib/docker/overlay2/8720360cbe5b8974d1a506c76e065b20dd67f20e3f35e96e6e4a2d4b773970b9/diff",
+        "WorkDir": "/var/lib/docker/overlay2/8720360cbe5b8974d1a506c76e065b20dd67f20e3f35e96e6e4a2d4b773970b9/work"
       },
       "Name": "overlay2"
     },
@@ -772,7 +797,7 @@
       }
     ],
     "Config": {
-      "Hostname": "0f49846e1b51",
+      "Hostname": "0ee8de2e66d0",
       "Domainname": "",
       "User": "",
       "AttachStdin": false,
@@ -794,41 +819,42 @@
       "Entrypoint": null,
       "OnBuild": null,
       "Labels": {
-        "com.featherstack.a9.fixture": "container"
+        "com.featherstack.a9.fixture": "container",
+        "com.featherstack.a9.fixture.run": "a9-1795984991522876-bd067478"
       }
     },
     "NetworkSettings": {
       "Bridge": "",
-      "SandboxID": "22e993b53a08cd62ad7bbc25601bda318622dc3ff2402003ec4c22e548dea018",
+      "SandboxID": "cfac5b3aa987ca811052dfa4611eb5fc0a4cc12f80f601bf7e09d42e382d4ff2",
       "HairpinMode": false,
       "LinkLocalIPv6Address": "",
       "LinkLocalIPv6PrefixLen": 0,
       "Ports": {},
-      "SandboxKey": "/var/run/docker/netns/22e993b53a08",
+      "SandboxKey": "/var/run/docker/netns/cfac5b3aa987",
       "SecondaryIPAddresses": null,
       "SecondaryIPv6Addresses": null,
-      "EndpointID": "74e34a4b682476e76f0760ce6343a8937ad1106949d33881e8cb9fdf7b106c8d",
+      "EndpointID": "b23388b1d0a788368f5cc3d0880db7ed12906ebff6880128c0e69b832f5726b3",
       "Gateway": "172.17.0.1",
       "GlobalIPv6Address": "",
       "GlobalIPv6PrefixLen": 0,
-      "IPAddress": "172.17.0.3",
+      "IPAddress": "172.17.0.2",
       "IPPrefixLen": 16,
       "IPv6Gateway": "",
-      "MacAddress": "02:42:ac:11:00:03",
+      "MacAddress": "02:42:ac:11:00:02",
       "Networks": {
         "bridge": {
           "IPAMConfig": null,
           "Links": null,
           "Aliases": null,
-          "NetworkID": "6d8518ea0d94d763d9e913e1fcd5c16a879fdfdbfdc70a866806095d9ea70c17",
-          "EndpointID": "74e34a4b682476e76f0760ce6343a8937ad1106949d33881e8cb9fdf7b106c8d",
+          "NetworkID": "b724fc1eb219f6f31155e2a8c14ce12e8056fb6866b70a491add88a7b21d1e11",
+          "EndpointID": "b23388b1d0a788368f5cc3d0880db7ed12906ebff6880128c0e69b832f5726b3",
           "Gateway": "172.17.0.1",
-          "IPAddress": "172.17.0.3",
+          "IPAddress": "172.17.0.2",
           "IPPrefixLen": 16,
           "IPv6Gateway": "",
           "GlobalIPv6Address": "",
           "GlobalIPv6PrefixLen": 0,
-          "MacAddress": "02:42:ac:11:00:03",
+          "MacAddress": "02:42:ac:11:00:02",
           "DriverOpts": null
         }
       }
@@ -837,25 +863,41 @@
   "beforeTagImage": "sha256:b48c32b4d4f0a9ff97f607376be71be8097ae053187a3aac7dbbc02127efa2e1",
   "apiBefore": {
     "name": "a9-demo",
+    "hostname": "0ee8de2e66d0",
     "image": "127.0.0.1:5000/demo:latest",
+    "labels": [
+      "com.featherstack.a9.fixture.run=a9-1795984991522876-bd067478",
+      "com.featherstack.a9.fixture=container"
+    ],
     "restartPolicy": "unless-stopped",
-    "volumes": 2
+    "volumes": [
+      {
+        "type": "bind",
+        "sourceDir": "/srv/e2e-data",
+        "containerDir": "/data"
+      },
+      {
+        "type": "volume",
+        "sourceDir": "e2e-vol",
+        "containerDir": "/vol"
+      }
+    ]
   },
   "driftedTagImage": "sha256:d4d3714a984c1b159b2ee866c4562609faeadb6a733f9e4d224aef23e269a706",
-  "upgradeTaskId": "a9-upgrade-1795983408011",
+  "upgradeTaskId": "a9-upgrade-1795984994332",
   "upgradeTask": {
-    "id": "a9-upgrade-1795983408011",
+    "id": "a9-upgrade-1795984994332",
     "name": "升级镜像 [127.0.0.1:5000/demo:latest]",
     "type": "Image",
     "operate": "TaskUpgrade",
-    "logFile": "/opt/1panel/log/task/Image/a9-upgrade-1795983408011.log",
+    "logFile": "/opt/1panel/log/task/Image/a9-upgrade-1795984994332.log",
     "status": "Success",
     "errorMsg": "",
     "operationLogID": 0,
     "resourceID": 1,
     "currentStep": "",
-    "endAt": "2026-11-30T04:17:07.512855794+08:00",
-    "createdAt": "2026-11-30T04:16:47.081212686+08:00"
+    "endAt": "2026-11-30T04:43:33.788547734+08:00",
+    "createdAt": "2026-11-30T04:43:13.376731395+08:00"
   },
   "typedUpgrade": {
     "name": "升级镜像 [127.0.0.1:5000/demo:latest]",
@@ -863,8 +905,8 @@
     "error": ""
   },
   "after": {
-    "Id": "8e336ac3d79df2e9a955b4eb32392bb7dcf87311cc3e6923cddcfb8c786ce9e3",
-    "Created": "2026-11-29T20:16:57.294289049Z",
+    "Id": "c2f41f594c7852d5752d2dd72f640da0dc870feda3341fe45384d525cdea78f3",
+    "Created": "2026-11-29T20:43:23.591776301Z",
     "Path": "sleep",
     "Args": [
       "infinity"
@@ -876,17 +918,17 @@
       "Restarting": false,
       "OOMKilled": false,
       "Dead": false,
-      "Pid": 1788,
+      "Pid": 1753,
       "ExitCode": 0,
       "Error": "",
-      "StartedAt": "2026-11-29T20:16:57.502284562Z",
+      "StartedAt": "2026-11-29T20:43:23.776570056Z",
       "FinishedAt": "0001-01-01T00:00:00Z"
     },
     "Image": "sha256:d4d3714a984c1b159b2ee866c4562609faeadb6a733f9e4d224aef23e269a706",
-    "ResolvConfPath": "/var/lib/docker/containers/8e336ac3d79df2e9a955b4eb32392bb7dcf87311cc3e6923cddcfb8c786ce9e3/resolv.conf",
-    "HostnamePath": "/var/lib/docker/containers/8e336ac3d79df2e9a955b4eb32392bb7dcf87311cc3e6923cddcfb8c786ce9e3/hostname",
-    "HostsPath": "/var/lib/docker/containers/8e336ac3d79df2e9a955b4eb32392bb7dcf87311cc3e6923cddcfb8c786ce9e3/hosts",
-    "LogPath": "/var/lib/docker/containers/8e336ac3d79df2e9a955b4eb32392bb7dcf87311cc3e6923cddcfb8c786ce9e3/8e336ac3d79df2e9a955b4eb32392bb7dcf87311cc3e6923cddcfb8c786ce9e3-json.log",
+    "ResolvConfPath": "/var/lib/docker/containers/c2f41f594c7852d5752d2dd72f640da0dc870feda3341fe45384d525cdea78f3/resolv.conf",
+    "HostnamePath": "/var/lib/docker/containers/c2f41f594c7852d5752d2dd72f640da0dc870feda3341fe45384d525cdea78f3/hostname",
+    "HostsPath": "/var/lib/docker/containers/c2f41f594c7852d5752d2dd72f640da0dc870feda3341fe45384d525cdea78f3/hosts",
+    "LogPath": "/var/lib/docker/containers/c2f41f594c7852d5752d2dd72f640da0dc870feda3341fe45384d525cdea78f3/c2f41f594c7852d5752d2dd72f640da0dc870feda3341fe45384d525cdea78f3-json.log",
     "Name": "/a9-demo",
     "RestartCount": 0,
     "Driver": "overlay2",
@@ -993,10 +1035,10 @@
     },
     "GraphDriver": {
       "Data": {
-        "LowerDir": "/var/lib/docker/overlay2/9a0438b878d326758398b1b9a0481f6f29d8a6ab05b1d9979b795dd8c5c51491-init/diff:/var/lib/docker/overlay2/3fd0faca3b5255a8781a13a3d4e4ba2f3430b0eb66f9dc3802c15441563cfd7d/diff:/var/lib/docker/overlay2/cd364050d7640f7ce3fcf9bb7f73e2d88d66c9f3567e62fd18cabeff2c01fbe8/diff",
-        "MergedDir": "/var/lib/docker/overlay2/9a0438b878d326758398b1b9a0481f6f29d8a6ab05b1d9979b795dd8c5c51491/merged",
-        "UpperDir": "/var/lib/docker/overlay2/9a0438b878d326758398b1b9a0481f6f29d8a6ab05b1d9979b795dd8c5c51491/diff",
-        "WorkDir": "/var/lib/docker/overlay2/9a0438b878d326758398b1b9a0481f6f29d8a6ab05b1d9979b795dd8c5c51491/work"
+        "LowerDir": "/var/lib/docker/overlay2/2c547e2f2c01876759b92bc810dc1258ca1c6a47e05d39ac0013269e6f2351c0-init/diff:/var/lib/docker/overlay2/3fd0faca3b5255a8781a13a3d4e4ba2f3430b0eb66f9dc3802c15441563cfd7d/diff:/var/lib/docker/overlay2/cd364050d7640f7ce3fcf9bb7f73e2d88d66c9f3567e62fd18cabeff2c01fbe8/diff",
+        "MergedDir": "/var/lib/docker/overlay2/2c547e2f2c01876759b92bc810dc1258ca1c6a47e05d39ac0013269e6f2351c0/merged",
+        "UpperDir": "/var/lib/docker/overlay2/2c547e2f2c01876759b92bc810dc1258ca1c6a47e05d39ac0013269e6f2351c0/diff",
+        "WorkDir": "/var/lib/docker/overlay2/2c547e2f2c01876759b92bc810dc1258ca1c6a47e05d39ac0013269e6f2351c0/work"
       },
       "Name": "overlay2"
     },
@@ -1021,7 +1063,7 @@
       }
     ],
     "Config": {
-      "Hostname": "0f49846e1b51",
+      "Hostname": "0ee8de2e66d0",
       "Domainname": "",
       "User": "",
       "AttachStdin": false,
@@ -1044,70 +1086,71 @@
       "OnBuild": null,
       "Labels": {
         "com.featherstack.a9.fixture": "container",
-        "io.1panel.upgrade.original-id": "0f49846e1b51237a8327f29b5d3e8f95a6fc34d2dc78abbc9bfd73cc7e20a7a4"
+        "com.featherstack.a9.fixture.run": "a9-1795984991522876-bd067478",
+        "io.1panel.upgrade.original-id": "0ee8de2e66d06379689cbdcf615df310424b5d11e449ec312a84a2586ba632e0"
       }
     },
     "NetworkSettings": {
       "Bridge": "",
-      "SandboxID": "dcc2642b78739a8ea3fac897ccd4cff7a16c74669fba899e25f1df9430a5f2b0",
+      "SandboxID": "b0a78c0a0b03e7368d7b8c93877f9fd738fe2f09575fdf6f0230581e47a3f179",
       "HairpinMode": false,
       "LinkLocalIPv6Address": "",
       "LinkLocalIPv6PrefixLen": 0,
       "Ports": {},
-      "SandboxKey": "/var/run/docker/netns/dcc2642b7873",
+      "SandboxKey": "/var/run/docker/netns/b0a78c0a0b03",
       "SecondaryIPAddresses": null,
       "SecondaryIPv6Addresses": null,
-      "EndpointID": "85bf9fb6d5616c57bca348ec2495d72e7c99a95826a4e21e8574adcf529bf861",
+      "EndpointID": "01ce30a9fa23a08dba1b5c3a644ddbaeac5a0e6ae51107ca9eb3e7500f6e2920",
       "Gateway": "172.17.0.1",
       "GlobalIPv6Address": "",
       "GlobalIPv6PrefixLen": 0,
-      "IPAddress": "172.17.0.3",
+      "IPAddress": "172.17.0.2",
       "IPPrefixLen": 16,
       "IPv6Gateway": "",
-      "MacAddress": "02:42:ac:11:00:03",
+      "MacAddress": "02:42:ac:11:00:02",
       "Networks": {
         "bridge": {
           "IPAMConfig": null,
           "Links": null,
           "Aliases": null,
-          "NetworkID": "6d8518ea0d94d763d9e913e1fcd5c16a879fdfdbfdc70a866806095d9ea70c17",
-          "EndpointID": "85bf9fb6d5616c57bca348ec2495d72e7c99a95826a4e21e8574adcf529bf861",
+          "NetworkID": "b724fc1eb219f6f31155e2a8c14ce12e8056fb6866b70a491add88a7b21d1e11",
+          "EndpointID": "01ce30a9fa23a08dba1b5c3a644ddbaeac5a0e6ae51107ca9eb3e7500f6e2920",
           "Gateway": "172.17.0.1",
-          "IPAddress": "172.17.0.3",
+          "IPAddress": "172.17.0.2",
           "IPPrefixLen": 16,
           "IPv6Gateway": "",
           "GlobalIPv6Address": "",
           "GlobalIPv6PrefixLen": 0,
-          "MacAddress": "02:42:ac:11:00:03",
+          "MacAddress": "02:42:ac:11:00:02",
           "DriverOpts": null
         }
       }
     }
   },
-  "successLog": "2026/11/30 04:16:47 等待容器升级任务执行名额\n2026/11/30 04:16:47 升级镜像 [127.0.0.1:5000/demo:latest] 任务开始 [START]\n2026/11/30 04:16:47 开始拉取容器镜像 127.0.0.1:5000/demo:latest\n2026/11/30 04:16:47 拉取容器镜像 127.0.0.1:5000/demo:latest 成功\n2026/11/30 04:16:47 ----------------- a9-demo -----------------\n2026/11/30 04:16:47 开始等待容器 a9-demo 操作锁\n2026/11/30 04:16:47 等待容器 a9-demo 操作锁 成功\n2026/11/30 04:16:47 获取容器基本信息 成功\n2026/11/30 04:16:57 停止原容器 a9-demo 成功\n2026/11/30 04:16:57 重命名原容器 a9-demo 以便回滚 成功\n2026/11/30 04:16:57 释放原容器 1panel-backup-0f49846e1b51 的网络地址 成功\n2026/11/30 04:16:57 创建替换容器 a9-demo 成功\n2026/11/30 04:16:57 启动替换容器 a9-demo 成功\n2026/11/30 04:17:07 检查替换容器 a9-demo 是否就绪 成功\n2026/11/30 04:17:07 删除原容器 1panel-backup-0f49846e1b51 成功\n2026/11/30 04:17:07 升级容器 a9-demo 成功\n2026/11/30 04:17:07 汇总容器升级结果 成功\n2026/11/30 04:17:07 [TASK-END]",
-  "failTaskId": "a9-failpull-1795983431544",
+  "successLog": "2026/11/30 04:43:13 等待容器升级任务执行名额\n2026/11/30 04:43:13 升级镜像 [127.0.0.1:5000/demo:latest] 任务开始 [START]\n2026/11/30 04:43:13 开始拉取容器镜像 127.0.0.1:5000/demo:latest\n2026/11/30 04:43:13 拉取容器镜像 127.0.0.1:5000/demo:latest 成功\n2026/11/30 04:43:13 ----------------- a9-demo -----------------\n2026/11/30 04:43:13 开始等待容器 a9-demo 操作锁\n2026/11/30 04:43:13 等待容器 a9-demo 操作锁 成功\n2026/11/30 04:43:13 获取容器基本信息 成功\n2026/11/30 04:43:23 停止原容器 a9-demo 成功\n2026/11/30 04:43:23 重命名原容器 a9-demo 以便回滚 成功\n2026/11/30 04:43:23 释放原容器 1panel-backup-0ee8de2e66d0 的网络地址 成功\n2026/11/30 04:43:23 创建替换容器 a9-demo 成功\n2026/11/30 04:43:23 启动替换容器 a9-demo 成功\n2026/11/30 04:43:33 检查替换容器 a9-demo 是否就绪 成功\n2026/11/30 04:43:33 删除原容器 1panel-backup-0ee8de2e66d0 成功\n2026/11/30 04:43:33 升级容器 a9-demo 成功\n2026/11/30 04:43:33 汇总容器升级结果 成功\n2026/11/30 04:43:33 [TASK-END]",
+  "failTaskId": "a9-failpull-1795985017837",
   "failTask": {
-    "id": "a9-failpull-1795983431544",
+    "id": "a9-failpull-1795985017837",
     "name": "升级镜像 [127.0.0.1:5000/demo:missing-a9-tag]",
     "type": "Image",
     "operate": "TaskUpgrade",
-    "logFile": "/opt/1panel/log/task/Image/a9-failpull-1795983431544.log",
+    "logFile": "/opt/1panel/log/task/Image/a9-failpull-1795985017837.log",
     "status": "Failed",
     "errorMsg": "pull image 127.0.0.1:5000/demo:missing-a9-tag failed: Error response from daemon: manifest for 127.0.0.1:5000/demo:missing-a9-tag not found: manifest unknown: manifest unknown",
     "operationLogID": 0,
     "resourceID": 1,
     "currentStep": "",
-    "endAt": "2026-11-30T04:17:11.625944751+08:00",
-    "createdAt": "2026-11-30T04:17:10.610005955+08:00"
+    "endAt": "2026-11-30T04:43:37.89022684+08:00",
+    "createdAt": "2026-11-30T04:43:36.880932341+08:00"
   },
   "typedFail": {
     "status": "Failed",
     "error": "pull image 127.0.0.1:5000/demo:missing-a9-tag failed: Error response from daemon: manifest for 127.0.0.1:5000/demo:missing-a9-tag not found: manifest unknown: manifest unknown"
   },
-  "failLog": "2026/11/30 04:17:10 等待容器升级任务执行名额\n2026/11/30 04:17:10 升级镜像 [127.0.0.1:5000/demo:missing-a9-tag] 任务开始 [START]\n2026/11/30 04:17:10 开始拉取容器镜像 127.0.0.1:5000/demo:missing-a9-tag\n2026/11/30 04:17:10 拉取容器镜像 127.0.0.1:5000/demo:missing-a9-tag 失败: pull image 127.0.0.1:5000/demo:missing-a9-tag failed: Error response from daemon: manifest for 127.0.0.1:5000/demo:missing-a9-tag not found: manifest unknown: manifest unknown\n2026/11/30 04:17:11 [TASK-END]",
+  "failLog": "2026/11/30 04:43:36 等待容器升级任务执行名额\n2026/11/30 04:43:36 升级镜像 [127.0.0.1:5000/demo:missing-a9-tag] 任务开始 [START]\n2026/11/30 04:43:36 开始拉取容器镜像 127.0.0.1:5000/demo:missing-a9-tag\n2026/11/30 04:43:36 拉取容器镜像 127.0.0.1:5000/demo:missing-a9-tag 失败: pull image 127.0.0.1:5000/demo:missing-a9-tag failed: Error response from daemon: manifest for 127.0.0.1:5000/demo:missing-a9-tag not found: manifest unknown: manifest unknown\n2026/11/30 04:43:37 [TASK-END]",
   "afterFail": {
-    "Id": "8e336ac3d79df2e9a955b4eb32392bb7dcf87311cc3e6923cddcfb8c786ce9e3",
-    "Created": "2026-11-29T20:16:57.294289049Z",
+    "Id": "c2f41f594c7852d5752d2dd72f640da0dc870feda3341fe45384d525cdea78f3",
+    "Created": "2026-11-29T20:43:23.591776301Z",
     "Path": "sleep",
     "Args": [
       "infinity"
@@ -1119,17 +1162,17 @@
       "Restarting": false,
       "OOMKilled": false,
       "Dead": false,
-      "Pid": 1788,
+      "Pid": 1753,
       "ExitCode": 0,
       "Error": "",
-      "StartedAt": "2026-11-29T20:16:57.502284562Z",
+      "StartedAt": "2026-11-29T20:43:23.776570056Z",
       "FinishedAt": "0001-01-01T00:00:00Z"
     },
     "Image": "sha256:d4d3714a984c1b159b2ee866c4562609faeadb6a733f9e4d224aef23e269a706",
-    "ResolvConfPath": "/var/lib/docker/containers/8e336ac3d79df2e9a955b4eb32392bb7dcf87311cc3e6923cddcfb8c786ce9e3/resolv.conf",
-    "HostnamePath": "/var/lib/docker/containers/8e336ac3d79df2e9a955b4eb32392bb7dcf87311cc3e6923cddcfb8c786ce9e3/hostname",
-    "HostsPath": "/var/lib/docker/containers/8e336ac3d79df2e9a955b4eb32392bb7dcf87311cc3e6923cddcfb8c786ce9e3/hosts",
-    "LogPath": "/var/lib/docker/containers/8e336ac3d79df2e9a955b4eb32392bb7dcf87311cc3e6923cddcfb8c786ce9e3/8e336ac3d79df2e9a955b4eb32392bb7dcf87311cc3e6923cddcfb8c786ce9e3-json.log",
+    "ResolvConfPath": "/var/lib/docker/containers/c2f41f594c7852d5752d2dd72f640da0dc870feda3341fe45384d525cdea78f3/resolv.conf",
+    "HostnamePath": "/var/lib/docker/containers/c2f41f594c7852d5752d2dd72f640da0dc870feda3341fe45384d525cdea78f3/hostname",
+    "HostsPath": "/var/lib/docker/containers/c2f41f594c7852d5752d2dd72f640da0dc870feda3341fe45384d525cdea78f3/hosts",
+    "LogPath": "/var/lib/docker/containers/c2f41f594c7852d5752d2dd72f640da0dc870feda3341fe45384d525cdea78f3/c2f41f594c7852d5752d2dd72f640da0dc870feda3341fe45384d525cdea78f3-json.log",
     "Name": "/a9-demo",
     "RestartCount": 0,
     "Driver": "overlay2",
@@ -1236,14 +1279,22 @@
     },
     "GraphDriver": {
       "Data": {
-        "LowerDir": "/var/lib/docker/overlay2/9a0438b878d326758398b1b9a0481f6f29d8a6ab05b1d9979b795dd8c5c51491-init/diff:/var/lib/docker/overlay2/3fd0faca3b5255a8781a13a3d4e4ba2f3430b0eb66f9dc3802c15441563cfd7d/diff:/var/lib/docker/overlay2/cd364050d7640f7ce3fcf9bb7f73e2d88d66c9f3567e62fd18cabeff2c01fbe8/diff",
-        "MergedDir": "/var/lib/docker/overlay2/9a0438b878d326758398b1b9a0481f6f29d8a6ab05b1d9979b795dd8c5c51491/merged",
-        "UpperDir": "/var/lib/docker/overlay2/9a0438b878d326758398b1b9a0481f6f29d8a6ab05b1d9979b795dd8c5c51491/diff",
-        "WorkDir": "/var/lib/docker/overlay2/9a0438b878d326758398b1b9a0481f6f29d8a6ab05b1d9979b795dd8c5c51491/work"
+        "LowerDir": "/var/lib/docker/overlay2/2c547e2f2c01876759b92bc810dc1258ca1c6a47e05d39ac0013269e6f2351c0-init/diff:/var/lib/docker/overlay2/3fd0faca3b5255a8781a13a3d4e4ba2f3430b0eb66f9dc3802c15441563cfd7d/diff:/var/lib/docker/overlay2/cd364050d7640f7ce3fcf9bb7f73e2d88d66c9f3567e62fd18cabeff2c01fbe8/diff",
+        "MergedDir": "/var/lib/docker/overlay2/2c547e2f2c01876759b92bc810dc1258ca1c6a47e05d39ac0013269e6f2351c0/merged",
+        "UpperDir": "/var/lib/docker/overlay2/2c547e2f2c01876759b92bc810dc1258ca1c6a47e05d39ac0013269e6f2351c0/diff",
+        "WorkDir": "/var/lib/docker/overlay2/2c547e2f2c01876759b92bc810dc1258ca1c6a47e05d39ac0013269e6f2351c0/work"
       },
       "Name": "overlay2"
     },
     "Mounts": [
+      {
+        "Type": "bind",
+        "Source": "/srv/e2e-data",
+        "Destination": "/data",
+        "Mode": "",
+        "RW": true,
+        "Propagation": "rprivate"
+      },
       {
         "Type": "volume",
         "Name": "e2e-vol",
@@ -1253,18 +1304,10 @@
         "Mode": "z",
         "RW": true,
         "Propagation": ""
-      },
-      {
-        "Type": "bind",
-        "Source": "/srv/e2e-data",
-        "Destination": "/data",
-        "Mode": "",
-        "RW": true,
-        "Propagation": "rprivate"
       }
     ],
     "Config": {
-      "Hostname": "0f49846e1b51",
+      "Hostname": "0ee8de2e66d0",
       "Domainname": "",
       "User": "",
       "AttachStdin": false,
@@ -1287,69 +1330,70 @@
       "OnBuild": null,
       "Labels": {
         "com.featherstack.a9.fixture": "container",
-        "io.1panel.upgrade.original-id": "0f49846e1b51237a8327f29b5d3e8f95a6fc34d2dc78abbc9bfd73cc7e20a7a4"
+        "com.featherstack.a9.fixture.run": "a9-1795984991522876-bd067478",
+        "io.1panel.upgrade.original-id": "0ee8de2e66d06379689cbdcf615df310424b5d11e449ec312a84a2586ba632e0"
       }
     },
     "NetworkSettings": {
       "Bridge": "",
-      "SandboxID": "dcc2642b78739a8ea3fac897ccd4cff7a16c74669fba899e25f1df9430a5f2b0",
+      "SandboxID": "b0a78c0a0b03e7368d7b8c93877f9fd738fe2f09575fdf6f0230581e47a3f179",
       "HairpinMode": false,
       "LinkLocalIPv6Address": "",
       "LinkLocalIPv6PrefixLen": 0,
       "Ports": {},
-      "SandboxKey": "/var/run/docker/netns/dcc2642b7873",
+      "SandboxKey": "/var/run/docker/netns/b0a78c0a0b03",
       "SecondaryIPAddresses": null,
       "SecondaryIPv6Addresses": null,
-      "EndpointID": "85bf9fb6d5616c57bca348ec2495d72e7c99a95826a4e21e8574adcf529bf861",
+      "EndpointID": "01ce30a9fa23a08dba1b5c3a644ddbaeac5a0e6ae51107ca9eb3e7500f6e2920",
       "Gateway": "172.17.0.1",
       "GlobalIPv6Address": "",
       "GlobalIPv6PrefixLen": 0,
-      "IPAddress": "172.17.0.3",
+      "IPAddress": "172.17.0.2",
       "IPPrefixLen": 16,
       "IPv6Gateway": "",
-      "MacAddress": "02:42:ac:11:00:03",
+      "MacAddress": "02:42:ac:11:00:02",
       "Networks": {
         "bridge": {
           "IPAMConfig": null,
           "Links": null,
           "Aliases": null,
-          "NetworkID": "6d8518ea0d94d763d9e913e1fcd5c16a879fdfdbfdc70a866806095d9ea70c17",
-          "EndpointID": "85bf9fb6d5616c57bca348ec2495d72e7c99a95826a4e21e8574adcf529bf861",
+          "NetworkID": "b724fc1eb219f6f31155e2a8c14ce12e8056fb6866b70a491add88a7b21d1e11",
+          "EndpointID": "01ce30a9fa23a08dba1b5c3a644ddbaeac5a0e6ae51107ca9eb3e7500f6e2920",
           "Gateway": "172.17.0.1",
-          "IPAddress": "172.17.0.3",
+          "IPAddress": "172.17.0.2",
           "IPPrefixLen": 16,
           "IPv6Gateway": "",
           "GlobalIPv6Address": "",
           "GlobalIPv6PrefixLen": 0,
-          "MacAddress": "02:42:ac:11:00:03",
+          "MacAddress": "02:42:ac:11:00:02",
           "DriverOpts": null
         }
       }
     }
   },
-  "registryDownTaskId": "a9-registrydown-1795983435160",
+  "registryDownTaskId": "a9-registrydown-1795985021377",
   "registryDownTask": {
-    "id": "a9-registrydown-1795983435160",
+    "id": "a9-registrydown-1795985021377",
     "name": "升级镜像 [127.0.0.1:5000/demo:latest]",
     "type": "Image",
     "operate": "TaskUpgrade",
-    "logFile": "/opt/1panel/log/task/Image/a9-registrydown-1795983435160.log",
+    "logFile": "/opt/1panel/log/task/Image/a9-registrydown-1795985021377.log",
     "status": "Failed",
     "errorMsg": "pull image 127.0.0.1:5000/demo:latest failed: Error response from daemon: Get \"http://127.0.0.1:5000/v2/\": dial tcp 127.0.0.1:5000: connect: connection refused",
     "operationLogID": 0,
     "resourceID": 1,
     "currentStep": "",
-    "endAt": "2026-11-30T04:17:15.236118651+08:00",
-    "createdAt": "2026-11-30T04:17:14.225081892+08:00"
+    "endAt": "2026-11-30T04:43:41.425506969+08:00",
+    "createdAt": "2026-11-30T04:43:40.42018723+08:00"
   },
   "typedRegistryDown": {
     "status": "Failed",
     "error": "pull image 127.0.0.1:5000/demo:latest failed: Error response from daemon: Get \"http://127.0.0.1:5000/v2/\": dial tcp 127.0.0.1:5000: connect: connection refused"
   },
-  "registryDownLog": "2026/11/30 04:17:14 等待容器升级任务执行名额\n2026/11/30 04:17:14 升级镜像 [127.0.0.1:5000/demo:latest] 任务开始 [START]\n2026/11/30 04:17:14 开始拉取容器镜像 127.0.0.1:5000/demo:latest\n2026/11/30 04:17:14 拉取容器镜像 127.0.0.1:5000/demo:latest 失败: pull image 127.0.0.1:5000/demo:latest failed: Error response from daemon: Get \"http://127.0.0.1:5000/v2/\": dial tcp 127.0.0.1:5000: connect: connection refused\n2026/11/30 04:17:15 [TASK-END]",
+  "registryDownLog": "2026/11/30 04:43:40 等待容器升级任务执行名额\n2026/11/30 04:43:40 升级镜像 [127.0.0.1:5000/demo:latest] 任务开始 [START]\n2026/11/30 04:43:40 开始拉取容器镜像 127.0.0.1:5000/demo:latest\n2026/11/30 04:43:40 拉取容器镜像 127.0.0.1:5000/demo:latest 失败: pull image 127.0.0.1:5000/demo:latest failed: Error response from daemon: Get \"http://127.0.0.1:5000/v2/\": dial tcp 127.0.0.1:5000: connect: connection refused\n2026/11/30 04:43:41 [TASK-END]",
   "registryDownAfter": {
-    "Id": "8e336ac3d79df2e9a955b4eb32392bb7dcf87311cc3e6923cddcfb8c786ce9e3",
-    "Created": "2026-11-29T20:16:57.294289049Z",
+    "Id": "c2f41f594c7852d5752d2dd72f640da0dc870feda3341fe45384d525cdea78f3",
+    "Created": "2026-11-29T20:43:23.591776301Z",
     "Path": "sleep",
     "Args": [
       "infinity"
@@ -1361,17 +1405,17 @@
       "Restarting": false,
       "OOMKilled": false,
       "Dead": false,
-      "Pid": 1788,
+      "Pid": 1753,
       "ExitCode": 0,
       "Error": "",
-      "StartedAt": "2026-11-29T20:16:57.502284562Z",
+      "StartedAt": "2026-11-29T20:43:23.776570056Z",
       "FinishedAt": "0001-01-01T00:00:00Z"
     },
     "Image": "sha256:d4d3714a984c1b159b2ee866c4562609faeadb6a733f9e4d224aef23e269a706",
-    "ResolvConfPath": "/var/lib/docker/containers/8e336ac3d79df2e9a955b4eb32392bb7dcf87311cc3e6923cddcfb8c786ce9e3/resolv.conf",
-    "HostnamePath": "/var/lib/docker/containers/8e336ac3d79df2e9a955b4eb32392bb7dcf87311cc3e6923cddcfb8c786ce9e3/hostname",
-    "HostsPath": "/var/lib/docker/containers/8e336ac3d79df2e9a955b4eb32392bb7dcf87311cc3e6923cddcfb8c786ce9e3/hosts",
-    "LogPath": "/var/lib/docker/containers/8e336ac3d79df2e9a955b4eb32392bb7dcf87311cc3e6923cddcfb8c786ce9e3/8e336ac3d79df2e9a955b4eb32392bb7dcf87311cc3e6923cddcfb8c786ce9e3-json.log",
+    "ResolvConfPath": "/var/lib/docker/containers/c2f41f594c7852d5752d2dd72f640da0dc870feda3341fe45384d525cdea78f3/resolv.conf",
+    "HostnamePath": "/var/lib/docker/containers/c2f41f594c7852d5752d2dd72f640da0dc870feda3341fe45384d525cdea78f3/hostname",
+    "HostsPath": "/var/lib/docker/containers/c2f41f594c7852d5752d2dd72f640da0dc870feda3341fe45384d525cdea78f3/hosts",
+    "LogPath": "/var/lib/docker/containers/c2f41f594c7852d5752d2dd72f640da0dc870feda3341fe45384d525cdea78f3/c2f41f594c7852d5752d2dd72f640da0dc870feda3341fe45384d525cdea78f3-json.log",
     "Name": "/a9-demo",
     "RestartCount": 0,
     "Driver": "overlay2",
@@ -1478,10 +1522,10 @@
     },
     "GraphDriver": {
       "Data": {
-        "LowerDir": "/var/lib/docker/overlay2/9a0438b878d326758398b1b9a0481f6f29d8a6ab05b1d9979b795dd8c5c51491-init/diff:/var/lib/docker/overlay2/3fd0faca3b5255a8781a13a3d4e4ba2f3430b0eb66f9dc3802c15441563cfd7d/diff:/var/lib/docker/overlay2/cd364050d7640f7ce3fcf9bb7f73e2d88d66c9f3567e62fd18cabeff2c01fbe8/diff",
-        "MergedDir": "/var/lib/docker/overlay2/9a0438b878d326758398b1b9a0481f6f29d8a6ab05b1d9979b795dd8c5c51491/merged",
-        "UpperDir": "/var/lib/docker/overlay2/9a0438b878d326758398b1b9a0481f6f29d8a6ab05b1d9979b795dd8c5c51491/diff",
-        "WorkDir": "/var/lib/docker/overlay2/9a0438b878d326758398b1b9a0481f6f29d8a6ab05b1d9979b795dd8c5c51491/work"
+        "LowerDir": "/var/lib/docker/overlay2/2c547e2f2c01876759b92bc810dc1258ca1c6a47e05d39ac0013269e6f2351c0-init/diff:/var/lib/docker/overlay2/3fd0faca3b5255a8781a13a3d4e4ba2f3430b0eb66f9dc3802c15441563cfd7d/diff:/var/lib/docker/overlay2/cd364050d7640f7ce3fcf9bb7f73e2d88d66c9f3567e62fd18cabeff2c01fbe8/diff",
+        "MergedDir": "/var/lib/docker/overlay2/2c547e2f2c01876759b92bc810dc1258ca1c6a47e05d39ac0013269e6f2351c0/merged",
+        "UpperDir": "/var/lib/docker/overlay2/2c547e2f2c01876759b92bc810dc1258ca1c6a47e05d39ac0013269e6f2351c0/diff",
+        "WorkDir": "/var/lib/docker/overlay2/2c547e2f2c01876759b92bc810dc1258ca1c6a47e05d39ac0013269e6f2351c0/work"
       },
       "Name": "overlay2"
     },
@@ -1506,7 +1550,7 @@
       }
     ],
     "Config": {
-      "Hostname": "0f49846e1b51",
+      "Hostname": "0ee8de2e66d0",
       "Domainname": "",
       "User": "",
       "AttachStdin": false,
@@ -1529,41 +1573,42 @@
       "OnBuild": null,
       "Labels": {
         "com.featherstack.a9.fixture": "container",
-        "io.1panel.upgrade.original-id": "0f49846e1b51237a8327f29b5d3e8f95a6fc34d2dc78abbc9bfd73cc7e20a7a4"
+        "com.featherstack.a9.fixture.run": "a9-1795984991522876-bd067478",
+        "io.1panel.upgrade.original-id": "0ee8de2e66d06379689cbdcf615df310424b5d11e449ec312a84a2586ba632e0"
       }
     },
     "NetworkSettings": {
       "Bridge": "",
-      "SandboxID": "dcc2642b78739a8ea3fac897ccd4cff7a16c74669fba899e25f1df9430a5f2b0",
+      "SandboxID": "b0a78c0a0b03e7368d7b8c93877f9fd738fe2f09575fdf6f0230581e47a3f179",
       "HairpinMode": false,
       "LinkLocalIPv6Address": "",
       "LinkLocalIPv6PrefixLen": 0,
       "Ports": {},
-      "SandboxKey": "/var/run/docker/netns/dcc2642b7873",
+      "SandboxKey": "/var/run/docker/netns/b0a78c0a0b03",
       "SecondaryIPAddresses": null,
       "SecondaryIPv6Addresses": null,
-      "EndpointID": "85bf9fb6d5616c57bca348ec2495d72e7c99a95826a4e21e8574adcf529bf861",
+      "EndpointID": "01ce30a9fa23a08dba1b5c3a644ddbaeac5a0e6ae51107ca9eb3e7500f6e2920",
       "Gateway": "172.17.0.1",
       "GlobalIPv6Address": "",
       "GlobalIPv6PrefixLen": 0,
-      "IPAddress": "172.17.0.3",
+      "IPAddress": "172.17.0.2",
       "IPPrefixLen": 16,
       "IPv6Gateway": "",
-      "MacAddress": "02:42:ac:11:00:03",
+      "MacAddress": "02:42:ac:11:00:02",
       "Networks": {
         "bridge": {
           "IPAMConfig": null,
           "Links": null,
           "Aliases": null,
-          "NetworkID": "6d8518ea0d94d763d9e913e1fcd5c16a879fdfdbfdc70a866806095d9ea70c17",
-          "EndpointID": "85bf9fb6d5616c57bca348ec2495d72e7c99a95826a4e21e8574adcf529bf861",
+          "NetworkID": "b724fc1eb219f6f31155e2a8c14ce12e8056fb6866b70a491add88a7b21d1e11",
+          "EndpointID": "01ce30a9fa23a08dba1b5c3a644ddbaeac5a0e6ae51107ca9eb3e7500f6e2920",
           "Gateway": "172.17.0.1",
-          "IPAddress": "172.17.0.3",
+          "IPAddress": "172.17.0.2",
           "IPPrefixLen": 16,
           "IPv6Gateway": "",
           "GlobalIPv6Address": "",
           "GlobalIPv6PrefixLen": 0,
-          "MacAddress": "02:42:ac:11:00:03",
+          "MacAddress": "02:42:ac:11:00:02",
           "DriverOpts": null
         }
       }
@@ -1577,5 +1622,5 @@
   "containersAfterFail": [
     "a9-demo Up 23 seconds"
   ],
-  "finishedAt": "2026-11-29T20:17:21.974246Z"
+  "finishedAt": "2026-11-29T20:43:48.149413Z"
 }
