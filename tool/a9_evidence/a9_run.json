@@ -1,0 +1,1055 @@
+{
+  "startedAt": "2026-11-29T19:35:45.162396Z",
+  "endpoint": "http://127.0.0.1:10086",
+  "ssh": "e2e@127.0.0.1:2222",
+  "tag": "127.0.0.1:5000/demo:latest",
+  "failedTag": "127.0.0.1:5000/demo:missing-a9-tag",
+  "checks": [
+    {
+      "name": "fixture container is running",
+      "ok": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "fixture runs v1",
+      "ok": true,
+      "expected": "sha256:b48c32b4d4f0a9ff97f607376be71be8097ae053187a3aac7dbbc02127efa2e1",
+      "actual": "sha256:b48c32b4d4f0a9ff97f607376be71be8097ae053187a3aac7dbbc02127efa2e1"
+    },
+    {
+      "name": "fixture version file",
+      "ok": true,
+      "expected": "v1",
+      "actual": "v1"
+    },
+    {
+      "name": "fixture bind probe",
+      "ok": true,
+      "expected": "probe-bind-1",
+      "actual": "probe-bind-1"
+    },
+    {
+      "name": "fixture volume probe",
+      "ok": true,
+      "expected": "probe-vol-1",
+      "actual": "probe-vol-1"
+    },
+    {
+      "name": "fixture restart policy",
+      "ok": true,
+      "expected": "unless-stopped",
+      "actual": "unless-stopped"
+    },
+    {
+      "name": "fixture command",
+      "ok": true,
+      "expected": [
+        "sleep",
+        "infinity"
+      ],
+      "actual": [
+        "sleep",
+        "infinity"
+      ]
+    },
+    {
+      "name": "mutable tag now points at a new image",
+      "ok": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "upgrade task terminal status",
+      "ok": true,
+      "expected": "Success",
+      "actual": "Success"
+    },
+    {
+      "name": "upgrade task error is empty",
+      "ok": true,
+      "expected": "",
+      "actual": ""
+    },
+    {
+      "name": "typed task status",
+      "ok": true,
+      "expected": "Success",
+      "actual": "Success"
+    },
+    {
+      "name": "container was recreated",
+      "ok": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "container is running",
+      "ok": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "container state is running",
+      "ok": true,
+      "expected": "running",
+      "actual": "running"
+    },
+    {
+      "name": "running image is the newly pulled tag",
+      "ok": true,
+      "expected": "sha256:d4d3714a984c1b159b2ee866c4562609faeadb6a733f9e4d224aef23e269a706",
+      "actual": "sha256:d4d3714a984c1b159b2ee866c4562609faeadb6a733f9e4d224aef23e269a706"
+    },
+    {
+      "name": "running image changed",
+      "ok": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "version file is v2",
+      "ok": true,
+      "expected": "v2",
+      "actual": "v2"
+    },
+    {
+      "name": "bind mount preserved",
+      "ok": true,
+      "expected": [
+        {
+          "Type": "bind",
+          "Source": "/srv/e2e-data",
+          "Destination": "/data"
+        },
+        {
+          "Type": "volume",
+          "Source": "/var/lib/docker/volumes/e2e-vol/_data",
+          "Destination": "/vol"
+        }
+      ],
+      "actual": [
+        {
+          "Type": "bind",
+          "Source": "/srv/e2e-data",
+          "Destination": "/data"
+        },
+        {
+          "Type": "volume",
+          "Source": "/var/lib/docker/volumes/e2e-vol/_data",
+          "Destination": "/vol"
+        }
+      ]
+    },
+    {
+      "name": "restart policy preserved",
+      "ok": true,
+      "expected": "unless-stopped",
+      "actual": "unless-stopped"
+    },
+    {
+      "name": "restart policy is unless-stopped",
+      "ok": true,
+      "expected": "unless-stopped",
+      "actual": "unless-stopped"
+    },
+    {
+      "name": "command preserved",
+      "ok": true,
+      "expected": [
+        "sleep",
+        "infinity"
+      ],
+      "actual": [
+        "sleep",
+        "infinity"
+      ]
+    },
+    {
+      "name": "upgrade label points at the old container",
+      "ok": true,
+      "expected": "0ce0e9575419fb77d7c399f311b7f88ba9fa68657fb512b1bde7c10f887e7c82",
+      "actual": "0ce0e9575419fb77d7c399f311b7f88ba9fa68657fb512b1bde7c10f887e7c82"
+    },
+    {
+      "name": "bind probe preserved after upgrade",
+      "ok": true,
+      "expected": "probe-bind-1",
+      "actual": "probe-bind-1"
+    },
+    {
+      "name": "volume probe preserved after upgrade",
+      "ok": true,
+      "expected": "probe-vol-1",
+      "actual": "probe-vol-1"
+    },
+    {
+      "name": "upgrade task recorded a log file",
+      "ok": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "success log pulls the image",
+      "ok": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "success log creates the replacement container",
+      "ok": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "success log completes the upgrade",
+      "ok": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "success log ends",
+      "ok": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "failed task terminal status",
+      "ok": true,
+      "expected": "Failed",
+      "actual": "Failed"
+    },
+    {
+      "name": "failed task names the requested image",
+      "ok": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "failed task reports the daemon reason",
+      "ok": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "typed failed task status",
+      "ok": true,
+      "expected": "Failed",
+      "actual": "Failed"
+    },
+    {
+      "name": "typed failed task carries the error",
+      "ok": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "failed log records the pull failure",
+      "ok": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "failed log ends",
+      "ok": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "failed pull left the container id unchanged",
+      "ok": true,
+      "expected": "0fd5575cc56f220881e2122e3db2b50ae4b212b156f5d30cc47b817e9d0ed12e",
+      "actual": "0fd5575cc56f220881e2122e3db2b50ae4b212b156f5d30cc47b817e9d0ed12e"
+    },
+    {
+      "name": "failed pull left the container running",
+      "ok": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "failed pull left the image unchanged",
+      "ok": true,
+      "expected": "sha256:d4d3714a984c1b159b2ee866c4562609faeadb6a733f9e4d224aef23e269a706",
+      "actual": "sha256:d4d3714a984c1b159b2ee866c4562609faeadb6a733f9e4d224aef23e269a706"
+    },
+    {
+      "name": "failed pull left the mounts unchanged",
+      "ok": true,
+      "expected": [
+        {
+          "Type": "bind",
+          "Source": "/srv/e2e-data",
+          "Destination": "/data"
+        },
+        {
+          "Type": "volume",
+          "Source": "/var/lib/docker/volumes/e2e-vol/_data",
+          "Destination": "/vol"
+        }
+      ],
+      "actual": [
+        {
+          "Type": "bind",
+          "Source": "/srv/e2e-data",
+          "Destination": "/data"
+        },
+        {
+          "Type": "volume",
+          "Source": "/var/lib/docker/volumes/e2e-vol/_data",
+          "Destination": "/vol"
+        }
+      ]
+    },
+    {
+      "name": "failed pull left the restart policy unchanged",
+      "ok": true,
+      "expected": "unless-stopped",
+      "actual": "unless-stopped"
+    },
+    {
+      "name": "failed pull left the version unchanged",
+      "ok": true,
+      "expected": "v2",
+      "actual": "v2"
+    },
+    {
+      "name": "failed pull left the bind probe unchanged",
+      "ok": true,
+      "expected": "probe-bind-1",
+      "actual": "probe-bind-1"
+    },
+    {
+      "name": "failed pull left the volume probe unchanged",
+      "ok": true,
+      "expected": "probe-vol-1",
+      "actual": "probe-vol-1"
+    },
+    {
+      "name": "no half-created container after failed pull",
+      "ok": true,
+      "expected": 1,
+      "actual": 1
+    }
+  ],
+  "failures": [],
+  "host": {
+    "hostname": "a9-e2e",
+    "kernel": "6.1.0-56-cloud-amd64",
+    "docker": "20.10.24+dfsg1"
+  },
+  "before": {
+    "Id": "0ce0e9575419fb77d7c399f311b7f88ba9fa68657fb512b1bde7c10f887e7c82",
+    "Created": "2026-11-29T19:35:44.889128975Z",
+    "Path": "sleep",
+    "Args": [
+      "infinity"
+    ],
+    "State": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 3171,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-11-29T19:35:45.108270434Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "Image": "sha256:b48c32b4d4f0a9ff97f607376be71be8097ae053187a3aac7dbbc02127efa2e1",
+    "ResolvConfPath": "/var/lib/docker/containers/0ce0e9575419fb77d7c399f311b7f88ba9fa68657fb512b1bde7c10f887e7c82/resolv.conf",
+    "HostnamePath": "/var/lib/docker/containers/0ce0e9575419fb77d7c399f311b7f88ba9fa68657fb512b1bde7c10f887e7c82/hostname",
+    "HostsPath": "/var/lib/docker/containers/0ce0e9575419fb77d7c399f311b7f88ba9fa68657fb512b1bde7c10f887e7c82/hosts",
+    "LogPath": "/var/lib/docker/containers/0ce0e9575419fb77d7c399f311b7f88ba9fa68657fb512b1bde7c10f887e7c82/0ce0e9575419fb77d7c399f311b7f88ba9fa68657fb512b1bde7c10f887e7c82-json.log",
+    "Name": "/a9-demo",
+    "RestartCount": 0,
+    "Driver": "overlay2",
+    "Platform": "linux",
+    "MountLabel": "",
+    "ProcessLabel": "",
+    "AppArmorProfile": "docker-default",
+    "ExecIDs": null,
+    "HostConfig": {
+      "Binds": [
+        "/srv/e2e-data:/data",
+        "e2e-vol:/vol"
+      ],
+      "ContainerIDFile": "",
+      "LogConfig": {
+        "Type": "json-file",
+        "Config": {}
+      },
+      "NetworkMode": "default",
+      "PortBindings": {},
+      "RestartPolicy": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      },
+      "AutoRemove": false,
+      "VolumeDriver": "",
+      "VolumesFrom": null,
+      "CapAdd": null,
+      "CapDrop": null,
+      "CgroupnsMode": "private",
+      "Dns": [],
+      "DnsOptions": [],
+      "DnsSearch": [],
+      "ExtraHosts": null,
+      "GroupAdd": null,
+      "IpcMode": "private",
+      "Cgroup": "",
+      "Links": null,
+      "OomScoreAdj": 0,
+      "PidMode": "",
+      "Privileged": false,
+      "PublishAllPorts": false,
+      "ReadonlyRootfs": false,
+      "SecurityOpt": null,
+      "UTSMode": "",
+      "UsernsMode": "",
+      "ShmSize": 67108864,
+      "Runtime": "runc",
+      "ConsoleSize": [
+        0,
+        0
+      ],
+      "Isolation": "",
+      "CpuShares": 0,
+      "Memory": 0,
+      "NanoCpus": 0,
+      "CgroupParent": "",
+      "BlkioWeight": 0,
+      "BlkioWeightDevice": [],
+      "BlkioDeviceReadBps": null,
+      "BlkioDeviceWriteBps": null,
+      "BlkioDeviceReadIOps": null,
+      "BlkioDeviceWriteIOps": null,
+      "CpuPeriod": 0,
+      "CpuQuota": 0,
+      "CpuRealtimePeriod": 0,
+      "CpuRealtimeRuntime": 0,
+      "CpusetCpus": "",
+      "CpusetMems": "",
+      "Devices": [],
+      "DeviceCgroupRules": null,
+      "DeviceRequests": null,
+      "KernelMemory": 0,
+      "KernelMemoryTCP": 0,
+      "MemoryReservation": 0,
+      "MemorySwap": 0,
+      "MemorySwappiness": null,
+      "OomKillDisable": null,
+      "PidsLimit": null,
+      "Ulimits": null,
+      "CpuCount": 0,
+      "CpuPercent": 0,
+      "IOMaximumIOps": 0,
+      "IOMaximumBandwidth": 0,
+      "MaskedPaths": [
+        "/proc/asound",
+        "/proc/acpi",
+        "/proc/kcore",
+        "/proc/keys",
+        "/proc/latency_stats",
+        "/proc/timer_list",
+        "/proc/timer_stats",
+        "/proc/sched_debug",
+        "/proc/scsi",
+        "/sys/firmware"
+      ],
+      "ReadonlyPaths": [
+        "/proc/bus",
+        "/proc/fs",
+        "/proc/irq",
+        "/proc/sys",
+        "/proc/sysrq-trigger"
+      ]
+    },
+    "GraphDriver": {
+      "Data": {
+        "LowerDir": "/var/lib/docker/overlay2/d17dee5da1bfc94e1619c8e15917cf407c70171fab529351ee481a760d0592d6-init/diff:/var/lib/docker/overlay2/a067e03004bf135a33067b40331dc03ad0358bd3ab613f245f430cd4ab3ce4e3/diff:/var/lib/docker/overlay2/cd364050d7640f7ce3fcf9bb7f73e2d88d66c9f3567e62fd18cabeff2c01fbe8/diff",
+        "MergedDir": "/var/lib/docker/overlay2/d17dee5da1bfc94e1619c8e15917cf407c70171fab529351ee481a760d0592d6/merged",
+        "UpperDir": "/var/lib/docker/overlay2/d17dee5da1bfc94e1619c8e15917cf407c70171fab529351ee481a760d0592d6/diff",
+        "WorkDir": "/var/lib/docker/overlay2/d17dee5da1bfc94e1619c8e15917cf407c70171fab529351ee481a760d0592d6/work"
+      },
+      "Name": "overlay2"
+    },
+    "Mounts": [
+      {
+        "Type": "bind",
+        "Source": "/srv/e2e-data",
+        "Destination": "/data",
+        "Mode": "",
+        "RW": true,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "volume",
+        "Name": "e2e-vol",
+        "Source": "/var/lib/docker/volumes/e2e-vol/_data",
+        "Destination": "/vol",
+        "Driver": "local",
+        "Mode": "z",
+        "RW": true,
+        "Propagation": ""
+      }
+    ],
+    "Config": {
+      "Hostname": "0ce0e9575419",
+      "Domainname": "",
+      "User": "",
+      "AttachStdin": false,
+      "AttachStdout": false,
+      "AttachStderr": false,
+      "Tty": false,
+      "OpenStdin": false,
+      "StdinOnce": false,
+      "Env": [
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+      ],
+      "Cmd": [
+        "sleep",
+        "infinity"
+      ],
+      "Image": "127.0.0.1:5000/demo:latest",
+      "Volumes": null,
+      "WorkingDir": "/",
+      "Entrypoint": null,
+      "OnBuild": null,
+      "Labels": {}
+    },
+    "NetworkSettings": {
+      "Bridge": "",
+      "SandboxID": "cbb532af8bb02e844c0cbd1bb24d79bd6972b7b28cb24fe3b3d0db3b407f685a",
+      "HairpinMode": false,
+      "LinkLocalIPv6Address": "",
+      "LinkLocalIPv6PrefixLen": 0,
+      "Ports": {},
+      "SandboxKey": "/var/run/docker/netns/cbb532af8bb0",
+      "SecondaryIPAddresses": null,
+      "SecondaryIPv6Addresses": null,
+      "EndpointID": "cd642cc424967092957dd83a6f08e6363a850cee43ca7dea585f8097a47da041",
+      "Gateway": "172.17.0.1",
+      "GlobalIPv6Address": "",
+      "GlobalIPv6PrefixLen": 0,
+      "IPAddress": "172.17.0.2",
+      "IPPrefixLen": 16,
+      "IPv6Gateway": "",
+      "MacAddress": "02:42:ac:11:00:02",
+      "Networks": {
+        "bridge": {
+          "IPAMConfig": null,
+          "Links": null,
+          "Aliases": null,
+          "NetworkID": "52db23e28f9d2524f7a4eb8c15cf8d4de5ba4144b3a028acd4ca1ca18f0a723e",
+          "EndpointID": "cd642cc424967092957dd83a6f08e6363a850cee43ca7dea585f8097a47da041",
+          "Gateway": "172.17.0.1",
+          "IPAddress": "172.17.0.2",
+          "IPPrefixLen": 16,
+          "IPv6Gateway": "",
+          "GlobalIPv6Address": "",
+          "GlobalIPv6PrefixLen": 0,
+          "MacAddress": "02:42:ac:11:00:02",
+          "DriverOpts": null
+        }
+      }
+    }
+  },
+  "beforeTagImage": "sha256:b48c32b4d4f0a9ff97f607376be71be8097ae053187a3aac7dbbc02127efa2e1",
+  "apiBefore": {
+    "name": "a9-demo",
+    "image": "127.0.0.1:5000/demo:latest",
+    "restartPolicy": "unless-stopped",
+    "volumes": 2
+  },
+  "driftedTagImage": "sha256:d4d3714a984c1b159b2ee866c4562609faeadb6a733f9e4d224aef23e269a706",
+  "upgradeTaskId": "a9-upgrade-1795980947190",
+  "upgradeTask": {
+    "id": "a9-upgrade-1795980947190",
+    "name": "升级镜像 [127.0.0.1:5000/demo:latest]",
+    "type": "Image",
+    "operate": "TaskUpgrade",
+    "logFile": "/opt/1panel/log/task/Image/a9-upgrade-1795980947190.log",
+    "status": "Success",
+    "errorMsg": "",
+    "operationLogID": 0,
+    "resourceID": 1,
+    "currentStep": "",
+    "endAt": "2026-11-30T03:36:06.620696819+08:00",
+    "createdAt": "2026-11-30T03:35:46.202690738+08:00"
+  },
+  "typedUpgrade": {
+    "name": "升级镜像 [127.0.0.1:5000/demo:latest]",
+    "status": "Success",
+    "error": ""
+  },
+  "after": {
+    "Id": "0fd5575cc56f220881e2122e3db2b50ae4b212b156f5d30cc47b817e9d0ed12e",
+    "Created": "2026-11-29T19:35:56.404162444Z",
+    "Path": "sleep",
+    "Args": [
+      "infinity"
+    ],
+    "State": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 3459,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-11-29T19:35:56.608888023Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "Image": "sha256:d4d3714a984c1b159b2ee866c4562609faeadb6a733f9e4d224aef23e269a706",
+    "ResolvConfPath": "/var/lib/docker/containers/0fd5575cc56f220881e2122e3db2b50ae4b212b156f5d30cc47b817e9d0ed12e/resolv.conf",
+    "HostnamePath": "/var/lib/docker/containers/0fd5575cc56f220881e2122e3db2b50ae4b212b156f5d30cc47b817e9d0ed12e/hostname",
+    "HostsPath": "/var/lib/docker/containers/0fd5575cc56f220881e2122e3db2b50ae4b212b156f5d30cc47b817e9d0ed12e/hosts",
+    "LogPath": "/var/lib/docker/containers/0fd5575cc56f220881e2122e3db2b50ae4b212b156f5d30cc47b817e9d0ed12e/0fd5575cc56f220881e2122e3db2b50ae4b212b156f5d30cc47b817e9d0ed12e-json.log",
+    "Name": "/a9-demo",
+    "RestartCount": 0,
+    "Driver": "overlay2",
+    "Platform": "linux",
+    "MountLabel": "",
+    "ProcessLabel": "",
+    "AppArmorProfile": "docker-default",
+    "ExecIDs": null,
+    "HostConfig": {
+      "Binds": [
+        "/srv/e2e-data:/data",
+        "e2e-vol:/vol"
+      ],
+      "ContainerIDFile": "",
+      "LogConfig": {
+        "Type": "json-file",
+        "Config": {}
+      },
+      "NetworkMode": "default",
+      "PortBindings": {},
+      "RestartPolicy": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      },
+      "AutoRemove": false,
+      "VolumeDriver": "",
+      "VolumesFrom": null,
+      "CapAdd": null,
+      "CapDrop": null,
+      "CgroupnsMode": "private",
+      "Dns": [],
+      "DnsOptions": [],
+      "DnsSearch": [],
+      "ExtraHosts": null,
+      "GroupAdd": null,
+      "IpcMode": "private",
+      "Cgroup": "",
+      "Links": null,
+      "OomScoreAdj": 0,
+      "PidMode": "",
+      "Privileged": false,
+      "PublishAllPorts": false,
+      "ReadonlyRootfs": false,
+      "SecurityOpt": null,
+      "UTSMode": "",
+      "UsernsMode": "",
+      "ShmSize": 67108864,
+      "Runtime": "runc",
+      "ConsoleSize": [
+        0,
+        0
+      ],
+      "Isolation": "",
+      "CpuShares": 0,
+      "Memory": 0,
+      "NanoCpus": 0,
+      "CgroupParent": "",
+      "BlkioWeight": 0,
+      "BlkioWeightDevice": [],
+      "BlkioDeviceReadBps": null,
+      "BlkioDeviceWriteBps": null,
+      "BlkioDeviceReadIOps": null,
+      "BlkioDeviceWriteIOps": null,
+      "CpuPeriod": 0,
+      "CpuQuota": 0,
+      "CpuRealtimePeriod": 0,
+      "CpuRealtimeRuntime": 0,
+      "CpusetCpus": "",
+      "CpusetMems": "",
+      "Devices": [],
+      "DeviceCgroupRules": null,
+      "DeviceRequests": null,
+      "KernelMemory": 0,
+      "KernelMemoryTCP": 0,
+      "MemoryReservation": 0,
+      "MemorySwap": 0,
+      "MemorySwappiness": null,
+      "OomKillDisable": null,
+      "PidsLimit": null,
+      "Ulimits": null,
+      "CpuCount": 0,
+      "CpuPercent": 0,
+      "IOMaximumIOps": 0,
+      "IOMaximumBandwidth": 0,
+      "MaskedPaths": [
+        "/proc/asound",
+        "/proc/acpi",
+        "/proc/kcore",
+        "/proc/keys",
+        "/proc/latency_stats",
+        "/proc/timer_list",
+        "/proc/timer_stats",
+        "/proc/sched_debug",
+        "/proc/scsi",
+        "/sys/firmware"
+      ],
+      "ReadonlyPaths": [
+        "/proc/bus",
+        "/proc/fs",
+        "/proc/irq",
+        "/proc/sys",
+        "/proc/sysrq-trigger"
+      ]
+    },
+    "GraphDriver": {
+      "Data": {
+        "LowerDir": "/var/lib/docker/overlay2/2efaa8694da21d365efe37fe6d0af392022a7ab81304a0172fde605b93bb4dd2-init/diff:/var/lib/docker/overlay2/3fd0faca3b5255a8781a13a3d4e4ba2f3430b0eb66f9dc3802c15441563cfd7d/diff:/var/lib/docker/overlay2/cd364050d7640f7ce3fcf9bb7f73e2d88d66c9f3567e62fd18cabeff2c01fbe8/diff",
+        "MergedDir": "/var/lib/docker/overlay2/2efaa8694da21d365efe37fe6d0af392022a7ab81304a0172fde605b93bb4dd2/merged",
+        "UpperDir": "/var/lib/docker/overlay2/2efaa8694da21d365efe37fe6d0af392022a7ab81304a0172fde605b93bb4dd2/diff",
+        "WorkDir": "/var/lib/docker/overlay2/2efaa8694da21d365efe37fe6d0af392022a7ab81304a0172fde605b93bb4dd2/work"
+      },
+      "Name": "overlay2"
+    },
+    "Mounts": [
+      {
+        "Type": "bind",
+        "Source": "/srv/e2e-data",
+        "Destination": "/data",
+        "Mode": "",
+        "RW": true,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "volume",
+        "Name": "e2e-vol",
+        "Source": "/var/lib/docker/volumes/e2e-vol/_data",
+        "Destination": "/vol",
+        "Driver": "local",
+        "Mode": "z",
+        "RW": true,
+        "Propagation": ""
+      }
+    ],
+    "Config": {
+      "Hostname": "0ce0e9575419",
+      "Domainname": "",
+      "User": "",
+      "AttachStdin": false,
+      "AttachStdout": false,
+      "AttachStderr": false,
+      "Tty": false,
+      "OpenStdin": false,
+      "StdinOnce": false,
+      "Env": [
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+      ],
+      "Cmd": [
+        "sleep",
+        "infinity"
+      ],
+      "Image": "127.0.0.1:5000/demo:latest",
+      "Volumes": null,
+      "WorkingDir": "/",
+      "Entrypoint": null,
+      "OnBuild": null,
+      "Labels": {
+        "io.1panel.upgrade.original-id": "0ce0e9575419fb77d7c399f311b7f88ba9fa68657fb512b1bde7c10f887e7c82"
+      }
+    },
+    "NetworkSettings": {
+      "Bridge": "",
+      "SandboxID": "126e18d4818f989f145e694308a97e38025243709e7c1d5edc976c7dcc31516e",
+      "HairpinMode": false,
+      "LinkLocalIPv6Address": "",
+      "LinkLocalIPv6PrefixLen": 0,
+      "Ports": {},
+      "SandboxKey": "/var/run/docker/netns/126e18d4818f",
+      "SecondaryIPAddresses": null,
+      "SecondaryIPv6Addresses": null,
+      "EndpointID": "d475a71f0c7b01e62b6cf43caaa2704a042000bda9cf6ff275d2c4a798d884e5",
+      "Gateway": "172.17.0.1",
+      "GlobalIPv6Address": "",
+      "GlobalIPv6PrefixLen": 0,
+      "IPAddress": "172.17.0.2",
+      "IPPrefixLen": 16,
+      "IPv6Gateway": "",
+      "MacAddress": "02:42:ac:11:00:02",
+      "Networks": {
+        "bridge": {
+          "IPAMConfig": null,
+          "Links": null,
+          "Aliases": null,
+          "NetworkID": "52db23e28f9d2524f7a4eb8c15cf8d4de5ba4144b3a028acd4ca1ca18f0a723e",
+          "EndpointID": "d475a71f0c7b01e62b6cf43caaa2704a042000bda9cf6ff275d2c4a798d884e5",
+          "Gateway": "172.17.0.1",
+          "IPAddress": "172.17.0.2",
+          "IPPrefixLen": 16,
+          "IPv6Gateway": "",
+          "GlobalIPv6Address": "",
+          "GlobalIPv6PrefixLen": 0,
+          "MacAddress": "02:42:ac:11:00:02",
+          "DriverOpts": null
+        }
+      }
+    }
+  },
+  "successLog": "2026/11/30 03:35:46 等待容器升级任务执行名额\n2026/11/30 03:35:46 升级镜像 [127.0.0.1:5000/demo:latest] 任务开始 [START]\n2026/11/30 03:35:46 开始拉取容器镜像 127.0.0.1:5000/demo:latest\n2026/11/30 03:35:46 拉取容器镜像 127.0.0.1:5000/demo:latest 成功\n2026/11/30 03:35:46 ----------------- a9-demo -----------------\n2026/11/30 03:35:46 开始等待容器 a9-demo 操作锁\n2026/11/30 03:35:46 等待容器 a9-demo 操作锁 成功\n2026/11/30 03:35:46 获取容器基本信息 成功\n2026/11/30 03:35:56 停止原容器 a9-demo 成功\n2026/11/30 03:35:56 重命名原容器 a9-demo 以便回滚 成功\n2026/11/30 03:35:56 释放原容器 1panel-backup-0ce0e9575419 的网络地址 成功\n2026/11/30 03:35:56 创建替换容器 a9-demo 成功\n2026/11/30 03:35:56 启动替换容器 a9-demo 成功\n2026/11/30 03:36:06 检查替换容器 a9-demo 是否就绪 成功\n2026/11/30 03:36:06 删除原容器 1panel-backup-0ce0e9575419 成功\n2026/11/30 03:36:06 升级容器 a9-demo 成功\n2026/11/30 03:36:06 汇总容器升级结果 成功\n2026/11/30 03:36:06 [TASK-END]",
+  "failTaskId": "a9-failpull-1795980970064",
+  "failTask": {
+    "id": "a9-failpull-1795980970064",
+    "name": "升级镜像 [127.0.0.1:5000/demo:missing-a9-tag]",
+    "type": "Image",
+    "operate": "TaskUpgrade",
+    "logFile": "/opt/1panel/log/task/Image/a9-failpull-1795980970064.log",
+    "status": "Failed",
+    "errorMsg": "pull image 127.0.0.1:5000/demo:missing-a9-tag failed: Error response from daemon: manifest for 127.0.0.1:5000/demo:missing-a9-tag not found: manifest unknown: manifest unknown",
+    "operationLogID": 0,
+    "resourceID": 1,
+    "currentStep": "",
+    "endAt": "2026-11-30T03:36:10.084653226+08:00",
+    "createdAt": "2026-11-30T03:36:09.072096287+08:00"
+  },
+  "typedFail": {
+    "status": "Failed",
+    "error": "pull image 127.0.0.1:5000/demo:missing-a9-tag failed: Error response from daemon: manifest for 127.0.0.1:5000/demo:missing-a9-tag not found: manifest unknown: manifest unknown"
+  },
+  "failLog": "2026/11/30 03:36:09 等待容器升级任务执行名额\n2026/11/30 03:36:09 升级镜像 [127.0.0.1:5000/demo:missing-a9-tag] 任务开始 [START]\n2026/11/30 03:36:09 开始拉取容器镜像 127.0.0.1:5000/demo:missing-a9-tag\n2026/11/30 03:36:09 拉取容器镜像 127.0.0.1:5000/demo:missing-a9-tag 失败: pull image 127.0.0.1:5000/demo:missing-a9-tag failed: Error response from daemon: manifest for 127.0.0.1:5000/demo:missing-a9-tag not found: manifest unknown: manifest unknown\n2026/11/30 03:36:10 [TASK-END]",
+  "afterFail": {
+    "Id": "0fd5575cc56f220881e2122e3db2b50ae4b212b156f5d30cc47b817e9d0ed12e",
+    "Created": "2026-11-29T19:35:56.404162444Z",
+    "Path": "sleep",
+    "Args": [
+      "infinity"
+    ],
+    "State": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 3459,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-11-29T19:35:56.608888023Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "Image": "sha256:d4d3714a984c1b159b2ee866c4562609faeadb6a733f9e4d224aef23e269a706",
+    "ResolvConfPath": "/var/lib/docker/containers/0fd5575cc56f220881e2122e3db2b50ae4b212b156f5d30cc47b817e9d0ed12e/resolv.conf",
+    "HostnamePath": "/var/lib/docker/containers/0fd5575cc56f220881e2122e3db2b50ae4b212b156f5d30cc47b817e9d0ed12e/hostname",
+    "HostsPath": "/var/lib/docker/containers/0fd5575cc56f220881e2122e3db2b50ae4b212b156f5d30cc47b817e9d0ed12e/hosts",
+    "LogPath": "/var/lib/docker/containers/0fd5575cc56f220881e2122e3db2b50ae4b212b156f5d30cc47b817e9d0ed12e/0fd5575cc56f220881e2122e3db2b50ae4b212b156f5d30cc47b817e9d0ed12e-json.log",
+    "Name": "/a9-demo",
+    "RestartCount": 0,
+    "Driver": "overlay2",
+    "Platform": "linux",
+    "MountLabel": "",
+    "ProcessLabel": "",
+    "AppArmorProfile": "docker-default",
+    "ExecIDs": null,
+    "HostConfig": {
+      "Binds": [
+        "/srv/e2e-data:/data",
+        "e2e-vol:/vol"
+      ],
+      "ContainerIDFile": "",
+      "LogConfig": {
+        "Type": "json-file",
+        "Config": {}
+      },
+      "NetworkMode": "default",
+      "PortBindings": {},
+      "RestartPolicy": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      },
+      "AutoRemove": false,
+      "VolumeDriver": "",
+      "VolumesFrom": null,
+      "CapAdd": null,
+      "CapDrop": null,
+      "CgroupnsMode": "private",
+      "Dns": [],
+      "DnsOptions": [],
+      "DnsSearch": [],
+      "ExtraHosts": null,
+      "GroupAdd": null,
+      "IpcMode": "private",
+      "Cgroup": "",
+      "Links": null,
+      "OomScoreAdj": 0,
+      "PidMode": "",
+      "Privileged": false,
+      "PublishAllPorts": false,
+      "ReadonlyRootfs": false,
+      "SecurityOpt": null,
+      "UTSMode": "",
+      "UsernsMode": "",
+      "ShmSize": 67108864,
+      "Runtime": "runc",
+      "ConsoleSize": [
+        0,
+        0
+      ],
+      "Isolation": "",
+      "CpuShares": 0,
+      "Memory": 0,
+      "NanoCpus": 0,
+      "CgroupParent": "",
+      "BlkioWeight": 0,
+      "BlkioWeightDevice": [],
+      "BlkioDeviceReadBps": null,
+      "BlkioDeviceWriteBps": null,
+      "BlkioDeviceReadIOps": null,
+      "BlkioDeviceWriteIOps": null,
+      "CpuPeriod": 0,
+      "CpuQuota": 0,
+      "CpuRealtimePeriod": 0,
+      "CpuRealtimeRuntime": 0,
+      "CpusetCpus": "",
+      "CpusetMems": "",
+      "Devices": [],
+      "DeviceCgroupRules": null,
+      "DeviceRequests": null,
+      "KernelMemory": 0,
+      "KernelMemoryTCP": 0,
+      "MemoryReservation": 0,
+      "MemorySwap": 0,
+      "MemorySwappiness": null,
+      "OomKillDisable": null,
+      "PidsLimit": null,
+      "Ulimits": null,
+      "CpuCount": 0,
+      "CpuPercent": 0,
+      "IOMaximumIOps": 0,
+      "IOMaximumBandwidth": 0,
+      "MaskedPaths": [
+        "/proc/asound",
+        "/proc/acpi",
+        "/proc/kcore",
+        "/proc/keys",
+        "/proc/latency_stats",
+        "/proc/timer_list",
+        "/proc/timer_stats",
+        "/proc/sched_debug",
+        "/proc/scsi",
+        "/sys/firmware"
+      ],
+      "ReadonlyPaths": [
+        "/proc/bus",
+        "/proc/fs",
+        "/proc/irq",
+        "/proc/sys",
+        "/proc/sysrq-trigger"
+      ]
+    },
+    "GraphDriver": {
+      "Data": {
+        "LowerDir": "/var/lib/docker/overlay2/2efaa8694da21d365efe37fe6d0af392022a7ab81304a0172fde605b93bb4dd2-init/diff:/var/lib/docker/overlay2/3fd0faca3b5255a8781a13a3d4e4ba2f3430b0eb66f9dc3802c15441563cfd7d/diff:/var/lib/docker/overlay2/cd364050d7640f7ce3fcf9bb7f73e2d88d66c9f3567e62fd18cabeff2c01fbe8/diff",
+        "MergedDir": "/var/lib/docker/overlay2/2efaa8694da21d365efe37fe6d0af392022a7ab81304a0172fde605b93bb4dd2/merged",
+        "UpperDir": "/var/lib/docker/overlay2/2efaa8694da21d365efe37fe6d0af392022a7ab81304a0172fde605b93bb4dd2/diff",
+        "WorkDir": "/var/lib/docker/overlay2/2efaa8694da21d365efe37fe6d0af392022a7ab81304a0172fde605b93bb4dd2/work"
+      },
+      "Name": "overlay2"
+    },
+    "Mounts": [
+      {
+        "Type": "bind",
+        "Source": "/srv/e2e-data",
+        "Destination": "/data",
+        "Mode": "",
+        "RW": true,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "volume",
+        "Name": "e2e-vol",
+        "Source": "/var/lib/docker/volumes/e2e-vol/_data",
+        "Destination": "/vol",
+        "Driver": "local",
+        "Mode": "z",
+        "RW": true,
+        "Propagation": ""
+      }
+    ],
+    "Config": {
+      "Hostname": "0ce0e9575419",
+      "Domainname": "",
+      "User": "",
+      "AttachStdin": false,
+      "AttachStdout": false,
+      "AttachStderr": false,
+      "Tty": false,
+      "OpenStdin": false,
+      "StdinOnce": false,
+      "Env": [
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+      ],
+      "Cmd": [
+        "sleep",
+        "infinity"
+      ],
+      "Image": "127.0.0.1:5000/demo:latest",
+      "Volumes": null,
+      "WorkingDir": "/",
+      "Entrypoint": null,
+      "OnBuild": null,
+      "Labels": {
+        "io.1panel.upgrade.original-id": "0ce0e9575419fb77d7c399f311b7f88ba9fa68657fb512b1bde7c10f887e7c82"
+      }
+    },
+    "NetworkSettings": {
+      "Bridge": "",
+      "SandboxID": "126e18d4818f989f145e694308a97e38025243709e7c1d5edc976c7dcc31516e",
+      "HairpinMode": false,
+      "LinkLocalIPv6Address": "",
+      "LinkLocalIPv6PrefixLen": 0,
+      "Ports": {},
+      "SandboxKey": "/var/run/docker/netns/126e18d4818f",
+      "SecondaryIPAddresses": null,
+      "SecondaryIPv6Addresses": null,
+      "EndpointID": "d475a71f0c7b01e62b6cf43caaa2704a042000bda9cf6ff275d2c4a798d884e5",
+      "Gateway": "172.17.0.1",
+      "GlobalIPv6Address": "",
+      "GlobalIPv6PrefixLen": 0,
+      "IPAddress": "172.17.0.2",
+      "IPPrefixLen": 16,
+      "IPv6Gateway": "",
+      "MacAddress": "02:42:ac:11:00:02",
+      "Networks": {
+        "bridge": {
+          "IPAMConfig": null,
+          "Links": null,
+          "Aliases": null,
+          "NetworkID": "52db23e28f9d2524f7a4eb8c15cf8d4de5ba4144b3a028acd4ca1ca18f0a723e",
+          "EndpointID": "d475a71f0c7b01e62b6cf43caaa2704a042000bda9cf6ff275d2c4a798d884e5",
+          "Gateway": "172.17.0.1",
+          "IPAddress": "172.17.0.2",
+          "IPPrefixLen": 16,
+          "IPv6Gateway": "",
+          "GlobalIPv6Address": "",
+          "GlobalIPv6PrefixLen": 0,
+          "MacAddress": "02:42:ac:11:00:02",
+          "DriverOpts": null
+        }
+      }
+    }
+  },
+  "containersAfterFail": [
+    "a9-demo Up 15 seconds"
+  ],
+  "finishedAt": "2026-11-29T19:36:13.012086Z"
+}
