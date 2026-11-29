@@ -359,5 +359,9 @@ jobs:
           tag_name: ${{ env.RELEASE_TAG }}
           name: FeatherStack ${{ env.RELEASE_TAG }}
           generate_release_notes: true
+          # Tags with a prerelease suffix (v1.3.0-beta.1) publish as a GitHub
+          # pre-release and never become the latest stable release.
+          prerelease: ${{ contains(env.RELEASE_TAG, '-') }}
+          make_latest: ${{ contains(env.RELEASE_TAG, '-') && 'false' || 'true' }}
           files: artifacts/**/*
           fail_on_unmatched_files: true
