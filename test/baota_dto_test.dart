@@ -178,5 +178,97 @@ void main() {
       expect(containers[4].isRunning, isNull);
       expect(containers[5].isRunning, isNull);
     });
+
+    test('recognizes documented state words and keeps unknown values', () {
+      const siteStates = {
+        '1': true,
+        'true': true,
+        'running': true,
+        'start': true,
+        'started': true,
+        'on': true,
+        'enabled': true,
+        '0': false,
+        'false': false,
+        'stopped': false,
+        'stop': false,
+        'off': false,
+        'disabled': false,
+      };
+      for (final entry in siteStates.entries) {
+        final site = BaotaSite(id: entry.key, name: 'site', status: entry.key);
+        expect(site.isRunning, entry.value, reason: 'site status ${entry.key}');
+      }
+      for (final value in ['', 'RUNNING?', 'partial', 'unknown-state']) {
+        expect(
+          BaotaSite(id: 's', name: 'site', status: value).isRunning,
+          isNull,
+          reason: 'site status "$value" must stay unknown',
+        );
+      }
+
+      const cronStates = {
+        'enabled': true,
+        'on': true,
+        'running': true,
+        'disabled': false,
+        'off': false,
+        'stopped': false,
+      };
+      for (final entry in cronStates.entries) {
+        final job = BaotaCronJob(id: entry.key, name: 'job', status: entry.key);
+        expect(job.isEnabled, entry.value, reason: 'cron status ${entry.key}');
+      }
+      expect(
+        const BaotaCronJob(id: 'c', name: 'job', status: 'pending').isEnabled,
+        isNull,
+      );
+
+      const containerStates = {
+        'running': true,
+        'exited': false,
+        'dead': false,
+        'created': false,
+        'stopped': false,
+        'paused': null,
+        'restarting': null,
+        'removing': null,
+      };
+      for (final entry in containerStates.entries) {
+        final container = BaotaDockerContainer(
+          id: entry.key,
+          name: 'c',
+          state: entry.key,
+        );
+        expect(
+          container.isRunning,
+          entry.value,
+          reason: 'container state ${entry.key}',
+        );
+      }
+
+      const statusOnly = {
+        'Up 3 minutes': true,
+        'Exited (1) 5 minutes ago': false,
+        'Created': false,
+        'Dead': false,
+        'Up 5 minutes (Paused)': null,
+        'Restarting (1) 2 seconds ago': null,
+        'Removal In Progress': null,
+        'gibberish': null,
+      };
+      for (final entry in statusOnly.entries) {
+        final container = BaotaDockerContainer(
+          id: 's',
+          name: 'c',
+          status: entry.key,
+        );
+        expect(
+          container.isRunning,
+          entry.value,
+          reason: 'container status "${entry.key}"',
+        );
+      }
+    });
   });
 }
