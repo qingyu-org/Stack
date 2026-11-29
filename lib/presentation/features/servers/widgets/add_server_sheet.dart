@@ -18,6 +18,23 @@ import '../../../common/components/cupertino_grouped_form.dart';
 import '../providers/servers_provider.dart';
 import 'panel_type_picker_sheet.dart';
 
+/// 面板默认端口：宝塔为 8888，1Panel 为 10000。
+///
+/// 地址里显式写了端口时优先使用；端口输入框留空时按面板类型回退，不能
+/// 一律回退到 1Panel 的 10000，否则会把宝塔服务器保存/探测到错误端点。
+int? _resolvePort({
+  required PanelType panelType,
+  required int? addressPort,
+  required String portText,
+}) {
+  if (addressPort != null) return addressPort;
+  final text = portText.trim();
+  if (text.isEmpty) {
+    return panelType == PanelType.baota ? 8888 : 10000;
+  }
+  return int.tryParse(text);
+}
+
 class AddServerSheet extends ConsumerStatefulWidget {
   const AddServerSheet({
     super.key,
@@ -175,8 +192,11 @@ class _AddServerSheetState extends ConsumerState<AddServerSheet> {
     }
 
     final portText = _portController.text.trim();
-    final port =
-        address.port ?? (portText.isEmpty ? 10000 : int.tryParse(portText));
+    final port = _resolvePort(
+      panelType: _panelType,
+      addressPort: address.port,
+      portText: portText,
+    );
     if (address.isPortInvalid || port == null || port < 1 || port > 65535) {
       showAppErrorToast(context.l10n.servers_portInvalid);
       return;

@@ -39,8 +39,7 @@ const _repositoryUrl = 'https://github.com/qingyu-org/Stack';
 const _authorBlogUrl = 'https://blog.liushen.fun/';
 const _upstreamRepositoryUrl = 'https://github.com/nowubh/Mono-Dash';
 const _gplLicenseUrl = 'https://www.gnu.org/licenses/gpl-3.0.html';
-const _termsOfUseUrl =
-    'https://github.com/qingyu-org/Stack/blob/main/TERMS.md';
+const _termsOfUseUrl = 'https://github.com/qingyu-org/Stack/blob/main/TERMS.md';
 
 Future<void> _openExternal(BuildContext context, String url) async {
   final uri = Uri.parse(url);

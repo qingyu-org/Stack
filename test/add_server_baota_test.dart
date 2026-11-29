@@ -1,20 +1,71 @@
+import 'dart:async';
+
+import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mono_dash/core/localization/generated/app_localizations.dart';
 import 'package:mono_dash/core/performance/performance_mode.dart';
+import 'package:mono_dash/domain/entities/panel_node.dart';
+import 'package:mono_dash/domain/entities/panel_probe_result.dart';
 import 'package:mono_dash/domain/entities/panel_type.dart';
+import 'package:mono_dash/domain/entities/server.dart';
+import 'package:mono_dash/presentation/features/servers/providers/servers_provider.dart';
 import 'package:mono_dash/presentation/features/servers/widgets/add_server_sheet.dart';
+import 'package:toastification/toastification.dart';
 
-Widget _app(PanelType type) {
+class _RecordingServersNotifier extends ServersNotifier {
+  int? probePort;
+  PanelType? probePanelType;
+  int? savedPort;
+  PanelType? savedPanelType;
+
+  @override
+  FutureOr<List<Server>> build() => const [];
+
+  @override
+  Future<PanelProbeResult> testConnection({
+    required String host,
+    required int port,
+    required String apiKey,
+    bool isHttps = false,
+    PanelType panelType = PanelType.onePanel,
+    bool allowInsecureConnections = false,
+    CancelToken? cancelToken,
+  }) async {
+    probePort = port;
+    probePanelType = panelType;
+    return PanelProbeResult(isPro: false, nodes: [PanelNode.local()]);
+  }
+
+  @override
+  Future<void> addServer({
+    required String name,
+    required String host,
+    required int port,
+    required String apiKey,
+    PanelType panelType = PanelType.onePanel,
+    bool isHttps = false,
+    bool allowInsecureConnections = false,
+    PanelProbeResult? probe,
+  }) async {
+    savedPort = port;
+    savedPanelType = panelType;
+  }
+}
+
+Widget _app(PanelType type, {List<Override> overrides = const []}) {
   return ProviderScope(
-    child: PerformanceModeScope(
-      enabled: true,
-      child: CupertinoApp(
-        locale: const Locale('en'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: AddServerSheet(initialPanelType: type),
+    overrides: overrides,
+    child: ToastificationWrapper(
+      child: PerformanceModeScope(
+        enabled: true,
+        child: CupertinoApp(
+          locale: const Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: AddServerSheet(initialPanelType: type),
+        ),
       ),
     ),
   );
@@ -29,6 +80,17 @@ void _useTallScreen(WidgetTester tester) {
   tester.view.physicalSize = const Size(1200, 2400);
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
+}
+
+Future<void> _submit(WidgetTester tester, {required String port}) async {
+  final fields = find.byType(CupertinoTextField);
+  await tester.enterText(fields.at(1), '127.0.0.1');
+  await tester.enterText(fields.at(2), port);
+  await tester.enterText(fields.at(3), 'api-key');
+  await tester.tap(find.text('Create'));
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 500));
+  await tester.pump(const Duration(seconds: 5));
 }
 
 void main() {
@@ -62,5 +124,83 @@ void main() {
       find.textContaining('in 1Panel under Panel Settings'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('an empty Baota port probes and saves port 8888', (tester) async {
+    _useTallScreen(tester);
+    final notifier = _RecordingServersNotifier();
+    await tester.pumpWidget(
+      _app(
+        PanelType.baota,
+        overrides: [serversNotifierProvider.overrideWith(() => notifier)],
+      ),
+    );
+    await tester.pump();
+
+    await _submit(tester, port: '');
+
+    expect(notifier.probePort, 8888);
+    expect(notifier.probePanelType, PanelType.baota);
+    expect(notifier.savedPort, 8888);
+    expect(notifier.savedPanelType, PanelType.baota);
+  });
+
+  testWidgets('an empty 1Panel port probes and saves port 10000', (
+    tester,
+  ) async {
+    _useTallScreen(tester);
+    final notifier = _RecordingServersNotifier();
+    await tester.pumpWidget(
+      _app(
+        PanelType.onePanel,
+        overrides: [serversNotifierProvider.overrideWith(() => notifier)],
+      ),
+    );
+    await tester.pump();
+
+    await _submit(tester, port: '');
+
+    expect(notifier.probePort, 10000);
+    expect(notifier.probePanelType, PanelType.onePanel);
+    expect(notifier.savedPort, 10000);
+  });
+
+  testWidgets('an explicit Baota port is kept for probe and save', (
+    tester,
+  ) async {
+    _useTallScreen(tester);
+    final notifier = _RecordingServersNotifier();
+    await tester.pumpWidget(
+      _app(
+        PanelType.baota,
+        overrides: [serversNotifierProvider.overrideWith(() => notifier)],
+      ),
+    );
+    await tester.pump();
+
+    await _submit(tester, port: '9443');
+
+    expect(notifier.probePort, 9443);
+    expect(notifier.savedPort, 9443);
+  });
+
+  testWidgets('an out-of-range port is rejected before probing', (
+    tester,
+  ) async {
+    _useTallScreen(tester);
+    final notifier = _RecordingServersNotifier();
+    await tester.pumpWidget(
+      _app(
+        PanelType.baota,
+        overrides: [serversNotifierProvider.overrideWith(() => notifier)],
+      ),
+    );
+    await tester.pump();
+
+    await _submit(tester, port: '70000');
+
+    expect(notifier.probePort, isNull);
+    expect(notifier.savedPort, isNull);
+    expect(find.text('Create'), findsOneWidget);
   });
 }
