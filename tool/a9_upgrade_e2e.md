@@ -30,17 +30,39 @@ any check fails (`expect(failures, isEmpty)`).
   `moelin/1panel:v2` with `/var/run/docker.sock:/var/run/docker.sock` and a
   persistent `/opt:/opt`, env `PORT=10086`, `ENTRANCE=e2e`,
   `USERNAME=admin`, `PASSWORD=<disposable>`.
-- `registry:2` container on `127.0.0.1:5000` as the mutable-tag source.
+- `registry:2` container on `127.0.0.1:5000` as the mutable-tag source. It must
+  carry the fixture ownership label, because the outage scenario stops it:
+  `docker run -d --name registry --restart unless-stopped
+  --label com.featherstack.a9.fixture=registry
+  -p 127.0.0.1:5000:5000 registry:2`.
 - An API key created at Settings -> API Key with "Any IP" and no expiry.
 - The API base URL is the panel address **without** the entrance:
   `http://127.0.0.1:10086`.
 
-## Run
+### Disposable-host marker
 
-The test resets the fixture itself through `a9_prepare_fixture.sh`, so a fresh
-disposable host needs no manual preparation:
+The run deletes a container, a named volume and bind data, so the host must be
+marked explicitly. Create this file once on the disposable VM, with exactly the
+token below and no other content:
 
 ```sh
+printf '%s\n' 'featherstack-a9-disposable-v1' | sudo tee /etc/featherstack-a9-disposable >/dev/null
+sudo chmod 600 /etc/featherstack-a9-disposable
+```
+
+Do not create this file on a host that holds anything you want to keep. The
+Dart test and `a9_prepare_fixture.sh` both refuse to modify a host whose marker
+is missing or has different content. `A9_HOST_MARKER_FILE` overrides the path
+for a test environment; the default is the fixed path above.
+
+## Run
+
+The test creates the fixture through `a9_prepare_fixture.sh`, but every run
+requires the explicit destructive opt-in. Without it the test exits before any
+SSH write or Docker command:
+
+```sh
+A9_DISPOSABLE_HOST_CONFIRM=DELETE-ONLY-a9-fixture \
 A9_BASE_URL=http://127.0.0.1:10086 \
 A9_SSH_TARGET=e2e@127.0.0.1 \
 A9_SSH_PORT=2222 \
@@ -52,11 +74,34 @@ Optional: `A9_SSH_BIN` overrides the ssh executable (Windows defaults to
 `C:\Windows\System32\OpenSSH\ssh.exe`, because Git's ssh deadlocks on larger
 stdout under `flutter_tester`), and `A9_EVIDENCE` overrides the evidence path.
 
-`a9_prepare_fixture.sh v1` removes the container, named volume and bind
-directory, then builds and pushes the v1 image under the mutable tag and
-starts the container with both mounts and the probe files. `v2` rebuilds and
-pushes the same tag while the container keeps running v1, so the upgrade has a
-real image change to observe.
+`a9_prepare_fixture.sh v1` removes the fixture container, named volume and bind
+directory, then builds and pushes the v1 image under the mutable tag and starts
+the container with both mounts and the probe files. `v2` rebuilds and pushes
+the same tag while the container keeps running v1, so the upgrade has a real
+image change to observe.
+
+### Ownership checks before any modification
+
+The fixture only deletes what it can prove it owns:
+
+- the host marker above must exist with the exact token;
+- `/srv/a9` and `/srv/e2e-data` must either not exist or contain
+  `.featherstack-a9-fixture` with the same token;
+- an existing `a9-demo` container or `e2e-vol` volume must carry
+  `com.featherstack.a9.fixture=container` / `=volume`;
+- the `registry` container must carry `com.featherstack.a9.fixture=registry`
+  before the outage scenario stops it.
+
+An existing unmarked directory, container or volume causes exit code 3 and is
+left untouched. The fixture never falls back to deleting a same-named resource.
+The Dart run checks the host marker and registry label before its first fixture
+call, checks the registry label again before stopping it, and its `finally`
+only restarts the registry when that ownership check passed.
+
+The acceptance run cannot be performed in this repository's normal test
+environment (no Docker/Podman/WSL or A9 host). `test/a9_safety_test.dart` covers
+the refusal path in unit tests and by invoking the real shell script with a
+temporary unmarked/missing host marker; those tests do not need Docker.
 
 ## Asserted evidence
 
@@ -96,5 +141,6 @@ real image change to observe.
 The run writes `tool/a9_evidence/a9_run.json` with the host info and Docker
 root, full `docker inspect` before/after/both failures, all three task records
 (raw + typed), all three task logs, the registry restart state, every check
-with expected/actual (68 checks in the committed run), and the failure list.
-The committed copy is from a run on the disposable VM; rerunning overwrites it.
+with expected/actual, and the failure list. The committed copy is from the run
+before the ownership guard was added (68 checks); it is kept as historical
+evidence and a rerun overwrites it with the current checks.

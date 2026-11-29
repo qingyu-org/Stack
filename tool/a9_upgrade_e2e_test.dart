@@ -10,6 +10,8 @@ import 'package:mono_dash/core/network/dio_client.dart';
 import 'package:mono_dash/data/api/container_api.dart';
 import 'package:mono_dash/data/api/log_api.dart';
 
+import 'a9_safety.dart';
+
 const _tag = '127.0.0.1:5000/demo:latest';
 const _missingTag = '127.0.0.1:5000/demo:missing-a9-tag';
 const _container = 'a9-demo';
@@ -23,12 +25,14 @@ class _Host {
     required this.target,
     required this.port,
     required this.script,
+    required this.markerPath,
   });
 
   final String executable;
   final String target;
   final String port;
   final String script;
+  final String markerPath;
 
   Future<ProcessResult> _ssh(List<String> command, {String? stdinText}) async {
     final process = await Process.start(executable, [
@@ -57,6 +61,9 @@ class _Host {
   Future<String> fixture(List<String> phases) async {
     final result = await _ssh([
       'sudo',
+      'env',
+      '$a9DisposableOptInKey=$a9DisposableOptInValue',
+      'A9_HOST_MARKER_FILE=$markerPath',
       'bash',
       '-s',
       '--',
@@ -72,6 +79,12 @@ class _Host {
 
   Future<Map<String, dynamic>> inspect(String name) async {
     final raw = await docker(['inspect', name]);
+    final list = jsonDecode(raw) as List<dynamic>;
+    return (list.first as Map).cast<String, dynamic>();
+  }
+
+  Future<Map<String, dynamic>> volumeInspect(String name) async {
+    final raw = await docker(['volume', 'inspect', name]);
     final list = jsonDecode(raw) as List<dynamic>;
     return (list.first as Map).cast<String, dynamic>();
   }
@@ -103,6 +116,11 @@ List<String> _command(Map<String, dynamic> inspect) =>
 
 String? _label(Map<String, dynamic> inspect, String key) {
   final labels = (inspect['Config'] as Map?)?['Labels'];
+  return labels is Map ? labels[key]?.toString() : null;
+}
+
+String? _volumeLabel(Map<String, dynamic> inspect, String key) {
+  final labels = inspect['Labels'];
   return labels is Map ? labels[key]?.toString() : null;
 }
 
@@ -192,16 +210,46 @@ String _sshExecutable(String? override) {
   return 'ssh';
 }
 
+/// Refuses to touch a host whose disposable marker is absent or wrong.
+Future<void> _requireA9HostMarker(_Host host) async {
+  String content;
+  try {
+    content = await host.readFile(host.markerPath);
+  } catch (e) {
+    throw A9SafetyRefusal(
+      'refusing to modify A9 host: marker ${host.markerPath} is missing or '
+      'unreadable ($e)',
+    );
+  }
+  requireA9Marker(content, what: 'A9 host marker ${host.markerPath}');
+}
+
+/// The registry is stopped for the outage scenario, so it must be ours.
+Future<void> _requireA9RegistryOwnership(_Host host) async {
+  Map<String, dynamic> registry;
+  try {
+    registry = await host.inspect('registry');
+  } catch (e) {
+    throw A9SafetyRefusal(
+      'refusing to stop the registry container: it is missing or unreadable '
+      '($e)',
+    );
+  }
+  requireA9RegistryOwnership(_label(registry, a9FixtureLabelKey));
+}
+
 void main() {
   setUpAll(() => HttpOverrides.global = null);
 
   test('A9 force-pull upgrades the image and keeps data; missing tag and '
       'unreachable registry change nothing', () async {
     final env = Platform.environment;
+    requireA9DisposableOptIn(env);
     final apiKey = env['A9_API_KEY'];
     if (apiKey == null || apiKey.isEmpty) {
       fail('A9_API_KEY is required');
     }
+    final markerPath = env['A9_HOST_MARKER_FILE'] ?? a9HostMarkerDefaultPath;
     final scriptFile = File('tool/a9_prepare_fixture.sh');
     if (!scriptFile.existsSync()) {
       fail('run from the repository root: ${scriptFile.path} is missing');
@@ -211,6 +259,7 @@ void main() {
       target: env['A9_SSH_TARGET'] ?? 'e2e@127.0.0.1',
       port: env['A9_SSH_PORT'] ?? '2222',
       script: scriptFile.readAsStringSync(),
+      markerPath: markerPath,
     );
     final client = DioClient(
       baseUrl: env['A9_BASE_URL'] ?? 'http://127.0.0.1:10086',
@@ -309,7 +358,12 @@ void main() {
     }
 
     Object? error;
+    var registryVerified = false;
     try {
+      await _requireA9HostMarker(host);
+      // Read-only, and early: a run against an unmarked registry must refuse
+      // before it creates or replaces any fixture resource.
+      await _requireA9RegistryOwnership(host);
       evidence['host'] = {
         'hostname': await host.readFile('/etc/hostname'),
         'kernel': (await host.readFile('/proc/sys/kernel/osrelease')),
@@ -344,6 +398,17 @@ void main() {
       stdout.writeln('A9 typed before: ${evidence['apiBefore']}');
 
       check('fixture container is running', _running(before), true);
+      check(
+        'fixture container carries the ownership label',
+        _label(before, a9FixtureLabelKey),
+        a9ContainerLabelValue,
+      );
+      final fixtureVolume = await host.volumeInspect('e2e-vol');
+      check(
+        'fixture volume carries the ownership label',
+        _volumeLabel(fixtureVolume, a9FixtureLabelKey),
+        a9VolumeLabelValue,
+      );
       check('fixture runs v1', _image(before), beforeTagImage);
       check(
         'fixture version file',
@@ -546,6 +611,8 @@ void main() {
       // The registry is unreachable: a real outage, not a missing tag. The
       // task must fail the same way and the running container must keep its
       // id, image, mounts and data.
+      await _requireA9RegistryOwnership(host);
+      registryVerified = true;
       stdout.writeln('A9 stopping registry');
       await host.docker(['stop', 'registry']);
       final downID = 'a9-registrydown-${DateTime.now().millisecondsSinceEpoch}';
@@ -638,10 +705,13 @@ void main() {
       evidence['error'] = error;
     } finally {
       // Never leave the disposable host with its registry stopped, even if
-      // the outage scenario threw before restoring it.
-      try {
-        await host.docker(['start', 'registry']);
-      } catch (_) {}
+      // the outage scenario threw before restoring it. Only touch it when the
+      // ownership check above proved it belongs to this fixture.
+      if (registryVerified) {
+        try {
+          await host.docker(['start', 'registry']);
+        } catch (_) {}
+      }
       evidence['finishedAt'] = DateTime.now().toUtc().toIso8601String();
       evidence['checks'] = checks;
       evidence['failures'] = failures;
