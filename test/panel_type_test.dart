@@ -27,6 +27,12 @@ void main() {
       expect(restored.panelType, PanelType.onePanel);
     });
 
+    test('Baota is a supported, connectable panel type', () {
+      expect(PanelType.baota.supported, isTrue);
+      expect(PanelType.onePanel.supported, isTrue);
+      expect(PanelType.bareMetal.supported, isTrue);
+    });
+
     test('SSH metadata round-trips through Server JSON', () {
       final server = Server()
         ..host = '10.0.0.5'

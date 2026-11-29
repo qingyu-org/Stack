@@ -6,15 +6,15 @@ Last updated: May 8, 2026
 
 This Privacy Policy explains how FeatherStack ("FeatherStack", "the App", "we", "us", or "our") handles information when you use the App.
 
-FeatherStack is a third-party mobile management client for 1Panel. It is not an official 1Panel product and is not affiliated with 1Panel.
+FeatherStack is a third-party mobile management client for 1Panel and Baota / aaPanel. It is not an official 1Panel or Baota product and is not affiliated with either vendor.
 
 This document is provided for transparency and for use as a public privacy policy URL, including on GitHub, the App Store, and Google Play. It is not legal advice.
 
 ## Summary
 
-FeatherStack does not operate any backend server for user accounts, analytics, behavior tracking, logs, or 1Panel data. We do not collect, record, or analyze your in-app behavior.
+FeatherStack does not operate any backend server for user accounts, analytics, behavior tracking, logs, or panel data. We do not collect, record, or analyze your in-app behavior.
 
-Your server list, app settings, and 1Panel connection information are stored locally on your device. Your operations are performed from your device to the 1Panel servers that you configure.
+Your server list, app settings, and panel connection information are stored locally on your device. Your operations are performed from your device to the 1Panel or Baota servers that you configure.
 
 FeatherStack does not include accounts, in-app purchases, subscriptions, or activation codes in this build. No RevenueCat or payment SDK is bundled.
 
@@ -28,7 +28,7 @@ We do not record what panels you add, what pages you open, what operations you p
 
 The developer and maintainer contact for FeatherStack is the FeatherStack project maintainer through the GitHub repository:
 
-https://github.com/willow-god/Mono-Dash/issues
+https://github.com/qingyu-org/Stack/issues
 
 ## Related Documents
 
@@ -36,11 +36,11 @@ https://github.com/willow-god/Mono-Dash/issues
 
 ## Information We Handle
 
-Depending on how you use the App, FeatherStack may access or store the following information locally on your device, or transmit it directly from your device to the 1Panel server that you configure. We do not receive this information on our own servers.
+Depending on how you use the App, FeatherStack may access or store the following information locally on your device, or transmit it directly from your device to the 1Panel or Baota server that you configure. We do not receive this information on our own servers.
 
 ### Panel connection information
 
-When you add a 1Panel server, the App may store:
+When you add a 1Panel or Baota server, the App may store:
 
 - Server name or display name
 - Hostname or IP address
@@ -54,13 +54,13 @@ This information is stored locally on your device so the App can reconnect to yo
 
 ### API keys and authentication data
 
-The App stores 1Panel API keys locally using the operating system's secure storage where available. The App uses the API key to sign requests to your configured 1Panel server.
+The App stores 1Panel and Baota API keys locally using the operating system's secure storage where available. Requests are signed locally on your device. The App uses the API key to sign requests to your configured panel server.
 
-FeatherStack does not send your 1Panel API keys to any FeatherStack backend.
+FeatherStack does not send your 1Panel or Baota API keys to any FeatherStack backend.
 
 ### Server and panel data
 
-When you connect to a 1Panel instance, the App may display or transmit data between your device and that 1Panel server, including:
+When you connect to a 1Panel or Baota instance, the App may display or transmit data between your device and that panel server, including:
 
 - Server status, metrics, process information, logs, and SSH information
 - File names, directory paths, file contents, and uploaded or downloaded files
@@ -86,7 +86,7 @@ This build does not contain in-app purchases, subscriptions, or entitlement chec
 
 ### Device and app information
 
-The App may send a user agent string to your configured 1Panel server. This may include the App name, App version, platform, and operating system version. This helps the server identify requests from the App.
+The App may send a user agent string to your configured panel server. This may include the App name, App version, platform, and operating system version. This helps the server identify requests from the App.
 
 ### Logs and diagnostics
 
@@ -96,17 +96,17 @@ The App may create local debug or diagnostic logs while running. These logs stay
 
 FeatherStack processes information locally on your device to:
 
-- Connect to and manage the 1Panel servers you configure
+- Connect to and manage the 1Panel and Baota servers you configure
 - Store your local app settings and server list
-- Authenticate requests to your configured 1Panel servers
+- Authenticate requests to your configured 1Panel and Baota servers
 - Upload, download, view, edit, or share files when you request those actions
-- Display server status, logs, terminal sessions, websites, databases, containers, and other 1Panel resources
+- Display server status, logs, terminal sessions, websites, databases, containers, and other panel resources
 
 We do not operate a FeatherStack backend that receives your server list, API keys, panel data, operation history, terminal input, logs, files, analytics events, or usage behavior.
 
 ## How Information Is Shared
 
-FeatherStack does not sell your personal information and does not share your 1Panel data with a FeatherStack backend.
+FeatherStack does not sell your personal information and does not share your panel data with a FeatherStack backend.
 
 Information may leave your device only in the following situations:
 
@@ -162,4 +162,4 @@ We may update this Privacy Policy from time to time. Changes will be posted in t
 
 For privacy questions, open an issue in the FeatherStack GitHub repository:
 
-https://github.com/willow-god/Mono-Dash/issues
+https://github.com/qingyu-org/Stack/issues

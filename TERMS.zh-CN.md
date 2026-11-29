@@ -8,7 +8,7 @@
 
 安装、访问或使用 羽栈，即表示你同意本条款。如果你不同意本条款，请不要使用本 App。
 
-羽栈是面向 1Panel 的第三方移动管理客户端。羽栈不是 1Panel 官方产品，也不隶属于 1Panel。
+羽栈是面向 1Panel 与宝塔/aaPanel 的第三方移动管理客户端。羽栈不是 1Panel 或宝塔官方产品，也不隶属于任一厂商。
 
 本文档用于 GitHub 和应用分发平台的公开说明。本文档不构成法律意见。
 
@@ -119,4 +119,4 @@
 
 如有关于本条款的问题，请在 羽栈 GitHub 仓库中提交 Issue：
 
-https://github.com/willow-god/Mono-Dash/issues
+https://github.com/qingyu-org/Stack/issues

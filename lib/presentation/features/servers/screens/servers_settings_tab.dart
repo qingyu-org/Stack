@@ -32,15 +32,15 @@ import '../../settings/screens/app_icon_settings_page.dart';
 import '../../settings/screens/card_style_settings_page.dart';
 import 'open_source_licenses_page.dart';
 
-const _issueTrackerUrl = 'https://github.com/willow-god/Mono-Dash/issues';
+const _issueTrackerUrl = 'https://github.com/qingyu-org/Stack/issues';
 const _privacyPolicyUrl =
-    'https://github.com/willow-god/Mono-Dash/blob/main/PRIVACY.md';
-const _repositoryUrl = 'https://github.com/willow-god/Mono-Dash';
+    'https://github.com/qingyu-org/Stack/blob/main/PRIVACY.md';
+const _repositoryUrl = 'https://github.com/qingyu-org/Stack';
 const _authorBlogUrl = 'https://blog.liushen.fun/';
 const _upstreamRepositoryUrl = 'https://github.com/nowubh/Mono-Dash';
 const _gplLicenseUrl = 'https://www.gnu.org/licenses/gpl-3.0.html';
 const _termsOfUseUrl =
-    'https://github.com/willow-god/Mono-Dash/blob/main/TERMS.md';
+    'https://github.com/qingyu-org/Stack/blob/main/TERMS.md';
 
 Future<void> _openExternal(BuildContext context, String url) async {
   final uri = Uri.parse(url);

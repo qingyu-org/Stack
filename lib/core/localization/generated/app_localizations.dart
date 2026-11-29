@@ -23484,6 +23484,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open author\'s blog'**
   String get settings_contact_openBlog;
+
+  /// Baota detail tab label for the system overview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get baota_tabOverview;
+
+  /// Baota detail tab label for websites.
+  ///
+  /// In en, this message translates to:
+  /// **'Sites'**
+  String get baota_tabSites;
+
+  /// Baota detail tab label for databases.
+  ///
+  /// In en, this message translates to:
+  /// **'Databases'**
+  String get baota_tabDatabases;
+
+  /// Baota detail tab label for Docker containers.
+  ///
+  /// In en, this message translates to:
+  /// **'Containers'**
+  String get baota_tabContainers;
+
+  /// Baota detail tab label for scheduled tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Cron Jobs'**
+  String get baota_tabCron;
+
+  /// Baota overview section title for host information.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get baota_overviewSystemTitle;
+
+  /// Baota overview row label for hostname.
+  ///
+  /// In en, this message translates to:
+  /// **'Hostname'**
+  String get baota_overviewHostname;
+
+  /// Baota overview row label for the OS.
+  ///
+  /// In en, this message translates to:
+  /// **'Operating System'**
+  String get baota_overviewSystem;
+
+  /// Baota overview row label for CPU core count.
+  ///
+  /// In en, this message translates to:
+  /// **'CPU Cores'**
+  String get baota_overviewCores;
+
+  /// Baota overview row label for uptime.
+  ///
+  /// In en, this message translates to:
+  /// **'Uptime'**
+  String get baota_overviewUptime;
+
+  /// Baota overview row label for load average.
+  ///
+  /// In en, this message translates to:
+  /// **'Load Average'**
+  String get baota_overviewLoad;
+
+  /// Baota overview card title for CPU usage.
+  ///
+  /// In en, this message translates to:
+  /// **'CPU Usage'**
+  String get baota_overviewCpu;
+
+  /// Baota overview card title for memory usage.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory'**
+  String get baota_overviewMemory;
+
+  /// Baota overview card title for disk usage.
+  ///
+  /// In en, this message translates to:
+  /// **'Disk'**
+  String get baota_overviewDisk;
+
+  /// Baota overview card title for network traffic.
+  ///
+  /// In en, this message translates to:
+  /// **'Network'**
+  String get baota_overviewNetwork;
+
+  /// Shown when a Baota metric cannot be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get baota_unavailable;
+
+  /// Fallback value when a Baota field is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get baota_unknown;
+
+  /// Empty state for the Baota sites list.
+  ///
+  /// In en, this message translates to:
+  /// **'No sites found'**
+  String get baota_sitesEmpty;
+
+  /// Empty state for the Baota databases list.
+  ///
+  /// In en, this message translates to:
+  /// **'No databases found'**
+  String get baota_databasesEmpty;
+
+  /// Empty state for the Baota Docker list.
+  ///
+  /// In en, this message translates to:
+  /// **'No Docker containers found'**
+  String get baota_containersEmpty;
+
+  /// Empty state for the Baota cron list.
+  ///
+  /// In en, this message translates to:
+  /// **'No cron jobs found'**
+  String get baota_cronEmpty;
+
+  /// Start a Baota site.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get baota_start;
+
+  /// Stop a Baota site.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get baota_stop;
+
+  /// Baota resource running status.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get baota_statusRunning;
+
+  /// Baota resource stopped status.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped'**
+  String get baota_statusStopped;
+
+  /// Baota cron job enabled label.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get baota_enabled;
+
+  /// Baota cron job disabled label.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get baota_disabled;
+
+  /// Toast after starting a Baota site.
+  ///
+  /// In en, this message translates to:
+  /// **'Site started'**
+  String get baota_siteStarted;
+
+  /// Toast after stopping a Baota site.
+  ///
+  /// In en, this message translates to:
+  /// **'Site stopped'**
+  String get baota_siteStopped;
+
+  /// Toast after a Baota operation succeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Operation completed'**
+  String get baota_operationSucceeded;
+
+  /// Toast after a Baota operation fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Operation failed'**
+  String get baota_operationFailed;
+
+  /// Error state title for Baota pages.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load Baota data'**
+  String get baota_loadFailed;
+
+  /// Error state title when a Baota API is unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This panel version does not expose this feature'**
+  String get baota_notSupported;
+
+  /// Label before a database user name.
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get baota_databaseUser;
+
+  /// Hint shown when adding a Baota panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the Panel API key from Baota settings -> API. Add this device public IP to the API IP allowlist and enable HTTPS when possible.'**
+  String get baota_apiKeyHint;
+
+  /// Label for the container current image.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Image'**
+  String get containers_currentImage;
+
+  /// Hint under the target image field.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the current image to refresh the same tag, or enter a new tag. The value is sent unchanged.'**
+  String get containers_targetImageHint;
+
+  /// Button that restores the current image name.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Current'**
+  String get containers_keepCurrentImage;
+
+  /// Hint shown when force pull is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal update reuses the image already on the server. It may not include upstream changes.'**
+  String get containers_normalUpdateHint;
+
+  /// Warning shown when force pull is on.
+  ///
+  /// In en, this message translates to:
+  /// **'Force pull fetches the tag again and may change the image digest. The container is rebuilt and briefly unavailable.'**
+  String get containers_forcePullWarning;
+
+  /// Preview loading text in the upgrade dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking containers that use this image...'**
+  String get containers_imagePreviewLoading;
+
+  /// Preview failure text in the upgrade dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to preview affected containers. The upgrade can still continue.'**
+  String get containers_imagePreviewUnavailable;
+
+  /// Shown while the upgrade request is in flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitting upgrade task...'**
+  String get containers_upgradeInProgress;
+
+  /// How many containers use the target image.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 container uses this image} other{{count} containers use this image}}'**
+  String containers_imagePreviewAffected(int count);
 }
 
 class _AppLocalizationsDelegate

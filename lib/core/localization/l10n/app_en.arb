@@ -17289,4 +17289,187 @@
   "@settings_contact_openBlog": {
     "description": "Button label opening the author blog."
   }
+,
+  "baota_tabOverview": "Overview",
+  "@baota_tabOverview": {
+    "description": "Baota detail tab label for the system overview."
+  },
+  "baota_tabSites": "Sites",
+  "@baota_tabSites": {
+    "description": "Baota detail tab label for websites."
+  },
+  "baota_tabDatabases": "Databases",
+  "@baota_tabDatabases": {
+    "description": "Baota detail tab label for databases."
+  },
+  "baota_tabContainers": "Containers",
+  "@baota_tabContainers": {
+    "description": "Baota detail tab label for Docker containers."
+  },
+  "baota_tabCron": "Cron Jobs",
+  "@baota_tabCron": {
+    "description": "Baota detail tab label for scheduled tasks."
+  },
+  "baota_overviewSystemTitle": "System",
+  "@baota_overviewSystemTitle": {
+    "description": "Baota overview section title for host information."
+  },
+  "baota_overviewHostname": "Hostname",
+  "@baota_overviewHostname": {
+    "description": "Baota overview row label for hostname."
+  },
+  "baota_overviewSystem": "Operating System",
+  "@baota_overviewSystem": {
+    "description": "Baota overview row label for the OS."
+  },
+  "baota_overviewCores": "CPU Cores",
+  "@baota_overviewCores": {
+    "description": "Baota overview row label for CPU core count."
+  },
+  "baota_overviewUptime": "Uptime",
+  "@baota_overviewUptime": {
+    "description": "Baota overview row label for uptime."
+  },
+  "baota_overviewLoad": "Load Average",
+  "@baota_overviewLoad": {
+    "description": "Baota overview row label for load average."
+  },
+  "baota_overviewCpu": "CPU Usage",
+  "@baota_overviewCpu": {
+    "description": "Baota overview card title for CPU usage."
+  },
+  "baota_overviewMemory": "Memory",
+  "@baota_overviewMemory": {
+    "description": "Baota overview card title for memory usage."
+  },
+  "baota_overviewDisk": "Disk",
+  "@baota_overviewDisk": {
+    "description": "Baota overview card title for disk usage."
+  },
+  "baota_overviewNetwork": "Network",
+  "@baota_overviewNetwork": {
+    "description": "Baota overview card title for network traffic."
+  },
+  "baota_unavailable": "Unavailable",
+  "@baota_unavailable": {
+    "description": "Shown when a Baota metric cannot be read."
+  },
+  "baota_unknown": "Unknown",
+  "@baota_unknown": {
+    "description": "Fallback value when a Baota field is missing."
+  },
+  "baota_sitesEmpty": "No sites found",
+  "@baota_sitesEmpty": {
+    "description": "Empty state for the Baota sites list."
+  },
+  "baota_databasesEmpty": "No databases found",
+  "@baota_databasesEmpty": {
+    "description": "Empty state for the Baota databases list."
+  },
+  "baota_containersEmpty": "No Docker containers found",
+  "@baota_containersEmpty": {
+    "description": "Empty state for the Baota Docker list."
+  },
+  "baota_cronEmpty": "No cron jobs found",
+  "@baota_cronEmpty": {
+    "description": "Empty state for the Baota cron list."
+  },
+  "baota_start": "Start",
+  "@baota_start": {
+    "description": "Start a Baota site."
+  },
+  "baota_stop": "Stop",
+  "@baota_stop": {
+    "description": "Stop a Baota site."
+  },
+  "baota_statusRunning": "Running",
+  "@baota_statusRunning": {
+    "description": "Baota resource running status."
+  },
+  "baota_statusStopped": "Stopped",
+  "@baota_statusStopped": {
+    "description": "Baota resource stopped status."
+  },
+  "baota_enabled": "On",
+  "@baota_enabled": {
+    "description": "Baota cron job enabled label."
+  },
+  "baota_disabled": "Off",
+  "@baota_disabled": {
+    "description": "Baota cron job disabled label."
+  },
+  "baota_siteStarted": "Site started",
+  "@baota_siteStarted": {
+    "description": "Toast after starting a Baota site."
+  },
+  "baota_siteStopped": "Site stopped",
+  "@baota_siteStopped": {
+    "description": "Toast after stopping a Baota site."
+  },
+  "baota_operationSucceeded": "Operation completed",
+  "@baota_operationSucceeded": {
+    "description": "Toast after a Baota operation succeeds."
+  },
+  "baota_operationFailed": "Operation failed",
+  "@baota_operationFailed": {
+    "description": "Toast after a Baota operation fails."
+  },
+  "baota_loadFailed": "Failed to load Baota data",
+  "@baota_loadFailed": {
+    "description": "Error state title for Baota pages."
+  },
+  "baota_notSupported": "This panel version does not expose this feature",
+  "@baota_notSupported": {
+    "description": "Error state title when a Baota API is unavailable."
+  },
+  "baota_databaseUser": "User",
+  "@baota_databaseUser": {
+    "description": "Label before a database user name."
+  },
+  "baota_apiKeyHint": "Paste the Panel API key from Baota settings -> API. Add this device public IP to the API IP allowlist and enable HTTPS when possible.",
+  "@baota_apiKeyHint": {
+    "description": "Hint shown when adding a Baota panel."
+  },
+  "containers_currentImage": "Current Image",
+  "@containers_currentImage": {
+    "description": "Label for the container current image."
+  },
+  "containers_targetImageHint": "Keep the current image to refresh the same tag, or enter a new tag. The value is sent unchanged.",
+  "@containers_targetImageHint": {
+    "description": "Hint under the target image field."
+  },
+  "containers_keepCurrentImage": "Use Current",
+  "@containers_keepCurrentImage": {
+    "description": "Button that restores the current image name."
+  },
+  "containers_normalUpdateHint": "Normal update reuses the image already on the server. It may not include upstream changes.",
+  "@containers_normalUpdateHint": {
+    "description": "Hint shown when force pull is off."
+  },
+  "containers_forcePullWarning": "Force pull fetches the tag again and may change the image digest. The container is rebuilt and briefly unavailable.",
+  "@containers_forcePullWarning": {
+    "description": "Warning shown when force pull is on."
+  },
+  "containers_imagePreviewLoading": "Checking containers that use this image...",
+  "@containers_imagePreviewLoading": {
+    "description": "Preview loading text in the upgrade dialog."
+  },
+  "containers_imagePreviewUnavailable": "Unable to preview affected containers. The upgrade can still continue.",
+  "@containers_imagePreviewUnavailable": {
+    "description": "Preview failure text in the upgrade dialog."
+  },
+  "containers_upgradeInProgress": "Submitting upgrade task...",
+  "@containers_upgradeInProgress": {
+    "description": "Shown while the upgrade request is in flight."
+  },
+  "containers_imagePreviewAffected": "{count, plural, =1{1 container uses this image} other{{count} containers use this image}}",
+  "@containers_imagePreviewAffected": {
+    "description": "How many containers use the target image."
+,
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

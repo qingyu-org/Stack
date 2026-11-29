@@ -12357,4 +12357,140 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settings_contact_openBlog => '访问作者博客';
+
+  @override
+  String get baota_tabOverview => '概览';
+
+  @override
+  String get baota_tabSites => '站点';
+
+  @override
+  String get baota_tabDatabases => '数据库';
+
+  @override
+  String get baota_tabContainers => '容器';
+
+  @override
+  String get baota_tabCron => '计划任务';
+
+  @override
+  String get baota_overviewSystemTitle => '系统';
+
+  @override
+  String get baota_overviewHostname => '主机名';
+
+  @override
+  String get baota_overviewSystem => '操作系统';
+
+  @override
+  String get baota_overviewCores => 'CPU 核心';
+
+  @override
+  String get baota_overviewUptime => '运行时间';
+
+  @override
+  String get baota_overviewLoad => '负载';
+
+  @override
+  String get baota_overviewCpu => 'CPU 使用率';
+
+  @override
+  String get baota_overviewMemory => '内存';
+
+  @override
+  String get baota_overviewDisk => '磁盘';
+
+  @override
+  String get baota_overviewNetwork => '网络';
+
+  @override
+  String get baota_unavailable => '不可用';
+
+  @override
+  String get baota_unknown => '未知';
+
+  @override
+  String get baota_sitesEmpty => '没有站点';
+
+  @override
+  String get baota_databasesEmpty => '没有数据库';
+
+  @override
+  String get baota_containersEmpty => '没有 Docker 容器';
+
+  @override
+  String get baota_cronEmpty => '没有计划任务';
+
+  @override
+  String get baota_start => '启动';
+
+  @override
+  String get baota_stop => '停止';
+
+  @override
+  String get baota_statusRunning => '运行中';
+
+  @override
+  String get baota_statusStopped => '已停止';
+
+  @override
+  String get baota_enabled => '启用';
+
+  @override
+  String get baota_disabled => '停用';
+
+  @override
+  String get baota_siteStarted => '站点已启动';
+
+  @override
+  String get baota_siteStopped => '站点已停止';
+
+  @override
+  String get baota_operationSucceeded => '操作已完成';
+
+  @override
+  String get baota_operationFailed => '操作失败';
+
+  @override
+  String get baota_loadFailed => '加载宝塔数据失败';
+
+  @override
+  String get baota_notSupported => '当前面板版本不支持该功能';
+
+  @override
+  String get baota_databaseUser => '用户';
+
+  @override
+  String get baota_apiKeyHint =>
+      '在宝塔面板“设置 -> API 接口”中获取接口密钥。请把本机公网 IP 加入 API 白名单，并尽量使用 HTTPS。';
+
+  @override
+  String get containers_currentImage => '当前镜像';
+
+  @override
+  String get containers_targetImageHint => '保持当前镜像可刷新同一标签，也可以输入新的标签；内容会原样提交。';
+
+  @override
+  String get containers_keepCurrentImage => '使用当前镜像';
+
+  @override
+  String get containers_normalUpdateHint => '普通更新会复用服务器上已有的镜像，不一定包含远端的最新变更。';
+
+  @override
+  String get containers_forcePullWarning =>
+      '强制拉取会重新获取该标签，镜像摘要可能改变；容器会重建并短暂不可用。';
+
+  @override
+  String get containers_imagePreviewLoading => '正在检查使用该镜像的容器...';
+
+  @override
+  String get containers_imagePreviewUnavailable => '无法预览受影响的容器，仍可继续升级。';
+
+  @override
+  String get containers_upgradeInProgress => '正在提交升级任务...';
+
+  @override
+  String containers_imagePreviewAffected(int count) {
+    return '$count 个容器使用该镜像';
+  }
 }

@@ -9,11 +9,13 @@ import '../../../../core/localization/l10n_x.dart';
 import '../../../../core/network/dio_client_provider.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../domain/entities/panel_node.dart';
+import '../../../../domain/entities/panel_type.dart';
 import '../../../../domain/entities/server.dart';
 import '../../../common/components/floating_tab_bar.dart';
 import '../../../common/components/frosted_header.dart';
 import '../../containers/providers/container_overview_provider.dart';
 import '../../containers/screens/containers_page.dart';
+import '../../baota/screens/baota_server_detail_page.dart';
 import '../../dashboard/providers/dashboard_provider.dart';
 import '../../dashboard/screens/dashboard_page.dart';
 import '../../files/screens/files_page.dart';
@@ -197,6 +199,11 @@ class _ServerDetailPageState extends ConsumerState<ServerDetailPage> {
       orElse: () => l10n.serverDetail_title,
     );
     final isProPanel = activeServer?.isProActive == true;
+    // 宝塔面板使用独立 API；即使通过旧路由进入，也切换到宝塔详情页，
+    // 确保任何 1Panel Provider 都不会为宝塔服务器发起 `/api/v2` 请求。
+    if (activeServer?.panelType == PanelType.baota) {
+      return BaotaServerDetailPage(serverId: activeServerId);
+    }
     final activeNodeName =
         ref.watch(activeNodeControllerProvider(activeServerId)).valueOrNull ??
         PanelNode.localName;

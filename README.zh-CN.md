@@ -2,13 +2,13 @@
 
 语言：[English](README.md) | 简体中文
 
-**羽栈**（英文名 **FeatherStack**，全名 **清羽运维栈**）是一个开源的 1Panel
-第三方移动端管理客户端。
+**羽栈**（英文名 **FeatherStack**，全名 **清羽运维栈**）是一个开源的
+1Panel、宝塔/aaPanel 第三方移动端管理客户端。
 
-你可以连接自己拥有或有权管理的 1Panel 服务器，并在手机上通过更聚焦的原生界面完成日常运维操作。
+你可以连接自己拥有或有权管理的面板服务器，并在手机上通过更聚焦的原生界面完成日常运维操作。
 
-> 羽栈是独立的第三方客户端，由 qingyu 维护，不是 1Panel 官方产品，也不隶属于、
-> 不代表、不受 1Panel 认可或赞助。
+> 羽栈是独立的第三方客户端，由 qingyu 维护，不是 1Panel 或宝塔官方产品，也不隶属于、
+> 不代表、不受 1Panel 或宝塔认可或赞助。
 
 ## 功能特性
 
@@ -19,20 +19,25 @@
 - 查看系统日志、登录日志、操作日志、SSH 日志、网站日志、容器日志和任务日志
 - 打开终端会话，并管理 SSH 相关设置
 - 管理备份、快照、计划任务、防火墙规则、进程、运行环境和工具箱任务
-- 无限制添加 1Panel 服务器，并通过移动端优先的界面快速切换
+- 无限制添加 1Panel、宝塔/aaPanel 与 SSH 服务器，并通过移动端优先的界面快速切换
 - **1Panel 专业版多机管理**：添加专业版面板后自动识别授权并拉取子节点，
   以“面板组”卡片展示；所有请求通过 1Panel 的 `CurrentNode` 请求头路由到
   当前节点
 - **专业版只读看板**：WAF、网站监控、运维报表、网站防篡改、资源同步
   （面板开放对应接口时显示）
 - 在面板编辑页可手动覆盖“自动检测 / 社区版 / 专业版”
+- **宝塔/aaPanel 支持**：使用官方 Panel API 签名鉴权，提供专属连接测试、
+  系统概览、站点、数据库、Docker 容器和计划任务。面板版本不支持或权限不足时
+  明确提示，而不是显示为零值
+- **容器升级与强制拉取**：只有显式开启“强制拉取”才会重新拉取同一标签的镜像；
+  执行前预览受影响的容器并提示重建风险，任务进度与失败原因继续使用任务日志展示
 
 ## 开源
 
 羽栈作为开源项目开发。你可以在本仓库查看源码、关注开发进度、提交 Issue 或参与贡献。
 
-- 源代码：<https://github.com/willow-god/Mono-Dash>
-- 上游仓库：<https://github.com/nowubh/Mono-Dash>
+- 源代码：<https://github.com/qingyu-org/Stack>
+- 历史上游仓库：<https://github.com/nowubh/Mono-Dash>（仅作致谢，不是当前源码入口）
 
 ## 致谢
 
@@ -48,7 +53,7 @@
 
 ## 隐私与数据
 
-羽栈会将服务器连接设置保存在你的设备本地，并直接连接你配置的 1Panel 服务器。羽栈不运营用于收集你的 1Panel 服务器数据的后端服务。
+羽栈会将服务器连接设置保存在你的设备本地，并直接连接你配置的 1Panel 或宝塔服务器。羽栈不运营用于收集你的面板服务器数据的后端服务。
 
 请阅读完整政策：
 
@@ -59,7 +64,7 @@
 
 请仅将 羽栈用于你拥有、管理或已获授权访问的服务器。服务器管理操作可能影响网站、数据库、容器、文件、备份、防火墙规则、计划任务和其他生产资源。请谨慎确认删除、修改、重启等高风险操作，并为重要数据保留独立备份。
 
-羽栈依赖 1Panel API，不保证兼容所有 1Panel 版本、插件、服务器配置或部署环境。
+羽栈依赖 1Panel 与宝塔 API，不保证兼容所有面板版本、插件、服务器配置或部署环境。宝塔 Panel API 可能随版本变化，面板未开放的能力会明确显示为不支持。
 
 ## 开发
 
@@ -87,11 +92,11 @@ flutter test
 
 ## 项目链接
 
-- 仓库：<https://github.com/willow-god/Mono-Dash>
-- 上游仓库：<https://github.com/nowubh/Mono-Dash>
-- 隐私政策：<https://github.com/willow-god/Mono-Dash/blob/main/PRIVACY.md>
-- 使用条款：<https://github.com/willow-god/Mono-Dash/blob/main/TERMS.md>
+- 仓库：<https://github.com/qingyu-org/Stack>
+- 隐私政策：<https://github.com/qingyu-org/Stack/blob/main/PRIVACY.md>
+- 使用条款：<https://github.com/qingyu-org/Stack/blob/main/TERMS.md>
 - 1Panel：<https://github.com/1Panel-dev/1Panel>
+- 宝塔面板 API：<https://docs.bt.cn/user-guide/config/common/panel-api/>
 
 ## 许可证
 

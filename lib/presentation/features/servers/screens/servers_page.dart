@@ -14,6 +14,7 @@ import '../../../common/components/floating_tab_bar.dart';
 import '../../../common/components/frosted_action_button.dart';
 import '../../../common/components/frosted_scaffold.dart';
 import '../../settings/providers/app_settings_provider.dart';
+import '../../baota/screens/baota_server_detail_page.dart';
 import '../../ssh_server/screens/ssh_server_detail_page.dart';
 import '../providers/node_providers.dart';
 import '../providers/node_selection_provider.dart';
@@ -171,6 +172,10 @@ class _ServersPageState extends ConsumerState<ServersPage>
     for (final server in servers) {
       if (server.isSshServer) {
         ref.invalidate(sshDashboardSnapshotProvider(server.id));
+        continue;
+      }
+      if (server.panelType == PanelType.baota) {
+        // 宝塔使用独立 API 和页面，不能触碰 1Panel 的 dashboard 接口。
         continue;
       }
       ref.invalidate(serverDashboardSnapshotProvider(server.id));
@@ -435,6 +440,14 @@ class _ServerListTabState extends ConsumerState<_ServerListTab> {
       await Navigator.of(context).push(
         CupertinoPageRoute<void>(
           builder: (_) => SshServerDetailPage(serverId: server.id),
+        ),
+      );
+      return;
+    }
+    if (server.panelType == PanelType.baota) {
+      await Navigator.of(context).push(
+        CupertinoPageRoute<void>(
+          builder: (_) => BaotaServerDetailPage(serverId: server.id),
         ),
       );
       return;

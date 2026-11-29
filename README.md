@@ -4,14 +4,15 @@ Language: English | [简体中文](README.zh-CN.md)
 
 **FeatherStack** (Chinese: **清羽运维栈**, short name **羽栈**) is an
 open-source, third-party mobile management client for
-[1Panel](https://github.com/1Panel-dev/1Panel).
+[1Panel](https://github.com/1Panel-dev/1Panel) and
+[Baota / aaPanel](https://www.bt.cn/).
 
-Connect to your own 1Panel servers and manage daily operations from your phone
-with a focused, native interface.
+Connect to your own panels and manage daily operations from your phone with a
+focused, native interface.
 
 > FeatherStack is an independent third-party client maintained by qingyu. It is
-> not an official 1Panel product and is not affiliated with, endorsed by, or
-> sponsored by 1Panel.
+> not an official 1Panel or Baota product and is not affiliated with, endorsed
+> by, or sponsored by 1Panel or Baota.
 
 ## Features
 
@@ -24,8 +25,8 @@ with a focused, native interface.
 - Open terminal sessions and manage SSH-related settings
 - Manage backups, snapshots, cron jobs, firewall rules, processes, runtimes, and
   toolbox tasks
-- Add unlimited 1Panel servers and switch between them from a mobile-first
-  interface
+- Add unlimited 1Panel, Baota / aaPanel, and SSH servers and switch between them
+  from a mobile-first interface
 - **1Panel Professional multi-node support**: adding a Pro panel automatically
   detects its license and child nodes, groups them into one card, and routes
   every request to the selected node with 1Panel's `CurrentNode` header
@@ -33,14 +34,22 @@ with a focused, native interface.
   tamper protection, and resource sync (shown when the panel exposes the APIs)
 - Manual edition override in the panel editor for panels where auto-detection is
   not appropriate
+- **Baota / aaPanel support**: signed Panel API authentication with a dedicated
+  connection test, system overview, sites, databases, Docker containers, and
+  cron jobs. Unsupported panel versions or missing permissions are reported
+  explicitly instead of being shown as zero values
+- **Container upgrade with forced pull**: refresh the same tag only when you
+  explicitly enable it, with a preview of the affected containers, a rebuild
+  warning, and the task log kept open for progress and failures
 
 ## Open Source
 
 FeatherStack is developed as an open-source project. You can review the source
 code, follow development, report issues, and contribute through this repository.
 
-- Source code: <https://github.com/willow-god/Mono-Dash>
-- Upstream: <https://github.com/nowubh/Mono-Dash>
+- Source code: <https://github.com/qingyu-org/Stack>
+- Historical upstream: <https://github.com/nowubh/Mono-Dash> (kept as an
+  acknowledgement, not the current source repository)
 
 ## Acknowledgements
 
@@ -59,8 +68,8 @@ APIs still depends on the license and permissions of the panel you connect to.
 ## Privacy and Data
 
 FeatherStack stores server connection settings on your device and connects directly
-to the 1Panel servers you configure. FeatherStack does not operate a backend for
-collecting your 1Panel server data.
+to the 1Panel or Baota servers you configure. FeatherStack does not operate a
+backend for collecting your panel data.
 
 Read the full policies:
 
@@ -75,8 +84,10 @@ files, backups, firewall rules, scheduled jobs, and other production resources.
 Review destructive operations carefully and keep independent backups of
 important data.
 
-FeatherStack depends on the 1Panel API and may not be compatible with every 1Panel
-version, plugin, server configuration, or deployment environment.
+FeatherStack depends on the 1Panel and Baota APIs and may not be compatible with
+every panel version, plugin, server configuration, or deployment environment.
+Baota's Panel API can change between versions; features that a panel does not
+expose are reported as unsupported.
 
 ## Development
 
@@ -104,10 +115,11 @@ flutter test
 
 ## Project Links
 
-- Repository: <https://github.com/willow-god/Mono-Dash>
-- Privacy Policy: <https://github.com/willow-god/Mono-Dash/blob/main/PRIVACY.md>
-- Terms of Use: <https://github.com/willow-god/Mono-Dash/blob/main/TERMS.md>
+- Repository: <https://github.com/qingyu-org/Stack>
+- Privacy Policy: <https://github.com/qingyu-org/Stack/blob/main/PRIVACY.md>
+- Terms of Use: <https://github.com/qingyu-org/Stack/blob/main/TERMS.md>
 - 1Panel: <https://github.com/1Panel-dev/1Panel>
+- Baota Panel API: <https://docs.bt.cn/user-guide/config/common/panel-api/>
 
 ## License
 

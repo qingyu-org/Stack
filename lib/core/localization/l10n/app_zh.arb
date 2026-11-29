@@ -4034,4 +4034,187 @@
   "@settings_help_contactSubtitle": {
     "description": "Settings row subtitle for contact options."
   }
+,
+  "baota_tabOverview": "概览",
+  "@baota_tabOverview": {
+    "description": "宝塔详情页的系统概览标签。"
+  },
+  "baota_tabSites": "站点",
+  "@baota_tabSites": {
+    "description": "宝塔详情页的网站标签。"
+  },
+  "baota_tabDatabases": "数据库",
+  "@baota_tabDatabases": {
+    "description": "宝塔详情页的数据库标签。"
+  },
+  "baota_tabContainers": "容器",
+  "@baota_tabContainers": {
+    "description": "宝塔详情页的 Docker 容器标签。"
+  },
+  "baota_tabCron": "计划任务",
+  "@baota_tabCron": {
+    "description": "宝塔详情页的计划任务标签。"
+  },
+  "baota_overviewSystemTitle": "系统",
+  "@baota_overviewSystemTitle": {
+    "description": "宝塔概览的主机信息分组标题。"
+  },
+  "baota_overviewHostname": "主机名",
+  "@baota_overviewHostname": {
+    "description": "宝塔概览的主机名标签。"
+  },
+  "baota_overviewSystem": "操作系统",
+  "@baota_overviewSystem": {
+    "description": "宝塔概览的操作系统标签。"
+  },
+  "baota_overviewCores": "CPU 核心",
+  "@baota_overviewCores": {
+    "description": "宝塔概览的 CPU 核心数标签。"
+  },
+  "baota_overviewUptime": "运行时间",
+  "@baota_overviewUptime": {
+    "description": "宝塔概览的运行时间标签。"
+  },
+  "baota_overviewLoad": "负载",
+  "@baota_overviewLoad": {
+    "description": "宝塔概览的平均负载标签。"
+  },
+  "baota_overviewCpu": "CPU 使用率",
+  "@baota_overviewCpu": {
+    "description": "宝塔概览的 CPU 使用率卡片标题。"
+  },
+  "baota_overviewMemory": "内存",
+  "@baota_overviewMemory": {
+    "description": "宝塔概览的内存卡片标题。"
+  },
+  "baota_overviewDisk": "磁盘",
+  "@baota_overviewDisk": {
+    "description": "宝塔概览的磁盘卡片标题。"
+  },
+  "baota_overviewNetwork": "网络",
+  "@baota_overviewNetwork": {
+    "description": "宝塔概览的网络流量卡片标题。"
+  },
+  "baota_unavailable": "不可用",
+  "@baota_unavailable": {
+    "description": "宝塔指标无法读取时显示。"
+  },
+  "baota_unknown": "未知",
+  "@baota_unknown": {
+    "description": "宝塔字段缺失时的兜底值。"
+  },
+  "baota_sitesEmpty": "没有站点",
+  "@baota_sitesEmpty": {
+    "description": "宝塔站点列表的空状态。"
+  },
+  "baota_databasesEmpty": "没有数据库",
+  "@baota_databasesEmpty": {
+    "description": "宝塔数据库列表的空状态。"
+  },
+  "baota_containersEmpty": "没有 Docker 容器",
+  "@baota_containersEmpty": {
+    "description": "宝塔容器列表的空状态。"
+  },
+  "baota_cronEmpty": "没有计划任务",
+  "@baota_cronEmpty": {
+    "description": "宝塔计划任务列表的空状态。"
+  },
+  "baota_start": "启动",
+  "@baota_start": {
+    "description": "启动宝塔站点。"
+  },
+  "baota_stop": "停止",
+  "@baota_stop": {
+    "description": "停止宝塔站点。"
+  },
+  "baota_statusRunning": "运行中",
+  "@baota_statusRunning": {
+    "description": "宝塔资源运行状态。"
+  },
+  "baota_statusStopped": "已停止",
+  "@baota_statusStopped": {
+    "description": "宝塔资源停止状态。"
+  },
+  "baota_enabled": "启用",
+  "@baota_enabled": {
+    "description": "宝塔计划任务启用标签。"
+  },
+  "baota_disabled": "停用",
+  "@baota_disabled": {
+    "description": "宝塔计划任务停用标签。"
+  },
+  "baota_siteStarted": "站点已启动",
+  "@baota_siteStarted": {
+    "description": "启动宝塔站点后的提示。"
+  },
+  "baota_siteStopped": "站点已停止",
+  "@baota_siteStopped": {
+    "description": "停止宝塔站点后的提示。"
+  },
+  "baota_operationSucceeded": "操作已完成",
+  "@baota_operationSucceeded": {
+    "description": "宝塔操作成功后的提示。"
+  },
+  "baota_operationFailed": "操作失败",
+  "@baota_operationFailed": {
+    "description": "宝塔操作失败后的提示。"
+  },
+  "baota_loadFailed": "加载宝塔数据失败",
+  "@baota_loadFailed": {
+    "description": "宝塔页面的错误状态标题。"
+  },
+  "baota_notSupported": "当前面板版本不支持该功能",
+  "@baota_notSupported": {
+    "description": "宝塔接口不可用时的错误标题。"
+  },
+  "baota_databaseUser": "用户",
+  "@baota_databaseUser": {
+    "description": "数据库用户名前的标签。"
+  },
+  "baota_apiKeyHint": "在宝塔面板“设置 -> API 接口”中获取接口密钥。请把本机公网 IP 加入 API 白名单，并尽量使用 HTTPS。",
+  "@baota_apiKeyHint": {
+    "description": "添加宝塔面板时显示的提示。"
+  },
+  "containers_currentImage": "当前镜像",
+  "@containers_currentImage": {
+    "description": "容器当前镜像的标签。"
+  },
+  "containers_targetImageHint": "保持当前镜像可刷新同一标签，也可以输入新的标签；内容会原样提交。",
+  "@containers_targetImageHint": {
+    "description": "目标镜像字段下方的提示。"
+  },
+  "containers_keepCurrentImage": "使用当前镜像",
+  "@containers_keepCurrentImage": {
+    "description": "恢复当前镜像名称的按钮。"
+  },
+  "containers_normalUpdateHint": "普通更新会复用服务器上已有的镜像，不一定包含远端的最新变更。",
+  "@containers_normalUpdateHint": {
+    "description": "未开启强制拉取时的提示。"
+  },
+  "containers_forcePullWarning": "强制拉取会重新获取该标签，镜像摘要可能改变；容器会重建并短暂不可用。",
+  "@containers_forcePullWarning": {
+    "description": "开启强制拉取时的警告。"
+  },
+  "containers_imagePreviewLoading": "正在检查使用该镜像的容器...",
+  "@containers_imagePreviewLoading": {
+    "description": "升级对话框中的预览加载提示。"
+  },
+  "containers_imagePreviewUnavailable": "无法预览受影响的容器，仍可继续升级。",
+  "@containers_imagePreviewUnavailable": {
+    "description": "升级对话框中的预览失败提示。"
+  },
+  "containers_upgradeInProgress": "正在提交升级任务...",
+  "@containers_upgradeInProgress": {
+    "description": "升级请求提交期间显示。"
+  },
+  "containers_imagePreviewAffected": "{count} 个容器使用该镜像",
+  "@containers_imagePreviewAffected": {
+    "description": "使用目标镜像的容器数量。"
+,
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

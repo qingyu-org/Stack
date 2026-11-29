@@ -12864,4 +12864,151 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settings_contact_openBlog => 'Open author\'s blog';
+
+  @override
+  String get baota_tabOverview => 'Overview';
+
+  @override
+  String get baota_tabSites => 'Sites';
+
+  @override
+  String get baota_tabDatabases => 'Databases';
+
+  @override
+  String get baota_tabContainers => 'Containers';
+
+  @override
+  String get baota_tabCron => 'Cron Jobs';
+
+  @override
+  String get baota_overviewSystemTitle => 'System';
+
+  @override
+  String get baota_overviewHostname => 'Hostname';
+
+  @override
+  String get baota_overviewSystem => 'Operating System';
+
+  @override
+  String get baota_overviewCores => 'CPU Cores';
+
+  @override
+  String get baota_overviewUptime => 'Uptime';
+
+  @override
+  String get baota_overviewLoad => 'Load Average';
+
+  @override
+  String get baota_overviewCpu => 'CPU Usage';
+
+  @override
+  String get baota_overviewMemory => 'Memory';
+
+  @override
+  String get baota_overviewDisk => 'Disk';
+
+  @override
+  String get baota_overviewNetwork => 'Network';
+
+  @override
+  String get baota_unavailable => 'Unavailable';
+
+  @override
+  String get baota_unknown => 'Unknown';
+
+  @override
+  String get baota_sitesEmpty => 'No sites found';
+
+  @override
+  String get baota_databasesEmpty => 'No databases found';
+
+  @override
+  String get baota_containersEmpty => 'No Docker containers found';
+
+  @override
+  String get baota_cronEmpty => 'No cron jobs found';
+
+  @override
+  String get baota_start => 'Start';
+
+  @override
+  String get baota_stop => 'Stop';
+
+  @override
+  String get baota_statusRunning => 'Running';
+
+  @override
+  String get baota_statusStopped => 'Stopped';
+
+  @override
+  String get baota_enabled => 'On';
+
+  @override
+  String get baota_disabled => 'Off';
+
+  @override
+  String get baota_siteStarted => 'Site started';
+
+  @override
+  String get baota_siteStopped => 'Site stopped';
+
+  @override
+  String get baota_operationSucceeded => 'Operation completed';
+
+  @override
+  String get baota_operationFailed => 'Operation failed';
+
+  @override
+  String get baota_loadFailed => 'Failed to load Baota data';
+
+  @override
+  String get baota_notSupported =>
+      'This panel version does not expose this feature';
+
+  @override
+  String get baota_databaseUser => 'User';
+
+  @override
+  String get baota_apiKeyHint =>
+      'Paste the Panel API key from Baota settings -> API. Add this device public IP to the API IP allowlist and enable HTTPS when possible.';
+
+  @override
+  String get containers_currentImage => 'Current Image';
+
+  @override
+  String get containers_targetImageHint =>
+      'Keep the current image to refresh the same tag, or enter a new tag. The value is sent unchanged.';
+
+  @override
+  String get containers_keepCurrentImage => 'Use Current';
+
+  @override
+  String get containers_normalUpdateHint =>
+      'Normal update reuses the image already on the server. It may not include upstream changes.';
+
+  @override
+  String get containers_forcePullWarning =>
+      'Force pull fetches the tag again and may change the image digest. The container is rebuilt and briefly unavailable.';
+
+  @override
+  String get containers_imagePreviewLoading =>
+      'Checking containers that use this image...';
+
+  @override
+  String get containers_imagePreviewUnavailable =>
+      'Unable to preview affected containers. The upgrade can still continue.';
+
+  @override
+  String get containers_upgradeInProgress => 'Submitting upgrade task...';
+
+  @override
+  String containers_imagePreviewAffected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count containers use this image',
+      one: '1 container uses this image',
+    );
+    return '$_temp0';
+  }
 }

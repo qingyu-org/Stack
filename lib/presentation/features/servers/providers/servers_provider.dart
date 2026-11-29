@@ -7,12 +7,14 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/localization/locale_controller.dart';
 import '../../../../core/network/dio_client_provider.dart';
+import '../../../../core/network/baota_client.dart';
 import '../../../../core/network/network_exceptions.dart';
 import '../../../../core/storage/storage_service.dart';
 import '../../../../core/widgets/ios_server_widget_bridge.dart';
 import '../../../../data/api/dashboard_api.dart';
 import '../../../../data/api/setting_api.dart';
 import '../../../../data/repositories_impl/server_repository_impl.dart';
+import '../../../../data/services/baota_probe_service.dart';
 import '../../../../data/services/panel_probe_service.dart';
 import '../../../../data/services/ssh/ssh_connection_manager.dart';
 import '../../../../domain/entities/dashboard.dart';
@@ -54,10 +56,26 @@ class ServersNotifier extends _$ServersNotifier {
     required int port,
     required String apiKey,
     bool isHttps = false,
+    PanelType panelType = PanelType.onePanel,
     bool allowInsecureConnections = false,
     CancelToken? cancelToken,
   }) async {
     final settings = await ref.read(appSettingsControllerProvider.future);
+    if (panelType == PanelType.baota) {
+      final client = await createBaotaClient(
+        host: host,
+        port: port,
+        apiKey: apiKey,
+        isHttps: isHttps,
+        requestTimeout: Duration(seconds: settings.requestTimeoutSeconds),
+        allowInsecureConnections: allowInsecureConnections,
+      );
+      try {
+        return await BaotaProbeService.detect(client);
+      } finally {
+        client.dispose();
+      }
+    }
     final client = await createProbeClient(
       host: host,
       port: port,
@@ -282,8 +300,9 @@ class ServerMemoController extends StateNotifier<AsyncValue<String>> {
     state = await AsyncValue.guard(() async {
       final storage = ref.read(storageServiceProvider);
       final server = await ref.read(serverRepositoryProvider).find(serverId);
-      // SSH 服务器没有 1Panel 备注接口，直接使用本地备注。
-      if (server?.isSshServer ?? false) {
+      // SSH 和宝塔都没有 1Panel 备注接口，直接使用本地备注。
+      if ((server?.isSshServer ?? false) ||
+          server?.panelType == PanelType.baota) {
         return storage.getServerMemo(serverId);
       }
       final client = await ref.read(dioClientProvider(serverId).future);
@@ -302,7 +321,8 @@ class ServerMemoController extends StateNotifier<AsyncValue<String>> {
     try {
       final storage = ref.read(storageServiceProvider);
       final server = await ref.read(serverRepositoryProvider).find(serverId);
-      if (server?.isSshServer ?? false) {
+      if ((server?.isSshServer ?? false) ||
+          server?.panelType == PanelType.baota) {
         await storage.saveServerMemo(serverId, content);
         return;
       }

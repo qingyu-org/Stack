@@ -8,7 +8,7 @@ These Terms of Use ("Terms") govern your use of FeatherStack ("FeatherStack", "t
 
 By installing, accessing, or using FeatherStack, you agree to these Terms. If you do not agree, do not use the App.
 
-FeatherStack is a third-party mobile management client for 1Panel. It is not an official 1Panel product and is not affiliated with 1Panel.
+FeatherStack is a third-party mobile management client for 1Panel and Baota / aaPanel. It is not an official 1Panel or Baota product and is not affiliated with either vendor.
 
 This document is provided for transparency and for use on GitHub and app distribution platforms. It is not legal advice.
 
@@ -16,7 +16,7 @@ This document is provided for transparency and for use on GitHub and app distrib
 
 You are responsible for:
 
-- The 1Panel servers, hosts, websites, databases, containers, files, credentials, API keys, and networks you connect to or manage
+- The 1Panel and Baota servers, hosts, websites, databases, containers, files, credentials, API keys, and networks you connect to or manage
 - Ensuring that you have permission to access and administer each server you add to the App
 - Keeping your device, API keys, server credentials, and 1Panel instances secure
 - Reviewing actions before you run them, especially destructive operations such as deleting files, databases, containers, backups, logs, firewall rules, websites, runtimes, cron jobs, or server configuration
@@ -24,7 +24,7 @@ You are responsible for:
 
 ## 2. Permitted Use
 
-You may use FeatherStack to connect to and manage 1Panel servers that you own, administer, or are authorized to access.
+You may use FeatherStack to connect to and manage 1Panel and Baota servers that you own, administer, or are authorized to access.
 
 You must not use the App to:
 
@@ -119,4 +119,4 @@ Your continued use of the App after changes become effective means you accept th
 
 For questions about these Terms, open an issue in the FeatherStack GitHub repository:
 
-https://github.com/willow-god/Mono-Dash/issues
+https://github.com/qingyu-org/Stack/issues

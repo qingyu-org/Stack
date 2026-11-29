@@ -21,6 +21,8 @@ import 'container_upgrade_dialog.dart';
 import '../../../common/components/frosted_dialog.dart';
 import '../../../common/components/task_log_sheet.dart';
 import '../../../../data/repositories_impl/container_repository_impl.dart';
+import '../providers/container_list_provider.dart';
+import '../providers/image_list_provider.dart';
 
 /// 显示容器操作菜单
 Future<void> showContainerActionSheet(
@@ -438,6 +440,19 @@ Future<void> openContainerUpgradeDialog(
       reader: (id) => providerContainer
           .read(containerRepositoryProvider.future)
           .then((r) => r.readTaskLog(id)),
+      onFinished: () {
+        // 升级任务结束后容器可能已被重建，镜像也可能更新；刷新两类列表，
+        // 避免用户返回后仍看到旧镜像/旧状态。
+        refreshContainerListsAfterUpgrade(providerContainer);
+      },
     );
   }
+}
+
+/// 升级任务完成后刷新容器与镜像列表。
+///
+/// 独立成函数便于在流程测试中验证：任务成功结束时确实会重新加载列表。
+void refreshContainerListsAfterUpgrade(ProviderContainer providerContainer) {
+  providerContainer.invalidate(containerListControllerProvider);
+  providerContainer.invalidate(imageListControllerProvider);
 }

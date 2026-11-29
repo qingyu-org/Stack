@@ -11,8 +11,8 @@ import '../../../common/components/app_meta_chip.dart';
 
 /// 面板类型的展示信息与选择弹窗。
 ///
-/// 目前只开放 1Panel，宝塔与纯服务器以「即将支持」占位，后续接入新的
-/// 面板实现时只需翻转 [PanelType.supported] 并补充对应的连接表单。
+/// 支持 1Panel、宝塔（Baota / aaPanel）与纯 SSH 服务器；[PanelType.supported]
+/// 为 false 的类型仍会显示为「即将支持」，便于以后扩展新的面板实现。
 extension PanelTypePresentation on PanelType {
   String label(AppLocalizations l10n) => switch (this) {
     PanelType.onePanel => l10n.servers_panelType_onePanel,

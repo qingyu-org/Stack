@@ -80,7 +80,12 @@ class _AddServerSheetState extends ConsumerState<AddServerSheet> {
     _apiKeyFocusNode.addListener(_handleApiKeyFocusChange);
     final server = widget.server;
     _panelType = server?.panelType ?? widget.initialPanelType;
-    if (server == null) return;
+    if (server == null) {
+      if (_panelType == PanelType.baota) {
+        _portController.text = '8888';
+      }
+      return;
+    }
     _nameController.text = server.name ?? '';
     _hostController.text = server.host;
     _portController.text = server.port.toString();
@@ -193,6 +198,7 @@ class _AddServerSheetState extends ConsumerState<AddServerSheet> {
               port: port,
               apiKey: apiKey,
               isHttps: isHttps,
+              panelType: _panelType,
               allowInsecureConnections: _allowInsecureConnections,
               cancelToken: cancelToken,
             );
@@ -360,7 +366,7 @@ class _AddServerSheetState extends ConsumerState<AddServerSheet> {
                 label: l10n.servers_port,
                 child: _buildTextField(
                   controller: _portController,
-                  placeholder: '10000',
+                  placeholder: _panelType == PanelType.baota ? '8888' : '10000',
                   keyboardType: TextInputType.number,
                   focusNode: _portFocusNode,
                   textInputAction: TextInputAction.done,
@@ -404,7 +410,9 @@ class _AddServerSheetState extends ConsumerState<AddServerSheet> {
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
             child: Text(
-              l10n.servers_apiKeyHint,
+              _panelType == PanelType.baota
+                  ? l10n.baota_apiKeyHint
+                  : l10n.servers_apiKeyHint,
               style: TextStyle(
                 fontSize: 12,
                 height: 1.4,
