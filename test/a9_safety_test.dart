@@ -262,6 +262,51 @@ void main() {
       );
     });
 
+    test('rejects bind/volume type swaps even when the source matches', () {
+      // /data must be a bind mount, but the API reports a volume with the
+      // same host source.
+      expect(
+        () => _matches(
+          _identity(
+            mounts: const [
+              A9MountIdentity(
+                type: 'volume',
+                source: '/srv/e2e-data',
+                destination: '/data',
+              ),
+              A9MountIdentity(
+                type: 'volume',
+                source: 'e2e-vol',
+                destination: '/vol',
+              ),
+            ],
+          ),
+        ),
+        throwsA(isA<A9SafetyRefusal>()),
+      );
+      // /vol must be a named volume, but the API reports a bind mount with
+      // the same source path.
+      expect(
+        () => _matches(
+          _identity(
+            mounts: const [
+              A9MountIdentity(
+                type: 'bind',
+                source: '/srv/e2e-data',
+                destination: '/data',
+              ),
+              A9MountIdentity(
+                type: 'bind',
+                source: '/var/lib/docker/volumes/e2e-vol/_data',
+                destination: '/vol',
+              ),
+            ],
+          ),
+        ),
+        throwsA(isA<A9SafetyRefusal>()),
+      );
+    });
+
     test('accepts a named volume reported by name or host path', () {
       expect(
         () => _matches(
@@ -298,6 +343,40 @@ void main() {
 
       await expectLater(
         flow(_identity(name: 'another-panel-demo')),
+        throwsA(isA<A9SafetyRefusal>()),
+      );
+      expect(upgrades, 0);
+    });
+
+    test('a mount type mismatch never reaches the upgrade call', () async {
+      var upgrades = 0;
+
+      Future<void> flow(A9ContainerIdentity api) async {
+        requireA9ApiMatchesFixture(
+          api: api,
+          fixture: _identity(),
+          fixtureRun: _runToken,
+        );
+        upgrades++;
+      }
+
+      await expectLater(
+        flow(
+          _identity(
+            mounts: const [
+              A9MountIdentity(
+                type: 'volume',
+                source: '/srv/e2e-data',
+                destination: '/data',
+              ),
+              A9MountIdentity(
+                type: 'volume',
+                source: 'e2e-vol',
+                destination: '/vol',
+              ),
+            ],
+          ),
+        ),
         throwsA(isA<A9SafetyRefusal>()),
       );
       expect(upgrades, 0);

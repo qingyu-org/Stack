@@ -201,6 +201,12 @@ void requireA9ApiMatchesFixture({
       );
     }
     final actual = matches.single;
+    if (actual.type != expected.type) {
+      throw A9SafetyRefusal(
+        'refusing to use A9 API target: mount ${expected.destination} is '
+        'type "${actual.type}", SSH fixture has "${expected.type}"',
+      );
+    }
     final bool sourceMatches;
     if (expected.type == 'volume') {
       // Panels may report a named volume as its name or its host path.

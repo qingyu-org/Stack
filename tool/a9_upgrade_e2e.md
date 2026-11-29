@@ -114,7 +114,7 @@ SSH `docker inspect` result:
   `com.featherstack.a9.fixture.run=<run>` label;
 - the container name, image reference and restart policy;
 - the container hostname (when the API reports one);
-- every mount destination and source, including the bind source
+- every mount type, destination and source, including the bind source
   `/srv/e2e-data` and the named volume `e2e-vol`.
 
 On any mismatch the run throws `A9SafetyRefusal` before `host.fixture(['v2'])`
@@ -132,7 +132,7 @@ temporary unmarked/missing host marker; those tests do not need Docker.
 - **API target identity**: before the v2 push or any upgrade, the panel's
   `ContainerInfoDto` must match the SSH fixture on name, labels (including the
   per-run label), image, restart policy, hostname when present, mount count,
-  mount destinations and mount sources. A mismatch aborts the run.
+  mount types, destinations and sources. A mismatch aborts the run.
 - **upgrade task**: status exactly `Success`, empty `errorMsg`, typed
   `TaskLogDto` status `Success`; log contains `拉取容器镜像 <tag> 成功`,
   `创建替换容器 a9-demo 成功`, `升级容器 a9-demo 成功`, `[TASK-END]`.
