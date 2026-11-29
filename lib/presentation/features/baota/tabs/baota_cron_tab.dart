@@ -27,6 +27,7 @@ class _BaotaCronTabState extends ConsumerState<BaotaCronTab> {
   }
 
   Future<void> _setEnabled(BaotaCronJob job, bool enabled) async {
+    if (job.isEnabled == null) return;
     final l10n = context.l10n;
     final key = job.id.isNotEmpty ? job.id : job.name;
     setState(() => _busy.add(key));
@@ -78,7 +79,9 @@ class _BaotaCronTabState extends ConsumerState<BaotaCronTab> {
                       busy: _busy.contains(
                         job.id.isNotEmpty ? job.id : job.name,
                       ),
-                      onChanged: (value) => _setEnabled(job, value),
+                      onChanged: job.isEnabled == null
+                          ? null
+                          : (value) => _setEnabled(job, value),
                     ),
                 ],
               ),
@@ -99,15 +102,17 @@ class _CronCard extends StatelessWidget {
 
   final BaotaCronJob job;
   final bool busy;
-  final ValueChanged<bool> onChanged;
+  final ValueChanged<bool>? onChanged;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final enabled = job.isEnabled;
-    final color = enabled
+    final color = enabled == true
         ? CupertinoColors.systemGreen.resolveFrom(context)
-        : AppColors.secondaryLabel(context);
+        : enabled == false
+        ? AppColors.secondaryLabel(context)
+        : AppColors.tertiaryLabel(context);
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(12),
@@ -165,10 +170,20 @@ class _CronCard extends StatelessWidget {
           if (busy)
             const CupertinoActivityIndicator(radius: 8)
           else
-            CupertinoSwitch(value: enabled, onChanged: onChanged),
+            CupertinoSwitch(
+              key: ValueKey(
+                'baota-cron-switch-${job.id.isNotEmpty ? job.id : job.name}',
+              ),
+              value: enabled ?? false,
+              onChanged: enabled == null ? null : onChanged,
+            ),
           const SizedBox(width: 4),
           Text(
-            enabled ? l10n.baota_enabled : l10n.baota_disabled,
+            enabled == null
+                ? l10n.common_unknown
+                : enabled
+                ? l10n.baota_enabled
+                : l10n.baota_disabled,
             style: TextStyle(fontSize: 10.5, color: color),
           ),
         ],

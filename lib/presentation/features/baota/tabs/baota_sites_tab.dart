@@ -26,7 +26,8 @@ class _BaotaSitesTabState extends ConsumerState<BaotaSitesTab> {
     await ref.read(baotaSitesProvider(widget.serverId).future);
   }
 
-  Future<void> _toggle(BaotaSite site) async {
+  Future<void> _toggle(BaotaSite site, bool running) async {
+    if (site.isRunning == null) return;
     final l10n = context.l10n;
     final key = site.id.isNotEmpty ? site.id : site.name;
     setState(() => _busy.add(key));
@@ -34,10 +35,10 @@ class _BaotaSitesTabState extends ConsumerState<BaotaSitesTab> {
       final repo = await ref.read(
         baotaRepositoryProvider(widget.serverId).future,
       );
-      await repo.setSiteRunning(site, !site.isRunning);
+      await repo.setSiteRunning(site, !running);
       if (!mounted) return;
       showAppSuccessToast(
-        site.isRunning ? l10n.baota_siteStopped : l10n.baota_siteStarted,
+        running ? l10n.baota_siteStopped : l10n.baota_siteStarted,
       );
       ref.invalidate(baotaSitesProvider(widget.serverId));
     } catch (error) {
@@ -80,7 +81,9 @@ class _BaotaSitesTabState extends ConsumerState<BaotaSitesTab> {
                       busy: _busy.contains(
                         site.id.isNotEmpty ? site.id : site.name,
                       ),
-                      onToggle: () => _toggle(site),
+                      onToggle: site.isRunning == null
+                          ? null
+                          : () => _toggle(site, site.isRunning!),
                     ),
                 ],
               ),
@@ -101,15 +104,19 @@ class _SiteCard extends StatelessWidget {
 
   final BaotaSite site;
   final bool busy;
-  final VoidCallback onToggle;
+
+  /// `null` 表示面板未返回可识别的运行状态，此时禁用启停。
+  final VoidCallback? onToggle;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final running = site.isRunning;
-    final color = running
+    final color = running == true
         ? CupertinoColors.systemGreen.resolveFrom(context)
-        : AppColors.secondaryLabel(context);
+        : running == false
+        ? AppColors.secondaryLabel(context)
+        : AppColors.tertiaryLabel(context);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
@@ -171,7 +178,9 @@ class _SiteCard extends StatelessWidget {
                     ),
                     const SizedBox(width: 5),
                     Text(
-                      running
+                      running == null
+                          ? l10n.common_unknown
+                          : running
                           ? l10n.baota_statusRunning
                           : l10n.baota_statusStopped,
                       style: TextStyle(fontSize: 11, color: color),
@@ -186,25 +195,35 @@ class _SiteCard extends StatelessWidget {
             const CupertinoActivityIndicator(radius: 8)
           else
             CupertinoButton(
+              key: ValueKey(
+                'baota-site-toggle-${site.id.isNotEmpty ? site.id : site.name}',
+              ),
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               minimumSize: Size.zero,
-              color: running
+              color: running == true
                   ? CupertinoColors.systemRed
                         .resolveFrom(context)
                         .withValues(alpha: 0.12)
                   : CupertinoColors.activeBlue
                         .resolveFrom(context)
                         .withValues(alpha: 0.12),
+              disabledColor: CupertinoColors.systemGrey.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(9),
               onPressed: onToggle,
               child: Text(
-                running ? l10n.baota_stop : l10n.baota_start,
+                running == null
+                    ? l10n.common_unknown
+                    : running
+                    ? l10n.baota_stop
+                    : l10n.baota_start,
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
-                  color: running
+                  color: running == true
                       ? CupertinoColors.systemRed.resolveFrom(context)
-                      : CupertinoColors.activeBlue.resolveFrom(context),
+                      : running == false
+                      ? CupertinoColors.activeBlue.resolveFrom(context)
+                      : AppColors.secondaryLabel(context),
                 ),
               ),
             ),

@@ -90,14 +90,17 @@ void main() {
           {'id': 1, 'name': 'a.com', 'path': '/www/a', 'status': '1'},
           {'id': '2', 'name': 'b.com', 'status': 'stopped'},
           {'id': 3},
+          {'id': 4, 'name': 'd.com', 'status': 'mystery'},
         ],
       });
 
-      expect(sites, hasLength(3));
+      expect(sites, hasLength(4));
       expect(sites[0].isRunning, isTrue);
       expect(sites[1].isRunning, isFalse);
       expect(sites[2].name, '');
       expect(sites[2].status, '');
+      expect(sites[2].isRunning, isNull);
+      expect(sites[3].isRunning, isNull);
     });
 
     test('parses database and cron fields from different versions', () {
@@ -124,11 +127,13 @@ void main() {
             'hour': '3',
             'minute': '30',
           },
+          {'id': 3, 'name': 'unknown'},
         ],
       });
       expect(jobs[0].isEnabled, isTrue);
       expect(jobs[1].isEnabled, isFalse);
       expect(jobs[1].period, '3:30');
+      expect(jobs[2].isEnabled, isNull);
     });
 
     test('parses docker containers and ports', () {
@@ -149,6 +154,29 @@ void main() {
       expect(containers.single.id, 'abc');
       expect(containers.single.isRunning, isTrue);
       expect(containers.single.ports, ['80:80', '443:443']);
+    });
+
+    test('keeps unknown Docker states tri-state', () {
+      final containers = BaotaDockerContainer.listFromJson([
+        {'id': '1', 'name': 'missing'},
+        {'id': '2', 'name': 'paused', 'state': 'paused'},
+        {'id': '3', 'name': 'exited', 'state': 'exited'},
+        {'id': '4', 'name': 'status-only', 'status': 'Up 3 minutes'},
+        {
+          'id': '5',
+          'name': 'paused-status',
+          'state': 'paused',
+          'status': 'Up 5 minutes (Paused)',
+        },
+        {'id': '6', 'name': 'paused-text', 'status': 'Up 5 minutes (Paused)'},
+      ]);
+
+      expect(containers[0].isRunning, isNull);
+      expect(containers[1].isRunning, isNull);
+      expect(containers[2].isRunning, isFalse);
+      expect(containers[3].isRunning, isTrue);
+      expect(containers[4].isRunning, isNull);
+      expect(containers[5].isRunning, isNull);
     });
   });
 }

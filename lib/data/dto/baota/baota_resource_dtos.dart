@@ -20,12 +20,11 @@ class BaotaSite {
   final String remark;
   final String type;
 
-  bool get isRunning {
-    final normalized = status.trim().toLowerCase();
-    if (normalized.isEmpty) return false;
-    if (normalized == '1' || normalized == 'true') return true;
-    return normalized.contains('running') || normalized.contains('start');
-  }
+  /// 三态运行状态：`true` 运行、`false` 停止、`null` 未知。
+  ///
+  /// 宝塔不同版本可能不返回 `status`，或返回本客户端未识别的值。此时必须
+  /// 保留“未知”，不能当成停止，否则界面会误提供启动操作并改变服务状态。
+  bool? get isRunning => _parseSiteRunning(status);
 
   factory BaotaSite.fromJson(Map<String, dynamic> json) {
     return BaotaSite(
@@ -90,12 +89,8 @@ class BaotaCronJob {
   final String period;
   final String remark;
 
-  bool get isEnabled {
-    final normalized = status.trim().toLowerCase();
-    if (normalized.isEmpty) return false;
-    if (normalized == '1' || normalized == 'true') return true;
-    return normalized.contains('running') || normalized.contains('enable');
-  }
+  /// 三态启用状态：未知时返回 `null`，界面不得据此切换任务。
+  bool? get isEnabled => _parseCronEnabled(status);
 
   factory BaotaCronJob.fromJson(Map<String, dynamic> json) {
     final minute = baotaString(json['minute']);
@@ -137,8 +132,11 @@ class BaotaDockerContainer {
   final String status;
   final List<String> ports;
 
-  bool get isRunning =>
-      state.toLowerCase() == 'running' || status.toLowerCase().contains('up');
+  /// 三态运行状态：`true` 运行、`false` 已停止、`null` 未知/过渡态。
+  ///
+  /// `paused`、`restarting` 等过渡状态不是“停止”，也不是“运行”，统一返回
+  /// `null`，避免界面在不可靠状态下发送 start/stop。
+  bool? get isRunning => _parseContainerRunning(state, status);
 
   bool get isPaused => state.toLowerCase() == 'paused';
 
@@ -162,4 +160,69 @@ class BaotaDockerContainer {
     for (final item in baotaObjectList(value))
       BaotaDockerContainer.fromJson(item),
   ];
+}
+
+const _trueTokens = {
+  '1',
+  'true',
+  'running',
+  'start',
+  'started',
+  'on',
+  'enabled',
+};
+
+const _falseTokens = {'0', 'false', 'stopped', 'stop', 'off', 'disabled'};
+
+bool? _parseSiteRunning(String status) {
+  final normalized = status.trim().toLowerCase();
+  if (normalized.isEmpty) return null;
+  if (_trueTokens.contains(normalized)) return true;
+  if (_falseTokens.contains(normalized)) return false;
+  return null;
+}
+
+bool? _parseCronEnabled(String status) {
+  final normalized = status.trim().toLowerCase();
+  if (normalized.isEmpty) return null;
+  if (_trueTokens.contains(normalized)) return true;
+  if (_falseTokens.contains(normalized)) return false;
+  return null;
+}
+
+bool? _parseContainerRunning(String state, String status) {
+  final normalizedState = state.trim().toLowerCase();
+  final normalizedStatus = status.trim().toLowerCase();
+  if (normalizedState.isEmpty && normalizedStatus.isEmpty) return null;
+
+  if (normalizedState == 'running') return true;
+
+  // 过渡态不是“停止”，不能据此提供 start 操作。
+  if (normalizedState == 'paused' ||
+      normalizedState == 'restarting' ||
+      normalizedState == 'removing') {
+    return null;
+  }
+
+  const stoppedStates = {'exited', 'dead', 'created', 'stopped', 'stop', 'off'};
+  if (stoppedStates.contains(normalizedState)) return false;
+
+  if (normalizedStatus.isEmpty) return null;
+  // Docker 的 paused 容器状态文本是 “Up ... (Paused)”，必须先排除。
+  if (normalizedStatus.contains('paused') ||
+      normalizedStatus.contains('restarting') ||
+      normalizedStatus.contains('removing')) {
+    return null;
+  }
+  if (normalizedStatus.startsWith('up') ||
+      normalizedStatus.contains('running')) {
+    return true;
+  }
+  if (normalizedStatus.startsWith('exited') ||
+      normalizedStatus.startsWith('created') ||
+      normalizedStatus.startsWith('dead') ||
+      normalizedStatus.startsWith('stopped')) {
+    return false;
+  }
+  return null;
 }

@@ -111,12 +111,18 @@ class _ContainerCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final running = container.isRunning;
-    final color = running
+    final color = running == true
         ? CupertinoColors.systemGreen.resolveFrom(context)
-        : AppColors.secondaryLabel(context);
-    final state = container.state.isEmpty
-        ? (running ? l10n.baota_statusRunning : l10n.baota_statusStopped)
-        : container.state;
+        : running == false
+        ? AppColors.secondaryLabel(context)
+        : AppColors.tertiaryLabel(context);
+    final state = container.state.isNotEmpty
+        ? container.state
+        : running == null
+        ? l10n.common_unknown
+        : running
+        ? l10n.baota_statusRunning
+        : l10n.baota_statusStopped;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
@@ -211,18 +217,31 @@ class _ContainerCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                _MiniAction(
-                  icon: running
-                      ? TablerIcons.player_stop
-                      : TablerIcons.player_play,
-                  color: running
-                      ? CupertinoColors.systemRed.resolveFrom(context)
-                      : CupertinoColors.systemGreen.resolveFrom(context),
-                  label: running ? l10n.containers_stop : l10n.containers_start,
-                  onTap: () => onOperate(running ? 'stop' : 'start'),
-                ),
+                if (running == null)
+                  _MiniAction(
+                    key: const ValueKey('baota-container-toggle'),
+                    icon: TablerIcons.help_circle,
+                    color: AppColors.secondaryLabel(context),
+                    label: l10n.common_unknown,
+                    onTap: null,
+                  )
+                else
+                  _MiniAction(
+                    key: const ValueKey('baota-container-toggle'),
+                    icon: running
+                        ? TablerIcons.player_stop
+                        : TablerIcons.player_play,
+                    color: running
+                        ? CupertinoColors.systemRed.resolveFrom(context)
+                        : CupertinoColors.systemGreen.resolveFrom(context),
+                    label: running
+                        ? l10n.containers_stop
+                        : l10n.containers_start,
+                    onTap: () => onOperate(running ? 'stop' : 'start'),
+                  ),
                 const SizedBox(width: 8),
                 _MiniAction(
+                  key: const ValueKey('baota-container-restart'),
                   icon: TablerIcons.refresh,
                   color: CupertinoColors.activeBlue.resolveFrom(context),
                   label: l10n.containers_restart,
@@ -238,6 +257,7 @@ class _ContainerCard extends StatelessWidget {
 
 class _MiniAction extends StatelessWidget {
   const _MiniAction({
+    super.key,
     required this.icon,
     required this.color,
     required this.label,
@@ -247,27 +267,31 @@ class _MiniAction extends StatelessWidget {
   final IconData icon;
   final Color color;
   final String label;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
+    final effectiveColor = onTap == null
+        ? AppColors.tertiaryLabel(context)
+        : color;
     return CupertinoButton(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       minimumSize: Size.zero,
-      color: color.withValues(alpha: 0.1),
+      color: effectiveColor.withValues(alpha: 0.1),
+      disabledColor: CupertinoColors.systemGrey.withValues(alpha: 0.1),
       borderRadius: BorderRadius.circular(8),
       onPressed: onTap,
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 13, color: color),
+          Icon(icon, size: 13, color: effectiveColor),
           const SizedBox(width: 4),
           Text(
             label,
             style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w600,
-              color: color,
+              color: effectiveColor,
             ),
           ),
         ],

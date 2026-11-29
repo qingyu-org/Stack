@@ -255,6 +255,92 @@ void main() {
     await _drainToast(tester);
   });
 
+  testWidgets('an unknown site state is not turned into a start action', (
+    tester,
+  ) async {
+    final repo = _TabRepository(
+      sites: const [BaotaSite(id: '1', name: 'unknown.com')],
+    );
+    await tester.pumpWidget(
+      _host(const BaotaSitesTab(serverId: 9), overrides: [_repo(repo)]),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Unknown'), findsWidgets);
+    expect(find.text('Start'), findsNothing);
+    expect(find.text('Stop'), findsNothing);
+
+    final toggle = tester.widget<CupertinoButton>(
+      find.byKey(const ValueKey('baota-site-toggle-1')),
+    );
+    expect(toggle.onPressed, isNull);
+
+    await tester.tap(
+      find.byKey(const ValueKey('baota-site-toggle-1')),
+      warnIfMissed: false,
+    );
+    await tester.pump();
+
+    expect(repo.siteCalls, 0);
+  });
+
+  testWidgets('an unknown cron state cannot be toggled', (tester) async {
+    final repo = _TabRepository(
+      cronJobs: const [BaotaCronJob(id: '1', name: 'backup')],
+    );
+    await tester.pumpWidget(
+      _host(const BaotaCronTab(serverId: 10), overrides: [_repo(repo)]),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Unknown'), findsWidgets);
+    final toggle = tester.widget<CupertinoSwitch>(
+      find.byKey(const ValueKey('baota-cron-switch-1')),
+    );
+    expect(toggle.onChanged, isNull);
+
+    await tester.tap(
+      find.byKey(const ValueKey('baota-cron-switch-1')),
+      warnIfMissed: false,
+    );
+    await tester.pump();
+
+    expect(repo.cronCalls, 0);
+  });
+
+  testWidgets('an unknown container state disables start and stop', (
+    tester,
+  ) async {
+    final repo = _TabRepository(
+      containers: const [BaotaDockerContainer(id: 'c1', name: 'mystery')],
+    );
+    await tester.pumpWidget(
+      _host(const BaotaContainersTab(serverId: 11), overrides: [_repo(repo)]),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Unknown'), findsWidgets);
+    expect(find.text('Start'), findsNothing);
+    expect(find.text('Stop'), findsNothing);
+    final toggle = tester.widget<CupertinoButton>(
+      find.descendant(
+        of: find.byKey(const ValueKey('baota-container-toggle')),
+        matching: find.byType(CupertinoButton),
+      ),
+    );
+    expect(toggle.onPressed, isNull);
+
+    await tester.tap(
+      find.byKey(const ValueKey('baota-container-toggle')),
+      warnIfMissed: false,
+    );
+    await tester.pump();
+
+    expect(repo.dockerCalls, 0);
+    // Restart does not depend on the current running state and stays available.
+    expect(find.text('Restart'), findsOneWidget);
+  });
+
   testWidgets('a failed site operation surfaces an error and stays usable', (
     tester,
   ) async {
