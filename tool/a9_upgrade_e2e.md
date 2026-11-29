@@ -13,7 +13,11 @@ checks instead of only printing it:
    `[TASK-END]`;
 3. a missing tag makes the task `Failed` with the daemon reason, and leaves the
    upgraded container's ID, state, image, mounts, restart policy and probe data
-   unchanged, with no half-created container left behind.
+   unchanged, with no half-created container left behind;
+4. a real registry outage (the registry container is stopped, so the pull gets
+   `connection refused`) fails the task the same way, with the error and task
+   log recorded, and the running container and its data untouched; the
+   registry is restarted before the run ends.
 
 Every check is recorded in `tool/a9_evidence/a9_run.json`; the test fails if
 any check fails (`expect(failures, isEmpty)`).
@@ -62,19 +66,35 @@ real image change to observe.
 - **host after upgrade**: container ID changed; `.State.Running` true and
   `.State.Status` `running`; `.Image` equals the image ID the mutable tag
   points at after the v2 push (and differs from the pre-upgrade ID);
-  `/version.txt` is `v2`; mounts (bind `/srv/e2e-data -> /data`, volume
-  `e2e-vol -> /vol`), command `["sleep","infinity"]` and `unless-stopped`
+  `/version.txt` is `v2`; command `["sleep","infinity"]` and `unless-stopped`
   unchanged; label `io.1panel.upgrade.original-id` equals the old container
   ID; bind and volume probe files still read `probe-bind-1` / `probe-vol-1`.
-- **failed pull**: status exactly `Failed`; `errorMsg` names the requested
+- **mount semantics**: the fixture must inspect as exactly one bind mount
+  (`/srv/e2e-data -> /data`, `RW=true`, `Propagation=rprivate`, empty mode) and
+  one named volume (`e2e-vol -> /vol`, `Driver=local`, `RW=true`), compared
+  field by field including `Type/Name/Source/Destination/Driver/Mode/RW/
+  Propagation`; the same full comparison is repeated after the upgrade and
+  after each failed pull. After the upgrade both mounts must accept a fresh
+  write from inside the container (`/data/write-probe.txt` =
+  `writable-bind`, `/vol/write-probe.txt` = `writable-vol`).
+- **missing tag**: status exactly `Failed`; `errorMsg` names the requested
   image and contains `manifest unknown`; typed status `Failed` with the same
   error; failed log records the pull failure and `[TASK-END]`; container ID,
-  running state, image, mounts, restart policy, `/version.txt` and both probes
-  unchanged; `docker ps -a --filter name=a9-` lists exactly one container.
+  running state, image, mounts, restart policy, `/version.txt` and all four
+  probe files unchanged.
+- **registry outage**: the registry container is stopped, then the same
+  upgrade is submitted for the existing tag with `forcePull: true`. Status is
+  exactly `Failed`; `errorMsg` names the image and contains
+  `connection refused`; the raw and typed task logs record the failure and
+  `[TASK-END]`; container ID, running state, image, mounts, restart policy,
+  version and all probe files stay unchanged. The registry is restarted and
+  asserted running before the run ends. `docker ps -a --filter name=a9-` lists
+  exactly one container.
 
 ## Evidence artifact
 
-The run writes `tool/a9_evidence/a9_run.json` with the host info, full
-`docker inspect` before/after, both task records (raw + typed), both task logs,
-every check with expected/actual, and the failure list. The committed copy is
-from a run on the disposable VM; rerunning overwrites it.
+The run writes `tool/a9_evidence/a9_run.json` with the host info and Docker
+root, full `docker inspect` before/after/both failures, all three task records
+(raw + typed), all three task logs, the registry restart state, every check
+with expected/actual (68 checks in the committed run), and the failure list.
+The committed copy is from a run on the disposable VM; rerunning overwrites it.
