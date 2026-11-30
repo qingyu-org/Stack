@@ -1955,7 +1955,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get servers_choosePanelTypeSubtitle =>
-      'Pick a connection type first. More panels are on the way.';
+      'Pick a connection type. Both 1Panel and BT Panel are supported.';
 
   @override
   String get servers_panelTypeTitle => 'Panel Type';
@@ -1968,11 +1968,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Connect through the 1Panel API';
 
   @override
-  String get servers_panelType_baota => 'aaPanel';
+  String get servers_panelType_baota => 'BT Panel';
 
   @override
   String get servers_panelType_baotaDescription =>
-      'Connect through the aaPanel API';
+      'Connect through the BT Panel API';
 
   @override
   String get servers_panelType_bareMetal => 'SSH Server';
@@ -12864,4 +12864,101 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settings_contact_openBlog => 'Open author\'s blog';
+
+  @override
+  String get panel_labelOnePanel => '1Panel';
+
+  @override
+  String get panel_labelBaota => 'BT Panel';
+
+  @override
+  String get panel_editionCommunity => 'Community';
+
+  @override
+  String get panel_editionBasic => 'Basic';
+
+  @override
+  String get panel_editionPro => 'Pro';
+
+  @override
+  String get panel_editionUnknown => 'Unknown';
+
+  @override
+  String get panel_probeFailed => 'Version detection failed';
+
+  @override
+  String panel_badgeLabel(String product, String edition) {
+    return '$product · $edition';
+  }
+
+  @override
+  String dashboard_lastUpdated(String time) {
+    return 'Updated $time';
+  }
+
+  @override
+  String get dashboard_metricMemory => 'Memory';
+
+  @override
+  String get dashboard_metricDisk => 'Disk';
+
+  @override
+  String get dashboard_metricNetwork => 'Network';
+
+  @override
+  String dashboard_metricNetworkDown(String speed) {
+    return 'Down $speed';
+  }
+
+  @override
+  String dashboard_metricNetworkUp(String speed) {
+    return 'Up $speed';
+  }
+
+  @override
+  String websites_loadWebsitesFailedForPanel(String panel) {
+    return 'Could not load $panel websites';
+  }
+
+  @override
+  String get websites_loadPanelHint =>
+      'Check that the panel API interface is enabled and this IP is whitelisted.';
+
+  @override
+  String get websites_filterAll => 'All';
+
+  @override
+  String get websites_filterRunning => 'Running';
+
+  @override
+  String get websites_filterStopped => 'Stopped';
+
+  @override
+  String get websites_baotaLimited =>
+      'Domain and SSL details are available; advanced rules are managed in BT Panel.';
+
+  @override
+  String get baotaTools_title => 'BT Panel Tools';
+
+  @override
+  String get baotaTools_subtitle => 'Services, security scan and plugins';
+
+  @override
+  String get baotaTools_services => 'Services';
+
+  @override
+  String get baotaTools_security => 'Security scan';
+
+  @override
+  String get baotaTools_plugins => 'Plugins';
+
+  @override
+  String get baotaTools_cronjobs => 'Cron jobs';
+
+  @override
+  String get baotaTools_unsupported => 'Not available for BT Panel';
+
+  @override
+  String get servers_baotaApiKeyHint =>
+      'Create the BT Panel API key in Panel Settings > API. Enable the API and add this IP to the allowlist.';
 }

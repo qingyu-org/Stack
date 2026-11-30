@@ -1,6 +1,7 @@
+import '../../domain/entities/panel_edition.dart';
 import '../../domain/entities/panel_node.dart';
 
-/// 添加 / 编辑面板时自动探测出的专业版信息。
+/// 添加 / 编辑面板时自动探测出的版本与专业版信息。
 class PanelProbeResult {
   const PanelProbeResult({
     required this.isPro,
@@ -9,6 +10,10 @@ class PanelProbeResult {
     this.productPro = '',
     this.nodeApiAvailable = false,
     this.apiError = '',
+    this.panelProductName = '',
+    this.panelVersion = '',
+    this.edition = PanelEdition.unknown,
+    this.editionNote = '',
   });
 
   final bool isPro;
@@ -24,4 +29,15 @@ class PanelProbeResult {
 
   /// 探测失败原因，仅用于调试/提示，不影响添加面板。
   final String apiError;
+
+  /// 面板产品名，例如 `1Panel`、`宝塔面板`。
+  final String panelProductName;
+
+  /// 面板版本号，例如 `13.2.0`。
+  final String panelVersion;
+
+  final PanelEdition edition;
+
+  /// 版本/授权探测说明，例如「安全扫描接口可用」。
+  final String editionNote;
 }

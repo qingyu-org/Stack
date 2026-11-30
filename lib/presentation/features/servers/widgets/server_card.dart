@@ -5,6 +5,7 @@ import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import '../../../../domain/entities/server.dart';
 import '../../settings/providers/app_settings_provider.dart';
 import '../../../common/components/app_meta_chip.dart';
+import '../../../common/components/panel_badge.dart';
 import '../providers/servers_provider.dart';
 import '../providers/ssh_servers_provider.dart';
 import 'server_card_compact.dart';
@@ -50,7 +51,11 @@ class ServerCard extends ConsumerWidget {
             iconSize: 10,
             horizontalPadding: 5,
           )
-        : null;
+        : PanelBadge(
+            panelType: server.panelType,
+            edition: server.effectivePanelEdition,
+            compact: true,
+          );
 
     return switch (style) {
       ServerCardStyle.simple => SimpleServerCard(

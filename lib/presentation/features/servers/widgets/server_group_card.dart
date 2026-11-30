@@ -7,6 +7,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../domain/entities/panel_node.dart';
 import '../../../../domain/entities/server.dart';
 import '../../settings/providers/app_settings_provider.dart';
+import '../../../common/components/panel_badge.dart';
 import '../providers/node_providers.dart';
 import '../providers/node_selection_provider.dart';
 import 'node_server_card.dart';
@@ -123,6 +124,12 @@ class ServerGroupCard extends ConsumerWidget {
                                 const SizedBox(width: 6),
                                 const NodeEditionBadge.pro(),
                               ],
+                              const SizedBox(width: 6),
+                              PanelBadge(
+                                panelType: server.panelType,
+                                edition: server.effectivePanelEdition,
+                                compact: true,
+                              ),
                             ],
                           ),
                           const SizedBox(height: 2),

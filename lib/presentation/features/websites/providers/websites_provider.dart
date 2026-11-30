@@ -5,7 +5,9 @@ import '../../../../data/dto/app/app_installed_check_req.dart';
 import '../../../../data/dto/website/website_search_req.dart';
 import '../../../../data/repositories_impl/app_repository_impl.dart';
 import '../../../../data/repositories_impl/website_repository_impl.dart';
+import '../../../../domain/entities/panel_type.dart';
 import '../../../common/app_toast.dart';
+import '../../server_detail/providers/active_server_provider.dart';
 import '../models/websites_view_state.dart';
 
 part 'websites_provider.g.dart';
@@ -16,14 +18,35 @@ class WebsitesController extends _$WebsitesController {
 
   @override
   Future<WebsitesViewState> build() async {
-    final repo = await ref.watch(websiteRepositoryProvider.future);
-    final appRepo = await ref.watch(appRepositoryProvider.future);
+    return _load();
+  }
+
+  Future<WebsitesViewState> _load() async {
+    final repo = await ref.read(websiteRepositoryProvider.future);
+    final server = await ref.read(activeServerProvider.future);
+    final isBaota = server?.panelType == PanelType.baota;
 
     final result = await repo.searchWebsites(
       const WebsiteSearchReq(page: 1, pageSize: _pageSize),
     );
-    final groups = await repo.searchWebsiteGroups();
 
+    if (isBaota) {
+      // 宝塔没有 1Panel 的 OpenResty 应用/分组模型，列表直接展示。
+      return WebsitesViewState(
+        websites: result.items,
+        groups: const [],
+        currentPage: 1,
+        hasMore: result.items.length >= _pageSize,
+        isLoadingMore: false,
+        isCheckingOpenResty: false,
+        isOpenRestyInstalled: null,
+        openRestyStatus: null,
+        openRestyAppInstallId: null,
+      );
+    }
+
+    final appRepo = await ref.read(appRepositoryProvider.future);
+    final groups = await repo.searchWebsiteGroups();
     final appRes = await appRepo.checkAppInstalled(
       const AppInstalledCheckReq(key: 'openresty'),
     );
@@ -43,31 +66,7 @@ class WebsitesController extends _$WebsitesController {
 
   Future<void> refresh() async {
     final previous = state.valueOrNull;
-    final nextState = await AsyncValue.guard(() async {
-      final repo = await ref.read(websiteRepositoryProvider.future);
-      final appRepo = await ref.read(appRepositoryProvider.future);
-
-      final result = await repo.searchWebsites(
-        const WebsiteSearchReq(page: 1, pageSize: _pageSize),
-      );
-      final groups = await repo.searchWebsiteGroups();
-
-      final appRes = await appRepo.checkAppInstalled(
-        const AppInstalledCheckReq(key: 'openresty'),
-      );
-
-      return WebsitesViewState(
-        websites: result.items,
-        groups: groups,
-        currentPage: 1,
-        hasMore: result.items.length >= _pageSize,
-        isLoadingMore: false,
-        isCheckingOpenResty: false,
-        isOpenRestyInstalled: appRes.isExist,
-        openRestyStatus: appRes.status,
-        openRestyAppInstallId: appRes.appInstallId,
-      );
-    });
+    final nextState = await AsyncValue.guard(_load);
 
     if (nextState.hasError && previous != null) {
       state = AsyncData(previous);

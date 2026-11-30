@@ -7,7 +7,7 @@ part of 'websites_provider.dart';
 // **************************************************************************
 
 String _$websitesControllerHash() =>
-    r'02b4b21d83dba3319785b59db477354d073af632';
+    r'c16cda71d2cee1ee6936204c861c0facb00f2c87';
 
 /// See also [WebsitesController].
 @ProviderFor(WebsitesController)

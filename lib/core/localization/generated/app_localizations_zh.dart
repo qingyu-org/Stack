@@ -1906,7 +1906,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get servers_choosePanelTypeTitle => '选择面板类型';
 
   @override
-  String get servers_choosePanelTypeSubtitle => '先选择要连接的类型，更多面板正在路上';
+  String get servers_choosePanelTypeSubtitle => '选择要连接的面板类型，1Panel 与宝塔面板均已支持';
 
   @override
   String get servers_panelTypeTitle => '面板类型';
@@ -12357,4 +12357,99 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settings_contact_openBlog => '访问作者博客';
+
+  @override
+  String get panel_labelOnePanel => '1Panel';
+
+  @override
+  String get panel_labelBaota => '宝塔面板';
+
+  @override
+  String get panel_editionCommunity => '社区版';
+
+  @override
+  String get panel_editionBasic => '基础版';
+
+  @override
+  String get panel_editionPro => '专业版';
+
+  @override
+  String get panel_editionUnknown => '未知版本';
+
+  @override
+  String get panel_probeFailed => '版本探测失败';
+
+  @override
+  String panel_badgeLabel(String product, String edition) {
+    return '$product · $edition';
+  }
+
+  @override
+  String dashboard_lastUpdated(String time) {
+    return '更新于 $time';
+  }
+
+  @override
+  String get dashboard_metricMemory => '内存';
+
+  @override
+  String get dashboard_metricDisk => '磁盘';
+
+  @override
+  String get dashboard_metricNetwork => '网络';
+
+  @override
+  String dashboard_metricNetworkDown(String speed) {
+    return '下行 $speed';
+  }
+
+  @override
+  String dashboard_metricNetworkUp(String speed) {
+    return '上行 $speed';
+  }
+
+  @override
+  String websites_loadWebsitesFailedForPanel(String panel) {
+    return '无法加载$panel网站数据';
+  }
+
+  @override
+  String get websites_loadPanelHint => '请确认面板已开启 API 接口，并将当前 IP 加入白名单。';
+
+  @override
+  String get websites_filterAll => '全部';
+
+  @override
+  String get websites_filterRunning => '运行中';
+
+  @override
+  String get websites_filterStopped => '已停止';
+
+  @override
+  String get websites_baotaLimited => '域名与 SSL 详情可用；高级规则请到宝塔面板操作。';
+
+  @override
+  String get baotaTools_title => '宝塔工具箱';
+
+  @override
+  String get baotaTools_subtitle => '服务、安全扫描与插件';
+
+  @override
+  String get baotaTools_services => '服务管理';
+
+  @override
+  String get baotaTools_security => '安全扫描';
+
+  @override
+  String get baotaTools_plugins => '插件';
+
+  @override
+  String get baotaTools_cronjobs => '计划任务';
+
+  @override
+  String get baotaTools_unsupported => '宝塔面板暂不支持';
+
+  @override
+  String get servers_baotaApiKeyHint =>
+      '宝塔 API 密钥可在「面板设置 → API 接口」中创建；请同时开启 API 接口并把当前 IP 加入白名单。';
 }

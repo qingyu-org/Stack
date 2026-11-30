@@ -7,7 +7,7 @@ part of 'dashboard_provider.dart';
 // **************************************************************************
 
 String _$dashboardControllerHash() =>
-    r'f0e0779a9cb800521ed65d923dbf7be44c9ab568';
+    r'2a23379b569550a5c913b011d14a8c7fa617701f';
 
 /// 仪表盘数据加载器，依赖当前激活服务器。
 ///

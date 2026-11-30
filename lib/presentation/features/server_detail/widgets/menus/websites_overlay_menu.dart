@@ -7,6 +7,7 @@ import '../../../../common/app_toast.dart';
 import '../../../../common/components/action_sheet_launcher.dart';
 import '../../../../common/components/app_confirm_sheet.dart';
 import '../../../../common/components/frosted_overlay_menu.dart';
+import '../../../../common/providers/panel_capabilities_provider.dart';
 import '../../../../../data/repositories_impl/app_repository_impl.dart';
 import '../../../websites/providers/websites_provider.dart';
 import '../../../websites/screens/create/website_create_proxy_page.dart';
@@ -105,6 +106,7 @@ class WebsitesOverlayMenu extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final capabilities = ref.watch(activePanelCapabilitiesProvider);
     return FrostedOverlayMenuButton(
       label: l10n.serverDetail_menu,
       isDark: isDark,
@@ -128,45 +130,48 @@ class WebsitesOverlayMenu extends ConsumerWidget {
                 );
               },
             ),
-            FrostedMenuItem(
-              text: l10n.serverDetail_createRuntimeWebsite,
-              icon: CupertinoIcons.cube_box,
-              action: () {
-                final serverId = ref.read(activeServerIdProvider);
-                Navigator.of(context).push(
-                  CupertinoPageRoute(
-                    builder: (context) =>
-                        WebsiteCreateRuntimePage(serverId: serverId),
-                  ),
-                );
-              },
-            ),
-            FrostedMenuItem(
-              text: l10n.serverDetail_createReverseProxy,
-              icon: CupertinoIcons.arrow_right_arrow_left,
-              action: () {
-                final serverId = ref.read(activeServerIdProvider);
-                Navigator.of(context).push(
-                  CupertinoPageRoute(
-                    builder: (context) =>
-                        WebsiteCreateProxyPage(serverId: serverId),
-                  ),
-                );
-              },
-            ),
-            FrostedMenuItem(
-              text: l10n.serverDetail_createTcpUdpProxy,
-              icon: CupertinoIcons.arrow_2_circlepath,
-              action: () {
-                final serverId = ref.read(activeServerIdProvider);
-                Navigator.of(context).push(
-                  CupertinoPageRoute(
-                    builder: (context) =>
-                        WebsiteCreateTunnelPage(serverId: serverId),
-                  ),
-                );
-              },
-            ),
+            if (!capabilities.baotaTools)
+              FrostedMenuItem(
+                text: l10n.serverDetail_createRuntimeWebsite,
+                icon: CupertinoIcons.cube_box,
+                action: () {
+                  final serverId = ref.read(activeServerIdProvider);
+                  Navigator.of(context).push(
+                    CupertinoPageRoute(
+                      builder: (context) =>
+                          WebsiteCreateRuntimePage(serverId: serverId),
+                    ),
+                  );
+                },
+              ),
+            if (capabilities.websiteAdvanced) ...[
+              FrostedMenuItem(
+                text: l10n.serverDetail_createReverseProxy,
+                icon: CupertinoIcons.arrow_right_arrow_left,
+                action: () {
+                  final serverId = ref.read(activeServerIdProvider);
+                  Navigator.of(context).push(
+                    CupertinoPageRoute(
+                      builder: (context) =>
+                          WebsiteCreateProxyPage(serverId: serverId),
+                    ),
+                  );
+                },
+              ),
+              FrostedMenuItem(
+                text: l10n.serverDetail_createTcpUdpProxy,
+                icon: CupertinoIcons.arrow_2_circlepath,
+                action: () {
+                  final serverId = ref.read(activeServerIdProvider);
+                  Navigator.of(context).push(
+                    CupertinoPageRoute(
+                      builder: (context) =>
+                          WebsiteCreateTunnelPage(serverId: serverId),
+                    ),
+                  );
+                },
+              ),
+            ],
           ],
         ),
         FrostedMenuItem(
@@ -174,95 +179,98 @@ class WebsitesOverlayMenu extends ConsumerWidget {
           icon: TablerIcons.search,
           action: () => onSearchModeEnter?.call(),
         ),
-        FrostedMenuItem(
-          text: l10n.serverDetail_manageGroups,
-          icon: TablerIcons.folder,
-          iconColor: CupertinoColors.systemOrange,
-          action: () {
-            showWebsiteGroupSheet(context);
-          },
-        ),
-        FrostedMenuItem(
-          text: l10n.serverDetail_runtimeStatus,
-          icon: TablerIcons.activity,
-          iconColor: CupertinoColors.systemTeal,
-          action: () => showOpenRestyStatusSheet(context),
-        ),
-        FrostedMenuItem(
-          text: l10n.serverDetail_logs,
-          icon: TablerIcons.logs,
-          iconColor: CupertinoColors.systemBrown,
-          action: () => showContainerLogSheet(
-            context,
-            containerName: 'openresty',
-            displayName: 'OpenResty',
-            initialFollow: true,
+        if (capabilities.websiteGroups)
+          FrostedMenuItem(
+            text: l10n.serverDetail_manageGroups,
+            icon: TablerIcons.folder,
+            iconColor: CupertinoColors.systemOrange,
+            action: () {
+              showWebsiteGroupSheet(context);
+            },
           ),
-        ),
-        FrostedMenuItem(
-          text: l10n.serverDetail_configEdit,
-          icon: TablerIcons.settings_code,
-          iconColor: CupertinoColors.systemIndigo,
-          action: () => _openOpenRestyConfig(context, ref),
-        ),
-        FrostedMenuItem(
-          text: l10n.serverDetail_performanceTuning,
-          icon: TablerIcons.adjustments_horizontal,
-          iconColor: CupertinoColors.systemOrange,
-          action: () => showOpenRestyPerformanceSheet(context),
-        ),
-        FrostedMenuItem(
-          text: l10n.serverDetail_service,
-          icon: TablerIcons.server,
-          iconColor: CupertinoColors.systemGreen,
-          action: () {},
-          children: [
-            FrostedMenuItem(
-              text: l10n.serverDetail_start,
-              icon: TablerIcons.player_play,
-              iconColor: CupertinoColors.systemGreen,
-              action: () => _operateOpenResty(
-                context,
-                ref,
-                l10n.serverDetail_start,
-                'start',
-              ),
+        if (capabilities.openResty) ...[
+          FrostedMenuItem(
+            text: l10n.serverDetail_runtimeStatus,
+            icon: TablerIcons.activity,
+            iconColor: CupertinoColors.systemTeal,
+            action: () => showOpenRestyStatusSheet(context),
+          ),
+          FrostedMenuItem(
+            text: l10n.serverDetail_logs,
+            icon: TablerIcons.logs,
+            iconColor: CupertinoColors.systemBrown,
+            action: () => showContainerLogSheet(
+              context,
+              containerName: 'openresty',
+              displayName: 'OpenResty',
+              initialFollow: true,
             ),
-            FrostedMenuItem(
-              text: l10n.serverDetail_stop,
-              icon: TablerIcons.player_stop,
-              iconColor: CupertinoColors.destructiveRed,
-              action: () => _operateOpenResty(
-                context,
-                ref,
-                l10n.serverDetail_stop,
-                'stop',
+          ),
+          FrostedMenuItem(
+            text: l10n.serverDetail_configEdit,
+            icon: TablerIcons.settings_code,
+            iconColor: CupertinoColors.systemIndigo,
+            action: () => _openOpenRestyConfig(context, ref),
+          ),
+          FrostedMenuItem(
+            text: l10n.serverDetail_performanceTuning,
+            icon: TablerIcons.adjustments_horizontal,
+            iconColor: CupertinoColors.systemOrange,
+            action: () => showOpenRestyPerformanceSheet(context),
+          ),
+          FrostedMenuItem(
+            text: l10n.serverDetail_service,
+            icon: TablerIcons.server,
+            iconColor: CupertinoColors.systemGreen,
+            action: () {},
+            children: [
+              FrostedMenuItem(
+                text: l10n.serverDetail_start,
+                icon: TablerIcons.player_play,
+                iconColor: CupertinoColors.systemGreen,
+                action: () => _operateOpenResty(
+                  context,
+                  ref,
+                  l10n.serverDetail_start,
+                  'start',
+                ),
               ),
-            ),
-            FrostedMenuItem(
-              text: l10n.serverDetail_restart,
-              icon: TablerIcons.refresh,
-              iconColor: CupertinoColors.systemOrange,
-              action: () => _operateOpenResty(
-                context,
-                ref,
-                l10n.serverDetail_restart,
-                'restart',
+              FrostedMenuItem(
+                text: l10n.serverDetail_stop,
+                icon: TablerIcons.player_stop,
+                iconColor: CupertinoColors.destructiveRed,
+                action: () => _operateOpenResty(
+                  context,
+                  ref,
+                  l10n.serverDetail_stop,
+                  'stop',
+                ),
               ),
-            ),
-            FrostedMenuItem(
-              text: l10n.serverDetail_reload,
-              icon: TablerIcons.reload,
-              iconColor: CupertinoColors.activeBlue,
-              action: () => _operateOpenResty(
-                context,
-                ref,
-                l10n.serverDetail_reload,
-                'reload',
+              FrostedMenuItem(
+                text: l10n.serverDetail_restart,
+                icon: TablerIcons.refresh,
+                iconColor: CupertinoColors.systemOrange,
+                action: () => _operateOpenResty(
+                  context,
+                  ref,
+                  l10n.serverDetail_restart,
+                  'restart',
+                ),
               ),
-            ),
-          ],
-        ),
+              FrostedMenuItem(
+                text: l10n.serverDetail_reload,
+                icon: TablerIcons.reload,
+                iconColor: CupertinoColors.activeBlue,
+                action: () => _operateOpenResty(
+                  context,
+                  ref,
+                  l10n.serverDetail_reload,
+                  'reload',
+                ),
+              ),
+            ],
+          ),
+        ],
       ],
     );
   }

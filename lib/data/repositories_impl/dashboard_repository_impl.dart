@@ -1,12 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../core/network/baota_client_provider.dart';
 import '../../core/network/dio_client_provider.dart';
+import '../../domain/entities/panel_type.dart';
 import '../../domain/entities/dashboard.dart';
 import '../../domain/repositories/dashboard_repository.dart';
 import '../../presentation/features/server_detail/providers/active_server_provider.dart';
+import '../api/baota_api.dart';
 import '../api/dashboard_api.dart';
 import '../api/host_api.dart';
+import 'baota_dashboard_repository_impl.dart';
+import 'server_repository_impl.dart';
 
 part 'dashboard_repository_impl.g.dart';
 
@@ -51,6 +56,11 @@ class DashboardRepositoryImpl implements DashboardRepository {
 @Riverpod(dependencies: [activeServerId])
 Future<DashboardRepository> dashboardRepository(Ref ref) async {
   final serverId = ref.watch(activeServerIdProvider);
+  final server = await ref.watch(serverRepositoryProvider).find(serverId);
+  if (server != null && server.panelType == PanelType.baota) {
+    final client = await ref.watch(baotaClientProvider(serverId).future);
+    return BaotaDashboardRepository(BaotaApi(client), host: server.host);
+  }
   final client = await ref.watch(dioClientProvider(serverId).future);
   return DashboardRepositoryImpl(DashboardApi(client), HostApi(client));
 }

@@ -9,6 +9,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../../../../core/localization/l10n_x.dart';
 import '../../../../../core/theme/app_theme.dart';
+import '../../../../common/providers/panel_capabilities_provider.dart';
 import '../../../../../data/dto/website/website_acme_account_dto.dart';
 import '../../../../../data/dto/website/website_create_req.dart';
 import '../../../../../data/dto/website/website_domain_req.dart';
@@ -163,6 +164,8 @@ class _WebsiteCreateStaticPageState
   @override
   Widget build(BuildContext context) {
     final metadataAsync = ref.watch(websiteCreateMetadataProvider);
+    final capabilities = ref.watch(activePanelCapabilitiesProvider);
+    final isBaota = capabilities.baotaTools;
     final acmeAccountsAsync = _enableSSL
         ? ref.watch(websiteAcmeAccountsProvider)
         : const AsyncValue<List<WebsiteAcmeAccountDto>>.data([]);
@@ -262,6 +265,7 @@ class _WebsiteCreateStaticPageState
                       ],
                     ),
                   ),
+                  if (!isBaota) ...[
                   const SizedBox(height: 12),
                   _buildSectionCard(
                     context,
@@ -371,6 +375,7 @@ class _WebsiteCreateStaticPageState
                       ],
                     ),
                   ),
+                  ],
                   const SizedBox(height: 12),
                   _buildSectionCard(
                     context,

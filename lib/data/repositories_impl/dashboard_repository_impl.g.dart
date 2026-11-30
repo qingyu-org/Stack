@@ -7,7 +7,7 @@ part of 'dashboard_repository_impl.dart';
 // **************************************************************************
 
 String _$dashboardRepositoryHash() =>
-    r'787a066a445a402081b144877346448e1018ef5a';
+    r'ec083840a5f290a067dd2c4d6420e5a7bcc00fc8';
 
 /// 基于当前激活服务器的仓库 Provider。
 ///

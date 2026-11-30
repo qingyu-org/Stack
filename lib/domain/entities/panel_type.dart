@@ -1,11 +1,10 @@
 /// 面板类型。
 ///
-/// 目前只实现 1Panel；宝塔与「纯服务器（SSH）」先作为占位类型保留，
-/// 以便后续接入时不需要迁移已保存的数据。
+/// 已实现 1Panel、宝塔面板与「纯服务器（SSH）」三种连接方式。
 enum PanelType {
   onePanel('1panel', supported: true),
   bareMetal('baremetal', supported: true),
-  baota('baota', supported: false);
+  baota('baota', supported: true);
 
   const PanelType(this.storageName, {required this.supported});
 

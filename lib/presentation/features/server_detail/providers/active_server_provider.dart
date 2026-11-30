@@ -1,6 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../../data/repositories_impl/server_repository_impl.dart';
+import '../../../../domain/entities/server.dart';
+
 part 'active_server_provider.g.dart';
 
 /// 当前激活服务器的 id。
@@ -11,3 +14,10 @@ part 'active_server_provider.g.dart';
 int activeServerId(Ref ref) => throw UnimplementedError(
   'activeServerIdProvider must be overridden at the ServerDetailPage entry',
 );
+
+/// 当前激活服务器的完整配置（面板类型、版本、授权）。
+@Riverpod(dependencies: [activeServerId])
+Future<Server?> activeServer(Ref ref) async {
+  final serverId = ref.watch(activeServerIdProvider);
+  return ref.watch(serverRepositoryProvider).find(serverId);
+}

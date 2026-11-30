@@ -15,6 +15,8 @@ class DashboardViewState {
     required this.selectedNetOption,
     required this.ioRate,
     required this.lastFetchMs,
+    this.cpuHistory = const [],
+    this.memoryHistory = const [],
   });
 
   final Dashboard dashboard;
@@ -28,6 +30,10 @@ class DashboardViewState {
   final DiskIoRate ioRate;
   final int lastFetchMs;
 
+  /// 最近 60 秒 CPU / 内存采样，用于概览指标卡的小趋势图。
+  final List<SpeedPoint> cpuHistory;
+  final List<SpeedPoint> memoryHistory;
+
   DashboardViewState copyWith({
     Dashboard? dashboard,
     List<SpeedPoint>? downloadHistory,
@@ -39,6 +45,8 @@ class DashboardViewState {
     String? selectedNetOption,
     DiskIoRate? ioRate,
     int? lastFetchMs,
+    List<SpeedPoint>? cpuHistory,
+    List<SpeedPoint>? memoryHistory,
   }) {
     return DashboardViewState(
       dashboard: dashboard ?? this.dashboard,
@@ -51,6 +59,8 @@ class DashboardViewState {
       selectedNetOption: selectedNetOption ?? this.selectedNetOption,
       ioRate: ioRate ?? this.ioRate,
       lastFetchMs: lastFetchMs ?? this.lastFetchMs,
+      cpuHistory: cpuHistory ?? this.cpuHistory,
+      memoryHistory: memoryHistory ?? this.memoryHistory,
     );
   }
 

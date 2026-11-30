@@ -5,6 +5,12 @@ import 'package:mono_dash/domain/entities/ssh_credentials.dart';
 
 void main() {
   group('PanelType', () {
+    test('all three panel types are supported', () {
+      expect(PanelType.onePanel.supported, isTrue);
+      expect(PanelType.baota.supported, isTrue);
+      expect(PanelType.bareMetal.supported, isTrue);
+    });
+
     test('defaults unknown or missing names to 1Panel', () {
       expect(PanelType.fromName(null), PanelType.onePanel);
       expect(PanelType.fromName('unknown'), PanelType.onePanel);

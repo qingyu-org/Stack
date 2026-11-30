@@ -4,12 +4,14 @@ import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import '../../../../core/localization/l10n_x.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../domain/entities/panel_capabilities.dart';
 import '../../../common/app_toast.dart';
 import '../../../common/components/app_action_components.dart';
 import '../../../common/components/defer_init.dart';
 import '../../../common/components/action_sheet_launcher.dart';
 import '../../../common/components/action_sheet_scaffold.dart';
 import '../../../common/components/action_sheet_info_card.dart';
+import '../../../common/providers/panel_capabilities_provider.dart';
 import '../../../../data/dto/website/website_detail_dto.dart';
 import '../../../../data/dto/website/website_dto.dart';
 import '../providers/website_detail_provider.dart';
@@ -51,39 +53,49 @@ class _WebsiteActionSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DeferInit(
-      builder: (context, isReady) {
-        if (!isReady) {
-          return _buildStaticContent(
-            context,
-            website: website,
-            enableBlur: false,
-            content: _SheetContent(
-              website: website,
-              detail: null,
-              isDetailLoading: true,
-              hasDetailError: false,
-            ),
-          );
-        }
-        return Consumer(
-          builder: (context, ref, _) {
-            final detailAsync = ref.watch(websiteDetailProvider(website.id));
-            final detail = detailAsync.valueOrNull;
-            final displayWebsite = detail?.website ?? website;
+    return Consumer(
+      builder: (context, ref, _) {
+        final capabilities = ref.watch(activePanelCapabilitiesProvider);
+        final isBaota = ref.watch(activePanelIsBaotaProvider);
+        return DeferInit(
+          builder: (context, isReady) {
+            if (!isReady) {
+              return _buildStaticContent(
+                context,
+                website: website,
+                enableBlur: false,
+                content: _SheetContent(
+                  website: website,
+                  detail: null,
+                  isDetailLoading: true,
+                  hasDetailError: false,
+                  capabilities: capabilities,
+                  isBaota: isBaota,
+                ),
+              );
+            }
+            return Consumer(
+              builder: (context, ref, _) {
+                final detailAsync = ref.watch(websiteDetailProvider(website.id));
+                final detail = detailAsync.valueOrNull;
+                final displayWebsite = detail?.website ?? website;
 
-            return _buildStaticContent(
-              context,
-              website: displayWebsite,
-              detail: detail,
-              isDetailLoading: detailAsync.isLoading,
-              enableBlur: true,
-              content: _SheetContent(
-                website: displayWebsite,
-                detail: detail,
-                isDetailLoading: detailAsync.isLoading,
-                hasDetailError: detailAsync.hasError && detail == null,
-              ),
+                return _buildStaticContent(
+                  context,
+                  website: displayWebsite,
+                  detail: detail,
+                  isDetailLoading: detailAsync.isLoading,
+                  enableBlur: true,
+                  content: _SheetContent(
+                    website: displayWebsite,
+                    detail: detail,
+                    isDetailLoading: detailAsync.isLoading,
+                    hasDetailError: detailAsync.hasError && detail == null,
+                    capabilities: capabilities,
+                    isBaota: isBaota,
+                  ),
+                );
+              },
             );
           },
         );
@@ -225,12 +237,16 @@ class _SheetContent extends StatelessWidget {
     required this.detail,
     required this.isDetailLoading,
     required this.hasDetailError,
+    required this.capabilities,
+    required this.isBaota,
   });
 
   final WebsiteDto website;
   final WebsiteDetailDto? detail;
   final bool isDetailLoading;
   final bool hasDetailError;
+  final PanelCapabilities capabilities;
+  final bool isBaota;
 
   @override
   Widget build(BuildContext context) {
@@ -253,62 +269,94 @@ class _SheetContent extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
+        if (isBaota)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+              decoration: BoxDecoration(
+                color: CupertinoColors.systemGreen
+                    .resolveFrom(context)
+                    .withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(
+                  color: CupertinoColors.systemGreen
+                      .resolveFrom(context)
+                      .withValues(alpha: 0.16),
+                  width: 0.5,
+                ),
+              ),
+              child: Text(
+                context.l10n.websites_baotaLimited,
+                style: TextStyle(
+                  fontSize: 11.5,
+                  height: 1.35,
+                  color: AppColors.secondaryLabel(context),
+                ),
+              ),
+            ),
+          ),
         AppSectionHeader(
           title: context.l10n.websites_settings,
           icon: TablerIcons.world_cog,
         ),
         AppActionGroup(
           children: [
-            AppActionRow(
-              icon: TablerIcons.at,
-              iconColor: CupertinoColors.systemBlue,
-              title: context.l10n.websites_domainSettings,
-              subtitle: Text(context.l10n.websites_domainSettingsSubtitle),
-              onTap: () => showWebsiteDomainSheet(
-                context,
-                websiteId: detailWebsite.id,
-                title: detailWebsite.primaryDomain,
+            if (capabilities.websiteDomains)
+              AppActionRow(
+                icon: TablerIcons.at,
+                iconColor: CupertinoColors.systemBlue,
+                title: context.l10n.websites_domainSettings,
+                subtitle: Text(context.l10n.websites_domainSettingsSubtitle),
+                onTap: () => showWebsiteDomainSheet(
+                  context,
+                  websiteId: detailWebsite.id,
+                  title: detailWebsite.primaryDomain,
+                ),
               ),
-            ),
-            AppActionRow(
-              icon: TablerIcons.folder_root,
-              iconColor: CupertinoColors.systemOrange,
-              title: context.l10n.websites_siteDirectory,
-              subtitle: sitePath,
-              onTap: () {
-                final loadedDetail = detail;
-                if (loadedDetail == null) {
-                  showAppToast(
-                    context.l10n.websites_siteDirectory,
-                    description: context.l10n.websites_detailLoadingRetry,
-                  );
-                  return;
-                }
-                showWebsiteDirSheet(context, detail: loadedDetail);
-              },
-            ),
-            AppActionRow(
-              icon: TablerIcons.file_type_html,
-              iconColor: CupertinoColors.systemIndigo,
-              title: context.l10n.websites_defaultDocument,
-              subtitle: Text(context.l10n.websites_defaultDocumentSubtitle),
-              onTap: () => showWebsiteIndexSheet(
-                context,
-                websiteId: detailWebsite.id,
-                title: detailWebsite.primaryDomain,
+            if (capabilities.websiteAdvanced)
+              AppActionRow(
+                icon: TablerIcons.folder_root,
+                iconColor: CupertinoColors.systemOrange,
+                title: context.l10n.websites_siteDirectory,
+                subtitle: sitePath,
+                onTap: () {
+                  final loadedDetail = detail;
+                  if (loadedDetail == null) {
+                    showAppToast(
+                      context.l10n.websites_siteDirectory,
+                      description: context.l10n.websites_detailLoadingRetry,
+                    );
+                    return;
+                  }
+                  showWebsiteDirSheet(context, detail: loadedDetail);
+                },
               ),
-            ),
-            AppActionRow(
-              icon: TablerIcons.gauge,
-              iconColor: CupertinoColors.systemTeal,
-              title: context.l10n.websites_trafficLimit,
-              subtitle: Text(context.l10n.websites_trafficLimitSubtitle),
-              onTap: () => showWebsiteLimitSheet(
-                context,
-                websiteId: detailWebsite.id,
-                title: detailWebsite.primaryDomain,
+            if (capabilities.websiteAdvanced)
+              AppActionRow(
+                icon: TablerIcons.file_type_html,
+                iconColor: CupertinoColors.systemIndigo,
+                title: context.l10n.websites_defaultDocument,
+                subtitle: Text(context.l10n.websites_defaultDocumentSubtitle),
+                onTap: () => showWebsiteIndexSheet(
+                  context,
+                  websiteId: detailWebsite.id,
+                  title: detailWebsite.primaryDomain,
+                ),
               ),
-            ),
+            if (capabilities.websiteAdvanced)
+              AppActionRow(
+                icon: TablerIcons.gauge,
+                iconColor: CupertinoColors.systemTeal,
+                title: context.l10n.websites_trafficLimit,
+                subtitle: Text(context.l10n.websites_trafficLimitSubtitle),
+                onTap: () => showWebsiteLimitSheet(
+                  context,
+                  websiteId: detailWebsite.id,
+                  title: detailWebsite.primaryDomain,
+                ),
+              ),
           ],
         ),
         const SizedBox(height: 22),
@@ -318,157 +366,156 @@ class _SheetContent extends StatelessWidget {
         ),
         AppActionGroup(
           children: [
-            AppActionRow(
-              icon: TablerIcons.route,
-              iconColor: CupertinoColors.systemPurple,
-              title: context.l10n.websites_reverseProxy,
-              subtitle: Text(context.l10n.websites_reverseProxySubtitle),
-              onTap: () => showWebsiteProxySheet(
-                context,
-                websiteId: detailWebsite.id,
-                title: detailWebsite.primaryDomain,
+            if (capabilities.websiteAdvanced) ...[
+              AppActionRow(
+                icon: TablerIcons.route,
+                iconColor: CupertinoColors.systemPurple,
+                title: context.l10n.websites_reverseProxy,
+                subtitle: Text(context.l10n.websites_reverseProxySubtitle),
+                onTap: () => showWebsiteProxySheet(
+                  context,
+                  websiteId: detailWebsite.id,
+                  title: detailWebsite.primaryDomain,
+                ),
               ),
-            ),
-            // AppActionRow(
-            //   icon: TablerIcons.server,
-            //   iconColor: CupertinoColors.systemGreen,
-            //   title: 'Load Balancing',
-            //   subtitle: const Text('Configure upstream servers and scheduling algorithm'),
-            //   onTap: () => showAppTodoToast('Load Balancing'),
-            // ),
-            AppActionRow(
-              icon: TablerIcons.password_user,
-              iconColor: CupertinoColors.systemRed,
-              title: context.l10n.websites_passwordAccess,
-              subtitle: Text(context.l10n.websites_passwordAccessSubtitle),
-              onTap: () => showWebsiteAuthSheet(
-                context,
-                websiteId: detailWebsite.id,
-                title: detailWebsite.primaryDomain,
+              AppActionRow(
+                icon: TablerIcons.password_user,
+                iconColor: CupertinoColors.systemRed,
+                title: context.l10n.websites_passwordAccess,
+                subtitle: Text(context.l10n.websites_passwordAccessSubtitle),
+                onTap: () => showWebsiteAuthSheet(
+                  context,
+                  websiteId: detailWebsite.id,
+                  title: detailWebsite.primaryDomain,
+                ),
               ),
-            ),
-            AppActionRow(
-              icon: TablerIcons.arrows_exchange_2,
-              iconColor: CupertinoColors.activeBlue,
-              title: context.l10n.websites_corsAccess,
-              subtitle: Text(context.l10n.websites_corsAccessSubtitle),
-              onTap: () => showWebsiteCorsSheet(
-                context,
-                websiteId: detailWebsite.id,
-                title: detailWebsite.primaryDomain,
+              AppActionRow(
+                icon: TablerIcons.arrows_exchange_2,
+                iconColor: CupertinoColors.activeBlue,
+                title: context.l10n.websites_corsAccess,
+                subtitle: Text(context.l10n.websites_corsAccessSubtitle),
+                onTap: () => showWebsiteCorsSheet(
+                  context,
+                  websiteId: detailWebsite.id,
+                  title: detailWebsite.primaryDomain,
+                ),
               ),
-            ),
-            AppActionRow(
-              icon: TablerIcons.shield_lock,
-              iconColor: CupertinoColors.systemGreen,
-              title: 'HTTPS',
-              subtitle: _httpsSubtitle(
-                context,
-                website: detailWebsite,
-                detail: detail,
-                isDetailLoading: isDetailLoading,
-                hasDetailError: hasDetailError,
+            ],
+            if (capabilities.websiteSsl)
+              AppActionRow(
+                icon: TablerIcons.shield_lock,
+                iconColor: CupertinoColors.systemGreen,
+                title: 'HTTPS',
+                subtitle: _httpsSubtitle(
+                  context,
+                  website: detailWebsite,
+                  detail: detail,
+                  isDetailLoading: isDetailLoading,
+                  hasDetailError: hasDetailError,
+                ),
+                onTap: () => showWebsiteHttpsSheet(
+                  context,
+                  websiteId: detailWebsite.id,
+                  title: detailWebsite.primaryDomain,
+                ),
               ),
-              onTap: () => showWebsiteHttpsSheet(
-                context,
-                websiteId: detailWebsite.id,
-                title: detailWebsite.primaryDomain,
+            if (capabilities.websiteAdvanced)
+              AppActionRow(
+                icon: TablerIcons.cloud_lock_open,
+                iconColor: CupertinoColors.systemGreen,
+                title: context.l10n.websites_realIp,
+                subtitle: Text(context.l10n.websites_realIpSubtitle),
+                onTap: () => showWebsiteRealIpSheet(
+                  context,
+                  websiteId: detailWebsite.id,
+                  title: detailWebsite.primaryDomain,
+                ),
               ),
-            ),
-            AppActionRow(
-              icon: TablerIcons.cloud_lock_open,
-              iconColor: CupertinoColors.systemGreen,
-              title: context.l10n.websites_realIp,
-              subtitle: Text(context.l10n.websites_realIpSubtitle),
-              onTap: () => showWebsiteRealIpSheet(
-                context,
-                websiteId: detailWebsite.id,
-                title: detailWebsite.primaryDomain,
-              ),
-            ),
           ],
         ),
-        const SizedBox(height: 22),
-        AppSectionHeader(
-          title: context.l10n.websites_rulesAndRuntime,
-          icon: TablerIcons.settings,
-        ),
-        AppActionGroup(
-          children: [
-            AppActionRow(
-              icon: TablerIcons.wand,
-              iconColor: CupertinoColors.systemPink,
-              title: context.l10n.websites_rewrite,
-              subtitle: Text(context.l10n.websites_rewriteSubtitle),
-              onTap: () => showWebsiteRewriteSheet(
-                context,
-                websiteId: detailWebsite.id,
-                title: detailWebsite.primaryDomain,
+        if (capabilities.websiteAdvanced) ...[
+          const SizedBox(height: 22),
+          AppSectionHeader(
+            title: context.l10n.websites_rulesAndRuntime,
+            icon: TablerIcons.settings,
+          ),
+          AppActionGroup(
+            children: [
+              AppActionRow(
+                icon: TablerIcons.wand,
+                iconColor: CupertinoColors.systemPink,
+                title: context.l10n.websites_rewrite,
+                subtitle: Text(context.l10n.websites_rewriteSubtitle),
+                onTap: () => showWebsiteRewriteSheet(
+                  context,
+                  websiteId: detailWebsite.id,
+                  title: detailWebsite.primaryDomain,
+                ),
               ),
-            ),
-            AppActionRow(
-              icon: TablerIcons.hand_stop,
-              iconColor: CupertinoColors.systemOrange,
-              title: context.l10n.websites_antiLeech,
-              subtitle: Text(context.l10n.websites_antiLeechSubtitle),
-              onTap: () => showWebsiteLeechSheet(
-                context,
-                websiteId: detailWebsite.id,
-                title: detailWebsite.primaryDomain,
+              AppActionRow(
+                icon: TablerIcons.hand_stop,
+                iconColor: CupertinoColors.systemOrange,
+                title: context.l10n.websites_antiLeech,
+                subtitle: Text(context.l10n.websites_antiLeechSubtitle),
+                onTap: () => showWebsiteLeechSheet(
+                  context,
+                  websiteId: detailWebsite.id,
+                  title: detailWebsite.primaryDomain,
+                ),
               ),
-            ),
-            AppActionRow(
-              icon: TablerIcons.arrow_forward_up,
-              iconColor: CupertinoColors.systemBlue,
-              title: context.l10n.websites_redirect,
-              subtitle: Text(context.l10n.websites_redirectSubtitle),
-              onTap: () => showWebsiteRedirectSheet(
-                context,
-                websiteId: detailWebsite.id,
-                title: detailWebsite.primaryDomain,
+              AppActionRow(
+                icon: TablerIcons.arrow_forward_up,
+                iconColor: CupertinoColors.systemBlue,
+                title: context.l10n.websites_redirect,
+                subtitle: Text(context.l10n.websites_redirectSubtitle),
+                onTap: () => showWebsiteRedirectSheet(
+                  context,
+                  websiteId: detailWebsite.id,
+                  title: detailWebsite.primaryDomain,
+                ),
               ),
-            ),
-            AppActionRow(
-              icon: TablerIcons.brand_php,
-              iconColor: CupertinoColors.systemPurple,
-              title: 'PHP',
-              subtitle: runtimeName,
-              onTap: () => showWebsitePhpSheet(
-                context,
-                websiteId: detailWebsite.id,
-                title: detailWebsite.primaryDomain,
+              AppActionRow(
+                icon: TablerIcons.brand_php,
+                iconColor: CupertinoColors.systemPurple,
+                title: 'PHP',
+                subtitle: runtimeName,
+                onTap: () => showWebsitePhpSheet(
+                  context,
+                  websiteId: detailWebsite.id,
+                  title: detailWebsite.primaryDomain,
+                ),
               ),
-            ),
-            AppActionRow(
-              icon: TablerIcons.chart_bar,
-              iconColor: CupertinoColors.systemTeal,
-              title: context.l10n.websites_resource,
-              subtitle: Text(context.l10n.websites_resourceSubtitle),
-              onTap: () => showWebsiteResourceSheet(
-                context,
-                websiteId: detailWebsite.id,
-                title: detailWebsite.primaryDomain,
+              AppActionRow(
+                icon: TablerIcons.chart_bar,
+                iconColor: CupertinoColors.systemTeal,
+                title: context.l10n.websites_resource,
+                subtitle: Text(context.l10n.websites_resourceSubtitle),
+                onTap: () => showWebsiteResourceSheet(
+                  context,
+                  websiteId: detailWebsite.id,
+                  title: detailWebsite.primaryDomain,
+                ),
               ),
-            ),
-            AppActionRow(
-              icon: TablerIcons.dots,
-              iconColor: CupertinoColors.systemGrey,
-              title: context.l10n.websites_other,
-              subtitle: Text(context.l10n.websites_otherSubtitle),
-              onTap: () {
-                final loadedDetail = detail;
-                if (loadedDetail == null) {
-                  showAppToast(
-                    context.l10n.websites_other,
-                    description: context.l10n.websites_detailLoadingRetry,
-                  );
-                  return;
-                }
-                showWebsiteOtherSheet(context, detail: loadedDetail);
-              },
-            ),
-          ],
-        ),
+              AppActionRow(
+                icon: TablerIcons.dots,
+                iconColor: CupertinoColors.systemGrey,
+                title: context.l10n.websites_other,
+                subtitle: Text(context.l10n.websites_otherSubtitle),
+                onTap: () {
+                  final loadedDetail = detail;
+                  if (loadedDetail == null) {
+                    showAppToast(
+                      context.l10n.websites_other,
+                      description: context.l10n.websites_detailLoadingRetry,
+                    );
+                    return;
+                  }
+                  showWebsiteOtherSheet(context, detail: loadedDetail);
+                },
+              ),
+            ],
+          ),
+        ],
         const SizedBox(height: 22),
         AppSectionHeader(
           title: context.l10n.websites_diagnostics,
@@ -493,17 +540,18 @@ class _SheetContent extends StatelessWidget {
                 showWebsiteLogSheet(context, detail: loadedDetail);
               },
             ),
-            AppActionRow(
-              icon: TablerIcons.file_settings,
-              iconColor: CupertinoColors.systemIndigo,
-              title: context.l10n.websites_configFile,
-              subtitle: Text(context.l10n.websites_configFileSubtitle),
-              onTap: () => showWebsiteConfigSheet(
-                context,
-                websiteId: detailWebsite.id,
-                title: detailWebsite.primaryDomain,
+            if (capabilities.websiteConfig)
+              AppActionRow(
+                icon: TablerIcons.file_settings,
+                iconColor: CupertinoColors.systemIndigo,
+                title: context.l10n.websites_configFile,
+                subtitle: Text(context.l10n.websites_configFileSubtitle),
+                onTap: () => showWebsiteConfigSheet(
+                  context,
+                  websiteId: detailWebsite.id,
+                  title: detailWebsite.primaryDomain,
+                ),
               ),
-            ),
           ],
         ),
       ],
