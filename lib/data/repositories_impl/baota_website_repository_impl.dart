@@ -136,6 +136,11 @@ class BaotaWebsiteRepository implements WebsiteRepository {
         ? req.siteDir.trim()
         : '/www/wwwroot/$domain';
 
+    // 记录创建前的同域名站点：AddSite 可能以 404 表示「已存在」，
+    // 若 404 后只查到这一旧行，不能当作本次创建成功。
+    final existing = await _siteRowByDomain(domain);
+    final existingId = existing == null ? null : _asInt(existing['id']);
+
     BaotaAddSiteResult? result;
     try {
       result = await _api.addSite(
@@ -155,16 +160,23 @@ class BaotaWebsiteRepository implements WebsiteRepository {
           result.message.isEmpty ? '宝塔创建站点失败' : result.message,
         );
       }
+      if (existingId != null &&
+          result.siteId > 0 &&
+          result.siteId == existingId) {
+        throw _duplicateDomain(domain, existingId);
+      }
     } on AppNetworkException catch (error) {
       if (error.statusCode != 404) rethrow;
       // 部分宝塔版本创建成功仍返回 404/空响应，以列表回查为准。
       result = null;
     }
 
-    // 无论响应是否成功都回查站点列表，确认站点真的存在。
-    final created = await _waitForSite(domain);
+    // 无论响应是否成功都回查站点列表，确认出现的是本次新建的站点。
+    final created = await _waitForNewSite(domain, existingId: existingId);
     if (created == null) {
-      throw const ApiBusinessException(400, '宝塔创建站点后未能在站点列表中找到该站点，请刷新后确认');
+      throw existingId == null
+          ? const ApiBusinessException(400, '宝塔创建站点后未能在站点列表中找到该站点，请刷新后确认')
+          : _duplicateDomain(domain, existingId);
     }
     if (req.enableFtp && result?.ftpStatus == false) {
       final siteId = result!.siteId > 0 ? result.siteId : _asInt(created['id']);
@@ -712,15 +724,32 @@ class BaotaWebsiteRepository implements WebsiteRepository {
   }
 
   /// 创建后回查站点，给面板一点落库时间。
-  Future<Map<String, dynamic>?> _waitForSite(String domain) async {
-    Map<String, dynamic>? created;
-    for (var attempt = 0; attempt < 4 && created == null; attempt++) {
+  ///
+  /// 只接受本次新建的行：若同域名在创建前已存在站点，必须出现不同的
+  /// 站点 id 才算成功，避免把 404 或重复域名误判为创建成功。
+  Future<Map<String, dynamic>?> _waitForNewSite(
+    String domain, {
+    required int? existingId,
+  }) async {
+    for (var attempt = 0; attempt < 4; attempt++) {
       if (attempt > 0) {
         await Future<void>.delayed(const Duration(milliseconds: 350));
       }
-      created = await _siteRowByDomain(domain);
+      final page = await _api.searchSites(search: domain, limit: 50);
+      for (final row in page.rows) {
+        if (_siteName(row) != domain) continue;
+        final id = _asInt(row['id']);
+        if (existingId == null || id != existingId) return row;
+      }
     }
-    return created;
+    return null;
+  }
+
+  ApiBusinessException _duplicateDomain(String domain, int existingId) {
+    return ApiBusinessException(
+      400,
+      '宝塔未创建新站点：域名 $domain 已被站点 #$existingId 使用，请修改域名或先删除原站点',
+    );
   }
 
   static int _asInt(Object? value) {

@@ -450,7 +450,13 @@ void main() {
           ),
         ),
       );
-      expect(calls.any((call) => call['action'] == 'getData'), isFalse);
+      // 失败响应后不再做“按域名当成新建”的创建确认；只允许创建前的基线查询。
+      final addIndex = calls.indexWhere((call) => call['action'] == 'AddSite');
+      expect(addIndex, greaterThanOrEqualTo(0));
+      expect(
+        calls.skip(addIndex + 1).any((call) => call['action'] == 'getData'),
+        isFalse,
+      );
     });
 
     test('a 404 on AddSite only succeeds when the site appears', () async {
@@ -632,6 +638,56 @@ void main() {
         ),
         'phpRuntime',
       );
+    });
+
+    test('a 404 does not count a pre-existing site as created', () async {
+      siteRows.add({
+        'id': 5,
+        'name': 'existing.example.com',
+        'status': '1',
+        'path': '/www/wwwroot/existing.example.com',
+        'php_version': '00',
+      });
+      addSiteReturns404 = true;
+      addSiteCreatesNothing = true;
+
+      await expectLater(
+        repo.createWebsite(
+          const WebsiteCreateReq(
+            alias: 'existing.example.com',
+            type: 'static',
+            domains: [WebsiteDomainReq(domain: 'existing.example.com')],
+          ),
+        ),
+        throwsA(
+          isA<ApiBusinessException>().having(
+            (error) => error.message,
+            'message',
+            contains('已被站点 #5'),
+          ),
+        ),
+      );
+    });
+
+    test('a 404 still succeeds when a different site id appears', () async {
+      siteRows.add({
+        'id': 5,
+        'name': 'existing.example.com',
+        'status': '1',
+        'path': '/www/wwwroot/existing.example.com',
+        'php_version': '00',
+      });
+      addSiteReturns404 = true;
+
+      await repo.createWebsite(
+        const WebsiteCreateReq(
+          alias: 'existing.example.com',
+          type: 'static',
+          domains: [WebsiteDomainReq(domain: 'existing.example.com')],
+        ),
+      );
+
+      expect(lastCall('getData')['search'], 'existing.example.com');
     });
 
     test('starts and stops a site with its panel name', () async {
