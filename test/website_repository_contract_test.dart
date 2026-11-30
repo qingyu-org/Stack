@@ -91,7 +91,7 @@ void main() {
       expect(result.items.single.primaryDomain, 'demo.example.com');
 
       await api.createWebsite(
-        WebsiteCreateReq(
+        const WebsiteCreateReq(
           alias: 'demo',
           type: 'static',
           domains: [WebsiteDomainReq(domain: 'demo.example.com')],
@@ -101,7 +101,9 @@ void main() {
       await api.deleteWebsite(7);
       final domains = await api.listDomains(7);
       expect(domains.single.id, 11);
-      await api.addDomains(7, [WebsiteDomainReq(domain: 'b.example.com')]);
+      await api.addDomains(7, const [
+        WebsiteDomainReq(domain: 'b.example.com'),
+      ]);
       await api.updateDomainSsl(11, true);
       await api.deleteDomain(11);
 
@@ -145,6 +147,7 @@ void main() {
     var addSiteReturns404 = false;
     var addSiteCreatesNothing = false;
     var deleteSiteIgnores = false;
+    var ftpCreateSucceeds = true;
 
     const demoRow = <String, dynamic>{
       'id': 1,
@@ -188,6 +191,7 @@ void main() {
       addSiteReturns404 = false;
       addSiteCreatesNothing = false;
       deleteSiteIgnores = false;
+      ftpCreateSucceeds = true;
       server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
       listener = () async {
         await for (final request in server) {
@@ -260,9 +264,26 @@ void main() {
                     request.response.write('not found');
                     await request.response.close();
                   } else {
+                    if (!addSiteCreatesNothing) {
+                      final webname =
+                          jsonDecode(fields['webname'] ?? '{}')
+                              as Map<String, dynamic>;
+                      siteRows.add({
+                        'id': 9,
+                        'name': webname['domain'],
+                        'status': '1',
+                        'path': fields['path'],
+                        'php_version': fields['version'],
+                        'addtime': '2026-12-01 10:00:00',
+                      });
+                    }
                     await writeJson(request.response, {
                       'siteStatus': true,
                       'siteId': 9,
+                      'ftpStatus': fields['ftp'] == 'true'
+                          ? ftpCreateSucceeds
+                          : false,
+                      'databaseStatus': false,
                     });
                   }
                 case 'SiteStart':
@@ -430,8 +451,161 @@ void main() {
           ),
         ),
         throwsA(
-          isA<HttpException>().having((e) => e.statusCode, 'status', 404),
+          isA<ApiBusinessException>().having(
+            (e) => e.message,
+            'message',
+            contains('未能在站点列表中找到'),
+          ),
         ),
+      );
+    });
+
+    test('maps FTP creation and verifies the site after success', () async {
+      await repo.createWebsite(
+        const WebsiteCreateReq(
+          alias: 'ftp.example.com',
+          type: 'static',
+          port: 80,
+          enableFtp: true,
+          domains: [WebsiteDomainReq(domain: 'ftp.example.com')],
+        ),
+      );
+
+      final add = lastCall('AddSite');
+      expect(add['ftp'], 'true');
+      // 宝塔 AddSite 只接受 ftp/sql 布尔开关，不接收自定义账号密码。
+      expect(add.containsKey('ftp_user'), isFalse);
+      expect(add.containsKey('ftp_password'), isFalse);
+      expect(add['sql'], 'false');
+      expect(lastCall('getData')['search'], 'ftp.example.com');
+    });
+
+    test('reports FTP failure without hiding the created site', () async {
+      ftpCreateSucceeds = false;
+
+      await expectLater(
+        repo.createWebsite(
+          const WebsiteCreateReq(
+            alias: 'aux.example.com',
+            type: 'static',
+            port: 80,
+            enableFtp: true,
+            domains: [WebsiteDomainReq(domain: 'aux.example.com')],
+          ),
+        ),
+        throwsA(
+          isA<ApiBusinessException>()
+              .having(
+                (e) => e.errorCode,
+                'errorCode',
+                'SITE_CREATED_AUX_FAILED',
+              )
+              .having((e) => e.message, 'message', contains('FTP')),
+        ),
+      );
+      expect(lastCall('AddSite')['ftp'], 'true');
+      expect(lastCall('getData')['search'], 'aux.example.com');
+    });
+
+    test('does not report success when the new site is missing', () async {
+      addSiteCreatesNothing = true;
+
+      await expectLater(
+        repo.createWebsite(
+          const WebsiteCreateReq(
+            alias: 'ghost.example.com',
+            type: 'static',
+            port: 80,
+            domains: [WebsiteDomainReq(domain: 'ghost.example.com')],
+          ),
+        ),
+        throwsA(
+          isA<ApiBusinessException>().having(
+            (e) => e.message,
+            'message',
+            contains('未能在站点列表中找到'),
+          ),
+        ),
+      );
+    });
+
+    test('rejects unsupported create payloads before any request', () async {
+      Future<void> expectRejected(
+        WebsiteCreateReq req,
+        String capability,
+      ) async {
+        final before = calls.length;
+        await expectLater(
+          repo.createWebsite(req),
+          throwsA(
+            isA<PanelCapabilityException>().having(
+              (e) => e.capability,
+              'capability',
+              capability,
+            ),
+          ),
+        );
+        expect(calls.length, before, reason: 'no request may be sent');
+      }
+
+      await expectRejected(
+        const WebsiteCreateReq(
+          alias: 'ssl.example.com',
+          type: 'static',
+          enableSSL: true,
+          websiteSSLID: 3,
+          domains: [WebsiteDomainReq(domain: 'ssl.example.com')],
+        ),
+        'websiteSsl',
+      );
+      await expectRejected(
+        const WebsiteCreateReq(
+          alias: 'db.example.com',
+          type: 'static',
+          createDb: true,
+          dbName: 'demo',
+          dbUser: 'demo',
+          dbPassword: 'secret',
+          domains: [WebsiteDomainReq(domain: 'db.example.com')],
+        ),
+        'databases',
+      );
+      await expectRejected(
+        const WebsiteCreateReq(
+          alias: 'custom-ftp.example.com',
+          type: 'static',
+          enableFtp: true,
+          ftpUser: 'demo',
+          ftpPassword: 'secret',
+          domains: [WebsiteDomainReq(domain: 'custom-ftp.example.com')],
+        ),
+        'websiteAdvanced',
+      );
+      await expectRejected(
+        const WebsiteCreateReq(
+          alias: 'v6.example.com',
+          type: 'static',
+          ipv6: true,
+          domains: [WebsiteDomainReq(domain: 'v6.example.com')],
+        ),
+        'websiteAdvanced',
+      );
+      await expectRejected(
+        const WebsiteCreateReq(
+          alias: 'proxy.example.com',
+          type: 'proxy',
+          domains: [WebsiteDomainReq(domain: 'proxy.example.com')],
+        ),
+        'websiteAdvanced',
+      );
+      await expectRejected(
+        const WebsiteCreateReq(
+          alias: 'runtime.example.com',
+          type: 'runtime',
+          runtimeID: 5,
+          domains: [WebsiteDomainReq(domain: 'runtime.example.com')],
+        ),
+        'phpRuntime',
       );
     });
 
@@ -482,7 +656,9 @@ void main() {
       final domain = domains.single;
       expect(domain.id, BaotaWebsiteMapper.domainKey('demo.example.com'));
 
-      await repo.addDomains(1, [WebsiteDomainReq(domain: 'extra.example.com')]);
+      await repo.addDomains(1, const [
+        WebsiteDomainReq(domain: 'extra.example.com'),
+      ]);
       final add = lastCall('AddDomain');
       expect(add['id'], '1');
       expect(add['webname'], 'demo.example.com');

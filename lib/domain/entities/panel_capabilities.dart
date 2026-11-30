@@ -8,6 +8,11 @@ class PanelCapabilities {
   const PanelCapabilities({
     required this.websiteList,
     required this.websiteCreate,
+    required this.websiteCreateSsl,
+    required this.websiteCreateFtp,
+    required this.websiteCreateFtpCredentials,
+    required this.websiteCreateDatabase,
+    required this.websiteCreateIpv6,
     required this.websiteDelete,
     required this.websiteStartStop,
     required this.websiteDomains,
@@ -31,6 +36,22 @@ class PanelCapabilities {
 
   final bool websiteList;
   final bool websiteCreate;
+
+  /// 创建站点时是否可同时申请/绑定 SSL 证书。
+  final bool websiteCreateSsl;
+
+  /// 创建站点时是否可同时启用 FTP。
+  final bool websiteCreateFtp;
+
+  /// 创建站点时是否可自定义 FTP 账号密码；为 false 时由面板自动生成。
+  final bool websiteCreateFtpCredentials;
+
+  /// 创建站点时是否可同时创建数据库并自定义库名/账号密码。
+  final bool websiteCreateDatabase;
+
+  /// 创建站点时是否支持同时添加 IPv6 域名。
+  final bool websiteCreateIpv6;
+
   final bool websiteDelete;
   final bool websiteStartStop;
   final bool websiteDomains;
@@ -61,6 +82,11 @@ class PanelCapabilities {
   static const onePanel = PanelCapabilities(
     websiteList: true,
     websiteCreate: true,
+    websiteCreateSsl: true,
+    websiteCreateFtp: true,
+    websiteCreateFtpCredentials: true,
+    websiteCreateDatabase: true,
+    websiteCreateIpv6: true,
     websiteDelete: true,
     websiteStartStop: true,
     websiteDomains: true,
@@ -90,6 +116,13 @@ class PanelCapabilities {
   static const baota = PanelCapabilities(
     websiteList: true,
     websiteCreate: true,
+    // 宝塔 AddSite 只接受 ftp/sql 布尔开关，且 sql=true 在数据库服务
+    // 缺失时直接返回 404；SSL、IPv6 与自定义账号均不在该接口参数内。
+    websiteCreateSsl: false,
+    websiteCreateFtp: true,
+    websiteCreateFtpCredentials: false,
+    websiteCreateDatabase: false,
+    websiteCreateIpv6: false,
     websiteDelete: true,
     websiteStartStop: true,
     websiteDomains: true,
@@ -114,6 +147,11 @@ class PanelCapabilities {
   static const bareMetal = PanelCapabilities(
     websiteList: false,
     websiteCreate: false,
+    websiteCreateSsl: false,
+    websiteCreateFtp: false,
+    websiteCreateFtpCredentials: false,
+    websiteCreateDatabase: false,
+    websiteCreateIpv6: false,
     websiteDelete: false,
     websiteStartStop: false,
     websiteDomains: false,

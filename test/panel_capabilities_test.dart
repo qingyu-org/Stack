@@ -16,6 +16,12 @@ void main() {
       expect(caps.websiteLogs, isTrue);
       expect(caps.websiteAdvanced, isFalse);
       expect(caps.websiteConfig, isFalse);
+      // 宝塔 AddSite 只接受 ftp/sql 布尔开关。
+      expect(caps.websiteCreateSsl, isFalse);
+      expect(caps.websiteCreateFtp, isTrue);
+      expect(caps.websiteCreateFtpCredentials, isFalse);
+      expect(caps.websiteCreateDatabase, isFalse);
+      expect(caps.websiteCreateIpv6, isFalse);
       expect(caps.openResty, isFalse);
       expect(caps.baotaTools, isTrue);
     });
@@ -25,6 +31,10 @@ void main() {
 
       expect(caps.websiteAdvanced, isTrue);
       expect(caps.websiteGroups, isTrue);
+      expect(caps.websiteCreateSsl, isTrue);
+      expect(caps.websiteCreateFtpCredentials, isTrue);
+      expect(caps.websiteCreateDatabase, isTrue);
+      expect(caps.websiteCreateIpv6, isTrue);
       expect(caps.openResty, isTrue);
       expect(caps.proFeatures, isTrue);
       expect(caps.baotaTools, isFalse);

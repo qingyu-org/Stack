@@ -93,11 +93,7 @@ class BaotaClient {
     }
   }
 
-  dynamic _unwrap(
-    String endpoint,
-    dynamic data,
-    bool failOnStatusFalse,
-  ) {
+  dynamic _unwrap(String endpoint, dynamic data, bool failOnStatusFalse) {
     if (data is String) {
       final trimmed = data.trim();
       if (trimmed.startsWith('<')) {
@@ -136,7 +132,10 @@ class BaotaClient {
 
     final status = e.response?.statusCode;
     final msg = e.message ?? e.toString();
-    AppLogger.w(_tag, 'Dio 错误 endpoint=$endpoint type=${e.type} status=$status');
+    AppLogger.w(
+      _tag,
+      'Dio 错误 endpoint=$endpoint type=${e.type} status=$status',
+    );
 
     switch (e.type) {
       case DioExceptionType.connectionError:
@@ -145,7 +144,7 @@ class BaotaClient {
       case DioExceptionType.receiveTimeout:
         return NetworkConnectionException('无法连接宝塔面板: $msg');
       case DioExceptionType.badCertificate:
-        return NetworkConnectionException(
+        return const NetworkConnectionException(
           '宝塔面板证书不受信任，连接已阻止。'
           '如果这是你信任的自签名证书，可在设置中启用“允许不安全连接”。',
         );

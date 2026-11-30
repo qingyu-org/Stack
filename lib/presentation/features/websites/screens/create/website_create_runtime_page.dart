@@ -21,6 +21,7 @@ import '../../../../common/app_toast.dart';
 import '../../../../common/components/app_picker.dart';
 import '../../../../common/components/frosted_action_button.dart';
 import '../../../../common/components/frosted_scaffold.dart';
+import '../../../../common/providers/panel_capabilities_provider.dart';
 import '../../providers/website_create_provider.dart';
 
 class WebsiteCreateRuntimePage extends StatelessWidget {
@@ -187,11 +188,37 @@ class _WebsiteCreateRuntimePageState
       _showError(context.l10n.websites_selectRuntime);
       return;
     }
-    if (_enableSSL && sslId == 0) {
+    // 面板不支持的创建选项必须显式提示，不能带着请求提交后被静默忽略。
+    final capabilities = ref.read(activePanelCapabilitiesProvider);
+    if (!capabilities.websiteCreateSsl && _enableSSL) {
+      _showError(context.l10n.websites_createSslUnsupported);
+      return;
+    }
+    if (!capabilities.websiteCreateFtp && _enableFtp) {
+      _showError(context.l10n.websites_createFtpUnsupported);
+      return;
+    }
+    if (!capabilities.websiteCreateFtpCredentials &&
+        (_ftpUserController.text.trim().isNotEmpty ||
+            _ftpPasswordController.text.isNotEmpty)) {
+      _showError(context.l10n.websites_createFtpCredentialsUnsupported);
+      return;
+    }
+    if (!capabilities.websiteCreateDatabase && _createDb) {
+      _showError(context.l10n.websites_createDatabaseUnsupported);
+      return;
+    }
+    if (!capabilities.websiteCreateIpv6 && _enableIPv6) {
+      _showError(context.l10n.websites_createIpv6Unsupported);
+      return;
+    }
+    if (capabilities.websiteCreateSsl && _enableSSL && sslId == 0) {
       _showError(context.l10n.websites_sslCertificateRequired);
       return;
     }
-    if (_enableFtp && _ftpUserController.text.trim().isEmpty) {
+    if (capabilities.websiteCreateFtpCredentials &&
+        _enableFtp &&
+        _ftpUserController.text.trim().isEmpty) {
       _showError(context.l10n.websites_ftpAccountRequired);
       return;
     }
@@ -304,6 +331,7 @@ class _WebsiteCreateRuntimePageState
   @override
   Widget build(BuildContext context) {
     final metadataAsync = ref.watch(websiteCreateMetadataProvider);
+    final capabilities = ref.watch(activePanelCapabilitiesProvider);
     final runtimesAsync = ref.watch(
       websiteRuntimesProvider(_selectedRuntimeType),
     );
@@ -454,187 +482,201 @@ class _WebsiteCreateRuntimePageState
                       ],
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  if (capabilities.websiteCreateDatabase) ...[
+                    const SizedBox(height: 12),
 
-                  _buildSectionCard(
-                    context,
-                    icon: TablerIcons.database,
-                    title: context.l10n.databases_management,
-                    child: Column(
-                      children: [
-                        _buildSwitchRow(
-                          context,
-                          label: context.l10n.websites_createDatabase,
-                          icon: TablerIcons.database_plus,
-                          value: _createDb,
-                          onChanged: (value) =>
-                              setState(() => _createDb = value),
-                        ),
-                        if (_createDb) ...[
-                          const SizedBox(height: 12),
-                          _buildDbTypePickerField(context),
-                          const SizedBox(height: 12),
-                          dbInstancesAsync.when(
-                            data: (instances) =>
-                                _buildDbHostPickerField(context, instances),
-                            loading: () => _buildStaticRow(
-                              context,
-                              context.l10n.websites_databaseService,
-                              context.l10n.common_loading,
-                            ),
-                            error: (err, _) => _buildStaticRow(
-                              context,
-                              context.l10n.websites_databaseService,
-                              context.l10n.common_loadingFailed,
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          _buildInputRow(
+                    _buildSectionCard(
+                      context,
+                      icon: TablerIcons.database,
+                      title: context.l10n.databases_management,
+                      child: Column(
+                        children: [
+                          _buildSwitchRow(
                             context,
-                            label: context.l10n.websites_databaseName,
-                            placeholder: 'my_database',
-                            controller: _dbNameController,
+                            label: context.l10n.websites_createDatabase,
+                            icon: TablerIcons.database_plus,
+                            value: _createDb,
+                            onChanged: (value) =>
+                                setState(() => _createDb = value),
                           ),
-                          const SizedBox(height: 12),
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(
-                                child: _buildInputRow(
-                                  context,
-                                  label: context.l10n.databases_username,
-                                  placeholder: 'db_user',
-                                  controller: _dbUserController,
-                                ),
+                          if (_createDb) ...[
+                            const SizedBox(height: 12),
+                            _buildDbTypePickerField(context),
+                            const SizedBox(height: 12),
+                            dbInstancesAsync.when(
+                              data: (instances) =>
+                                  _buildDbHostPickerField(context, instances),
+                              loading: () => _buildStaticRow(
+                                context,
+                                context.l10n.websites_databaseService,
+                                context.l10n.common_loading,
                               ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: _buildInputRow(
-                                  context,
-                                  label: context.l10n.databases_password,
-                                  placeholder: context.l10n.databases_password,
-                                  controller: _dbPasswordController,
-                                ),
+                              error: (err, _) => _buildStaticRow(
+                                context,
+                                context.l10n.websites_databaseService,
+                                context.l10n.common_loadingFailed,
                               ),
-                            ],
-                          ),
-                          const SizedBox(height: 12),
-                          _buildDbFormatPickerField(context),
+                            ),
+                            const SizedBox(height: 12),
+                            _buildInputRow(
+                              context,
+                              label: context.l10n.websites_databaseName,
+                              placeholder: 'my_database',
+                              controller: _dbNameController,
+                            ),
+                            const SizedBox(height: 12),
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(
+                                  child: _buildInputRow(
+                                    context,
+                                    label: context.l10n.databases_username,
+                                    placeholder: 'db_user',
+                                    controller: _dbUserController,
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: _buildInputRow(
+                                    context,
+                                    label: context.l10n.databases_password,
+                                    placeholder:
+                                        context.l10n.databases_password,
+                                    controller: _dbPasswordController,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 12),
+                            _buildDbFormatPickerField(context),
+                          ],
                         ],
-                      ],
+                      ),
                     ),
-                  ),
+                  ],
+                  if (capabilities.websiteCreateSsl) ...[
+                    const SizedBox(height: 12),
+
+                    _buildSectionCard(
+                      context,
+                      icon: TablerIcons.shield_lock,
+                      title: context.l10n.websites_sslAndAccess,
+                      child: Column(
+                        children: [
+                          _buildSwitchRow(
+                            context,
+                            label: context.l10n.websites_enableSsl,
+                            icon: TablerIcons.lock,
+                            value: _enableSSL,
+                            onChanged: (value) {
+                              setState(() {
+                                _enableSSL = value;
+                                if (!value) _selectedSslId = null;
+                              });
+                            },
+                          ),
+                          if (_enableSSL) ...[
+                            const SizedBox(height: 12),
+                            acmeAccountsAsync.when(
+                              data: (accounts) =>
+                                  _buildAcmePickerField(context, accounts),
+                              loading: () => _buildStaticRow(
+                                context,
+                                context.l10n.websites_acmeAccount,
+                                context.l10n.common_loading,
+                              ),
+                              error: (err, _) => _buildStaticRow(
+                                context,
+                                context.l10n.websites_acmeAccount,
+                                context.l10n.common_loadingFailed,
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            sslListAsync.when(
+                              data: (certs) =>
+                                  _buildSslPickerField(context, certs),
+                              loading: () => _buildStaticRow(
+                                context,
+                                context.l10n.websites_certificate,
+                                context.l10n.common_loading,
+                              ),
+                              error: (err, _) => _buildStaticRow(
+                                context,
+                                context.l10n.websites_certificate,
+                                context.l10n.common_loadingFailed,
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 12),
 
-                  _buildSectionCard(
-                    context,
-                    icon: TablerIcons.shield_lock,
-                    title: context.l10n.websites_sslAndAccess,
-                    child: Column(
-                      children: [
-                        _buildSwitchRow(
-                          context,
-                          label: context.l10n.websites_enableSsl,
-                          icon: TablerIcons.lock,
-                          value: _enableSSL,
-                          onChanged: (value) {
-                            setState(() {
-                              _enableSSL = value;
-                              if (!value) _selectedSslId = null;
-                            });
-                          },
-                        ),
-                        if (_enableSSL) ...[
-                          const SizedBox(height: 12),
-                          acmeAccountsAsync.when(
-                            data: (accounts) =>
-                                _buildAcmePickerField(context, accounts),
-                            loading: () => _buildStaticRow(
-                              context,
-                              context.l10n.websites_acmeAccount,
-                              context.l10n.common_loading,
-                            ),
-                            error: (err, _) => _buildStaticRow(
-                              context,
-                              context.l10n.websites_acmeAccount,
-                              context.l10n.common_loadingFailed,
-                            ),
+                  if (capabilities.websiteCreateFtp) ...[
+                    _buildSectionCard(
+                      context,
+                      icon: TablerIcons.server,
+                      title: 'FTP',
+                      child: Column(
+                        children: [
+                          _buildSwitchRow(
+                            context,
+                            label: context.l10n.websites_enableFtp,
+                            icon: TablerIcons.folder_share,
+                            value: _enableFtp,
+                            onChanged: (value) {
+                              setState(() {
+                                _enableFtp = value;
+                                if (value &&
+                                    capabilities.websiteCreateFtpCredentials &&
+                                    _ftpPasswordController.text.isEmpty) {
+                                  _ftpPasswordController.text =
+                                      _generatePassword();
+                                }
+                              });
+                            },
                           ),
-                          const SizedBox(height: 12),
-                          sslListAsync.when(
-                            data: (certs) =>
-                                _buildSslPickerField(context, certs),
-                            loading: () => _buildStaticRow(
+                          if (!capabilities.websiteCreateFtpCredentials) ...[
+                            const SizedBox(height: 10),
+                            _buildHintRow(
                               context,
-                              context.l10n.websites_certificate,
-                              context.l10n.common_loading,
+                              context.l10n.websites_createFtpAutoGenerated,
                             ),
-                            error: (err, _) => _buildStaticRow(
-                              context,
-                              context.l10n.websites_certificate,
-                              context.l10n.common_loadingFailed,
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-
-                  _buildSectionCard(
-                    context,
-                    icon: TablerIcons.server,
-                    title: 'FTP',
-                    child: Column(
-                      children: [
-                        _buildSwitchRow(
-                          context,
-                          label: context.l10n.websites_enableFtp,
-                          icon: TablerIcons.folder_share,
-                          value: _enableFtp,
-                          onChanged: (value) {
-                            setState(() {
-                              _enableFtp = value;
-                              if (value &&
-                                  _ftpPasswordController.text.isEmpty) {
-                                _ftpPasswordController.text =
-                                    _generatePassword();
-                              }
-                            });
-                          },
-                        ),
-                        if (_enableFtp) ...[
-                          const SizedBox(height: 12),
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(
-                                child: _buildInputRow(
-                                  context,
-                                  label: context.l10n.websites_account,
-                                  placeholder: context
-                                      .l10n
-                                      .websites_ftpAccountPlaceholder,
-                                  controller: _ftpUserController,
+                          ] else if (_enableFtp) ...[
+                            const SizedBox(height: 12),
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(
+                                  child: _buildInputRow(
+                                    context,
+                                    label: context.l10n.websites_account,
+                                    placeholder: context
+                                        .l10n
+                                        .websites_ftpAccountPlaceholder,
+                                    controller: _ftpUserController,
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: _buildInputRow(
-                                  context,
-                                  label: context.l10n.databases_password,
-                                  placeholder: context
-                                      .l10n
-                                      .websites_ftpPasswordPlaceholder,
-                                  controller: _ftpPasswordController,
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: _buildInputRow(
+                                    context,
+                                    label: context.l10n.databases_password,
+                                    placeholder: context
+                                        .l10n
+                                        .websites_ftpPasswordPlaceholder,
+                                    controller: _ftpPasswordController,
+                                  ),
                                 ),
-                              ),
-                            ],
-                          ),
+                              ],
+                            ),
+                          ],
                         ],
-                      ],
+                      ),
                     ),
-                  ),
+                  ],
                   const SizedBox(height: 12),
 
                   _buildSectionCard(
@@ -650,15 +692,17 @@ class _WebsiteCreateRuntimePageState
                           placeholder: context.l10n.websites_optional,
                           controller: _remarkController,
                         ),
-                        const SizedBox(height: 12),
-                        _buildSwitchRow(
-                          context,
-                          label: context.l10n.containers_enableIpv6,
-                          icon: TablerIcons.network,
-                          value: _enableIPv6,
-                          onChanged: (value) =>
-                              setState(() => _enableIPv6 = value),
-                        ),
+                        if (capabilities.websiteCreateIpv6) ...[
+                          const SizedBox(height: 12),
+                          _buildSwitchRow(
+                            context,
+                            label: context.l10n.containers_enableIpv6,
+                            icon: TablerIcons.network,
+                            value: _enableIPv6,
+                            onChanged: (value) =>
+                                setState(() => _enableIPv6 = value),
+                          ),
+                        ],
                       ],
                     ),
                   ),
@@ -673,6 +717,30 @@ class _WebsiteCreateRuntimePageState
   }
 
   // ── Section Card ──────────────────────────────────────────────
+
+  Widget _buildHintRow(BuildContext context, String text) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(
+          TablerIcons.info_circle,
+          size: 14,
+          color: AppColors.tertiaryLabel(context),
+        ),
+        const SizedBox(width: 6),
+        Expanded(
+          child: Text(
+            text,
+            style: TextStyle(
+              fontSize: 12,
+              height: 1.3,
+              color: AppColors.secondaryLabel(context),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 
   Widget _buildSectionCard(
     BuildContext context, {

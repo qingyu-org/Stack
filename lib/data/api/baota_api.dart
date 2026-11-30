@@ -22,7 +22,10 @@ class BaotaApi {
   static const pluginRoute = '/plugin';
   static const warningRoute = '/warning';
 
-  Future<Map<String, dynamic>> _map(String route, Map<String, Object?> params) async {
+  Future<Map<String, dynamic>> _map(
+    String route,
+    Map<String, Object?> params,
+  ) async {
     final data = await _client.post(route, params);
     if (data is Map) return Map<String, dynamic>.from(data);
     if (data is List) return {'data': data};
@@ -87,7 +90,7 @@ class BaotaApi {
     }
     final rows = (data['data'] as List? ?? const [])
         .whereType<Map>()
-        .map((row) => Map<String, dynamic>.from(row))
+        .map(Map<String, dynamic>.from)
         .toList(growable: false);
     return BaotaSitePage(
       rows: rows,
@@ -149,13 +152,9 @@ class BaotaApi {
   }
 
   Future<Map<String, dynamic>> getSiteDirUserIni(int id, String path) =>
-      _map(siteRoute, {
-        'action': 'GetDirUserINI',
-        'id': id,
-        'path': path,
-      });
+      _map(siteRoute, {'action': 'GetDirUserINI', 'id': id, 'path': path});
 
-  Future<dynamic> addSite({
+  Future<BaotaAddSiteResult> addSite({
     required String domain,
     required List<String> otherDomains,
     required String path,
@@ -165,54 +164,51 @@ class BaotaApi {
     String remark = '',
     bool createFtp = false,
     bool createDatabase = false,
-  }) {
+  }) async {
     final webname = jsonEncode({
       'domain': domain,
       'domainlist': otherDomains,
       'count': otherDomains.length,
     });
-    return _client.post(
-      siteRoute,
-      {
-        'action': 'AddSite',
-        'webname': webname,
-        'path': path,
-        'type': type,
-        'version': phpVersion,
-        'port': port,
-        // 宝塔 v13 缺少 ps/type_id 会返回 404 且不创建站点，即使文档标为可选。
-        'ps': remark,
-        'type_id': 0,
-        'ftp': createFtp ? 'true' : 'false',
-        'sql': createDatabase ? 'true' : 'false',
-        'codeing': 'utf8',
-      },
-      true,
-    );
+    final data = await _client.post(siteRoute, {
+      'action': 'AddSite',
+      'webname': webname,
+      'path': path,
+      'type': type,
+      'version': phpVersion,
+      'port': port,
+      // 宝塔 v13 缺少 ps/type_id 会返回 404 且不创建站点，即使文档标为可选。
+      'ps': remark,
+      'type_id': 0,
+      'ftp': createFtp ? 'true' : 'false',
+      'sql': createDatabase ? 'true' : 'false',
+      'codeing': 'utf8',
+    }, true);
+    return BaotaAddSiteResult.from(data);
   }
 
   Future<dynamic> siteStart({required int id, required String name}) {
-    return _client.post(
-      siteRoute,
-      {'action': 'SiteStart', 'id': id, 'name': name},
-      true,
-    );
+    return _client.post(siteRoute, {
+      'action': 'SiteStart',
+      'id': id,
+      'name': name,
+    }, true);
   }
 
   Future<dynamic> siteStop({required int id, required String name}) {
-    return _client.post(
-      siteRoute,
-      {'action': 'SiteStop', 'id': id, 'name': name},
-      true,
-    );
+    return _client.post(siteRoute, {
+      'action': 'SiteStop',
+      'id': id,
+      'name': name,
+    }, true);
   }
 
   Future<dynamic> deleteSite({required int id, required String name}) {
-    return _client.post(
-      siteRoute,
-      {'action': 'DeleteSite', 'id': id, 'webname': name},
-      true,
-    );
+    return _client.post(siteRoute, {
+      'action': 'DeleteSite',
+      'id': id,
+      'webname': name,
+    }, true);
   }
 
   Future<dynamic> addDomain({
@@ -220,16 +216,12 @@ class BaotaApi {
     required String webname,
     required String domain,
   }) {
-    return _client.post(
-      siteRoute,
-      {
-        'action': 'AddDomain',
-        'id': id,
-        'webname': webname,
-        'domain': domain,
-      },
-      true,
-    );
+    return _client.post(siteRoute, {
+      'action': 'AddDomain',
+      'id': id,
+      'webname': webname,
+      'domain': domain,
+    }, true);
   }
 
   Future<dynamic> deleteDomain({
@@ -237,50 +229,45 @@ class BaotaApi {
     required String webname,
     required String domain,
   }) {
-    return _client.post(
-      siteRoute,
-      {
-        'action': 'DelDomain',
-        'id': id,
-        'webname': webname,
-        'domain': domain,
-      },
-      true,
-    );
+    return _client.post(siteRoute, {
+      'action': 'DelDomain',
+      'id': id,
+      'webname': webname,
+      'domain': domain,
+    }, true);
   }
 
   Future<Map<String, dynamic>> getFileBody(String path) async {
-    final data = await _client.post(
-      filesRoute,
-      {'action': 'GetFileBody', 'path': path},
-      true,
-    );
+    final data = await _client.post(filesRoute, {
+      'action': 'GetFileBody',
+      'path': path,
+    }, true);
     if (data is Map) return Map<String, dynamic>.from(data);
     return {'data': data?.toString() ?? ''};
   }
 
   Future<dynamic> saveFileBody(String path, String content) {
-    return _client.post(
-      filesRoute,
-      {'action': 'SaveFileBody', 'path': path, 'data': content},
-      true,
-    );
+    return _client.post(filesRoute, {
+      'action': 'SaveFileBody',
+      'path': path,
+      'data': content,
+    }, true);
   }
 
   Future<dynamic> serviceAdmin({required String name, required String type}) {
-    return _client.post(
-      systemRoute,
-      {'action': 'ServiceAdmin', 'name': name, 'type': type},
-      true,
-    );
+    return _client.post(systemRoute, {
+      'action': 'ServiceAdmin',
+      'name': name,
+      'type': type,
+    }, true);
   }
 
   Future<dynamic> closeSsl(String siteName) {
-    return _client.post(
-      siteRoute,
-      {'action': 'CloseSSLConf', 'siteName': siteName, 'updateOf': '1'},
-      true,
-    );
+    return _client.post(siteRoute, {
+      'action': 'CloseSSLConf',
+      'siteName': siteName,
+      'updateOf': '1',
+    }, true);
   }
 
   /// 删除站点后用于确认操作是否真的生效。宝塔部分版本成功时仍返回
@@ -293,8 +280,10 @@ class BaotaApi {
   static int? _parseTotal(String page) {
     final match = RegExp(r'共\s*(\d+)\s*条').firstMatch(page);
     if (match != null) return int.tryParse(match.group(1)!);
-    final english = RegExp(r'(\d+)\s*(?:items|records)', caseSensitive: false)
-        .firstMatch(page);
+    final english = RegExp(
+      r'(\d+)\s*(?:items|records)',
+      caseSensitive: false,
+    ).firstMatch(page);
     return english == null ? null : int.tryParse(english.group(1)!);
   }
 
@@ -315,4 +304,48 @@ class BaotaSitePage {
   final List<Map<String, dynamic>> rows;
   final int total;
   final String rawPage;
+}
+
+/// 宝塔 `AddSite` 的返回结果。
+///
+/// `siteStatus` 表示站点本身是否创建成功；`ftpStatus` / `databaseStatus`
+/// 是宝塔在同一请求里创建附加资源的结果。部分版本不返回这些字段，
+/// 因此使用可空类型区分「未提供」和「失败」。
+class BaotaAddSiteResult {
+  const BaotaAddSiteResult({
+    this.siteId = 0,
+    this.siteStatus = true,
+    this.ftpStatus,
+    this.databaseStatus,
+    this.message = '',
+  });
+
+  final int siteId;
+  final bool siteStatus;
+  final bool? ftpStatus;
+  final bool? databaseStatus;
+  final String message;
+
+  factory BaotaAddSiteResult.from(dynamic payload) {
+    if (payload is! Map) return const BaotaAddSiteResult();
+    final map = Map<String, dynamic>.from(payload);
+    return BaotaAddSiteResult(
+      siteId: BaotaApi._asInt(map['siteId'] ?? map['site_id']),
+      siteStatus: _asBool(map['siteStatus']) ?? true,
+      ftpStatus: _asBool(map['ftpStatus']),
+      databaseStatus: _asBool(map['databaseStatus']),
+      message: map['msg']?.toString().trim() ?? '',
+    );
+  }
+
+  static bool? _asBool(Object? value) {
+    if (value is bool) return value;
+    if (value is num) return value != 0;
+    if (value is String) {
+      final lower = value.toLowerCase();
+      if (lower == 'true' || lower == '1') return true;
+      if (lower == 'false' || lower == '0') return false;
+    }
+    return null;
+  }
 }

@@ -43,6 +43,10 @@ class BaotaWebsiteRepository implements WebsiteRepository {
 
   final BaotaApi _api;
 
+  /// 宝塔 AddSite 可以创建静态站点或 PHP 站点；反向代理/隧道由
+  /// 1Panel 专属流程处理，不能静默降级成 PHP 站点。
+  static const _supportedCreateTypes = {'static', 'deployment', 'runtime'};
+
   /// 宝塔域名没有数字 id，`deleteDomain` 只有 domainId 入参；这里记录
   /// `listDomains` 返回的映射，域名面板先列表后删除，因此可恢复真实域名。
   final Map<int, ({int siteId, String domain})> _domainIndex = {};
@@ -101,6 +105,27 @@ class BaotaWebsiteRepository implements WebsiteRepository {
     if (domain.isEmpty) {
       throw const ApiBusinessException(400, '网站域名不能为空');
     }
+    if (!_supportedCreateTypes.contains(req.type)) {
+      throw _unsupported('websiteAdvanced', '创建 ${req.type} 网站');
+    }
+    // 宝塔 AddSite 不接收这些参数；显式拒绝，避免表单看似成功但配置丢失。
+    if (req.enableSSL || req.websiteSSLID > 0 || req.acmeAccountID > 0) {
+      throw _unsupported('websiteSsl', '创建站点时同时配置 SSL');
+    }
+    if (req.createDb) {
+      throw _unsupported('databases', '创建站点时同时创建数据库');
+    }
+    if (req.ipv6) {
+      throw _unsupported('websiteAdvanced', '创建站点时同时添加 IPv6 域名');
+    }
+    if (req.runtimeID > 0) {
+      throw _unsupported('phpRuntime', '指定 1Panel 运行环境创建站点');
+    }
+    if (req.enableFtp &&
+        (req.ftpUser.trim().isNotEmpty || req.ftpPassword.trim().isNotEmpty)) {
+      throw _unsupported('websiteAdvanced', '自定义 FTP 账号');
+    }
+
     final otherDomains = [
       for (final item in req.domains.skip(1))
         if (item.domain.trim().isNotEmpty) item.domain.trim(),
@@ -111,8 +136,9 @@ class BaotaWebsiteRepository implements WebsiteRepository {
         ? req.siteDir.trim()
         : '/www/wwwroot/$domain';
 
+    BaotaAddSiteResult? result;
     try {
-      final result = await _api.addSite(
+      result = await _api.addSite(
         domain: domain,
         otherDomains: otherDomains,
         path: path,
@@ -121,25 +147,32 @@ class BaotaWebsiteRepository implements WebsiteRepository {
         port: req.port <= 0 ? 80 : req.port,
         remark: req.remark,
         createFtp: req.enableFtp,
-        createDatabase: req.createDb,
+        createDatabase: false,
       );
-      if (result is Map && result['siteStatus'] == false) {
+      if (!result.siteStatus) {
         throw ApiBusinessException(
           400,
-          result['msg']?.toString() ?? '宝塔创建站点失败',
+          result.message.isEmpty ? '宝塔创建站点失败' : result.message,
         );
       }
     } on AppNetworkException catch (error) {
       if (error.statusCode != 404) rethrow;
       // 部分宝塔版本创建成功仍返回 404/空响应，以列表回查为准。
-      Map<String, dynamic>? created;
-      for (var attempt = 0; attempt < 4 && created == null; attempt++) {
-        if (attempt > 0) {
-          await Future<void>.delayed(const Duration(milliseconds: 350));
-        }
-        created = await _siteRowByDomain(domain);
-      }
-      if (created == null) rethrow;
+      result = null;
+    }
+
+    // 无论响应是否成功都回查站点列表，确认站点真的存在。
+    final created = await _waitForSite(domain);
+    if (created == null) {
+      throw const ApiBusinessException(400, '宝塔创建站点后未能在站点列表中找到该站点，请刷新后确认');
+    }
+    if (req.enableFtp && result?.ftpStatus == false) {
+      final siteId = result!.siteId > 0 ? result.siteId : _asInt(created['id']);
+      throw ApiBusinessException(
+        400,
+        '站点已创建（#$siteId），但宝塔未能自动创建 FTP 账号，请到宝塔面板检查 FTP 服务；无需重复创建站点。',
+        errorCode: 'SITE_CREATED_AUX_FAILED',
+      );
     }
   }
 
@@ -335,8 +368,9 @@ class BaotaWebsiteRepository implements WebsiteRepository {
   }
 
   @override
-  Future<List<WebsiteAcmeAccountDto>> searchAcmeAccounts() async =>
-      const [WebsiteAcmeAccountDto.manual()];
+  Future<List<WebsiteAcmeAccountDto>> searchAcmeAccounts() async => const [
+    WebsiteAcmeAccountDto.manual(),
+  ];
 
   @override
   Future<List<WebsiteSslDto>> listWebsiteSsl(int acmeAccountId) async =>
@@ -367,9 +401,8 @@ class BaotaWebsiteRepository implements WebsiteRepository {
       const [];
 
   @override
-  Future<PageResult<SslManageDto>> searchSsl(
-    Map<String, dynamic> req,
-  ) async => const PageResult<SslManageDto>(total: 0, items: []);
+  Future<PageResult<SslManageDto>> searchSsl(Map<String, dynamic> req) async =>
+      const PageResult<SslManageDto>(total: 0, items: []);
 
   @override
   Future<PageResult<WebsiteAcmeAccountDto>> searchAcmeAccountsPaged(
@@ -382,9 +415,8 @@ class BaotaWebsiteRepository implements WebsiteRepository {
   ) async => const PageResult<DnsAccountDto>(total: 0, items: []);
 
   @override
-  Future<PageResult<CaDto>> searchCaAccounts(
-    Map<String, dynamic> req,
-  ) async => const PageResult<CaDto>(total: 0, items: []);
+  Future<PageResult<CaDto>> searchCaAccounts(Map<String, dynamic> req) async =>
+      const PageResult<CaDto>(total: 0, items: []);
 
   // ---------------------------------------------------------------------------
   // 以下为 1Panel 专属能力；宝塔适配层暂未实现，统一抛出可展示的能力异常。
@@ -580,8 +612,7 @@ class BaotaWebsiteRepository implements WebsiteRepository {
       throw _unsupported('sslManage', 'SSL 证书管理');
 
   @override
-  Future<void> obtainSsl(int id) =>
-      throw _unsupported('sslManage', 'SSL 证书管理');
+  Future<void> obtainSsl(int id) => throw _unsupported('sslManage', 'SSL 证书管理');
 
   @override
   Future<List<SslResolveDto>> resolveSsl(int acmeId, int sslId) =>
@@ -636,8 +667,7 @@ class BaotaWebsiteRepository implements WebsiteRepository {
       throw _unsupported('sslManage', 'DNS 账号');
 
   @override
-  Future<CaDto> getCaDetail(int id) =>
-      throw _unsupported('sslManage', '自签 CA');
+  Future<CaDto> getCaDetail(int id) => throw _unsupported('sslManage', '自签 CA');
 
   @override
   Future<void> createCa(CaCreateReq req) =>
@@ -648,8 +678,7 @@ class BaotaWebsiteRepository implements WebsiteRepository {
       throw _unsupported('sslManage', '自签 CA');
 
   @override
-  Future<void> renewCa(int sslId) =>
-      throw _unsupported('sslManage', '自签 CA');
+  Future<void> renewCa(int sslId) => throw _unsupported('sslManage', '自签 CA');
 
   @override
   Future<void> deleteCa(int id) => throw _unsupported('sslManage', '自签 CA');
@@ -680,6 +709,24 @@ class BaotaWebsiteRepository implements WebsiteRepository {
       if (_siteName(row) == domain) return row;
     }
     return null;
+  }
+
+  /// 创建后回查站点，给面板一点落库时间。
+  Future<Map<String, dynamic>?> _waitForSite(String domain) async {
+    Map<String, dynamic>? created;
+    for (var attempt = 0; attempt < 4 && created == null; attempt++) {
+      if (attempt > 0) {
+        await Future<void>.delayed(const Duration(milliseconds: 350));
+      }
+      created = await _siteRowByDomain(domain);
+    }
+    return created;
+  }
+
+  static int _asInt(Object? value) {
+    if (value is int) return value;
+    if (value is num) return value.toInt();
+    return int.tryParse('$value') ?? 0;
   }
 
   Future<String> _defaultPhpVersion() async {
