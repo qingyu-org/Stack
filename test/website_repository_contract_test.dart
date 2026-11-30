@@ -146,6 +146,7 @@ void main() {
 
     var addSiteReturns404 = false;
     var addSiteCreatesNothing = false;
+    var addSiteStatus = true;
     var deleteSiteIgnores = false;
     var ftpCreateSucceeds = true;
 
@@ -190,6 +191,7 @@ void main() {
       resetRows();
       addSiteReturns404 = false;
       addSiteCreatesNothing = false;
+      addSiteStatus = true;
       deleteSiteIgnores = false;
       ftpCreateSucceeds = true;
       server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
@@ -278,12 +280,13 @@ void main() {
                       });
                     }
                     await writeJson(request.response, {
-                      'siteStatus': true,
+                      'siteStatus': addSiteStatus,
                       'siteId': 9,
                       'ftpStatus': fields['ftp'] == 'true'
                           ? ftpCreateSucceeds
                           : false,
                       'databaseStatus': false,
+                      if (!addSiteStatus) 'msg': '宝塔拒绝创建站点',
                     });
                   }
                 case 'SiteStart':
@@ -426,6 +429,28 @@ void main() {
       final add = lastCall('AddSite');
       expect(add['type'], 'PHP');
       expect(add['version'], '82');
+    });
+
+    test('reports the AddSite failure response even if a row exists', () async {
+      addSiteStatus = false;
+
+      await expectLater(
+        repo.createWebsite(
+          const WebsiteCreateReq(
+            alias: 'rejected.example.com',
+            type: 'static',
+            domains: [WebsiteDomainReq(domain: 'rejected.example.com')],
+          ),
+        ),
+        throwsA(
+          isA<ApiBusinessException>().having(
+            (error) => error.message,
+            'message',
+            '宝塔拒绝创建站点',
+          ),
+        ),
+      );
+      expect(calls.any((call) => call['action'] == 'getData'), isFalse);
     });
 
     test('a 404 on AddSite only succeeds when the site appears', () async {
