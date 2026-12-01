@@ -6,7 +6,7 @@ part of 'website_repository_impl.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$websiteRepositoryHash() => r'b3d63a8050450833cc5b12220dddb00a14e81b33';
+String _$websiteRepositoryHash() => r'27c755d7ed708e904f41d26b805e04a464884c38';
 
 /// 基于当前激活服务器的仓库 Provider。
 ///

@@ -54,7 +54,7 @@ class SimpleServerCard extends StatelessWidget {
             : (base?.hostname.isNotEmpty == true
                   ? base!.hostname
                   : server.displayName));
-    final subtitle =
+    final baseSubtitle =
         subtitleOverride ??
         (base == null
             ? server.displayAddress
@@ -63,6 +63,9 @@ class SimpleServerCard extends StatelessWidget {
                 ip: base.ipV4Addr,
                 fallback: base.platform,
               ));
+    final subtitle = server.panelVersion.isEmpty
+        ? baseSubtitle
+        : '$baseSubtitle  ·  v${server.panelVersion}';
 
     return DecoratedBox(
       decoration: BoxDecoration(

@@ -1,4 +1,5 @@
 import '../../core/utils/server_host_normalizer.dart';
+import 'panel_edition.dart';
 import 'panel_node.dart';
 import 'panel_type.dart';
 import 'ssh_credentials.dart';
@@ -58,6 +59,12 @@ class Server {
   /// 最近一次探测是否确认面板为 1Panel 专业版。
   bool isPro = false;
 
+  /// 面板产品名，例如 `1Panel`、`宝塔面板`。为空时按 [panelType] 推断。
+  String panelProductName = '';
+
+  /// 最近一次探测得到的授权档位。旧数据按产品类型推断。
+  PanelEdition panelEdition = PanelEdition.unknown;
+
   /// 用户手动覆盖面板版本；默认自动探测。
   PanelEditionOverride editionOverride = PanelEditionOverride.auto;
 
@@ -85,6 +92,41 @@ class Server {
   }
 
   bool get hasChildNodes => nodes.any((node) => !node.isLocal);
+
+  /// 面板产品名；旧数据没有缓存时按类型推断。
+  String get resolvedPanelProductName {
+    if (panelProductName.trim().isNotEmpty) return panelProductName.trim();
+    return switch (panelType) {
+      PanelType.onePanel => '1Panel',
+      PanelType.baota => '宝塔面板',
+      PanelType.bareMetal => 'SSH',
+    };
+  }
+
+  /// 自动探测出的授权档位；旧数据只有 [isPro] 时按产品给出默认档位。
+  PanelEdition get resolvedPanelEdition {
+    if (panelEdition != PanelEdition.unknown) return panelEdition;
+    if (isPro) return PanelEdition.pro;
+    return switch (panelType) {
+      PanelType.onePanel => PanelEdition.community,
+      PanelType.baota => PanelEdition.basic,
+      PanelType.bareMetal => PanelEdition.unknown,
+    };
+  }
+
+  /// 实际展示的档位（考虑用户覆盖）。
+  PanelEdition get effectivePanelEdition {
+    if (isSshServer) return PanelEdition.unknown;
+    return switch (editionOverride) {
+      PanelEditionOverride.pro => PanelEdition.pro,
+      PanelEditionOverride.community => panelType == PanelType.baota
+          ? PanelEdition.basic
+          : PanelEdition.community,
+      PanelEditionOverride.auto => resolvedPanelEdition,
+    };
+  }
+
+  bool get isBaota => panelType == PanelType.baota;
 
   PanelNode? nodeByName(String name) {
     for (final node in nodes) {
@@ -125,6 +167,8 @@ class Server {
       'allowInsecureConnections': allowInsecureConnections,
       'sortIndex': sortIndex,
       'isPro': isPro,
+      'panelProductName': panelProductName,
+      'panelEdition': panelEdition.storageName,
       'editionOverride': editionOverride.storageName,
       'nodes': [for (final node in nodes) node.toJson()],
       'proCheckedAt': proCheckedAt?.toIso8601String(),
@@ -150,6 +194,8 @@ class Server {
       ..allowInsecureConnections = json['allowInsecureConnections'] == true
       ..sortIndex = _intValue(json['sortIndex'])
       ..isPro = json['isPro'] == true
+      ..panelProductName = json['panelProductName'] as String? ?? ''
+      ..panelEdition = PanelEdition.fromName(json['panelEdition'] as String?)
       ..editionOverride = PanelEditionOverride.fromName(
         json['editionOverride'] as String?,
       )

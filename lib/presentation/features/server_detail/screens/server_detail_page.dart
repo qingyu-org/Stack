@@ -9,13 +9,12 @@ import '../../../../core/localization/l10n_x.dart';
 import '../../../../core/network/dio_client_provider.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../domain/entities/panel_node.dart';
-import '../../../../domain/entities/panel_type.dart';
 import '../../../../domain/entities/server.dart';
 import '../../../common/components/floating_tab_bar.dart';
 import '../../../common/components/frosted_header.dart';
+import '../../../common/providers/panel_capabilities_provider.dart';
 import '../../containers/providers/container_overview_provider.dart';
 import '../../containers/screens/containers_page.dart';
-import '../../baota/screens/baota_server_detail_page.dart';
 import '../../dashboard/providers/dashboard_provider.dart';
 import '../../dashboard/screens/dashboard_page.dart';
 import '../../files/screens/files_page.dart';
@@ -184,6 +183,7 @@ class _ServerDetailPageState extends ConsumerState<ServerDetailPage> {
     final l10n = context.l10n;
     final tabItems = _tabItems(context);
     final activeServerId = ref.watch(activeServerIdProvider);
+    final capabilities = ref.watch(activePanelCapabilitiesProvider);
     final serversAsync = ref.watch(serversNotifierProvider);
     Server? activeServer;
     final baseTitle = serversAsync.maybeWhen(
@@ -199,11 +199,6 @@ class _ServerDetailPageState extends ConsumerState<ServerDetailPage> {
       orElse: () => l10n.serverDetail_title,
     );
     final isProPanel = activeServer?.isProActive == true;
-    // 宝塔面板使用独立 API；即使通过旧路由进入，也切换到宝塔详情页，
-    // 确保任何 1Panel Provider 都不会为宝塔服务器发起 `/api/v2` 请求。
-    if (activeServer?.panelType == PanelType.baota) {
-      return BaotaServerDetailPage(serverId: activeServerId);
-    }
     final activeNodeName =
         ref.watch(activeNodeControllerProvider(activeServerId)).valueOrNull ??
         PanelNode.localName;
@@ -245,17 +240,29 @@ class _ServerDetailPageState extends ConsumerState<ServerDetailPage> {
                 else
                   const SizedBox.shrink(),
                 if (_mountedTabs.contains(2))
-                  TickerMode(
-                    enabled: _selectedIndex == 2,
-                    child: FilesPage(tabBarVisible: showTabBar),
-                  )
+                  capabilities.files
+                      ? TickerMode(
+                          enabled: _selectedIndex == 2,
+                          child: FilesPage(tabBarVisible: showTabBar),
+                        )
+                      : _UnsupportedPanelTab(
+                          icon: CupertinoIcons.folder,
+                          title: l10n.nav_files,
+                          message: l10n.baotaTools_unsupported,
+                        )
                 else
                   const SizedBox.shrink(),
                 if (_mountedTabs.contains(3))
-                  TickerMode(
-                    enabled: _selectedIndex == 3,
-                    child: ContainersPage(isActive: _selectedIndex == 3),
-                  )
+                  capabilities.containers
+                      ? TickerMode(
+                          enabled: _selectedIndex == 3,
+                          child: ContainersPage(isActive: _selectedIndex == 3),
+                        )
+                      : _UnsupportedPanelTab(
+                          icon: CupertinoIcons.cube_box,
+                          title: l10n.nav_containers,
+                          message: l10n.baotaTools_unsupported,
+                        )
                 else
                   const SizedBox.shrink(),
                 if (_mountedTabs.contains(4))
@@ -491,6 +498,7 @@ class _ServerDetailPageState extends ConsumerState<ServerDetailPage> {
   }
 
   void _refreshTab(int index) {
+    final capabilities = ref.read(activePanelCapabilitiesProvider);
     switch (index) {
       case 0:
         ref.read(dashboardControllerProvider.notifier).refreshBase();
@@ -499,9 +507,11 @@ class _ServerDetailPageState extends ConsumerState<ServerDetailPage> {
         ref.read(websitesControllerProvider.notifier).refresh();
         break;
       case 2:
+        if (!capabilities.files) return;
         ref.read(filesControllerProvider.notifier).refresh(silent: true);
         break;
       case 3:
+        if (!capabilities.containers) return;
         ref.read(containerOverviewProvider.notifier).refresh();
         break;
     }
@@ -522,6 +532,52 @@ class _ServerDetailPageState extends ConsumerState<ServerDetailPage> {
       _isTabBarVisible = true;
     });
     ref.read(filesControllerProvider.notifier).navigateTo(targetPath);
+  }
+}
+
+class _UnsupportedPanelTab extends StatelessWidget {
+  const _UnsupportedPanelTab({
+    required this.icon,
+    required this.title,
+    required this.message,
+  });
+
+  final IconData icon;
+  final String title;
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 46, color: AppColors.tertiaryLabel(context)),
+            const SizedBox(height: 14),
+            Text(
+              title,
+              style: TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.w700,
+                color: AppColors.label(context),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 13,
+                height: 1.4,
+                color: AppColors.secondaryLabel(context),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
 

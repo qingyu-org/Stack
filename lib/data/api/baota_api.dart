@@ -1,0 +1,351 @@
+import 'dart:convert';
+
+import '../../core/network/baota_client.dart';
+import '../../core/network/network_exceptions.dart';
+
+/// 宝塔面板接口封装。
+///
+/// 只集中维护路由/action/参数名，业务层不直接拼 URL。接口随面板版本
+/// 可能漂移，解析保持宽容：未知字段忽略，缺失字段按空值处理。
+class BaotaApi {
+  BaotaApi(this._client);
+
+  final BaotaClient _client;
+
+  BaotaClient get client => _client;
+
+  static const systemRoute = '/system';
+  static const siteRoute = '/site';
+  static const dataRoute = '/data';
+  static const filesRoute = '/files';
+  static const crontabRoute = '/crontab';
+  static const pluginRoute = '/plugin';
+  static const warningRoute = '/warning';
+
+  Future<Map<String, dynamic>> _map(
+    String route,
+    Map<String, Object?> params,
+  ) async {
+    final data = await _client.post(route, params);
+    if (data is Map) return Map<String, dynamic>.from(data);
+    if (data is List) return {'data': data};
+    throw ApiFormatException('宝塔接口 $route 返回格式不是对象');
+  }
+
+  Future<List<dynamic>> _list(String route, Map<String, Object?> params) async {
+    final data = await _client.post(route, params);
+    if (data is List) return data;
+    if (data is Map && data['data'] is List) {
+      return data['data'] as List;
+    }
+    return const [];
+  }
+
+  Future<Map<String, dynamic>> getSystemTotal() =>
+      _map(systemRoute, {'action': 'GetSystemTotal'});
+
+  Future<Map<String, dynamic>> getAllInfo() =>
+      _map(systemRoute, {'action': 'GetAllInfo'});
+
+  /// 实时系统数据。比 `GetAllInfo` 更完整（含磁盘、IO、站点/数据库计数），
+  /// 宝塔部分版本会裁剪 `GetAllInfo` 的返回字段。
+  Future<Map<String, dynamic>> getNetWork() =>
+      _map(systemRoute, {'action': 'GetNetWork'});
+
+  Future<Map<String, dynamic>> getConfig() =>
+      _map('/config', {'action': 'get_config'});
+
+  Future<Map<String, dynamic>> getConcifInfo() =>
+      _map(systemRoute, {'action': 'GetConcifInfo'});
+
+  Future<List<dynamic>> getCrontab() =>
+      _list(crontabRoute, {'action': 'GetCrontab'});
+
+  Future<List<dynamic>> getPlugins() =>
+      _list(pluginRoute, {'action': 'get_index_list'});
+
+  Future<Map<String, dynamic>> getSecurityScan() =>
+      _map(warningRoute, {'action': 'get_list'});
+
+  Future<List<dynamic>> getPhpVersions() =>
+      _list(siteRoute, {'action': 'GetPHPVersion'});
+
+  /// 站点列表。宝塔沿用 `/data?action=getData&table=sites` 的表格接口。
+  Future<BaotaSitePage> searchSites({
+    int page = 1,
+    int limit = 1000,
+    String search = '',
+  }) async {
+    final params = <String, Object?>{
+      'action': 'getData',
+      'table': 'sites',
+      'p': page,
+      'limit': limit,
+      'type': -1,
+      if (search.trim().isNotEmpty) 'search': search.trim(),
+    };
+    final data = await _client.post(dataRoute, params);
+    if (data is! Map) {
+      throw const ApiFormatException('宝塔站点列表返回格式异常');
+    }
+    final rows = (data['data'] as List? ?? const [])
+        .whereType<Map>()
+        .map(Map<String, dynamic>.from)
+        .toList(growable: false);
+    return BaotaSitePage(
+      rows: rows,
+      total: _parseTotal(data['page']?.toString() ?? '') ?? rows.length,
+      rawPage: data['page']?.toString() ?? '',
+    );
+  }
+
+  Future<Map<String, dynamic>?> findSite(int id) async {
+    final page = await searchSites(limit: 1000);
+    for (final row in page.rows) {
+      if (_asInt(row['id']) == id) return row;
+    }
+    return null;
+  }
+
+  Future<Map<String, dynamic>> getSiteDomains(int id) =>
+      _map(siteRoute, {'action': 'GetSiteDomains', 'id': id});
+
+  Future<Map<String, dynamic>> getSiteSsl(String siteName) =>
+      _map(siteRoute, {'action': 'GetSSL', 'siteName': siteName});
+
+  Future<Map<String, dynamic>> getSiteLogPaths(String siteName) async {
+    final data = await _client.post(siteRoute, {
+      'action': 'get_sites_log_path',
+      'siteName': siteName,
+    });
+    if (data is Map) return Map<String, dynamic>.from(data);
+    return {'path': data?.toString() ?? ''};
+  }
+
+  Future<dynamic> getSiteLogs(String siteName, {String type = 'access'}) {
+    return _client.post(siteRoute, {
+      'action': 'GetSiteLogs',
+      'siteName': siteName,
+      'logType': type,
+    });
+  }
+
+  Future<Map<String, dynamic>> getSiteRunPath(int id) =>
+      _map(siteRoute, {'action': 'GetSiteRunPath', 'id': id});
+
+  Future<List<String>> getSiteIndex(int id) async {
+    final data = await _client.post(siteRoute, {
+      'action': 'GetIndex',
+      'id': id,
+    });
+    if (data is String) {
+      return data
+          .split(',')
+          .map((item) => item.trim())
+          .where((item) => item.isNotEmpty)
+          .toList(growable: false);
+    }
+    if (data is List) {
+      return data.map((item) => item.toString()).toList(growable: false);
+    }
+    return const [];
+  }
+
+  Future<Map<String, dynamic>> getSiteDirUserIni(int id, String path) =>
+      _map(siteRoute, {'action': 'GetDirUserINI', 'id': id, 'path': path});
+
+  Future<BaotaAddSiteResult> addSite({
+    required String domain,
+    required List<String> otherDomains,
+    required String path,
+    required String type,
+    required String phpVersion,
+    required int port,
+    String remark = '',
+    bool createFtp = false,
+    bool createDatabase = false,
+  }) async {
+    final webname = jsonEncode({
+      'domain': domain,
+      'domainlist': otherDomains,
+      'count': otherDomains.length,
+    });
+    final data = await _client.post(siteRoute, {
+      'action': 'AddSite',
+      'webname': webname,
+      'path': path,
+      'type': type,
+      'version': phpVersion,
+      'port': port,
+      // 宝塔 v13 缺少 ps/type_id 会返回 404 且不创建站点，即使文档标为可选。
+      'ps': remark,
+      'type_id': 0,
+      'ftp': createFtp ? 'true' : 'false',
+      'sql': createDatabase ? 'true' : 'false',
+      'codeing': 'utf8',
+    }, true);
+    return BaotaAddSiteResult.from(data);
+  }
+
+  Future<dynamic> siteStart({required int id, required String name}) {
+    return _client.post(siteRoute, {
+      'action': 'SiteStart',
+      'id': id,
+      'name': name,
+    }, true);
+  }
+
+  Future<dynamic> siteStop({required int id, required String name}) {
+    return _client.post(siteRoute, {
+      'action': 'SiteStop',
+      'id': id,
+      'name': name,
+    }, true);
+  }
+
+  Future<dynamic> deleteSite({required int id, required String name}) {
+    return _client.post(siteRoute, {
+      'action': 'DeleteSite',
+      'id': id,
+      'webname': name,
+    }, true);
+  }
+
+  Future<dynamic> addDomain({
+    required int id,
+    required String webname,
+    required String domain,
+  }) {
+    return _client.post(siteRoute, {
+      'action': 'AddDomain',
+      'id': id,
+      'webname': webname,
+      'domain': domain,
+    }, true);
+  }
+
+  Future<dynamic> deleteDomain({
+    required int id,
+    required String webname,
+    required String domain,
+  }) {
+    return _client.post(siteRoute, {
+      'action': 'DelDomain',
+      'id': id,
+      'webname': webname,
+      'domain': domain,
+    }, true);
+  }
+
+  Future<Map<String, dynamic>> getFileBody(String path) async {
+    final data = await _client.post(filesRoute, {
+      'action': 'GetFileBody',
+      'path': path,
+    }, true);
+    if (data is Map) return Map<String, dynamic>.from(data);
+    return {'data': data?.toString() ?? ''};
+  }
+
+  Future<dynamic> saveFileBody(String path, String content) {
+    return _client.post(filesRoute, {
+      'action': 'SaveFileBody',
+      'path': path,
+      'data': content,
+    }, true);
+  }
+
+  Future<dynamic> serviceAdmin({required String name, required String type}) {
+    return _client.post(systemRoute, {
+      'action': 'ServiceAdmin',
+      'name': name,
+      'type': type,
+    }, true);
+  }
+
+  Future<dynamic> closeSsl(String siteName) {
+    return _client.post(siteRoute, {
+      'action': 'CloseSSLConf',
+      'siteName': siteName,
+      'updateOf': '1',
+    }, true);
+  }
+
+  /// 删除站点后用于确认操作是否真的生效。宝塔部分版本成功时仍返回
+  /// HTML 404，不能只依赖响应体。
+  Future<bool> siteExists(int id) async {
+    final page = await searchSites(limit: 1000);
+    return page.rows.any((row) => _asInt(row['id']) == id);
+  }
+
+  static int? _parseTotal(String page) {
+    final match = RegExp(r'共\s*(\d+)\s*条').firstMatch(page);
+    if (match != null) return int.tryParse(match.group(1)!);
+    final english = RegExp(
+      r'(\d+)\s*(?:items|records)',
+      caseSensitive: false,
+    ).firstMatch(page);
+    return english == null ? null : int.tryParse(english.group(1)!);
+  }
+
+  static int _asInt(Object? value) {
+    if (value is int) return value;
+    if (value is num) return value.toInt();
+    return int.tryParse('$value') ?? 0;
+  }
+}
+
+class BaotaSitePage {
+  const BaotaSitePage({
+    required this.rows,
+    required this.total,
+    required this.rawPage,
+  });
+
+  final List<Map<String, dynamic>> rows;
+  final int total;
+  final String rawPage;
+}
+
+/// 宝塔 `AddSite` 的返回结果。
+///
+/// `siteStatus` 表示站点本身是否创建成功；`ftpStatus` / `databaseStatus`
+/// 是宝塔在同一请求里创建附加资源的结果。部分版本不返回这些字段，
+/// 因此使用可空类型区分「未提供」和「失败」。
+class BaotaAddSiteResult {
+  const BaotaAddSiteResult({
+    this.siteId = 0,
+    this.siteStatus = true,
+    this.ftpStatus,
+    this.databaseStatus,
+    this.message = '',
+  });
+
+  final int siteId;
+  final bool siteStatus;
+  final bool? ftpStatus;
+  final bool? databaseStatus;
+  final String message;
+
+  factory BaotaAddSiteResult.from(dynamic payload) {
+    if (payload is! Map) return const BaotaAddSiteResult();
+    final map = Map<String, dynamic>.from(payload);
+    return BaotaAddSiteResult(
+      siteId: BaotaApi._asInt(map['siteId'] ?? map['site_id']),
+      siteStatus: _asBool(map['siteStatus']) ?? true,
+      ftpStatus: _asBool(map['ftpStatus']),
+      databaseStatus: _asBool(map['databaseStatus']),
+      message: map['msg']?.toString().trim() ?? '',
+    );
+  }
+
+  static bool? _asBool(Object? value) {
+    if (value is bool) return value;
+    if (value is num) return value != 0;
+    if (value is String) {
+      final lower = value.toLowerCase();
+      if (lower == 'true' || lower == '1') return true;
+      if (lower == 'false' || lower == '0') return false;
+    }
+    return null;
+  }
+}

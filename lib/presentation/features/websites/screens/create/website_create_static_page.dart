@@ -9,6 +9,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../../../../core/localization/l10n_x.dart';
 import '../../../../../core/theme/app_theme.dart';
+import '../../../../common/providers/panel_capabilities_provider.dart';
 import '../../../../../data/dto/website/website_acme_account_dto.dart';
 import '../../../../../data/dto/website/website_create_req.dart';
 import '../../../../../data/dto/website/website_domain_req.dart';
@@ -87,12 +88,34 @@ class _WebsiteCreateStaticPageState
       _showError(context.l10n.websites_primaryDomainAliasRequired);
       return;
     }
-    if (_enableSSL && sslId == 0) {
+    // 面板不支持的创建选项必须显式提示，不能带着请求提交后被静默忽略。
+    final capabilities = ref.read(activePanelCapabilitiesProvider);
+    if (capabilities.websiteCreateSsl && _enableSSL && sslId == 0) {
       _showError(context.l10n.websites_sslCertificateRequired);
       return;
     }
-    if (_enableFtp && _ftpUserController.text.trim().isEmpty) {
+    if (capabilities.websiteCreateFtpCredentials &&
+        _enableFtp &&
+        _ftpUserController.text.trim().isEmpty) {
       _showError(context.l10n.websites_ftpAccountRequired);
+      return;
+    }
+    if (!capabilities.websiteCreateSsl && _enableSSL) {
+      _showError(context.l10n.websites_createSslUnsupported);
+      return;
+    }
+    if (!capabilities.websiteCreateFtp && _enableFtp) {
+      _showError(context.l10n.websites_createFtpUnsupported);
+      return;
+    }
+    if (!capabilities.websiteCreateFtpCredentials &&
+        (_ftpUserController.text.trim().isNotEmpty ||
+            _ftpPasswordController.text.isNotEmpty)) {
+      _showError(context.l10n.websites_createFtpCredentialsUnsupported);
+      return;
+    }
+    if (!capabilities.websiteCreateIpv6 && _enableIPv6) {
+      _showError(context.l10n.websites_createIpv6Unsupported);
       return;
     }
 
@@ -163,6 +186,7 @@ class _WebsiteCreateStaticPageState
   @override
   Widget build(BuildContext context) {
     final metadataAsync = ref.watch(websiteCreateMetadataProvider);
+    final capabilities = ref.watch(activePanelCapabilitiesProvider);
     final acmeAccountsAsync = _enableSSL
         ? ref.watch(websiteAcmeAccountsProvider)
         : const AsyncValue<List<WebsiteAcmeAccountDto>>.data([]);
@@ -262,115 +286,126 @@ class _WebsiteCreateStaticPageState
                       ],
                     ),
                   ),
-                  const SizedBox(height: 12),
-                  _buildSectionCard(
-                    context,
-                    icon: TablerIcons.shield_lock,
-                    title: context.l10n.websites_sslAndAccess,
-                    child: Column(
-                      children: [
-                        _buildSwitchRow(
-                          context,
-                          label: context.l10n.websites_enableSsl,
-                          icon: TablerIcons.lock,
-                          value: _enableSSL,
-                          onChanged: (value) {
-                            setState(() {
-                              _enableSSL = value;
-                              if (!value) _selectedSslId = null;
-                            });
-                          },
-                        ),
-                        if (_enableSSL) ...[
-                          const SizedBox(height: 12),
-                          acmeAccountsAsync.when(
-                            data: (accounts) =>
-                                _buildAcmePickerField(context, accounts),
-                            loading: () => _buildStaticRow(
-                              context,
-                              context.l10n.websites_acmeAccount,
-                              context.l10n.common_loading,
-                            ),
-                            error: (err, _) => _buildStaticRow(
-                              context,
-                              context.l10n.websites_acmeAccount,
-                              context.l10n.common_loadingFailed,
-                            ),
+                  if (capabilities.websiteCreateSsl) ...[
+                    const SizedBox(height: 12),
+                    _buildSectionCard(
+                      context,
+                      icon: TablerIcons.shield_lock,
+                      title: context.l10n.websites_sslAndAccess,
+                      child: Column(
+                        children: [
+                          _buildSwitchRow(
+                            context,
+                            label: context.l10n.websites_enableSsl,
+                            icon: TablerIcons.lock,
+                            value: _enableSSL,
+                            onChanged: (value) {
+                              setState(() {
+                                _enableSSL = value;
+                                if (!value) _selectedSslId = null;
+                              });
+                            },
                           ),
-                          const SizedBox(height: 12),
-                          sslListAsync.when(
-                            data: (certs) =>
-                                _buildSslPickerField(context, certs),
-                            loading: () => _buildStaticRow(
-                              context,
-                              context.l10n.websites_certificate,
-                              context.l10n.common_loading,
-                            ),
-                            error: (err, _) => _buildStaticRow(
-                              context,
-                              context.l10n.websites_certificate,
-                              context.l10n.common_loadingFailed,
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  _buildSectionCard(
-                    context,
-                    icon: TablerIcons.server,
-                    title: 'FTP',
-                    child: Column(
-                      children: [
-                        _buildSwitchRow(
-                          context,
-                          label: context.l10n.websites_enableFtp,
-                          icon: TablerIcons.folder_share,
-                          value: _enableFtp,
-                          onChanged: (value) {
-                            setState(() {
-                              _enableFtp = value;
-                              if (value &&
-                                  _ftpPasswordController.text.isEmpty) {
-                                _ftpPasswordController.text =
-                                    _generatePassword();
-                              }
-                            });
-                          },
-                        ),
-                        if (_enableFtp) ...[
-                          const SizedBox(height: 12),
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(
-                                child: _buildInputRow(
-                                  context,
-                                  label: context.l10n.websites_account,
-                                  placeholder: context
-                                      .l10n
-                                      .websites_ftpAccountPlaceholder,
-                                  controller: _ftpUserController,
-                                ),
+                          if (_enableSSL) ...[
+                            const SizedBox(height: 12),
+                            acmeAccountsAsync.when(
+                              data: (accounts) =>
+                                  _buildAcmePickerField(context, accounts),
+                              loading: () => _buildStaticRow(
+                                context,
+                                context.l10n.websites_acmeAccount,
+                                context.l10n.common_loading,
                               ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: _buildInputRow(
-                                  context,
-                                  label: context.l10n.databases_password,
-                                  placeholder: context
-                                      .l10n
-                                      .websites_ftpPasswordPlaceholder,
-                                  controller: _ftpPasswordController,
-                                ),
+                              error: (err, _) => _buildStaticRow(
+                                context,
+                                context.l10n.websites_acmeAccount,
+                                context.l10n.common_loadingFailed,
                               ),
-                            ],
-                          ),
+                            ),
+                            const SizedBox(height: 12),
+                            sslListAsync.when(
+                              data: (certs) =>
+                                  _buildSslPickerField(context, certs),
+                              loading: () => _buildStaticRow(
+                                context,
+                                context.l10n.websites_certificate,
+                                context.l10n.common_loading,
+                              ),
+                              error: (err, _) => _buildStaticRow(
+                                context,
+                                context.l10n.websites_certificate,
+                                context.l10n.common_loadingFailed,
+                              ),
+                            ),
+                          ],
                         ],
-                      ],
+                      ),
                     ),
-                  ),
+                  ],
+                  if (capabilities.websiteCreateFtp) ...[
+                    const SizedBox(height: 12),
+                    _buildSectionCard(
+                      context,
+                      icon: TablerIcons.server,
+                      title: 'FTP',
+                      child: Column(
+                        children: [
+                          _buildSwitchRow(
+                            context,
+                            label: context.l10n.websites_enableFtp,
+                            icon: TablerIcons.folder_share,
+                            value: _enableFtp,
+                            onChanged: (value) {
+                              setState(() {
+                                _enableFtp = value;
+                                if (value &&
+                                    capabilities.websiteCreateFtpCredentials &&
+                                    _ftpPasswordController.text.isEmpty) {
+                                  _ftpPasswordController.text =
+                                      _generatePassword();
+                                }
+                              });
+                            },
+                          ),
+                          if (!capabilities.websiteCreateFtpCredentials) ...[
+                            const SizedBox(height: 10),
+                            _buildHintRow(
+                              context,
+                              context.l10n.websites_createFtpAutoGenerated,
+                            ),
+                          ] else if (_enableFtp) ...[
+                            const SizedBox(height: 12),
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(
+                                  child: _buildInputRow(
+                                    context,
+                                    label: context.l10n.websites_account,
+                                    placeholder: context
+                                        .l10n
+                                        .websites_ftpAccountPlaceholder,
+                                    controller: _ftpUserController,
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: _buildInputRow(
+                                    context,
+                                    label: context.l10n.databases_password,
+                                    placeholder: context
+                                        .l10n
+                                        .websites_ftpPasswordPlaceholder,
+                                    controller: _ftpPasswordController,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 12),
                   _buildSectionCard(
                     context,
@@ -385,15 +420,17 @@ class _WebsiteCreateStaticPageState
                           placeholder: context.l10n.websites_optional,
                           controller: _remarkController,
                         ),
-                        const SizedBox(height: 12),
-                        _buildSwitchRow(
-                          context,
-                          label: context.l10n.containers_enableIpv6,
-                          icon: TablerIcons.network,
-                          value: _enableIPv6,
-                          onChanged: (value) =>
-                              setState(() => _enableIPv6 = value),
-                        ),
+                        if (capabilities.websiteCreateIpv6) ...[
+                          const SizedBox(height: 12),
+                          _buildSwitchRow(
+                            context,
+                            label: context.l10n.containers_enableIpv6,
+                            icon: TablerIcons.network,
+                            value: _enableIPv6,
+                            onChanged: (value) =>
+                                setState(() => _enableIPv6 = value),
+                          ),
+                        ],
                       ],
                     ),
                   ),
@@ -404,6 +441,30 @@ class _WebsiteCreateStaticPageState
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildHintRow(BuildContext context, String text) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(
+          TablerIcons.info_circle,
+          size: 14,
+          color: AppColors.tertiaryLabel(context),
+        ),
+        const SizedBox(width: 6),
+        Expanded(
+          child: Text(
+            text,
+            style: TextStyle(
+              fontSize: 12,
+              height: 1.3,
+              color: AppColors.secondaryLabel(context),
+            ),
+          ),
+        ),
+      ],
     );
   }
 

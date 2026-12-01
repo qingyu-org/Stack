@@ -2,12 +2,17 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../core/network/baota_client_provider.dart';
 import '../../core/network/dio_client_provider.dart';
+import '../../domain/entities/panel_type.dart';
 import '../../domain/repositories/website_repository.dart';
 import '../../presentation/features/server_detail/providers/active_server_provider.dart';
+import '../api/baota_api.dart';
 import '../api/file_api.dart';
 import '../api/group_api.dart';
 import '../api/website_api.dart';
+import 'baota_website_repository_impl.dart';
+import 'server_repository_impl.dart';
 import '../dto/common/page_result.dart';
 import '../dto/website/website_acme_account_dto.dart';
 import '../dto/website/website_create_metadata.dart';
@@ -485,6 +490,11 @@ class WebsiteRepositoryImpl implements WebsiteRepository {
 @Riverpod(dependencies: [activeServerId])
 Future<WebsiteRepository> websiteRepository(Ref ref) async {
   final serverId = ref.watch(activeServerIdProvider);
+  final server = await ref.watch(serverRepositoryProvider).find(serverId);
+  if (server != null && server.panelType == PanelType.baota) {
+    final client = await ref.watch(baotaClientProvider(serverId).future);
+    return BaotaWebsiteRepository(BaotaApi(client));
+  }
   final client = await ref.watch(dioClientProvider(serverId).future);
   return WebsiteRepositoryImpl(
     WebsiteApi(client),

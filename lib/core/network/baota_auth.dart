@@ -2,19 +2,17 @@ import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
 
-/// 宝塔面板 Panel API 的签名逻辑。
+/// 宝塔面板 API 鉴权。
 ///
-/// 官方要求：
-/// - `request_time` 为秒级 Unix 时间戳；
-/// - `request_token = md5(request_time + md5(api_sk))`。
-///
-/// 签名只在内存中计算，不持久化时间戳或密钥摘要。
+/// 规则（官方文档）：`request_token = md5(request_time + md5(api_sk))`。
+/// 与 1Panel 的 `md5("1panel" + apiKey + timestamp)` 头鉴权完全独立，
+/// 因此宝塔请求走自己的客户端，不复用 1Panel 拦截器。
 class BaotaAuth {
   const BaotaAuth._();
 
   /// 对外的两层 MD5 签名。
-  static String sign(String apiSk, String requestTime) {
-    final keyHash = md5.convert(utf8.encode(apiSk)).toString();
+  static String sign(String apiKey, String requestTime) {
+    final keyHash = md5.convert(utf8.encode(apiKey)).toString();
     return md5.convert(utf8.encode('$requestTime$keyHash')).toString();
   }
 
@@ -25,8 +23,15 @@ class BaotaAuth {
   }
 
   /// 生成每次请求附带的鉴权字段。
-  static Map<String, String> signedFields(String apiSk, {DateTime? now}) {
+  static Map<String, String> signedFields(String apiKey, {DateTime? now}) {
     final time = timestamp(now);
-    return {'request_time': time, 'request_token': sign(apiSk, time)};
+    return {'request_time': time, 'request_token': sign(apiKey, time)};
+  }
+
+  /// 生成每次请求都要携带的公共表单参数。
+  ///
+  /// 与 [signedFields] 等价，保留该方法以兼容现有宝塔仓库调用。
+  static Map<String, String> parameters(String apiKey, {DateTime? now}) {
+    return signedFields(apiKey, now: now);
   }
 }

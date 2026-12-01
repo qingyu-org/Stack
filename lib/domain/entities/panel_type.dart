@@ -1,8 +1,6 @@
 /// 面板类型。
 ///
-/// 1Panel 与宝塔面板（Baota / aaPanel）分别使用两套 API 和签名方式；
-/// 「纯服务器（SSH）」不经过面板。三种类型都已实现，保留名称以便兼容
-/// 已保存的数据。
+/// 已实现 1Panel、宝塔面板与「纯服务器（SSH）」三种连接方式。
 enum PanelType {
   onePanel('1panel', supported: true),
   bareMetal('baremetal', supported: true),

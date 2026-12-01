@@ -300,7 +300,7 @@ void main() {
     });
     final client = _client(server);
     try {
-      final result = await BaotaProbeService.detect(client);
+      final result = await BaotaProbeService.detectClient(client);
 
       expect(result.isPro, isFalse);
       expect(result.nodeApiAvailable, isFalse);

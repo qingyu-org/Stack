@@ -217,8 +217,8 @@ class _AddServerSheetState extends ConsumerState<AddServerSheet> {
               host: host,
               port: port,
               apiKey: apiKey,
-              isHttps: isHttps,
               panelType: _panelType,
+              isHttps: isHttps,
               allowInsecureConnections: _allowInsecureConnections,
               cancelToken: cancelToken,
             );
@@ -431,7 +431,7 @@ class _AddServerSheetState extends ConsumerState<AddServerSheet> {
             padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
             child: Text(
               _panelType == PanelType.baota
-                  ? l10n.baota_apiKeyHint
+                  ? l10n.servers_baotaApiKeyHint
                   : l10n.servers_apiKeyHint,
               style: TextStyle(
                 fontSize: 12,
@@ -466,6 +466,7 @@ class _AddServerSheetState extends ConsumerState<AddServerSheet> {
 
   Widget _buildEditionSelector() {
     final l10n = context.l10n;
+    final isBaota = _panelType == PanelType.baota;
     final style = TextStyle(
       fontSize: 12,
       fontWeight: FontWeight.w500,
@@ -486,7 +487,12 @@ class _AddServerSheetState extends ConsumerState<AddServerSheet> {
           ),
           PanelEditionOverride.community: Padding(
             padding: const EdgeInsets.symmetric(vertical: 6),
-            child: Text(l10n.serverEdition_community, style: style),
+            child: Text(
+              isBaota
+                  ? l10n.panel_editionBasic
+                  : l10n.serverEdition_community,
+              style: style,
+            ),
           ),
           PanelEditionOverride.pro: Padding(
             padding: const EdgeInsets.symmetric(vertical: 6),

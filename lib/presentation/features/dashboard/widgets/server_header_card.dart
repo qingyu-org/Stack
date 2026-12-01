@@ -5,6 +5,8 @@ import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import '../../../../core/localization/l10n_x.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../domain/entities/dashboard.dart';
+import '../../../../domain/entities/server.dart';
+import '../../../common/components/panel_badge.dart';
 import '../../../common/components/skeleton_item.dart';
 import '../../../common/components/thin_divider.dart';
 import '../utils/dashboard_display_helpers.dart';
@@ -16,6 +18,8 @@ class DashboardServerHeaderCard extends StatelessWidget {
     required this.current,
     required this.lastFetchMs,
     this.displayName,
+    this.server,
+    this.updatedAt,
     this.loading = false,
   });
 
@@ -23,6 +27,8 @@ class DashboardServerHeaderCard extends StatelessWidget {
   final DashboardCurrent current;
   final int lastFetchMs;
   final String? displayName;
+  final Server? server;
+  final DateTime? updatedAt;
   final bool loading;
 
   @override
@@ -71,19 +77,32 @@ class DashboardServerHeaderCard extends StatelessWidget {
                           letterSpacing: -0.3,
                         ),
                       ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 5),
                     if (loading)
                       const SkeletonItem.text(width: 80, height: 12)
                     else
-                      Text(
-                        distro,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.secondaryLabel(context),
-                        ),
+                      Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                              distro,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w400,
+                                color: AppColors.secondaryLabel(context),
+                              ),
+                            ),
+                          ),
+                          if (server != null) ...[
+                            const SizedBox(width: 8),
+                            PanelBadge(
+                              panelType: server!.panelType,
+                              edition: server!.effectivePanelEdition,
+                            ),
+                          ],
+                        ],
                       ),
                   ],
                 ),
@@ -95,9 +114,9 @@ class DashboardServerHeaderCard extends StatelessWidget {
                 _StatusPill(ms: lastFetchMs),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 14),
           const ThinDivider(),
-          const SizedBox(height: 16),
+          const SizedBox(height: 14),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -124,15 +143,81 @@ class DashboardServerHeaderCard extends StatelessWidget {
               ),
               _HeaderMetric(
                 label: l10n.dashboard_arch,
-                value: base.kernelArch,
+                value: base.kernelArch.isEmpty ? '--' : base.kernelArch,
                 icon: TablerIcons.binary,
                 alignment: CrossAxisAlignment.end,
                 loading: loading,
               ),
             ],
           ),
+          if (!loading &&
+              (server?.panelVersion.isNotEmpty == true ||
+                  base.ipV4Addr.isNotEmpty ||
+                  updatedAt != null)) ...[
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                if (base.ipV4Addr.isNotEmpty)
+                  _MetaText(
+                    icon: TablerIcons.network,
+                    text: base.ipV4Addr,
+                  ),
+                if (server?.panelVersion.isNotEmpty == true) ...[
+                  if (base.ipV4Addr.isNotEmpty) const SizedBox(width: 12),
+                  _MetaText(
+                    icon: TablerIcons.tag,
+                    text: 'v${server!.panelVersion}',
+                  ),
+                ],
+                const Spacer(),
+                if (updatedAt != null)
+                  Text(
+                    l10n.dashboard_lastUpdated(_timeText(updatedAt!)),
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.tertiaryLabel(context),
+                    ),
+                  ),
+              ],
+            ),
+          ],
         ],
       ),
+    );
+  }
+
+  static String _timeText(DateTime time) {
+    final local = time.toLocal();
+    final h = local.hour.toString().padLeft(2, '0');
+    final m = local.minute.toString().padLeft(2, '0');
+    final s = local.second.toString().padLeft(2, '0');
+    return '$h:$m:$s';
+  }
+}
+
+class _MetaText extends StatelessWidget {
+  const _MetaText({required this.icon, required this.text});
+
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 11, color: AppColors.tertiaryLabel(context)),
+        const SizedBox(width: 4),
+        Text(
+          text,
+          style: TextStyle(
+            fontSize: 10.5,
+            fontWeight: FontWeight.w500,
+            color: AppColors.tertiaryLabel(context),
+          ),
+        ),
+      ],
     );
   }
 }

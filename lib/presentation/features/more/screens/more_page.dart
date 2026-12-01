@@ -3,10 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import '../../../../core/localization/l10n_x.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../../../domain/entities/server.dart';
 import '../../../common/components/frosted_scaffold.dart';
 import '../../../common/components/sub_menu_page.dart';
 import '../../../common/components/terminal/app_terminal.dart';
+import '../../../common/providers/panel_capabilities_provider.dart';
 import '../../server_detail/providers/active_server_provider.dart';
 import '../../servers/providers/node_providers.dart';
 import '../../servers/providers/servers_provider.dart';
@@ -25,6 +27,8 @@ import '../../firewall/screens/firewall_page.dart';
 import '../../process/screens/process_page.dart';
 import '../../ssh/screens/ssh_page.dart';
 import '../../supervisor/screens/supervisor_page.dart';
+import '../../baota/screens/baota_extra_pages.dart';
+import '../../baota/screens/baota_tools_page.dart';
 
 class MorePage extends ConsumerWidget {
   const MorePage({super.key, required this.onOpenFilesPath});
@@ -39,6 +43,10 @@ class MorePage extends ConsumerWidget {
     // Pro 能力按活动节点判断：1Panel Pro 的只有主节点有 WAF/监控/报表，
     // 子节点即使绑定了授权也按社区版展示。
     final isPro = activeServer?.isProActive ?? false;
+    final capabilities = ref.watch(activePanelCapabilitiesProvider);
+    if (capabilities.baotaTools) {
+      return _BaotaMoreView(serverId: serverId);
+    }
     final nodeIsPro = isPro
         ? ref.watch(activeNodeIsProProvider(serverId))
         : false;
@@ -330,5 +338,115 @@ class MorePage extends ConsumerWidget {
       if (server.id == serverId) return server;
     }
     return null;
+  }
+}
+
+/// 宝塔面板的「更多」页：只展示已接入的宝塔能力，避免出现 1Panel 专属入口。
+class _BaotaMoreView extends StatelessWidget {
+  const _BaotaMoreView({required this.serverId});
+
+  final int serverId;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return CustomScrollView(
+      physics: const AlwaysScrollableScrollPhysics(
+        parent: BouncingScrollPhysics(),
+      ),
+      slivers: [
+        SliverToBoxAdapter(
+          child: SizedBox(
+            height: FrostedScaffold.contentTopPadding(context) + 8,
+          ),
+        ),
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 132),
+          sliver: SliverList.list(
+            children: [
+              SubMenuCard(
+                title: l10n.baotaTools_title,
+                children: [
+                  SubMenuRow(
+                    icon: TablerIcons.tool,
+                    iconColor: CupertinoColors.systemGreen,
+                    title: l10n.baotaTools_title,
+                    subtitle: l10n.baotaTools_subtitle,
+                    onTap: () => Navigator.of(context).push(
+                      CupertinoPageRoute<void>(
+                        builder: (_) => BaotaToolsPage(serverId: serverId),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              SubMenuCard(
+                title: l10n.baota_advancedTitle,
+                children: [
+                  SubMenuRow(
+                    icon: TablerIcons.database,
+                    iconColor: CupertinoColors.systemTeal,
+                    title: l10n.baota_tabDatabases,
+                    subtitle: '',
+                    onTap: () => Navigator.of(context).push(
+                      CupertinoPageRoute<void>(
+                        builder: (_) =>
+                            BaotaDatabasesPage(serverId: serverId),
+                      ),
+                    ),
+                  ),
+                  SubMenuRow(
+                    icon: TablerIcons.brand_docker,
+                    iconColor: CupertinoColors.activeBlue,
+                    title: l10n.baota_tabContainers,
+                    subtitle: '',
+                    onTap: () => Navigator.of(context).push(
+                      CupertinoPageRoute<void>(
+                        builder: (_) =>
+                            BaotaContainersPage(serverId: serverId),
+                      ),
+                    ),
+                  ),
+                  SubMenuRow(
+                    icon: TablerIcons.clock,
+                    iconColor: CupertinoColors.systemOrange,
+                    title: l10n.baota_tabCron,
+                    subtitle: '',
+                    onTap: () => Navigator.of(context).push(
+                      CupertinoPageRoute<void>(
+                        builder: (_) => BaotaCronPage(serverId: serverId),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: AppColors.secondaryBackground(
+                    context,
+                  ).withValues(alpha: 0.52),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(
+                    color: AppColors.separator(context).withValues(alpha: 0.12),
+                    width: 0.5,
+                  ),
+                ),
+                child: Text(
+                  l10n.websites_baotaLimited,
+                  style: TextStyle(
+                    fontSize: 12,
+                    height: 1.45,
+                    color: AppColors.secondaryLabel(context),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
   }
 }

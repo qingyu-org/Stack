@@ -104,7 +104,7 @@ void main() {
     expect(_fieldTexts(tester), contains('8888'));
     expect(_fieldTexts(tester), isNot(contains('10000')));
     expect(find.textContaining('Panel API key'), findsOneWidget);
-    expect(find.textContaining('IP allowlist'), findsOneWidget);
+    expect(find.textContaining('allowlist'), findsOneWidget);
   });
 
   testWidgets('a new 1Panel stays on port 10000 with its own hint', (

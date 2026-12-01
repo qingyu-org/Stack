@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../core/storage/storage_service.dart';
+import '../../domain/entities/panel_edition.dart';
 import '../../domain/entities/panel_node.dart';
 import '../../domain/entities/panel_probe_result.dart';
 import '../../domain/entities/panel_type.dart';
@@ -49,6 +50,13 @@ class ServerRepositoryImpl implements ServerRepository {
       ..isPro = probe?.isPro ?? false
       ..nodes = probe?.nodes ?? [PanelNode.local()]
       ..proCheckedAt = probe == null ? null : now
+      ..panelVersion = probe?.panelVersion ?? ''
+      ..panelProductName = probe?.panelProductName ?? ''
+      ..panelEdition =
+          probe?.edition ??
+          (panelType == PanelType.baota
+              ? PanelEdition.basic
+              : PanelEdition.community)
       ..createdAt = now
       ..sortIndex = existing.length;
 

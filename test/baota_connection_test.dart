@@ -148,7 +148,7 @@ void main() {
       final mock = await _BaotaMock.start();
       final client = _client(mock);
       try {
-        final result = await BaotaProbeService.detect(client);
+        final result = await BaotaProbeService.detectClient(client);
 
         expect(result.isPro, isFalse);
         expect(result.nodes.single.isLocal, isTrue);
@@ -178,7 +178,7 @@ void main() {
       final client = _client(mock);
       try {
         await expectLater(
-          BaotaProbeService.detect(client),
+          BaotaProbeService.detectClient(client),
           throwsA(
             isA<BaotaException>()
                 .having((e) => e.kind, 'kind', BaotaFailureKind.auth)
@@ -197,7 +197,7 @@ void main() {
       final client = _client(mock);
       try {
         await expectLater(
-          BaotaProbeService.detect(client),
+          BaotaProbeService.detectClient(client),
           throwsA(
             isA<BaotaException>().having(
               (e) => e.kind,
@@ -226,7 +226,7 @@ void main() {
       );
       try {
         await expectLater(
-          BaotaProbeService.detect(client),
+          BaotaProbeService.detectClient(client),
           throwsA(
             isA<BaotaException>().having(
               (e) => e.kind,
@@ -251,7 +251,7 @@ void main() {
       client.raw.httpClientAdapter = _BadCertificateAdapter();
       try {
         await expectLater(
-          BaotaProbeService.detect(client),
+          BaotaProbeService.detectClient(client),
           throwsA(
             isA<BaotaException>().having(
               (e) => e.kind,
@@ -279,7 +279,7 @@ void main() {
       );
       try {
         await expectLater(
-          BaotaProbeService.detect(client),
+          BaotaProbeService.detectClient(client),
           throwsA(
             isA<BaotaException>().having(
               (e) => e.kind,
@@ -301,7 +301,7 @@ void main() {
       final client = _client(mock);
       try {
         await expectLater(
-          BaotaProbeService.detect(client),
+          BaotaProbeService.detectClient(client),
           throwsA(
             isA<BaotaException>().having(
               (e) => e.kind,

@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/localization/l10n_x.dart';
 import '../../../common/components/app_empty_state.dart';
 import '../../../common/components/frosted_scaffold.dart';
+import '../../../../domain/entities/server.dart';
 import '../providers/dashboard_provider.dart';
 import '../widgets/dashboard_content.dart';
 import '../../server_detail/providers/active_server_provider.dart';
@@ -84,14 +85,20 @@ class _DashboardPageState extends ConsumerState<DashboardPage>
     final serversAsync = ref.watch(serversNotifierProvider);
     final activeServerId = ref.watch(activeServerIdProvider);
     final base = asyncData.valueOrNull?.dashboard.base;
+    Server? activeServer;
     final displayName = serversAsync.maybeWhen(
       data: (servers) {
-        final server = servers.firstWhere((s) => s.id == activeServerId);
-        return server.name?.isNotEmpty == true
-            ? server.name!
-            : (base?.hostname.isNotEmpty == true
-                  ? base!.hostname
-                  : server.displayName);
+        for (final server in servers) {
+          if (server.id == activeServerId) {
+            activeServer = server;
+            return server.name?.isNotEmpty == true
+                ? server.name!
+                : (base?.hostname.isNotEmpty == true
+                      ? base!.hostname
+                      : server.displayName);
+          }
+        }
+        return null;
       },
       orElse: () => null,
     );
@@ -111,11 +118,13 @@ class _DashboardPageState extends ConsumerState<DashboardPage>
           data: (data) => DashboardContent(
             state: data,
             displayName: displayName,
+            server: activeServer,
             nowNotifier: _nowNotifier,
           ),
           loading: () => DashboardContent(
             state: DashboardViewState.dummy(),
             displayName: displayName,
+            server: activeServer,
             nowNotifier: _nowNotifier,
             loading: true,
           ),

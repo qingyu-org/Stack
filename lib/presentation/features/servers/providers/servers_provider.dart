@@ -6,13 +6,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/localization/locale_controller.dart';
+import '../../../../core/network/baota_client_provider.dart';
 import '../../../../core/network/dio_client_provider.dart';
-import '../../../../core/network/baota_client.dart';
 import '../../../../core/network/network_exceptions.dart';
 import '../../../../core/storage/storage_service.dart';
 import '../../../../core/widgets/ios_server_widget_bridge.dart';
+import '../../../../data/api/baota_api.dart';
 import '../../../../data/api/dashboard_api.dart';
 import '../../../../data/api/setting_api.dart';
+import '../../../../data/repositories_impl/baota_dashboard_repository_impl.dart';
 import '../../../../data/repositories_impl/server_repository_impl.dart';
 import '../../../../data/services/baota_probe_service.dart';
 import '../../../../data/services/panel_probe_service.dart';
@@ -50,32 +52,35 @@ class ServersNotifier extends _$ServersNotifier {
 
   /// Probes authentication with candidate settings before adding a panel.
   ///
-  /// 同时探测专业版节点信息；探测失败不会让添加流程失败。
+  /// 1Panel 同时探测专业版节点信息；宝塔走自己的签名客户端与版本探测。
+  /// 探测失败不会让添加流程失败（连接本身失败除外）。
   Future<PanelProbeResult> testConnection({
     required String host,
     required int port,
     required String apiKey,
-    bool isHttps = false,
     PanelType panelType = PanelType.onePanel,
+    bool isHttps = false,
     bool allowInsecureConnections = false,
     CancelToken? cancelToken,
   }) async {
     final settings = await ref.read(appSettingsControllerProvider.future);
     if (panelType == PanelType.baota) {
-      final client = await createBaotaClient(
+      final client = await createBaotaProbeClient(
         host: host,
         port: port,
         apiKey: apiKey,
         isHttps: isHttps,
-        requestTimeout: Duration(seconds: settings.requestTimeoutSeconds),
+        requestTimeoutSeconds: settings.requestTimeoutSeconds,
+        customHeaders: settings.customHeaders,
         allowInsecureConnections: allowInsecureConnections,
       );
       try {
-        return await BaotaProbeService.detect(client);
+        return await BaotaProbeService.detect(BaotaApi(client));
       } finally {
         client.dispose();
       }
     }
+
     final client = await createProbeClient(
       host: host,
       port: port,
@@ -173,7 +178,10 @@ class ServersNotifier extends _$ServersNotifier {
         server
           ..isPro = probe.isPro
           ..nodes = probe.nodes
-          ..proCheckedAt = DateTime.now();
+          ..proCheckedAt = DateTime.now()
+          ..panelVersion = probe.panelVersion
+          ..panelProductName = probe.panelProductName
+          ..panelEdition = probe.edition;
       }
       await repo.update(
         server,
@@ -222,6 +230,7 @@ class ServersNotifier extends _$ServersNotifier {
       ref.invalidate(nodeDioClientProvider(NodeClientKey(serverId, name)));
     }
     ref.invalidate(dioClientProvider(serverId));
+    ref.invalidate(baotaClientProvider(serverId));
   }
 
   Future<void> _syncServerWidgetData(
@@ -260,14 +269,23 @@ class ServerDashboardSnapshot {
 
 final serverDashboardSnapshotProvider = FutureProvider.autoDispose
     .family<ServerDashboardSnapshot, int>((ref, serverId) async {
-      final client = await ref.watch(dioClientProvider(serverId).future);
+      final server = await ref.read(serverRepositoryProvider).find(serverId);
       final stopWatch = Stopwatch()..start();
-      final dashboard = await DashboardApi(client).getDashboardSnapshot();
+      final Dashboard dashboard;
+      if (server != null && server.panelType == PanelType.baota) {
+        final client = await ref.watch(baotaClientProvider(serverId).future);
+        dashboard = await BaotaDashboardRepository(
+          BaotaApi(client),
+          host: server.host,
+        ).getDashboard(ioOption: 'all', netOption: 'all');
+      } else {
+        final client = await ref.watch(dioClientProvider(serverId).future);
+        dashboard = await DashboardApi(client).getDashboardSnapshot();
+      }
       final snapshot = ServerDashboardSnapshot(
         dashboard: dashboard,
         fetchMs: stopWatch.elapsedMilliseconds,
       );
-      final server = await ref.read(serverRepositoryProvider).find(serverId);
       if (server != null) {
         unawaited(
           IosServerWidgetBridge.upsertSnapshot(

@@ -213,9 +213,15 @@ class _DomainList extends ConsumerWidget {
       domain: domain,
       canDelete: domains.length > 1,
       onVisit: () => _openDomain(context, domain),
-      onSslChanged: (ssl) => ref
-          .read(websiteDomainsControllerProvider(websiteId).notifier)
-          .updateSsl(domain, ssl),
+      onSslChanged: (ssl) async {
+        try {
+          await ref
+              .read(websiteDomainsControllerProvider(websiteId).notifier)
+              .updateSsl(domain, ssl);
+        } on AppNetworkException catch (error) {
+          if (context.mounted) showAppErrorToast(error.message);
+        }
+      },
       onDelete: () => _confirmDelete(context, ref, websiteId, domain),
     );
   }

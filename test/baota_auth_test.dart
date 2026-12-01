@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mono_dash/core/network/baota_auth.dart';
 
@@ -9,6 +12,16 @@ void main() {
         BaotaAuth.sign('test-api-key', '1700000000'),
         'a12db6832938c8cdcec9513fb29c3277',
       );
+    });
+
+    test('signs md5(request_time + md5(api_key))', () {
+      const apiKey = 'test-key';
+      final keyHash = md5.convert(utf8.encode(apiKey)).toString();
+      final expected = md5
+          .convert(utf8.encode('1700000000$keyHash'))
+          .toString();
+
+      expect(BaotaAuth.sign(apiKey, '1700000000'), expected);
     });
 
     test('produces a 32 character lowercase hex token', () {
@@ -36,6 +49,14 @@ void main() {
       );
       expect(fields.values, isNot(contains('super-secret-key')));
       expect(fields.keys, containsAll(['request_time', 'request_token']));
+    });
+
+    test('parameters use second-level request_time', () {
+      final now = DateTime.fromMillisecondsSinceEpoch(1700000000123);
+      final params = BaotaAuth.parameters('secret', now: now);
+
+      expect(params['request_time'], '1700000000');
+      expect(params['request_token'], BaotaAuth.sign('secret', '1700000000'));
     });
 
     test('keeps empty keys deterministic but distinct from real keys', () {

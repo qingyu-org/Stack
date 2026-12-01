@@ -4,6 +4,7 @@ import '../../../../data/repositories_impl/dashboard_repository_impl.dart';
 import '../../../../domain/entities/dashboard.dart';
 import '../models/dashboard_view_state.dart';
 import '../models/disk_io_rate.dart';
+import '../models/speed_point.dart';
 import '../utils/dashboard_calculators.dart';
 
 export '../models/dashboard_view_state.dart';
@@ -43,6 +44,8 @@ class DashboardController extends _$DashboardController {
       dashboard: dashboard,
       downloadHistory: NetworkSpeedSeries.initialHistory(now),
       uploadHistory: NetworkSpeedSeries.initialHistory(now),
+      cpuHistory: [SpeedPoint(dashboard.current.cpuUsedPercent, now)],
+      memoryHistory: [SpeedPoint(dashboard.current.memoryUsedPercent, now)],
       now: now,
       ioOptions: ioOptions,
       netOptions: netOptions,
@@ -183,9 +186,31 @@ class DashboardController extends _$DashboardController {
       dashboard: dashboard,
       downloadHistory: historyResult.download,
       uploadHistory: historyResult.upload,
+      cpuHistory: _appendPercentHistory(
+        previous.cpuHistory,
+        dashboard.current.cpuUsedPercent,
+        now,
+      ),
+      memoryHistory: _appendPercentHistory(
+        previous.memoryHistory,
+        dashboard.current.memoryUsedPercent,
+        now,
+      ),
       now: now,
       ioRate: ioRate,
     );
+  }
+
+  List<SpeedPoint> _appendPercentHistory(
+    List<SpeedPoint> history,
+    double value,
+    DateTime now,
+  ) {
+    final cutoff = now.subtract(const Duration(seconds: 60));
+    return [
+      ...history.where((point) => point.time.isAfter(cutoff)),
+      SpeedPoint(value, now),
+    ];
   }
 
   List<String> _normalizeOptions(List<String> options) {
