@@ -35,12 +35,13 @@ String _$activeServerHash() => r'7fc25c0e86a9904f18ba041fe80c5a4301c1eb33';
 final activeServerProvider = AutoDisposeFutureProvider<Server?>.internal(
   activeServer,
   name: r'activeServerProvider',
-  debugGetCreateSourceHash:
-      const bool.fromEnvironment('dart.vm.product') ? null : _$activeServerHash,
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$activeServerHash,
   dependencies: <ProviderOrFamily>[activeServerIdProvider],
   allTransitiveDependencies: <ProviderOrFamily>{
     activeServerIdProvider,
-    ...?activeServerIdProvider.allTransitiveDependencies
+    ...?activeServerIdProvider.allTransitiveDependencies,
   },
 );
 

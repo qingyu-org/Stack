@@ -27,8 +27,12 @@ class WebsiteHttpsDto {
     return WebsiteHttpsDto(
       enable: json['enable'] as bool? ?? false,
       httpConfig: json['httpConfig'] as String? ?? '',
-      ssl: json['SSL'] != null ? WebsiteSslDto.fromJson(json['SSL'] as Map<String, dynamic>) : null,
-      sslProtocol: (json['SSLProtocol'] as List?)?.map((e) => e.toString()).toList(),
+      ssl: json['SSL'] != null
+          ? WebsiteSslDto.fromJson(json['SSL'] as Map<String, dynamic>)
+          : null,
+      sslProtocol: (json['SSLProtocol'] as List?)
+          ?.map((e) => e.toString())
+          .toList(),
       algorithm: json['algorithm'] as String? ?? '',
       hsts: json['hsts'] as bool? ?? false,
       hstsIncludeSubDomains: json['hstsIncludeSubDomains'] as bool? ?? false,

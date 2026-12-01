@@ -34,9 +34,7 @@ abstract class _$WebsiteRealIpController
     extends BuildlessAutoDisposeAsyncNotifier<WebsiteRealIpDto> {
   late final int websiteId;
 
-  FutureOr<WebsiteRealIpDto> build(
-    int websiteId,
-  );
+  FutureOr<WebsiteRealIpDto> build(int websiteId);
 }
 
 /// See also [WebsiteRealIpController].
@@ -50,25 +48,19 @@ class WebsiteRealIpControllerFamily
   const WebsiteRealIpControllerFamily();
 
   /// See also [WebsiteRealIpController].
-  WebsiteRealIpControllerProvider call(
-    int websiteId,
-  ) {
-    return WebsiteRealIpControllerProvider(
-      websiteId,
-    );
+  WebsiteRealIpControllerProvider call(int websiteId) {
+    return WebsiteRealIpControllerProvider(websiteId);
   }
 
   @override
   WebsiteRealIpControllerProvider getProviderOverride(
     covariant WebsiteRealIpControllerProvider provider,
   ) {
-    return call(
-      provider.websiteId,
-    );
+    return call(provider.websiteId);
   }
 
   static final Iterable<ProviderOrFamily> _dependencies = <ProviderOrFamily>[
-    websiteRepositoryProvider
+    websiteRepositoryProvider,
   ];
 
   @override
@@ -76,9 +68,9 @@ class WebsiteRealIpControllerFamily
 
   static final Iterable<ProviderOrFamily> _allTransitiveDependencies =
       <ProviderOrFamily>{
-    websiteRepositoryProvider,
-    ...?websiteRepositoryProvider.allTransitiveDependencies
-  };
+        websiteRepositoryProvider,
+        ...?websiteRepositoryProvider.allTransitiveDependencies,
+      };
 
   @override
   Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
@@ -90,24 +82,25 @@ class WebsiteRealIpControllerFamily
 
 /// See also [WebsiteRealIpController].
 class WebsiteRealIpControllerProvider
-    extends AutoDisposeAsyncNotifierProviderImpl<WebsiteRealIpController,
-        WebsiteRealIpDto> {
+    extends
+        AutoDisposeAsyncNotifierProviderImpl<
+          WebsiteRealIpController,
+          WebsiteRealIpDto
+        > {
   /// See also [WebsiteRealIpController].
-  WebsiteRealIpControllerProvider(
-    int websiteId,
-  ) : this._internal(
-          () => WebsiteRealIpController()..websiteId = websiteId,
-          from: websiteRealIpControllerProvider,
-          name: r'websiteRealIpControllerProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$websiteRealIpControllerHash,
-          dependencies: WebsiteRealIpControllerFamily._dependencies,
-          allTransitiveDependencies:
-              WebsiteRealIpControllerFamily._allTransitiveDependencies,
-          websiteId: websiteId,
-        );
+  WebsiteRealIpControllerProvider(int websiteId)
+    : this._internal(
+        () => WebsiteRealIpController()..websiteId = websiteId,
+        from: websiteRealIpControllerProvider,
+        name: r'websiteRealIpControllerProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$websiteRealIpControllerHash,
+        dependencies: WebsiteRealIpControllerFamily._dependencies,
+        allTransitiveDependencies:
+            WebsiteRealIpControllerFamily._allTransitiveDependencies,
+        websiteId: websiteId,
+      );
 
   WebsiteRealIpControllerProvider._internal(
     super._createNotifier, {
@@ -125,9 +118,7 @@ class WebsiteRealIpControllerProvider
   FutureOr<WebsiteRealIpDto> runNotifierBuild(
     covariant WebsiteRealIpController notifier,
   ) {
-    return notifier.build(
-      websiteId,
-    );
+    return notifier.build(websiteId);
   }
 
   @override
@@ -147,8 +138,11 @@ class WebsiteRealIpControllerProvider
   }
 
   @override
-  AutoDisposeAsyncNotifierProviderElement<WebsiteRealIpController,
-      WebsiteRealIpDto> createElement() {
+  AutoDisposeAsyncNotifierProviderElement<
+    WebsiteRealIpController,
+    WebsiteRealIpDto
+  >
+  createElement() {
     return _WebsiteRealIpControllerProviderElement(this);
   }
 
@@ -174,8 +168,12 @@ mixin WebsiteRealIpControllerRef
 }
 
 class _WebsiteRealIpControllerProviderElement
-    extends AutoDisposeAsyncNotifierProviderElement<WebsiteRealIpController,
-        WebsiteRealIpDto> with WebsiteRealIpControllerRef {
+    extends
+        AutoDisposeAsyncNotifierProviderElement<
+          WebsiteRealIpController,
+          WebsiteRealIpDto
+        >
+    with WebsiteRealIpControllerRef {
   _WebsiteRealIpControllerProviderElement(super.provider);
 
   @override

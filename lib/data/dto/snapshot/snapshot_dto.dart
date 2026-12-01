@@ -72,10 +72,7 @@ class SnapshotSearchReq {
 
 @JsonSerializable()
 class SnapshotDeleteReq {
-  const SnapshotDeleteReq({
-    required this.ids,
-    this.deleteWithFile = false,
-  });
+  const SnapshotDeleteReq({required this.ids, this.deleteWithFile = false});
 
   final List<int> ids;
   final bool deleteWithFile;

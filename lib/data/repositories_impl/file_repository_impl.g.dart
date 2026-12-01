@@ -14,22 +14,22 @@ String _$fileRepositoryHash() => r'02ab9a013f86fdbc806c118b2b0f017d9a9877fc';
 @ProviderFor(fileRepository)
 final fileRepositoryProvider =
     AutoDisposeFutureProvider<FileRepository>.internal(
-  fileRepository,
-  name: r'fileRepositoryProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$fileRepositoryHash,
-  dependencies: <ProviderOrFamily>[
-    activeServerIdProvider,
-    storageServiceProvider
-  ],
-  allTransitiveDependencies: <ProviderOrFamily>{
-    activeServerIdProvider,
-    ...?activeServerIdProvider.allTransitiveDependencies,
-    storageServiceProvider,
-    ...?storageServiceProvider.allTransitiveDependencies
-  },
-);
+      fileRepository,
+      name: r'fileRepositoryProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$fileRepositoryHash,
+      dependencies: <ProviderOrFamily>[
+        activeServerIdProvider,
+        storageServiceProvider,
+      ],
+      allTransitiveDependencies: <ProviderOrFamily>{
+        activeServerIdProvider,
+        ...?activeServerIdProvider.allTransitiveDependencies,
+        storageServiceProvider,
+        ...?storageServiceProvider.allTransitiveDependencies,
+      },
+    );
 
 typedef FileRepositoryRef = AutoDisposeFutureProviderRef<FileRepository>;
 // ignore_for_file: type=lint

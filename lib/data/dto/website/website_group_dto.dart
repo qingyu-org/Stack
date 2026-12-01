@@ -27,7 +27,12 @@ class WebsiteGroupDto {
     'isDefault': isDefault,
   };
 
-  WebsiteGroupDto copyWith({int? id, String? name, String? type, bool? isDefault}) {
+  WebsiteGroupDto copyWith({
+    int? id,
+    String? name,
+    String? type,
+    bool? isDefault,
+  }) {
     return WebsiteGroupDto(
       id: id ?? this.id,
       name: name ?? this.name,

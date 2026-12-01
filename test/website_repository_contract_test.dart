@@ -198,7 +198,10 @@ void main() {
       listener = () async {
         await for (final request in server) {
           final raw = await utf8.decoder.bind(request).join();
-          final fields = Uri.splitQueryString(raw);
+          final fields = {
+            ...request.uri.queryParameters,
+            ...Uri.splitQueryString(raw),
+          };
           calls.add({...fields, '__route': request.uri.path});
           final action = fields['action'] ?? '';
 

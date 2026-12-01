@@ -83,7 +83,11 @@ class AppDetailDto {
       batchInstallSupport: json['batchInstallSupport'] as bool? ?? false,
       installed: json['installed'] as bool? ?? false,
       versions: rawVersions?.map((e) => e.toString()).toList() ?? const [],
-      tags: rawTags?.map((e) => AppTagDto.fromJson(e as Map<String, dynamic>)).toList() ?? const [],
+      tags:
+          rawTags
+              ?.map((e) => AppTagDto.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
     );
   }
 }

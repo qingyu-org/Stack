@@ -34,9 +34,7 @@ abstract class _$WebsiteCorsController
     extends BuildlessAutoDisposeAsyncNotifier<WebsiteCorsDto> {
   late final int websiteId;
 
-  FutureOr<WebsiteCorsDto> build(
-    int websiteId,
-  );
+  FutureOr<WebsiteCorsDto> build(int websiteId);
 }
 
 /// See also [WebsiteCorsController].
@@ -49,25 +47,19 @@ class WebsiteCorsControllerFamily extends Family<AsyncValue<WebsiteCorsDto>> {
   const WebsiteCorsControllerFamily();
 
   /// See also [WebsiteCorsController].
-  WebsiteCorsControllerProvider call(
-    int websiteId,
-  ) {
-    return WebsiteCorsControllerProvider(
-      websiteId,
-    );
+  WebsiteCorsControllerProvider call(int websiteId) {
+    return WebsiteCorsControllerProvider(websiteId);
   }
 
   @override
   WebsiteCorsControllerProvider getProviderOverride(
     covariant WebsiteCorsControllerProvider provider,
   ) {
-    return call(
-      provider.websiteId,
-    );
+    return call(provider.websiteId);
   }
 
   static final Iterable<ProviderOrFamily> _dependencies = <ProviderOrFamily>[
-    websiteRepositoryProvider
+    websiteRepositoryProvider,
   ];
 
   @override
@@ -75,9 +67,9 @@ class WebsiteCorsControllerFamily extends Family<AsyncValue<WebsiteCorsDto>> {
 
   static final Iterable<ProviderOrFamily> _allTransitiveDependencies =
       <ProviderOrFamily>{
-    websiteRepositoryProvider,
-    ...?websiteRepositoryProvider.allTransitiveDependencies
-  };
+        websiteRepositoryProvider,
+        ...?websiteRepositoryProvider.allTransitiveDependencies,
+      };
 
   @override
   Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
@@ -89,24 +81,25 @@ class WebsiteCorsControllerFamily extends Family<AsyncValue<WebsiteCorsDto>> {
 
 /// See also [WebsiteCorsController].
 class WebsiteCorsControllerProvider
-    extends AutoDisposeAsyncNotifierProviderImpl<WebsiteCorsController,
-        WebsiteCorsDto> {
+    extends
+        AutoDisposeAsyncNotifierProviderImpl<
+          WebsiteCorsController,
+          WebsiteCorsDto
+        > {
   /// See also [WebsiteCorsController].
-  WebsiteCorsControllerProvider(
-    int websiteId,
-  ) : this._internal(
-          () => WebsiteCorsController()..websiteId = websiteId,
-          from: websiteCorsControllerProvider,
-          name: r'websiteCorsControllerProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$websiteCorsControllerHash,
-          dependencies: WebsiteCorsControllerFamily._dependencies,
-          allTransitiveDependencies:
-              WebsiteCorsControllerFamily._allTransitiveDependencies,
-          websiteId: websiteId,
-        );
+  WebsiteCorsControllerProvider(int websiteId)
+    : this._internal(
+        () => WebsiteCorsController()..websiteId = websiteId,
+        from: websiteCorsControllerProvider,
+        name: r'websiteCorsControllerProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$websiteCorsControllerHash,
+        dependencies: WebsiteCorsControllerFamily._dependencies,
+        allTransitiveDependencies:
+            WebsiteCorsControllerFamily._allTransitiveDependencies,
+        websiteId: websiteId,
+      );
 
   WebsiteCorsControllerProvider._internal(
     super._createNotifier, {
@@ -124,9 +117,7 @@ class WebsiteCorsControllerProvider
   FutureOr<WebsiteCorsDto> runNotifierBuild(
     covariant WebsiteCorsController notifier,
   ) {
-    return notifier.build(
-      websiteId,
-    );
+    return notifier.build(websiteId);
   }
 
   @override
@@ -147,7 +138,7 @@ class WebsiteCorsControllerProvider
 
   @override
   AutoDisposeAsyncNotifierProviderElement<WebsiteCorsController, WebsiteCorsDto>
-      createElement() {
+  createElement() {
     return _WebsiteCorsControllerProviderElement(this);
   }
 
@@ -173,8 +164,12 @@ mixin WebsiteCorsControllerRef
 }
 
 class _WebsiteCorsControllerProviderElement
-    extends AutoDisposeAsyncNotifierProviderElement<WebsiteCorsController,
-        WebsiteCorsDto> with WebsiteCorsControllerRef {
+    extends
+        AutoDisposeAsyncNotifierProviderElement<
+          WebsiteCorsController,
+          WebsiteCorsDto
+        >
+    with WebsiteCorsControllerRef {
   _WebsiteCorsControllerProviderElement(super.provider);
 
   @override

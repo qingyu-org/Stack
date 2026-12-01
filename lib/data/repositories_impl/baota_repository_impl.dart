@@ -9,7 +9,7 @@ import '../dto/baota/baota_dto.dart';
 
 /// [BaotaRepository] 的默认实现。
 class BaotaRepositoryImpl implements BaotaRepository {
-  BaotaRepositoryImpl(BaotaClient client)
+  BaotaRepositoryImpl(BaotaClient client, {this.fallbackHostname = ''})
     : _systemApi = BaotaSystemApi(client),
       _siteApi = BaotaSiteApi(client),
       _databaseApi = BaotaDatabaseApi(client),
@@ -17,13 +17,21 @@ class BaotaRepositoryImpl implements BaotaRepository {
       _dockerApi = BaotaDockerApi(client);
 
   final BaotaSystemApi _systemApi;
+
+  /// 面板没有主机名接口时用于概览兜底显示。
+  final String fallbackHostname;
   final BaotaSiteApi _siteApi;
   final BaotaDatabaseApi _databaseApi;
   final BaotaCronApi _cronApi;
   final BaotaDockerApi _dockerApi;
 
   @override
-  Future<BaotaOverview> getOverview() => _systemApi.getOverview();
+  Future<BaotaOverview> getOverview({String fallbackHostname = ''}) =>
+      _systemApi.getOverview(
+        fallbackHostname: fallbackHostname.isNotEmpty
+            ? fallbackHostname
+            : this.fallbackHostname,
+      );
 
   @override
   Future<List<BaotaSite>> listSites({String search = ''}) =>
@@ -32,6 +40,9 @@ class BaotaRepositoryImpl implements BaotaRepository {
   @override
   Future<void> setSiteRunning(BaotaSite site, bool running) =>
       _siteApi.setRunning(site, running);
+
+  @override
+  Future<void> deleteSite(BaotaSite site) => _siteApi.deleteSite(site);
 
   @override
   Future<List<BaotaDatabase>> listDatabases() => _databaseApi.listDatabases();

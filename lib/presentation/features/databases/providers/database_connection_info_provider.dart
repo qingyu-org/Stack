@@ -25,7 +25,7 @@ class ConnectionInfoState {
   final String remoteUsername;
   final String remotePassword;
   final bool isRemote;
- 
+
   ConnectionInfoState copyWith({
     String? containerName,
     String? port,

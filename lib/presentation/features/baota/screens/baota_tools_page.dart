@@ -23,11 +23,8 @@ class BaotaToolsSnapshot {
   final List<dynamic> plugins;
 }
 
-final baotaToolsSnapshotProvider =
-    FutureProvider.autoDispose.family<BaotaToolsSnapshot, int>((
-      ref,
-      serverId,
-    ) async {
+final baotaToolsSnapshotProvider = FutureProvider.autoDispose
+    .family<BaotaToolsSnapshot, int>((ref, serverId) async {
       final client = await ref.watch(baotaClientProvider(serverId).future);
       final api = BaotaApi(client);
       Map<String, dynamic> config = const {};
@@ -189,7 +186,11 @@ class _SectionCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(icon, size: 17, color: CupertinoColors.systemGreen.resolveFrom(context)),
+              Icon(
+                icon,
+                size: 17,
+                color: CupertinoColors.systemGreen.resolveFrom(context),
+              ),
               const SizedBox(width: 8),
               Text(
                 title,
@@ -352,10 +353,8 @@ class _ServiceRow extends StatelessWidget {
           else ...[
             _MiniButton(
               label: running ? '重启' : '启动',
-              onTap: () => onOperate(
-                serviceName,
-                running ? 'restart' : 'start',
-              ),
+              onTap: () =>
+                  onOperate(serviceName, running ? 'restart' : 'start'),
             ),
             if (running) ...[
               const SizedBox(width: 6),

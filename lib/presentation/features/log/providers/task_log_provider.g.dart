@@ -12,17 +12,17 @@ String _$taskLogControllerHash() => r'9dcddba340c318956dbfb63a88bf1ebe6b7ba6bb';
 @ProviderFor(TaskLogController)
 final taskLogControllerProvider =
     AutoDisposeAsyncNotifierProvider<TaskLogController, TaskLogState>.internal(
-  TaskLogController.new,
-  name: r'taskLogControllerProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$taskLogControllerHash,
-  dependencies: <ProviderOrFamily>[logRepositoryProvider],
-  allTransitiveDependencies: <ProviderOrFamily>{
-    logRepositoryProvider,
-    ...?logRepositoryProvider.allTransitiveDependencies
-  },
-);
+      TaskLogController.new,
+      name: r'taskLogControllerProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$taskLogControllerHash,
+      dependencies: <ProviderOrFamily>[logRepositoryProvider],
+      allTransitiveDependencies: <ProviderOrFamily>{
+        logRepositoryProvider,
+        ...?logRepositoryProvider.allTransitiveDependencies,
+      },
+    );
 
 typedef _$TaskLogController = AutoDisposeAsyncNotifier<TaskLogState>;
 // ignore_for_file: type=lint

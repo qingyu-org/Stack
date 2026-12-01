@@ -12532,6 +12532,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get baota_databasesEmpty => '没有数据库';
 
   @override
+  String get baota_databaseServiceUnavailable => 'MySQL 未安装或未启动';
+
+  @override
   String get baota_containersEmpty => '没有 Docker 容器';
 
   @override
@@ -12560,6 +12563,17 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get baota_siteStopped => '站点已停止';
+
+  @override
+  String get baota_deleteSiteTitle => '删除网站';
+
+  @override
+  String baota_deleteSiteMessage(String name) {
+    return '将删除「$name」及其配置、SSL 证书和日志，此操作不可撤销。';
+  }
+
+  @override
+  String get baota_siteDeleted => '网站已删除';
 
   @override
   String get baota_operationSucceeded => '操作已完成';

@@ -47,7 +47,9 @@ class AlertApi {
   }
 
   /// 搜索告警日志。
-  Future<PageResult<AlertLogInfo>> searchAlertLogs(AlertLogSearchReq req) async {
+  Future<PageResult<AlertLogInfo>> searchAlertLogs(
+    AlertLogSearchReq req,
+  ) async {
     final resp = await _client.post<Map<String, dynamic>>(
       '/api/v2/alert/logs/search',
       data: req.toJson(),

@@ -43,12 +43,10 @@ class BaotaProbeService {
         final isProPlugin =
             plugin['panel_pro'] == 1 || plugin['panel_ltd'] == 1;
         final endtime = plugin['endtime'];
-        final licensed =
-            endtime is num
-                ? endtime < 0 ||
-                      endtime * 1000 >
-                          DateTime.now().millisecondsSinceEpoch
-                : true;
+        final licensed = endtime is num
+            ? endtime < 0 ||
+                  endtime * 1000 > DateTime.now().millisecondsSinceEpoch
+            : true;
         return setup && isProPlugin && licensed;
       });
       if (installedPro) {

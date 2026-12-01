@@ -45,10 +45,7 @@ class WebsiteOptionDto {
 
 /// 脚本库选项（来自 GET /api/v2/cronjobs/script/options）。
 class ScriptOptionDto {
-  const ScriptOptionDto({
-    required this.id,
-    required this.name,
-  });
+  const ScriptOptionDto({required this.id, required this.name});
 
   final int id;
   final String name;
@@ -87,10 +84,7 @@ class DatabaseItemDto {
 
 /// 快照规则。
 class SnapshotRuleDto {
-  const SnapshotRuleDto({
-    this.withImage = false,
-    this.ignoreAppIDs = const [],
-  });
+  const SnapshotRuleDto({this.withImage = false, this.ignoreAppIDs = const []});
 
   final bool withImage;
   final List<int> ignoreAppIDs;
@@ -98,7 +92,8 @@ class SnapshotRuleDto {
   factory SnapshotRuleDto.fromJson(Map<String, dynamic> json) {
     return SnapshotRuleDto(
       withImage: json['withImage'] as bool? ?? false,
-      ignoreAppIDs: (json['ignoreAppIDs'] as List?)
+      ignoreAppIDs:
+          (json['ignoreAppIDs'] as List?)
               ?.map((e) => e is int ? e : int.tryParse('$e') ?? 0)
               .toList() ??
           const [],
@@ -106,7 +101,7 @@ class SnapshotRuleDto {
   }
 
   Map<String, dynamic> toJson() => {
-        'withImage': withImage,
-        'ignoreAppIDs': ignoreAppIDs,
-      };
+    'withImage': withImage,
+    'ignoreAppIDs': ignoreAppIDs,
+  };
 }

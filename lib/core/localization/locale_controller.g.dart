@@ -27,14 +27,14 @@ String _$localeControllerHash() => r'6f383d145edb0004b2215c2c1c9cd5c4a60970e5';
 @ProviderFor(LocaleController)
 final localeControllerProvider =
     NotifierProvider<LocaleController, AppLocaleOption>.internal(
-  LocaleController.new,
-  name: r'localeControllerProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$localeControllerHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+      LocaleController.new,
+      name: r'localeControllerProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$localeControllerHash,
+      dependencies: null,
+      allTransitiveDependencies: null,
+    );
 
 typedef _$LocaleController = Notifier<AppLocaleOption>;
 // ignore_for_file: type=lint

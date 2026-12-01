@@ -391,8 +391,7 @@ class _BaotaMoreView extends StatelessWidget {
                     subtitle: '',
                     onTap: () => Navigator.of(context).push(
                       CupertinoPageRoute<void>(
-                        builder: (_) =>
-                            BaotaDatabasesPage(serverId: serverId),
+                        builder: (_) => BaotaDatabasesPage(serverId: serverId),
                       ),
                     ),
                   ),
@@ -403,8 +402,7 @@ class _BaotaMoreView extends StatelessWidget {
                     subtitle: '',
                     onTap: () => Navigator.of(context).push(
                       CupertinoPageRoute<void>(
-                        builder: (_) =>
-                            BaotaContainersPage(serverId: serverId),
+                        builder: (_) => BaotaContainersPage(serverId: serverId),
                       ),
                     ),
                   ),

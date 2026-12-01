@@ -34,9 +34,7 @@ abstract class _$WebsiteProxyController
     extends BuildlessAutoDisposeAsyncNotifier<List<WebsiteProxyDto>> {
   late final int websiteId;
 
-  FutureOr<List<WebsiteProxyDto>> build(
-    int websiteId,
-  );
+  FutureOr<List<WebsiteProxyDto>> build(int websiteId);
 }
 
 /// See also [WebsiteProxyController].
@@ -50,25 +48,19 @@ class WebsiteProxyControllerFamily
   const WebsiteProxyControllerFamily();
 
   /// See also [WebsiteProxyController].
-  WebsiteProxyControllerProvider call(
-    int websiteId,
-  ) {
-    return WebsiteProxyControllerProvider(
-      websiteId,
-    );
+  WebsiteProxyControllerProvider call(int websiteId) {
+    return WebsiteProxyControllerProvider(websiteId);
   }
 
   @override
   WebsiteProxyControllerProvider getProviderOverride(
     covariant WebsiteProxyControllerProvider provider,
   ) {
-    return call(
-      provider.websiteId,
-    );
+    return call(provider.websiteId);
   }
 
   static final Iterable<ProviderOrFamily> _dependencies = <ProviderOrFamily>[
-    websiteRepositoryProvider
+    websiteRepositoryProvider,
   ];
 
   @override
@@ -76,9 +68,9 @@ class WebsiteProxyControllerFamily
 
   static final Iterable<ProviderOrFamily> _allTransitiveDependencies =
       <ProviderOrFamily>{
-    websiteRepositoryProvider,
-    ...?websiteRepositoryProvider.allTransitiveDependencies
-  };
+        websiteRepositoryProvider,
+        ...?websiteRepositoryProvider.allTransitiveDependencies,
+      };
 
   @override
   Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
@@ -90,24 +82,25 @@ class WebsiteProxyControllerFamily
 
 /// See also [WebsiteProxyController].
 class WebsiteProxyControllerProvider
-    extends AutoDisposeAsyncNotifierProviderImpl<WebsiteProxyController,
-        List<WebsiteProxyDto>> {
+    extends
+        AutoDisposeAsyncNotifierProviderImpl<
+          WebsiteProxyController,
+          List<WebsiteProxyDto>
+        > {
   /// See also [WebsiteProxyController].
-  WebsiteProxyControllerProvider(
-    int websiteId,
-  ) : this._internal(
-          () => WebsiteProxyController()..websiteId = websiteId,
-          from: websiteProxyControllerProvider,
-          name: r'websiteProxyControllerProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$websiteProxyControllerHash,
-          dependencies: WebsiteProxyControllerFamily._dependencies,
-          allTransitiveDependencies:
-              WebsiteProxyControllerFamily._allTransitiveDependencies,
-          websiteId: websiteId,
-        );
+  WebsiteProxyControllerProvider(int websiteId)
+    : this._internal(
+        () => WebsiteProxyController()..websiteId = websiteId,
+        from: websiteProxyControllerProvider,
+        name: r'websiteProxyControllerProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$websiteProxyControllerHash,
+        dependencies: WebsiteProxyControllerFamily._dependencies,
+        allTransitiveDependencies:
+            WebsiteProxyControllerFamily._allTransitiveDependencies,
+        websiteId: websiteId,
+      );
 
   WebsiteProxyControllerProvider._internal(
     super._createNotifier, {
@@ -125,9 +118,7 @@ class WebsiteProxyControllerProvider
   FutureOr<List<WebsiteProxyDto>> runNotifierBuild(
     covariant WebsiteProxyController notifier,
   ) {
-    return notifier.build(
-      websiteId,
-    );
+    return notifier.build(websiteId);
   }
 
   @override
@@ -147,8 +138,11 @@ class WebsiteProxyControllerProvider
   }
 
   @override
-  AutoDisposeAsyncNotifierProviderElement<WebsiteProxyController,
-      List<WebsiteProxyDto>> createElement() {
+  AutoDisposeAsyncNotifierProviderElement<
+    WebsiteProxyController,
+    List<WebsiteProxyDto>
+  >
+  createElement() {
     return _WebsiteProxyControllerProviderElement(this);
   }
 
@@ -174,8 +168,12 @@ mixin WebsiteProxyControllerRef
 }
 
 class _WebsiteProxyControllerProviderElement
-    extends AutoDisposeAsyncNotifierProviderElement<WebsiteProxyController,
-        List<WebsiteProxyDto>> with WebsiteProxyControllerRef {
+    extends
+        AutoDisposeAsyncNotifierProviderElement<
+          WebsiteProxyController,
+          List<WebsiteProxyDto>
+        >
+    with WebsiteProxyControllerRef {
   _WebsiteProxyControllerProviderElement(super.provider);
 
   @override

@@ -7,32 +7,32 @@ part of 'alert_dto.dart';
 // **************************************************************************
 
 AlertInfo _$AlertInfoFromJson(Map<String, dynamic> json) => AlertInfo(
-      id: (json['id'] as num).toInt(),
-      type: json['type'] as String? ?? '',
-      cycle: (json['cycle'] as num?)?.toInt() ?? 0,
-      count: (json['count'] as num?)?.toInt() ?? 0,
-      method: json['method'] as String? ?? '',
-      title: json['title'] as String? ?? '',
-      project: json['project'] as String? ?? '',
-      status: json['status'] as String? ?? '',
-      sendCount: (json['sendCount'] as num?)?.toInt() ?? 0,
-      advancedParams: json['advancedParams'] as String? ?? '',
-      createdAt: json['createdAt'] as String?,
-    );
+  id: (json['id'] as num).toInt(),
+  type: json['type'] as String? ?? '',
+  cycle: (json['cycle'] as num?)?.toInt() ?? 0,
+  count: (json['count'] as num?)?.toInt() ?? 0,
+  method: json['method'] as String? ?? '',
+  title: json['title'] as String? ?? '',
+  project: json['project'] as String? ?? '',
+  status: json['status'] as String? ?? '',
+  sendCount: (json['sendCount'] as num?)?.toInt() ?? 0,
+  advancedParams: json['advancedParams'] as String? ?? '',
+  createdAt: json['createdAt'] as String?,
+);
 
 Map<String, dynamic> _$AlertInfoToJson(AlertInfo instance) => <String, dynamic>{
-      'id': instance.id,
-      'type': instance.type,
-      'cycle': instance.cycle,
-      'count': instance.count,
-      'method': instance.method,
-      'title': instance.title,
-      'project': instance.project,
-      'status': instance.status,
-      'sendCount': instance.sendCount,
-      'advancedParams': instance.advancedParams,
-      'createdAt': instance.createdAt,
-    };
+  'id': instance.id,
+  'type': instance.type,
+  'cycle': instance.cycle,
+  'count': instance.count,
+  'method': instance.method,
+  'title': instance.title,
+  'project': instance.project,
+  'status': instance.status,
+  'sendCount': instance.sendCount,
+  'advancedParams': instance.advancedParams,
+  'createdAt': instance.createdAt,
+};
 
 AlertCreateReq _$AlertCreateReqFromJson(Map<String, dynamic> json) =>
     AlertCreateReq(
@@ -83,14 +83,14 @@ Map<String, dynamic> _$AlertSearchReqToJson(AlertSearchReq instance) =>
     };
 
 AlertLogInfo _$AlertLogInfoFromJson(Map<String, dynamic> json) => AlertLogInfo(
-      id: (json['id'] as num).toInt(),
-      alertId: (json['alertId'] as num?)?.toInt() ?? 0,
-      message: json['message'] as String? ?? '',
-      status: json['status'] as String? ?? '',
-      method: json['method'] as String? ?? '',
-      sendCount: (json['sendCount'] as num?)?.toInt() ?? 0,
-      createdAt: json['createdAt'] as String?,
-    );
+  id: (json['id'] as num).toInt(),
+  alertId: (json['alertId'] as num?)?.toInt() ?? 0,
+  message: json['message'] as String? ?? '',
+  status: json['status'] as String? ?? '',
+  method: json['method'] as String? ?? '',
+  sendCount: (json['sendCount'] as num?)?.toInt() ?? 0,
+  createdAt: json['createdAt'] as String?,
+);
 
 Map<String, dynamic> _$AlertLogInfoToJson(AlertLogInfo instance) =>
     <String, dynamic>{
@@ -138,24 +138,24 @@ Map<String, dynamic> _$AlertConfigInfoToJson(AlertConfigInfo instance) =>
     };
 
 AlertConfigUpdateReq _$AlertConfigUpdateReqFromJson(
-        Map<String, dynamic> json) =>
-    AlertConfigUpdateReq(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      type: json['type'] as String,
-      title: json['title'] as String? ?? '',
-      config: json['config'] as String? ?? '',
-      status: json['status'] as String? ?? '',
-    );
+  Map<String, dynamic> json,
+) => AlertConfigUpdateReq(
+  id: (json['id'] as num?)?.toInt() ?? 0,
+  type: json['type'] as String,
+  title: json['title'] as String? ?? '',
+  config: json['config'] as String? ?? '',
+  status: json['status'] as String? ?? '',
+);
 
 Map<String, dynamic> _$AlertConfigUpdateReqToJson(
-        AlertConfigUpdateReq instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'type': instance.type,
-      'title': instance.title,
-      'config': instance.config,
-      'status': instance.status,
-    };
+  AlertConfigUpdateReq instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'type': instance.type,
+  'title': instance.title,
+  'config': instance.config,
+  'status': instance.status,
+};
 
 AlertConfigTestReq _$AlertConfigTestReqFromJson(Map<String, dynamic> json) =>
     AlertConfigTestReq(

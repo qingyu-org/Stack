@@ -13,8 +13,5 @@ ContainerByImageDto _$ContainerByImageDtoFromJson(Map<String, dynamic> json) =>
     );
 
 Map<String, dynamic> _$ContainerByImageDtoToJson(
-        ContainerByImageDto instance) =>
-    <String, dynamic>{
-      'name': instance.name,
-      'state': instance.state,
-    };
+  ContainerByImageDto instance,
+) => <String, dynamic>{'name': instance.name, 'state': instance.state};

@@ -10,6 +10,7 @@ class BaotaDashboardMapper {
   static Dashboard parse(
     Map<String, dynamic> info, {
     required String host,
+    String hostname = '',
     int? cronjobCount,
     int? appCount,
   }) {
@@ -17,6 +18,7 @@ class BaotaDashboardMapper {
       base: parseBase(
         info,
         host: host,
+        hostname: hostname,
         cronjobCount: cronjobCount,
         appCount: appCount,
       ),
@@ -27,6 +29,7 @@ class BaotaDashboardMapper {
   static DashboardBase parseBase(
     Map<String, dynamic> info, {
     required String host,
+    String hostname = '',
     int? cronjobCount,
     int? appCount,
   }) {
@@ -36,7 +39,15 @@ class BaotaDashboardMapper {
     final cores = _int(cpu.length > 1 ? cpu[1] : null);
 
     return DashboardBase(
-      hostname: _firstNotEmpty(_str(info['title']), simpleSystem, system),
+      // 宝塔没有公开的 hostname 接口；优先使用响应中的字段，
+      // 没有时退回用户配置的服务器名称/地址。
+      hostname: _firstNotEmpty(
+        _str(info['hostname']),
+        hostname,
+        _str(info['title']),
+        simpleSystem,
+        system,
+      ),
       ipV4Addr: host,
       os: system,
       platform: 'linux',
@@ -45,9 +56,7 @@ class BaotaDashboardMapper {
       prettyDistro: _firstNotEmpty(simpleSystem, _prettyDistro(system), ''),
       kernelArch: _arch(system),
       kernelVersion: '',
-      cpuCores: _int(cpu.length > 4 ? cpu[4] : null) > 0
-          ? _int(cpu[4])
-          : cores,
+      cpuCores: _int(cpu.length > 4 ? cpu[4] : null) > 0 ? _int(cpu[4]) : cores,
       cpuLogicalCores: cores,
       cpuMhz: 0,
       cpuModelName: _str(cpu.length > 3 ? cpu[3] : null),
@@ -64,9 +73,8 @@ class BaotaDashboardMapper {
   static DashboardCurrent parseCurrent(Map<String, dynamic> info) {
     final cpu = _list(info['cpu']);
     final mem = _map(info['mem']);
-    final load = _map(info['load']).isNotEmpty
-        ? _map(info['load'])
-        : _map(info['load_average']);
+    final loadRaw = info['load'] ?? info['load_average'];
+    final load = _map(loadRaw);
     final net = _map(info['network']);
     final cpuTimes = _map(info['cpu_times']);
     final io = _map(_map(info['iostat'])['ALL']);
@@ -79,7 +87,11 @@ class BaotaDashboardMapper {
     final cpuPercent = _doubleList(cpu.length > 2 ? cpu[2] : null);
     final cpuUsedPercent = _double(cpu.isNotEmpty ? cpu[0] : null);
     final memoryTotal = _mbToBytes(mem['memTotal']);
-    final memoryUsed = _mbToBytes(mem['memRealUsed']);
+    final memoryFree = _mbToBytes(mem['memFree']);
+    final realUsed = _mbToBytes(mem['memRealUsed']);
+    final memoryUsed = realUsed > 0
+        ? realUsed
+        : (memoryFree > 0 ? (memoryTotal - memoryFree).clamp(0, 1 << 62) : 0);
     final memoryUsedPercent = memoryTotal <= 0
         ? 0.0
         : (memoryUsed / memoryTotal * 100).clamp(0.0, 100.0).toDouble();
@@ -89,9 +101,25 @@ class BaotaDashboardMapper {
     final swapUsed = _mbToBytes(
       mem['swapUsed'] ?? mem['memSwapUsed'] ?? mem['swap_used'],
     );
-    final load1 = _double(load['one']);
-    final load5 = _double(load['five']);
-    final load15 = _double(load['fifteen']);
+    double load1 = 0;
+    double load5 = 0;
+    double load15 = 0;
+    if (load.isNotEmpty) {
+      load1 = _double(load['one']);
+      load5 = _double(load['five']);
+      load15 = _double(load['fifteen']);
+    } else if (loadRaw is List && loadRaw.length >= 3) {
+      load1 = _double(loadRaw[0]);
+      load5 = _double(loadRaw[1]);
+      load15 = _double(loadRaw[2]);
+    } else if (loadRaw is String) {
+      final parts = loadRaw.split(RegExp(r'[\s,]+'));
+      if (parts.length >= 3) {
+        load1 = _double(parts[0]);
+        load5 = _double(parts[1]);
+        load15 = _double(parts[2]);
+      }
+    }
 
     return DashboardCurrent(
       uptimeSeconds: _parseUptime(_str(info['time'])),
@@ -120,9 +148,7 @@ class BaotaDashboardMapper {
       memoryUsedPercent: memoryUsedPercent,
       swapMemoryTotal: swapTotal,
       swapMemoryUsed: swapUsed,
-      swapMemoryAvailable: (swapTotal - swapUsed)
-          .clamp(0, swapTotal)
-          .toInt(),
+      swapMemoryAvailable: (swapTotal - swapUsed).clamp(0, swapTotal).toInt(),
       swapMemoryUsedPercent: swapTotal <= 0
           ? 0
           : (swapUsed / swapTotal * 100).clamp(0.0, 100.0).toDouble(),
@@ -182,7 +208,9 @@ class BaotaDashboardMapper {
     for (final match in matches) {
       final amount = double.tryParse(match.group(1) ?? '') ?? 0;
       final unit = (match.group(2) ?? '').toLowerCase();
-      if (unit.startsWith('天') || unit.startsWith('日') || unit == 'd' ||
+      if (unit.startsWith('天') ||
+          unit.startsWith('日') ||
+          unit == 'd' ||
           unit.startsWith('day')) {
         seconds += (amount * Duration.secondsPerDay).round();
       } else if (unit.startsWith('小时') ||
@@ -217,8 +245,9 @@ class BaotaDashboardMapper {
   }
 
   static String _platformVersion(String system) {
-    final match = RegExp(r'(?:Linux|Debian|Ubuntu|CentOS|Fedora|Alpine)\s+([\d.]+)')
-        .firstMatch(system);
+    final match = RegExp(
+      r'(?:Linux|Debian|Ubuntu|CentOS|Fedora|Alpine)\s+([\d.]+)',
+    ).firstMatch(system);
     return match?.group(1) ?? '';
   }
 
@@ -257,10 +286,18 @@ class BaotaDashboardMapper {
     return match == null ? null : double.tryParse(match.group(1)!);
   }
 
-  static String _firstNotEmpty(String first, String second, String third) {
+  static String _firstNotEmpty(
+    String first, [
+    String second = '',
+    String third = '',
+    String fourth = '',
+    String fifth = '',
+  ]) {
     if (first.isNotEmpty) return first;
     if (second.isNotEmpty) return second;
-    return third;
+    if (third.isNotEmpty) return third;
+    if (fourth.isNotEmpty) return fourth;
+    return fifth;
   }
 
   static Map<String, dynamic> _map(Object? value) {

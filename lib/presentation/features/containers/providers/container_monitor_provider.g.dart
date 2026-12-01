@@ -33,9 +33,7 @@ abstract class _$ContainerMonitor
     extends BuildlessAutoDisposeNotifier<ContainerMonitorState> {
   late final String containerId;
 
-  ContainerMonitorState build(
-    String containerId,
-  );
+  ContainerMonitorState build(String containerId);
 }
 
 /// See also [ContainerMonitor].
@@ -48,25 +46,19 @@ class ContainerMonitorFamily extends Family<ContainerMonitorState> {
   const ContainerMonitorFamily();
 
   /// See also [ContainerMonitor].
-  ContainerMonitorProvider call(
-    String containerId,
-  ) {
-    return ContainerMonitorProvider(
-      containerId,
-    );
+  ContainerMonitorProvider call(String containerId) {
+    return ContainerMonitorProvider(containerId);
   }
 
   @override
   ContainerMonitorProvider getProviderOverride(
     covariant ContainerMonitorProvider provider,
   ) {
-    return call(
-      provider.containerId,
-    );
+    return call(provider.containerId);
   }
 
   static final Iterable<ProviderOrFamily> _dependencies = <ProviderOrFamily>[
-    containerRepositoryProvider
+    containerRepositoryProvider,
   ];
 
   @override
@@ -74,9 +66,9 @@ class ContainerMonitorFamily extends Family<ContainerMonitorState> {
 
   static final Iterable<ProviderOrFamily> _allTransitiveDependencies =
       <ProviderOrFamily>{
-    containerRepositoryProvider,
-    ...?containerRepositoryProvider.allTransitiveDependencies
-  };
+        containerRepositoryProvider,
+        ...?containerRepositoryProvider.allTransitiveDependencies,
+      };
 
   @override
   Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
@@ -87,24 +79,26 @@ class ContainerMonitorFamily extends Family<ContainerMonitorState> {
 }
 
 /// See also [ContainerMonitor].
-class ContainerMonitorProvider extends AutoDisposeNotifierProviderImpl<
-    ContainerMonitor, ContainerMonitorState> {
+class ContainerMonitorProvider
+    extends
+        AutoDisposeNotifierProviderImpl<
+          ContainerMonitor,
+          ContainerMonitorState
+        > {
   /// See also [ContainerMonitor].
-  ContainerMonitorProvider(
-    String containerId,
-  ) : this._internal(
-          () => ContainerMonitor()..containerId = containerId,
-          from: containerMonitorProvider,
-          name: r'containerMonitorProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$containerMonitorHash,
-          dependencies: ContainerMonitorFamily._dependencies,
-          allTransitiveDependencies:
-              ContainerMonitorFamily._allTransitiveDependencies,
-          containerId: containerId,
-        );
+  ContainerMonitorProvider(String containerId)
+    : this._internal(
+        () => ContainerMonitor()..containerId = containerId,
+        from: containerMonitorProvider,
+        name: r'containerMonitorProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$containerMonitorHash,
+        dependencies: ContainerMonitorFamily._dependencies,
+        allTransitiveDependencies:
+            ContainerMonitorFamily._allTransitiveDependencies,
+        containerId: containerId,
+      );
 
   ContainerMonitorProvider._internal(
     super._createNotifier, {
@@ -119,12 +113,8 @@ class ContainerMonitorProvider extends AutoDisposeNotifierProviderImpl<
   final String containerId;
 
   @override
-  ContainerMonitorState runNotifierBuild(
-    covariant ContainerMonitor notifier,
-  ) {
-    return notifier.build(
-      containerId,
-    );
+  ContainerMonitorState runNotifierBuild(covariant ContainerMonitor notifier) {
+    return notifier.build(containerId);
   }
 
   @override
@@ -145,7 +135,7 @@ class ContainerMonitorProvider extends AutoDisposeNotifierProviderImpl<
 
   @override
   AutoDisposeNotifierProviderElement<ContainerMonitor, ContainerMonitorState>
-      createElement() {
+  createElement() {
     return _ContainerMonitorProviderElement(this);
   }
 
@@ -171,8 +161,12 @@ mixin ContainerMonitorRef
 }
 
 class _ContainerMonitorProviderElement
-    extends AutoDisposeNotifierProviderElement<ContainerMonitor,
-        ContainerMonitorState> with ContainerMonitorRef {
+    extends
+        AutoDisposeNotifierProviderElement<
+          ContainerMonitor,
+          ContainerMonitorState
+        >
+    with ContainerMonitorRef {
   _ContainerMonitorProviderElement(super.provider);
 
   @override

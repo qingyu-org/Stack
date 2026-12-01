@@ -84,9 +84,10 @@ void main() {
 
       expect(detail.domains, hasLength(1));
       expect(detail.domains.first.domain, 'featherstack-dev.example.com');
-      expect(detail.domains.first.id, BaotaWebsiteMapper.domainKey(
-        'featherstack-dev.example.com',
-      ));
+      expect(
+        detail.domains.first.id,
+        BaotaWebsiteMapper.domainKey('featherstack-dev.example.com'),
+      );
       expect(detail.ssl, isNull);
       expect(
         detail.accessLogPath,
@@ -118,10 +119,11 @@ void main() {
     });
 
     test('splits log bodies into lines', () {
-      expect(
-        BaotaWebsiteMapper.logLines({'data': 'a\nb\r\n\nc'}),
-        ['a', 'b', 'c'],
-      );
+      expect(BaotaWebsiteMapper.logLines({'data': 'a\nb\r\n\nc'}), [
+        'a',
+        'b',
+        'c',
+      ]);
       expect(BaotaWebsiteMapper.logLines({}), isEmpty);
       expect(
         BaotaWebsiteMapper.logPathFrom({'path': '/www/wwwlogs'}),

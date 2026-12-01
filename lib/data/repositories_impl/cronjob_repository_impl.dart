@@ -21,15 +21,13 @@ class CronjobRepositoryImpl implements CronjobRepository {
       _api.searchCronjobs(req);
 
   @override
-  Future<void> createCronjob(CronjobCreateReq req) =>
-      _api.createCronjob(req);
+  Future<void> createCronjob(CronjobCreateReq req) => _api.createCronjob(req);
 
   @override
   Future<CronjobDto> getCronjobInfo(int id) => _api.getCronjobInfo(id);
 
   @override
-  Future<void> updateCronjob(CronjobCreateReq req) =>
-      _api.updateCronjob(req);
+  Future<void> updateCronjob(CronjobCreateReq req) => _api.updateCronjob(req);
 
   @override
   Future<void> deleteCronjob(List<int> ids, {bool cleanData = false}) =>
@@ -48,8 +46,7 @@ class CronjobRepositoryImpl implements CronjobRepository {
   @override
   Future<PageResult<CronjobRecordDto>> searchRecords(
     Map<String, dynamic> req,
-  ) =>
-      _api.searchRecords(req);
+  ) => _api.searchRecords(req);
 
   @override
   Future<String> getRecordLog(int recordId) => _api.getRecordLog(recordId);
@@ -59,12 +56,11 @@ class CronjobRepositoryImpl implements CronjobRepository {
     required int cronjobID,
     bool cleanData = false,
     bool cleanRemoteData = false,
-  }) =>
-      _api.cleanRecords(
-        cronjobID: cronjobID,
-        cleanData: cleanData,
-        cleanRemoteData: cleanRemoteData,
-      );
+  }) => _api.cleanRecords(
+    cronjobID: cronjobID,
+    cleanData: cleanData,
+    cleanRemoteData: cleanRemoteData,
+  );
 }
 
 /// 基于当前激活服务器的仓库 Provider。

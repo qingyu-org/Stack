@@ -34,9 +34,7 @@ abstract class _$WebsiteRewriteController
     extends BuildlessAutoDisposeAsyncNotifier<WebsiteRewriteState> {
   late final int websiteId;
 
-  FutureOr<WebsiteRewriteState> build(
-    int websiteId,
-  );
+  FutureOr<WebsiteRewriteState> build(int websiteId);
 }
 
 /// See also [WebsiteRewriteController].
@@ -50,25 +48,19 @@ class WebsiteRewriteControllerFamily
   const WebsiteRewriteControllerFamily();
 
   /// See also [WebsiteRewriteController].
-  WebsiteRewriteControllerProvider call(
-    int websiteId,
-  ) {
-    return WebsiteRewriteControllerProvider(
-      websiteId,
-    );
+  WebsiteRewriteControllerProvider call(int websiteId) {
+    return WebsiteRewriteControllerProvider(websiteId);
   }
 
   @override
   WebsiteRewriteControllerProvider getProviderOverride(
     covariant WebsiteRewriteControllerProvider provider,
   ) {
-    return call(
-      provider.websiteId,
-    );
+    return call(provider.websiteId);
   }
 
   static final Iterable<ProviderOrFamily> _dependencies = <ProviderOrFamily>[
-    websiteRepositoryProvider
+    websiteRepositoryProvider,
   ];
 
   @override
@@ -76,9 +68,9 @@ class WebsiteRewriteControllerFamily
 
   static final Iterable<ProviderOrFamily> _allTransitiveDependencies =
       <ProviderOrFamily>{
-    websiteRepositoryProvider,
-    ...?websiteRepositoryProvider.allTransitiveDependencies
-  };
+        websiteRepositoryProvider,
+        ...?websiteRepositoryProvider.allTransitiveDependencies,
+      };
 
   @override
   Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
@@ -90,24 +82,25 @@ class WebsiteRewriteControllerFamily
 
 /// See also [WebsiteRewriteController].
 class WebsiteRewriteControllerProvider
-    extends AutoDisposeAsyncNotifierProviderImpl<WebsiteRewriteController,
-        WebsiteRewriteState> {
+    extends
+        AutoDisposeAsyncNotifierProviderImpl<
+          WebsiteRewriteController,
+          WebsiteRewriteState
+        > {
   /// See also [WebsiteRewriteController].
-  WebsiteRewriteControllerProvider(
-    int websiteId,
-  ) : this._internal(
-          () => WebsiteRewriteController()..websiteId = websiteId,
-          from: websiteRewriteControllerProvider,
-          name: r'websiteRewriteControllerProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$websiteRewriteControllerHash,
-          dependencies: WebsiteRewriteControllerFamily._dependencies,
-          allTransitiveDependencies:
-              WebsiteRewriteControllerFamily._allTransitiveDependencies,
-          websiteId: websiteId,
-        );
+  WebsiteRewriteControllerProvider(int websiteId)
+    : this._internal(
+        () => WebsiteRewriteController()..websiteId = websiteId,
+        from: websiteRewriteControllerProvider,
+        name: r'websiteRewriteControllerProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$websiteRewriteControllerHash,
+        dependencies: WebsiteRewriteControllerFamily._dependencies,
+        allTransitiveDependencies:
+            WebsiteRewriteControllerFamily._allTransitiveDependencies,
+        websiteId: websiteId,
+      );
 
   WebsiteRewriteControllerProvider._internal(
     super._createNotifier, {
@@ -125,9 +118,7 @@ class WebsiteRewriteControllerProvider
   FutureOr<WebsiteRewriteState> runNotifierBuild(
     covariant WebsiteRewriteController notifier,
   ) {
-    return notifier.build(
-      websiteId,
-    );
+    return notifier.build(websiteId);
   }
 
   @override
@@ -147,8 +138,11 @@ class WebsiteRewriteControllerProvider
   }
 
   @override
-  AutoDisposeAsyncNotifierProviderElement<WebsiteRewriteController,
-      WebsiteRewriteState> createElement() {
+  AutoDisposeAsyncNotifierProviderElement<
+    WebsiteRewriteController,
+    WebsiteRewriteState
+  >
+  createElement() {
     return _WebsiteRewriteControllerProviderElement(this);
   }
 
@@ -174,8 +168,12 @@ mixin WebsiteRewriteControllerRef
 }
 
 class _WebsiteRewriteControllerProviderElement
-    extends AutoDisposeAsyncNotifierProviderElement<WebsiteRewriteController,
-        WebsiteRewriteState> with WebsiteRewriteControllerRef {
+    extends
+        AutoDisposeAsyncNotifierProviderElement<
+          WebsiteRewriteController,
+          WebsiteRewriteState
+        >
+    with WebsiteRewriteControllerRef {
   _WebsiteRewriteControllerProviderElement(super.provider);
 
   @override

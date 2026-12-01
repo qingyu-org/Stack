@@ -11,19 +11,22 @@ String _$imageRepoControllerHash() =>
 
 /// See also [ImageRepoController].
 @ProviderFor(ImageRepoController)
-final imageRepoControllerProvider = AutoDisposeAsyncNotifierProvider<
-    ImageRepoController, ImageRepoState>.internal(
-  ImageRepoController.new,
-  name: r'imageRepoControllerProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$imageRepoControllerHash,
-  dependencies: <ProviderOrFamily>[containerRepositoryProvider],
-  allTransitiveDependencies: <ProviderOrFamily>{
-    containerRepositoryProvider,
-    ...?containerRepositoryProvider.allTransitiveDependencies
-  },
-);
+final imageRepoControllerProvider =
+    AutoDisposeAsyncNotifierProvider<
+      ImageRepoController,
+      ImageRepoState
+    >.internal(
+      ImageRepoController.new,
+      name: r'imageRepoControllerProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$imageRepoControllerHash,
+      dependencies: <ProviderOrFamily>[containerRepositoryProvider],
+      allTransitiveDependencies: <ProviderOrFamily>{
+        containerRepositoryProvider,
+        ...?containerRepositoryProvider.allTransitiveDependencies,
+      },
+    );
 
 typedef _$ImageRepoController = AutoDisposeAsyncNotifier<ImageRepoState>;
 // ignore_for_file: type=lint

@@ -4107,6 +4107,10 @@
   "@baota_databasesEmpty": {
     "description": "宝塔数据库列表的空状态。"
   },
+  "baota_databaseServiceUnavailable": "MySQL 未安装或未启动",
+  "@baota_databaseServiceUnavailable": {
+    "description": "宝塔数据库服务不可用时的提示。"
+  },
   "baota_containersEmpty": "没有 Docker 容器",
   "@baota_containersEmpty": {
     "description": "宝塔容器列表的空状态。"
@@ -4146,6 +4150,18 @@
   "baota_siteStopped": "站点已停止",
   "@baota_siteStopped": {
     "description": "停止宝塔站点后的提示。"
+  },
+  "baota_deleteSiteTitle": "删除网站",
+  "@baota_deleteSiteTitle": {
+    "description": "删除宝塔站点确认框标题。"
+  },
+  "baota_deleteSiteMessage": "将删除「{name}」及其配置、SSL 证书和日志，此操作不可撤销。",
+  "@baota_deleteSiteMessage": {
+    "description": "删除宝塔站点确认框内容。"
+  },
+  "baota_siteDeleted": "网站已删除",
+  "@baota_siteDeleted": {
+    "description": "删除宝塔站点后的提示。"
   },
   "baota_operationSucceeded": "操作已完成",
   "@baota_operationSucceeded": {

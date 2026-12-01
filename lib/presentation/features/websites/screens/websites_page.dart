@@ -226,8 +226,7 @@ class _WebsitesPageState extends ConsumerState<WebsitesPage>
                     running: running,
                     stopped: stopped,
                     filter: _filter,
-                    onFilterChanged: (value) =>
-                        setState(() => _filter = value),
+                    onFilterChanged: (value) => setState(() => _filter = value),
                   ),
                 ),
                 if (filtered.isEmpty)
@@ -245,8 +244,7 @@ class _WebsitesPageState extends ConsumerState<WebsitesPage>
                   SliverPadding(
                     padding: const EdgeInsets.fromLTRB(16, 4, 16, 132),
                     sliver: SliverList.builder(
-                      itemCount:
-                          filtered.length + (state.hasMore ? 1 : 0),
+                      itemCount: filtered.length + (state.hasMore ? 1 : 0),
                       itemBuilder: (context, index) {
                         if (index == filtered.length) {
                           return const Padding(
@@ -313,12 +311,14 @@ class _WebsitesPageState extends ConsumerState<WebsitesPage>
   List<WebsiteDto> _applyFilter(List<WebsiteDto> websites) {
     return switch (_filter) {
       _WebsiteFilter.all => websites,
-      _WebsiteFilter.running => websites
-          .where((item) => item.status.toLowerCase() == 'running')
-          .toList(growable: false),
-      _WebsiteFilter.stopped => websites
-          .where((item) => item.status.toLowerCase() != 'running')
-          .toList(growable: false),
+      _WebsiteFilter.running =>
+        websites
+            .where((item) => item.status.toLowerCase() == 'running')
+            .toList(growable: false),
+      _WebsiteFilter.stopped =>
+        websites
+            .where((item) => item.status.toLowerCase() != 'running')
+            .toList(growable: false),
     };
   }
 }

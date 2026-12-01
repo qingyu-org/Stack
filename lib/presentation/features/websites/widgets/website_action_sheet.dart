@@ -76,7 +76,9 @@ class _WebsiteActionSheet extends StatelessWidget {
             }
             return Consumer(
               builder: (context, ref, _) {
-                final detailAsync = ref.watch(websiteDetailProvider(website.id));
+                final detailAsync = ref.watch(
+                  websiteDetailProvider(website.id),
+                );
                 final detail = detailAsync.valueOrNull;
                 final displayWebsite = detail?.website ?? website;
 

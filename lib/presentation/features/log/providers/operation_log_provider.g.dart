@@ -11,19 +11,22 @@ String _$operationLogControllerHash() =>
 
 /// See also [OperationLogController].
 @ProviderFor(OperationLogController)
-final operationLogControllerProvider = AutoDisposeAsyncNotifierProvider<
-    OperationLogController, OperationLogState>.internal(
-  OperationLogController.new,
-  name: r'operationLogControllerProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$operationLogControllerHash,
-  dependencies: <ProviderOrFamily>[logRepositoryProvider],
-  allTransitiveDependencies: <ProviderOrFamily>{
-    logRepositoryProvider,
-    ...?logRepositoryProvider.allTransitiveDependencies
-  },
-);
+final operationLogControllerProvider =
+    AutoDisposeAsyncNotifierProvider<
+      OperationLogController,
+      OperationLogState
+    >.internal(
+      OperationLogController.new,
+      name: r'operationLogControllerProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$operationLogControllerHash,
+      dependencies: <ProviderOrFamily>[logRepositoryProvider],
+      allTransitiveDependencies: <ProviderOrFamily>{
+        logRepositoryProvider,
+        ...?logRepositoryProvider.allTransitiveDependencies,
+      },
+    );
 
 typedef _$OperationLogController = AutoDisposeAsyncNotifier<OperationLogState>;
 // ignore_for_file: type=lint

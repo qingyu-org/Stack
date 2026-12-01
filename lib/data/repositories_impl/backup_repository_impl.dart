@@ -19,8 +19,7 @@ class BackupRepositoryImpl implements BackupRepository {
   @override
   Future<PageResult<BackupRecordDto>> searchRecords(
     BackupRecordSearchReq req,
-  ) =>
-      _backupApi.searchRecords(req);
+  ) => _backupApi.searchRecords(req);
 
   @override
   Future<List<BackupRecordSizeDto>> recordSizes(BackupRecordSearchReq req) =>
@@ -36,14 +35,13 @@ class BackupRepositoryImpl implements BackupRepository {
     required String secret,
     required String taskID,
     required String description,
-  }) =>
-      _backupApi.backupApp(
-        name: name,
-        detailName: detailName,
-        secret: secret,
-        taskID: taskID,
-        description: description,
-      );
+  }) => _backupApi.backupApp(
+    name: name,
+    detailName: detailName,
+    secret: secret,
+    taskID: taskID,
+    description: description,
+  );
 
   @override
   Future<void> backupContainer({
@@ -53,15 +51,14 @@ class BackupRepositoryImpl implements BackupRepository {
     required String taskID,
     required String description,
     required bool stopBefore,
-  }) =>
-      _backupApi.backupContainer(
-        name: name,
-        detailName: detailName,
-        secret: secret,
-        taskID: taskID,
-        description: description,
-        stopBefore: stopBefore,
-      );
+  }) => _backupApi.backupContainer(
+    name: name,
+    detailName: detailName,
+    secret: secret,
+    taskID: taskID,
+    description: description,
+    stopBefore: stopBefore,
+  );
 
   @override
   Future<void> recoverApp({
@@ -72,16 +69,15 @@ class BackupRepositoryImpl implements BackupRepository {
     required String secret,
     required String taskID,
     required int backupRecordID,
-  }) =>
-      _backupApi.recoverApp(
-        downloadAccountID: downloadAccountID,
-        name: name,
-        detailName: detailName,
-        file: file,
-        secret: secret,
-        taskID: taskID,
-        backupRecordID: backupRecordID,
-      );
+  }) => _backupApi.recoverApp(
+    downloadAccountID: downloadAccountID,
+    name: name,
+    detailName: detailName,
+    file: file,
+    secret: secret,
+    taskID: taskID,
+    backupRecordID: backupRecordID,
+  );
 
   @override
   Future<void> recoverContainer({
@@ -93,17 +89,16 @@ class BackupRepositoryImpl implements BackupRepository {
     required String taskID,
     required int backupRecordID,
     required int timeout,
-  }) =>
-      _backupApi.recoverContainer(
-        downloadAccountID: downloadAccountID,
-        name: name,
-        detailName: detailName,
-        file: file,
-        secret: secret,
-        taskID: taskID,
-        backupRecordID: backupRecordID,
-        timeout: timeout,
-      );
+  }) => _backupApi.recoverContainer(
+    downloadAccountID: downloadAccountID,
+    name: name,
+    detailName: detailName,
+    file: file,
+    secret: secret,
+    taskID: taskID,
+    backupRecordID: backupRecordID,
+    timeout: timeout,
+  );
 
   @override
   Future<void> backupDatabase({
@@ -114,16 +109,15 @@ class BackupRepositoryImpl implements BackupRepository {
     required String taskID,
     required String description,
     List<String> args = const [],
-  }) =>
-      _backupApi.backupDatabase(
-        type: type,
-        name: name,
-        detailName: detailName,
-        secret: secret,
-        taskID: taskID,
-        description: description,
-        args: args,
-      );
+  }) => _backupApi.backupDatabase(
+    type: type,
+    name: name,
+    detailName: detailName,
+    secret: secret,
+    taskID: taskID,
+    description: description,
+    args: args,
+  );
 
   @override
   Future<void> recoverDatabase({
@@ -134,35 +128,32 @@ class BackupRepositoryImpl implements BackupRepository {
     required String file,
     required String secret,
     required String taskID,
-  }) =>
-      _backupApi.recoverDatabase(
-        downloadAccountID: downloadAccountID,
-        type: type,
-        name: name,
-        detailName: detailName,
-        file: file,
-        secret: secret,
-        taskID: taskID,
-      );
+  }) => _backupApi.recoverDatabase(
+    downloadAccountID: downloadAccountID,
+    type: type,
+    name: name,
+    detailName: detailName,
+    file: file,
+    secret: secret,
+    taskID: taskID,
+  );
 
   @override
   Future<String> downloadRecord({
     required int downloadAccountID,
     required String fileDir,
     required String fileName,
-  }) =>
-      _backupApi.downloadRecord(
-        downloadAccountID: downloadAccountID,
-        fileDir: fileDir,
-        fileName: fileName,
-      );
+  }) => _backupApi.downloadRecord(
+    downloadAccountID: downloadAccountID,
+    fileDir: fileDir,
+    fileName: fileName,
+  );
 
   @override
   Future<void> uploadForRecover({
     required String filePath,
     required String targetDir,
-  }) =>
-      _backupApi.uploadForRecover(filePath: filePath, targetDir: targetDir);
+  }) => _backupApi.uploadForRecover(filePath: filePath, targetDir: targetDir);
 
   @override
   Future<void> recoverByUpload({
@@ -174,17 +165,16 @@ class BackupRepositoryImpl implements BackupRepository {
     required String secret,
     required String taskID,
     int timeout = 0,
-  }) =>
-      _backupApi.recoverByUpload(
-        downloadAccountID: downloadAccountID,
-        type: type,
-        name: name,
-        detailName: detailName,
-        file: file,
-        secret: secret,
-        taskID: taskID,
-        timeout: timeout,
-      );
+  }) => _backupApi.recoverByUpload(
+    downloadAccountID: downloadAccountID,
+    type: type,
+    name: name,
+    detailName: detailName,
+    file: file,
+    secret: secret,
+    taskID: taskID,
+    timeout: timeout,
+  );
 
   @override
   Future<TaskLogDto> readTaskLog(String taskID, {required bool latest}) {

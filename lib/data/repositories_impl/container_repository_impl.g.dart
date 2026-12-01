@@ -15,19 +15,19 @@ String _$containerRepositoryHash() =>
 @ProviderFor(containerRepository)
 final containerRepositoryProvider =
     AutoDisposeFutureProvider<ContainerRepository>.internal(
-  containerRepository,
-  name: r'containerRepositoryProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$containerRepositoryHash,
-  dependencies: <ProviderOrFamily>[activeServerIdProvider],
-  allTransitiveDependencies: <ProviderOrFamily>{
-    activeServerIdProvider,
-    ...?activeServerIdProvider.allTransitiveDependencies
-  },
-);
+      containerRepository,
+      name: r'containerRepositoryProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$containerRepositoryHash,
+      dependencies: <ProviderOrFamily>[activeServerIdProvider],
+      allTransitiveDependencies: <ProviderOrFamily>{
+        activeServerIdProvider,
+        ...?activeServerIdProvider.allTransitiveDependencies,
+      },
+    );
 
-typedef ContainerRepositoryRef
-    = AutoDisposeFutureProviderRef<ContainerRepository>;
+typedef ContainerRepositoryRef =
+    AutoDisposeFutureProviderRef<ContainerRepository>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member

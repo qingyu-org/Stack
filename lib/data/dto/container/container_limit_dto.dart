@@ -1,8 +1,5 @@
 class ContainerLimitDto {
-  const ContainerLimitDto({
-    required this.cpu,
-    required this.memory,
-  });
+  const ContainerLimitDto({required this.cpu, required this.memory});
 
   final int cpu;
   final int memory;

@@ -31,7 +31,9 @@ class WebsiteRedirectDto {
     return WebsiteRedirectDto(
       websiteID: json['websiteID'] as int? ?? 0,
       name: json['name'] as String? ?? '',
-      domains: (json['domains'] as List?)?.map((e) => e.toString()).toList() ?? const [],
+      domains:
+          (json['domains'] as List?)?.map((e) => e.toString()).toList() ??
+          const [],
       keepPath: json['keepPath'] as bool? ?? true,
       enable: json['enable'] as bool? ?? false,
       type: json['type'] as String? ?? 'domain',

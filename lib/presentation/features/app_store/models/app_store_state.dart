@@ -20,7 +20,8 @@ class AppStoreState {
   final String searchName;
   final bool hasAvailableUpdates;
 
-  bool get hasUpdates => hasAvailableUpdates || installedApps.any((app) => app.canUpdate);
+  bool get hasUpdates =>
+      hasAvailableUpdates || installedApps.any((app) => app.canUpdate);
 
   AppStoreState copyWith({
     DockerStatusDto? dockerStatus,

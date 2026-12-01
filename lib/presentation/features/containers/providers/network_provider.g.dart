@@ -12,17 +12,17 @@ String _$networkControllerHash() => r'7660f1e9928add21a407d810fe28c279ea258177';
 @ProviderFor(NetworkController)
 final networkControllerProvider =
     AutoDisposeAsyncNotifierProvider<NetworkController, NetworkState>.internal(
-  NetworkController.new,
-  name: r'networkControllerProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$networkControllerHash,
-  dependencies: <ProviderOrFamily>[containerRepositoryProvider],
-  allTransitiveDependencies: <ProviderOrFamily>{
-    containerRepositoryProvider,
-    ...?containerRepositoryProvider.allTransitiveDependencies
-  },
-);
+      NetworkController.new,
+      name: r'networkControllerProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$networkControllerHash,
+      dependencies: <ProviderOrFamily>[containerRepositoryProvider],
+      allTransitiveDependencies: <ProviderOrFamily>{
+        containerRepositoryProvider,
+        ...?containerRepositoryProvider.allTransitiveDependencies,
+      },
+    );
 
 typedef _$NetworkController = AutoDisposeAsyncNotifier<NetworkState>;
 // ignore_for_file: type=lint

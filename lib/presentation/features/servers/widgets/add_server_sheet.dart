@@ -488,9 +488,7 @@ class _AddServerSheetState extends ConsumerState<AddServerSheet> {
           PanelEditionOverride.community: Padding(
             padding: const EdgeInsets.symmetric(vertical: 6),
             child: Text(
-              isBaota
-                  ? l10n.panel_editionBasic
-                  : l10n.serverEdition_community,
+              isBaota ? l10n.panel_editionBasic : l10n.serverEdition_community,
               style: style,
             ),
           ),

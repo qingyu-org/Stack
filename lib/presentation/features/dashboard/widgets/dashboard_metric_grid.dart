@@ -10,6 +10,19 @@ import '../../../../domain/entities/dashboard.dart';
 import '../../../common/components/skeleton_item.dart';
 import '../models/speed_point.dart';
 
+/// 面板偶尔会返回 `NaN`/`Infinity`（例如总容量为 0 时）。这类值直接
+/// `toStringAsFixed` 会在界面上显示成 `NaN%`，并且传给绘图路径后可能
+/// 让整块卡片画不出来，所以统一按「未知」展示。
+String _percentText(double value) {
+  if (!value.isFinite) return '--';
+  return '${value.clamp(0.0, 100.0).toStringAsFixed(0)}%';
+}
+
+String _decimalText(double value) {
+  if (!value.isFinite) return '--';
+  return value.toStringAsFixed(1);
+}
+
 /// 概览关键指标四宫格：CPU / 内存 / 磁盘 / 网络。
 ///
 /// 每张卡片等高，包含当前值、用量说明与 60 秒趋势线；缺失数据用 `--`
@@ -49,12 +62,10 @@ class DashboardMetricGrid extends StatelessWidget {
                   icon: TablerIcons.cpu,
                   label: 'CPU',
                   color: CupertinoColors.systemGreen.resolveFrom(context),
-                  value: loading
-                      ? null
-                      : '${current.cpuUsedPercent.clamp(0, 100).toStringAsFixed(0)}%',
+                  value: loading ? null : _percentText(current.cpuUsedPercent),
                   subtitle: loading
                       ? ''
-                      : '${current.cpuUsed.toStringAsFixed(1)} / '
+                      : '${_decimalText(current.cpuUsed)} / '
                             '${base.cpuLogicalCores > 0 ? base.cpuLogicalCores : current.cpuTotal} '
                             'Cores',
                   history: cpuHistory,
@@ -69,7 +80,7 @@ class DashboardMetricGrid extends StatelessWidget {
                   color: CupertinoColors.systemPurple.resolveFrom(context),
                   value: loading
                       ? null
-                      : '${current.memoryUsedPercent.clamp(0, 100).toStringAsFixed(0)}%',
+                      : _percentText(current.memoryUsedPercent),
                   subtitle: loading
                       ? ''
                       : '${Formatter.adaptiveBytes(current.memoryUsed)} / '
@@ -95,16 +106,18 @@ class DashboardMetricGrid extends StatelessWidget {
                       : _usageColor(context, disk!.usedPercent),
                   value: loading
                       ? null
-                      : (disk == null
-                            ? '--'
-                            : '${disk!.usedPercent.clamp(0, 100).toStringAsFixed(0)}%'),
+                      : (disk == null ? '--' : _percentText(disk!.usedPercent)),
                   subtitle: loading
                       ? ''
                       : (disk == null
                             ? '--'
                             : '${Formatter.adaptiveBytes(disk!.used)} / '
                                   '${Formatter.adaptiveBytes(disk!.total)}'),
-                  progress: loading ? null : (disk?.usedPercent ?? 0) / 100,
+                  progress: loading || disk == null
+                      ? null
+                      : (disk!.usedPercent.isFinite
+                            ? (disk!.usedPercent / 100).clamp(0.0, 1.0)
+                            : null),
                   loading: loading,
                 ),
               ),
@@ -132,6 +145,9 @@ class DashboardMetricGrid extends StatelessWidget {
   }
 
   static Color _usageColor(BuildContext context, double percent) {
+    if (!percent.isFinite) {
+      return CupertinoColors.systemBlue.resolveFrom(context);
+    }
     if (percent >= 85) return CupertinoColors.systemRed.resolveFrom(context);
     if (percent >= 60) return CupertinoColors.systemOrange.resolveFrom(context);
     return CupertinoColors.systemBlue.resolveFrom(context);
@@ -309,7 +325,7 @@ class _SparklinePainter extends CustomPainter {
     );
 
     final progressValue = progress;
-    if (progressValue != null) {
+    if (progressValue != null && progressValue.isFinite) {
       final barPaint = Paint()
         ..color = color.withValues(alpha: 0.16)
         ..style = PaintingStyle.fill;
@@ -345,17 +361,18 @@ class _SparklinePainter extends CustomPainter {
       return;
     }
 
-    final maxValue = history
-        .map((point) => point.value)
-        .fold<double>(1, math.max);
-    final minValue = history
-        .map((point) => point.value)
-        .fold<double>(0, math.min);
+    // 非有限值（NaN/Infinity）会让坐标变成 NaN，整条曲线画不出来；
+    // 这里按 0 处理，只影响趋势形状，不影响当前值展示。
+    final values = [
+      for (final point in history) point.value.isFinite ? point.value : 0.0,
+    ];
+    final maxValue = values.fold<double>(1, math.max);
+    final minValue = values.fold<double>(0, math.min);
     final span = math.max(1.0, maxValue - minValue);
     final path = Path();
-    for (var i = 0; i < history.length; i++) {
-      final x = size.width * i / (history.length - 1);
-      final normalized = (history[i].value - minValue) / span;
+    for (var i = 0; i < values.length; i++) {
+      final x = size.width * i / (values.length - 1);
+      final normalized = (values[i] - minValue) / span;
       final y = size.height - 2 - normalized * (size.height - 4);
       if (i == 0) {
         path.moveTo(x, y);

@@ -77,28 +77,19 @@ Future<List<DatabaseSearchItemDto>> pgDatabaseList(
 }
 
 @Riverpod(dependencies: [databaseRepository])
-Future<Map<String, String>> mysqlStatus(
-  Ref ref,
-  MysqlManagementKey key,
-) async {
+Future<Map<String, String>> mysqlStatus(Ref ref, MysqlManagementKey key) async {
   final repo = await ref.watch(databaseRepositoryProvider.future);
   return repo.getStatus(type: key.dbType, name: key.dbName);
 }
 
 @Riverpod(dependencies: [databaseRepository])
-Future<Map<String, String>> redisStatus(
-  Ref ref,
-  MysqlManagementKey key,
-) async {
+Future<Map<String, String>> redisStatus(Ref ref, MysqlManagementKey key) async {
   final repo = await ref.watch(databaseRepositoryProvider.future);
   return repo.getRedisStatus(type: key.dbType, name: key.dbName);
 }
 
 @Riverpod(dependencies: [databaseRepository])
-Future<RedisConfDto> redisConf(
-  Ref ref,
-  MysqlManagementKey key,
-) async {
+Future<RedisConfDto> redisConf(Ref ref, MysqlManagementKey key) async {
   final repo = await ref.watch(databaseRepositoryProvider.future);
   return repo.getRedisConf(type: key.dbType, name: key.dbName);
 }

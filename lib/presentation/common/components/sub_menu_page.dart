@@ -41,7 +41,8 @@ class SubMenuPage extends StatelessWidget {
                         children: section.items.map((item) {
                           return SubMenuRow(
                             icon: item.icon,
-                            iconColor: item.iconColor ?? CupertinoColors.activeBlue,
+                            iconColor:
+                                item.iconColor ?? CupertinoColors.activeBlue,
                             title: item.title,
                             subtitle: item.subtitle ?? '',
                             onTap: item.onTap ?? () {},

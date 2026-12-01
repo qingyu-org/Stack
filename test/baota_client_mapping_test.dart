@@ -242,10 +242,10 @@ void main() {
 
           expect(server.requests.map((r) => r.path), [
             '/btdocker/container/restart',
-            '/mod/docker/container/restart',
+            '/mod/docker/com/restart/stype',
           ]);
-          expect(server.requests.last.query['id'], 'c1');
-          expect(server.requests.last.query['name'], 'nginx');
+          expect(server.requests.last.body['id'], 'c1');
+          expect(server.requests.last.body['name'], 'nginx');
         } finally {
           client.dispose();
           await server.close();

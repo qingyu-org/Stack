@@ -11,24 +11,27 @@ String _$fileSharesControllerHash() =>
 
 /// See also [FileSharesController].
 @ProviderFor(FileSharesController)
-final fileSharesControllerProvider = AutoDisposeAsyncNotifierProvider<
-    FileSharesController, List<FileShareDto>>.internal(
-  FileSharesController.new,
-  name: r'fileSharesControllerProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$fileSharesControllerHash,
-  dependencies: <ProviderOrFamily>[
-    fileRepositoryProvider,
-    appLocalizationsProvider
-  ],
-  allTransitiveDependencies: <ProviderOrFamily>{
-    fileRepositoryProvider,
-    ...?fileRepositoryProvider.allTransitiveDependencies,
-    appLocalizationsProvider,
-    ...?appLocalizationsProvider.allTransitiveDependencies
-  },
-);
+final fileSharesControllerProvider =
+    AutoDisposeAsyncNotifierProvider<
+      FileSharesController,
+      List<FileShareDto>
+    >.internal(
+      FileSharesController.new,
+      name: r'fileSharesControllerProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$fileSharesControllerHash,
+      dependencies: <ProviderOrFamily>[
+        fileRepositoryProvider,
+        appLocalizationsProvider,
+      ],
+      allTransitiveDependencies: <ProviderOrFamily>{
+        fileRepositoryProvider,
+        ...?fileRepositoryProvider.allTransitiveDependencies,
+        appLocalizationsProvider,
+        ...?appLocalizationsProvider.allTransitiveDependencies,
+      },
+    );
 
 typedef _$FileSharesController = AutoDisposeAsyncNotifier<List<FileShareDto>>;
 // ignore_for_file: type=lint

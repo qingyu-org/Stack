@@ -13044,6 +13044,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get baota_databasesEmpty => 'No databases found';
 
   @override
+  String get baota_databaseServiceUnavailable =>
+      'MySQL is not installed or not running';
+
+  @override
   String get baota_containersEmpty => 'No Docker containers found';
 
   @override
@@ -13072,6 +13076,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get baota_siteStopped => 'Site stopped';
+
+  @override
+  String get baota_deleteSiteTitle => 'Delete website';
+
+  @override
+  String baota_deleteSiteMessage(String name) {
+    return 'Delete \"$name\" together with its configuration, SSL certificate and logs? This cannot be undone.';
+  }
+
+  @override
+  String get baota_siteDeleted => 'Website deleted';
 
   @override
   String get baota_operationSucceeded => 'Operation completed';

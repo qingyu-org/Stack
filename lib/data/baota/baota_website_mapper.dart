@@ -222,7 +222,9 @@ class BaotaWebsiteMapper {
     if (direct.isNotEmpty && direct != '0') {
       final parsed = int.tryParse(direct);
       if (parsed != null && parsed > 0) {
-        return DateTime.fromMillisecondsSinceEpoch(parsed * 1000).toIso8601String();
+        return DateTime.fromMillisecondsSinceEpoch(
+          parsed * 1000,
+        ).toIso8601String();
       }
       return direct;
     }

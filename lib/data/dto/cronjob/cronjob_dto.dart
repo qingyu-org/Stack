@@ -138,7 +138,9 @@ class CronjobDto {
       args: json['args'] as String?,
       scopes: (json['scopes'] as List?)?.whereType<String>().toList(),
       snapshotRule: json['snapshotRule'] is Map<String, dynamic>
-          ? SnapshotRuleDto.fromJson(json['snapshotRule'] as Map<String, dynamic>)
+          ? SnapshotRuleDto.fromJson(
+              json['snapshotRule'] as Map<String, dynamic>,
+            )
           : null,
     );
   }

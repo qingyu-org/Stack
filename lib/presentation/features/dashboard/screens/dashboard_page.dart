@@ -17,9 +17,16 @@ import '../../servers/providers/servers_provider.dart';
 ///
 /// 实时时钟通过 [ValueNotifier] 驱动，仅图表绑定订阅，避免整页 60Hz 重建。
 class DashboardPage extends ConsumerStatefulWidget {
-  const DashboardPage({super.key, this.isActive = true});
+  const DashboardPage({
+    super.key,
+    this.isActive = true,
+    this.includeTopSpacing = true,
+  });
 
   final bool isActive;
+
+  /// 独立页面需要为悬浮标题栏留出顶部间距；嵌入其他详情页时关闭。
+  final bool includeTopSpacing;
 
   @override
   ConsumerState<DashboardPage> createState() => _DashboardPageState();
@@ -105,11 +112,12 @@ class _DashboardPageState extends ConsumerState<DashboardPage>
 
     return CustomScrollView(
       slivers: [
-        SliverToBoxAdapter(
-          child: SizedBox(
-            height: FrostedScaffold.contentTopPadding(context) + 8,
+        if (widget.includeTopSpacing)
+          SliverToBoxAdapter(
+            child: SizedBox(
+              height: FrostedScaffold.contentTopPadding(context) + 8,
+            ),
           ),
-        ),
         CupertinoSliverRefreshControl(
           onRefresh: () =>
               ref.read(dashboardControllerProvider.notifier).refresh(),

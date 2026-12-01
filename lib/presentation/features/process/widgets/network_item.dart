@@ -6,11 +6,7 @@ import '../../../common/components/more_info_card.dart';
 import '../../../common/utils/display_utils.dart';
 
 class NetworkItem extends StatelessWidget {
-  const NetworkItem({
-    super.key,
-    required this.item,
-    required this.onTap,
-  });
+  const NetworkItem({super.key, required this.item, required this.onTap});
 
   final Map<String, dynamic> item;
   final VoidCallback onTap;

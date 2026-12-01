@@ -16,13 +16,13 @@ class WebsiteAuthUpdateReq {
   final String scope;
 
   Map<String, dynamic> toJson() => {
-        'websiteID': websiteId,
-        'operate': operate,
-        'username': username,
-        'password': password,
-        'remark': remark,
-        'scope': scope,
-      };
+    'websiteID': websiteId,
+    'operate': operate,
+    'username': username,
+    'password': password,
+    'remark': remark,
+    'scope': scope,
+  };
 }
 
 class WebsitePathAuthUpdateReq {
@@ -45,12 +45,12 @@ class WebsitePathAuthUpdateReq {
   final String remark;
 
   Map<String, dynamic> toJson() => {
-        'websiteID': websiteId,
-        'path': path,
-        'name': name,
-        'username': username,
-        'password': password,
-        'operate': operate,
-        'remark': remark,
-      };
+    'websiteID': websiteId,
+    'path': path,
+    'name': name,
+    'username': username,
+    'password': password,
+    'operate': operate,
+    'remark': remark,
+  };
 }

@@ -39,25 +39,19 @@ class WebsiteDetailFamily extends Family<AsyncValue<WebsiteDetailDto>> {
   const WebsiteDetailFamily();
 
   /// See also [websiteDetail].
-  WebsiteDetailProvider call(
-    int websiteId,
-  ) {
-    return WebsiteDetailProvider(
-      websiteId,
-    );
+  WebsiteDetailProvider call(int websiteId) {
+    return WebsiteDetailProvider(websiteId);
   }
 
   @override
   WebsiteDetailProvider getProviderOverride(
     covariant WebsiteDetailProvider provider,
   ) {
-    return call(
-      provider.websiteId,
-    );
+    return call(provider.websiteId);
   }
 
   static final Iterable<ProviderOrFamily> _dependencies = <ProviderOrFamily>[
-    websiteRepositoryProvider
+    websiteRepositoryProvider,
   ];
 
   @override
@@ -65,9 +59,9 @@ class WebsiteDetailFamily extends Family<AsyncValue<WebsiteDetailDto>> {
 
   static final Iterable<ProviderOrFamily> _allTransitiveDependencies =
       <ProviderOrFamily>{
-    websiteRepositoryProvider,
-    ...?websiteRepositoryProvider.allTransitiveDependencies
-  };
+        websiteRepositoryProvider,
+        ...?websiteRepositoryProvider.allTransitiveDependencies,
+      };
 
   @override
   Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
@@ -81,24 +75,19 @@ class WebsiteDetailFamily extends Family<AsyncValue<WebsiteDetailDto>> {
 class WebsiteDetailProvider
     extends AutoDisposeFutureProvider<WebsiteDetailDto> {
   /// See also [websiteDetail].
-  WebsiteDetailProvider(
-    int websiteId,
-  ) : this._internal(
-          (ref) => websiteDetail(
-            ref as WebsiteDetailRef,
-            websiteId,
-          ),
-          from: websiteDetailProvider,
-          name: r'websiteDetailProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$websiteDetailHash,
-          dependencies: WebsiteDetailFamily._dependencies,
-          allTransitiveDependencies:
-              WebsiteDetailFamily._allTransitiveDependencies,
-          websiteId: websiteId,
-        );
+  WebsiteDetailProvider(int websiteId)
+    : this._internal(
+        (ref) => websiteDetail(ref as WebsiteDetailRef, websiteId),
+        from: websiteDetailProvider,
+        name: r'websiteDetailProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$websiteDetailHash,
+        dependencies: WebsiteDetailFamily._dependencies,
+        allTransitiveDependencies:
+            WebsiteDetailFamily._allTransitiveDependencies,
+        websiteId: websiteId,
+      );
 
   WebsiteDetailProvider._internal(
     super._createNotifier, {

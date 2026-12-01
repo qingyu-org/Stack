@@ -2,11 +2,7 @@ import '../../../../data/dto/container/container_search_dto.dart';
 import '../../../../data/dto/container/container_resource_stats_dto.dart';
 import '../../../../data/dto/container/container_status_dto.dart';
 
-enum ContainerSortType {
-  none,
-  cpu,
-  memory,
-}
+enum ContainerSortType { none, cpu, memory }
 
 class ContainerListState {
   const ContainerListState({

@@ -64,12 +64,16 @@ class ContainerInfoDto {
       hostname: json['hostname'] as String? ?? '',
       domainName: json['domainName'] as String? ?? '',
       dns: (json['dns'] as List<dynamic>?)?.map((e) => e as String).toList(),
-      networks: (json['networks'] as List<dynamic>?)
-              ?.map((e) => ContainerNetworkDto.fromJson(e as Map<String, dynamic>))
+      networks:
+          (json['networks'] as List<dynamic>?)
+              ?.map(
+                (e) => ContainerNetworkDto.fromJson(e as Map<String, dynamic>),
+              )
               .toList() ??
           [],
       publishAllPorts: json['publishAllPorts'] as bool? ?? false,
-      exposedPorts: (json['exposedPorts'] as List<dynamic>?)
+      exposedPorts:
+          (json['exposedPorts'] as List<dynamic>?)
               ?.map((e) => ContainerPortDto.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
@@ -78,19 +82,32 @@ class ContainerInfoDto {
       workingDir: json['workingDir'] as String? ?? '',
       user: json['user'] as String? ?? '',
       cmd: (json['cmd'] as List<dynamic>?)?.map((e) => e as String).toList(),
-      entrypoint: (json['entrypoint'] as List<dynamic>?)?.map((e) => e as String).toList(),
+      entrypoint: (json['entrypoint'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
       cpuShares: json['cpuShares'] as int? ?? 0,
       nanoCPUs: json['nanoCPUs'] as int? ?? 0,
       memory: json['memory'] as int? ?? 0,
       privileged: json['privileged'] as bool? ?? false,
       autoRemove: json['autoRemove'] as bool? ?? false,
-      volumes: (json['volumes'] as List<dynamic>?)
-              ?.map((e) => ContainerVolumeDto.fromJson(e as Map<String, dynamic>))
+      volumes:
+          (json['volumes'] as List<dynamic>?)
+              ?.map(
+                (e) => ContainerVolumeDto.fromJson(e as Map<String, dynamic>),
+              )
               .toList() ??
           [],
-      extraHosts: (json['extraHosts'] as List<dynamic>?)?.map((e) => e as String).toList(),
-      labels: (json['labels'] as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
-      env: (json['env'] as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
+      extraHosts: (json['extraHosts'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
+      labels:
+          (json['labels'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          [],
+      env:
+          (json['env'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+          [],
       restartPolicy: json['restartPolicy'] as String? ?? 'always',
     );
   }
@@ -119,11 +136,11 @@ class ContainerNetworkDto {
   }
 
   Map<String, dynamic> toJson() => {
-        'network': network,
-        'ipv4': ipv4,
-        'ipv6': ipv6,
-        'macAddr': macAddr,
-      };
+    'network': network,
+    'ipv4': ipv4,
+    'ipv6': ipv6,
+    'macAddr': macAddr,
+  };
 }
 
 class ContainerPortDto {
@@ -149,11 +166,11 @@ class ContainerPortDto {
   }
 
   Map<String, dynamic> toJson() => {
-        'hostIP': hostIP,
-        'hostPort': hostPort,
-        'containerPort': containerPort,
-        'protocol': protocol,
-      };
+    'hostIP': hostIP,
+    'hostPort': hostPort,
+    'containerPort': containerPort,
+    'protocol': protocol,
+  };
 }
 
 class ContainerVolumeDto {
@@ -182,10 +199,10 @@ class ContainerVolumeDto {
   }
 
   Map<String, dynamic> toJson() => {
-        'type': type,
-        'sourceDir': sourceDir,
-        'containerDir': containerDir,
-        'mode': mode,
-        'shared': shared,
-      };
+    'type': type,
+    'sourceDir': sourceDir,
+    'containerDir': containerDir,
+    'mode': mode,
+    'shared': shared,
+  };
 }

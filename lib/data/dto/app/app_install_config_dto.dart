@@ -37,8 +37,11 @@ class AppInstallParamsDto {
   factory AppInstallParamsDto.fromJson(Map<String, dynamic> json) {
     final rawFields = json['formFields'] as List?;
     return AppInstallParamsDto(
-      formFields: rawFields
-              ?.map((e) => AppInstallFieldDto.fromJson(e as Map<String, dynamic>))
+      formFields:
+          rawFields
+              ?.map(
+                (e) => AppInstallFieldDto.fromJson(e as Map<String, dynamic>),
+              )
               .toList() ??
           const [],
     );
@@ -86,9 +89,9 @@ class AppInstallFieldDto {
       type: json['type'] as String? ?? 'text',
       rule: json['rule'] as String?,
       values: rawValues
-              ?.whereType<Map<String, dynamic>>()
-              .map(AppInstallFieldValue.fromJson)
-              .toList(),
+          ?.whereType<Map<String, dynamic>>()
+          .map(AppInstallFieldValue.fromJson)
+          .toList(),
       multiple: json['multiple'] as bool?,
       allowCreate: json['allowCreate'] as bool?,
     );
@@ -96,10 +99,7 @@ class AppInstallFieldDto {
 }
 
 class AppInstallFieldValue {
-  const AppInstallFieldValue({
-    required this.label,
-    required this.value,
-  });
+  const AppInstallFieldValue({required this.label, required this.value});
 
   final String label;
   final String value;

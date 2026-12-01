@@ -10,7 +10,7 @@ class _FakeBaotaRepository implements BaotaRepository {
   final bool failOverview;
 
   @override
-  Future<BaotaOverview> getOverview() async {
+  Future<BaotaOverview> getOverview({String fallbackHostname = ''}) async {
     if (failOverview) throw StateError('overview unavailable');
     return const BaotaOverview(system: 'CentOS', cpuUsagePercent: 10);
   }
@@ -46,6 +46,9 @@ class _FakeBaotaRepository implements BaotaRepository {
 
   @override
   Future<void> setSiteRunning(BaotaSite site, bool running) async {}
+
+  @override
+  Future<void> deleteSite(BaotaSite site) async {}
 }
 
 void main() {

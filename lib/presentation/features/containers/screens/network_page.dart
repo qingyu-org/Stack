@@ -134,12 +134,7 @@ class _NetworkContentState extends ConsumerState<_NetworkContent>
                     return const SliverToBoxAdapter(child: SizedBox.shrink());
                   }
                   return SliverPadding(
-                    padding: EdgeInsets.fromLTRB(
-                      16,
-                      12,
-                      16,
-                      40,
-                    ),
+                    padding: EdgeInsets.fromLTRB(16, 12, 16, 40),
                     sliver: SliverList(
                       delegate: SliverChildBuilderDelegate(
                         (context, index) {
@@ -167,12 +162,7 @@ class _NetworkContentState extends ConsumerState<_NetworkContent>
                   );
                 },
                 loading: () => SliverPadding(
-                  padding: EdgeInsets.fromLTRB(
-                    16,
-                    12,
-                    16,
-                    40,
-                  ),
+                  padding: EdgeInsets.fromLTRB(16, 12, 16, 40),
                   sliver: SliverList.builder(
                     itemCount: 5,
                     itemBuilder: _buildSkeletonItem,

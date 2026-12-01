@@ -34,9 +34,7 @@ abstract class _$WebsiteHttpsController
     extends BuildlessAutoDisposeAsyncNotifier<WebsiteHttpsDto> {
   late final int websiteId;
 
-  FutureOr<WebsiteHttpsDto> build(
-    int websiteId,
-  );
+  FutureOr<WebsiteHttpsDto> build(int websiteId);
 }
 
 /// See also [WebsiteHttpsController].
@@ -49,25 +47,19 @@ class WebsiteHttpsControllerFamily extends Family<AsyncValue<WebsiteHttpsDto>> {
   const WebsiteHttpsControllerFamily();
 
   /// See also [WebsiteHttpsController].
-  WebsiteHttpsControllerProvider call(
-    int websiteId,
-  ) {
-    return WebsiteHttpsControllerProvider(
-      websiteId,
-    );
+  WebsiteHttpsControllerProvider call(int websiteId) {
+    return WebsiteHttpsControllerProvider(websiteId);
   }
 
   @override
   WebsiteHttpsControllerProvider getProviderOverride(
     covariant WebsiteHttpsControllerProvider provider,
   ) {
-    return call(
-      provider.websiteId,
-    );
+    return call(provider.websiteId);
   }
 
   static final Iterable<ProviderOrFamily> _dependencies = <ProviderOrFamily>[
-    websiteRepositoryProvider
+    websiteRepositoryProvider,
   ];
 
   @override
@@ -75,9 +67,9 @@ class WebsiteHttpsControllerFamily extends Family<AsyncValue<WebsiteHttpsDto>> {
 
   static final Iterable<ProviderOrFamily> _allTransitiveDependencies =
       <ProviderOrFamily>{
-    websiteRepositoryProvider,
-    ...?websiteRepositoryProvider.allTransitiveDependencies
-  };
+        websiteRepositoryProvider,
+        ...?websiteRepositoryProvider.allTransitiveDependencies,
+      };
 
   @override
   Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
@@ -89,24 +81,25 @@ class WebsiteHttpsControllerFamily extends Family<AsyncValue<WebsiteHttpsDto>> {
 
 /// See also [WebsiteHttpsController].
 class WebsiteHttpsControllerProvider
-    extends AutoDisposeAsyncNotifierProviderImpl<WebsiteHttpsController,
-        WebsiteHttpsDto> {
+    extends
+        AutoDisposeAsyncNotifierProviderImpl<
+          WebsiteHttpsController,
+          WebsiteHttpsDto
+        > {
   /// See also [WebsiteHttpsController].
-  WebsiteHttpsControllerProvider(
-    int websiteId,
-  ) : this._internal(
-          () => WebsiteHttpsController()..websiteId = websiteId,
-          from: websiteHttpsControllerProvider,
-          name: r'websiteHttpsControllerProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$websiteHttpsControllerHash,
-          dependencies: WebsiteHttpsControllerFamily._dependencies,
-          allTransitiveDependencies:
-              WebsiteHttpsControllerFamily._allTransitiveDependencies,
-          websiteId: websiteId,
-        );
+  WebsiteHttpsControllerProvider(int websiteId)
+    : this._internal(
+        () => WebsiteHttpsController()..websiteId = websiteId,
+        from: websiteHttpsControllerProvider,
+        name: r'websiteHttpsControllerProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$websiteHttpsControllerHash,
+        dependencies: WebsiteHttpsControllerFamily._dependencies,
+        allTransitiveDependencies:
+            WebsiteHttpsControllerFamily._allTransitiveDependencies,
+        websiteId: websiteId,
+      );
 
   WebsiteHttpsControllerProvider._internal(
     super._createNotifier, {
@@ -124,9 +117,7 @@ class WebsiteHttpsControllerProvider
   FutureOr<WebsiteHttpsDto> runNotifierBuild(
     covariant WebsiteHttpsController notifier,
   ) {
-    return notifier.build(
-      websiteId,
-    );
+    return notifier.build(websiteId);
   }
 
   @override
@@ -146,8 +137,11 @@ class WebsiteHttpsControllerProvider
   }
 
   @override
-  AutoDisposeAsyncNotifierProviderElement<WebsiteHttpsController,
-      WebsiteHttpsDto> createElement() {
+  AutoDisposeAsyncNotifierProviderElement<
+    WebsiteHttpsController,
+    WebsiteHttpsDto
+  >
+  createElement() {
     return _WebsiteHttpsControllerProviderElement(this);
   }
 
@@ -173,8 +167,12 @@ mixin WebsiteHttpsControllerRef
 }
 
 class _WebsiteHttpsControllerProviderElement
-    extends AutoDisposeAsyncNotifierProviderElement<WebsiteHttpsController,
-        WebsiteHttpsDto> with WebsiteHttpsControllerRef {
+    extends
+        AutoDisposeAsyncNotifierProviderElement<
+          WebsiteHttpsController,
+          WebsiteHttpsDto
+        >
+    with WebsiteHttpsControllerRef {
   _WebsiteHttpsControllerProviderElement(super.provider);
 
   @override

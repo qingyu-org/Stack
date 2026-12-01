@@ -34,9 +34,7 @@ abstract class _$WebsiteLeechController
     extends BuildlessAutoDisposeAsyncNotifier<WebsiteLeechDto> {
   late final int websiteId;
 
-  FutureOr<WebsiteLeechDto> build(
-    int websiteId,
-  );
+  FutureOr<WebsiteLeechDto> build(int websiteId);
 }
 
 /// See also [WebsiteLeechController].
@@ -49,25 +47,19 @@ class WebsiteLeechControllerFamily extends Family<AsyncValue<WebsiteLeechDto>> {
   const WebsiteLeechControllerFamily();
 
   /// See also [WebsiteLeechController].
-  WebsiteLeechControllerProvider call(
-    int websiteId,
-  ) {
-    return WebsiteLeechControllerProvider(
-      websiteId,
-    );
+  WebsiteLeechControllerProvider call(int websiteId) {
+    return WebsiteLeechControllerProvider(websiteId);
   }
 
   @override
   WebsiteLeechControllerProvider getProviderOverride(
     covariant WebsiteLeechControllerProvider provider,
   ) {
-    return call(
-      provider.websiteId,
-    );
+    return call(provider.websiteId);
   }
 
   static final Iterable<ProviderOrFamily> _dependencies = <ProviderOrFamily>[
-    websiteRepositoryProvider
+    websiteRepositoryProvider,
   ];
 
   @override
@@ -75,9 +67,9 @@ class WebsiteLeechControllerFamily extends Family<AsyncValue<WebsiteLeechDto>> {
 
   static final Iterable<ProviderOrFamily> _allTransitiveDependencies =
       <ProviderOrFamily>{
-    websiteRepositoryProvider,
-    ...?websiteRepositoryProvider.allTransitiveDependencies
-  };
+        websiteRepositoryProvider,
+        ...?websiteRepositoryProvider.allTransitiveDependencies,
+      };
 
   @override
   Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
@@ -89,24 +81,25 @@ class WebsiteLeechControllerFamily extends Family<AsyncValue<WebsiteLeechDto>> {
 
 /// See also [WebsiteLeechController].
 class WebsiteLeechControllerProvider
-    extends AutoDisposeAsyncNotifierProviderImpl<WebsiteLeechController,
-        WebsiteLeechDto> {
+    extends
+        AutoDisposeAsyncNotifierProviderImpl<
+          WebsiteLeechController,
+          WebsiteLeechDto
+        > {
   /// See also [WebsiteLeechController].
-  WebsiteLeechControllerProvider(
-    int websiteId,
-  ) : this._internal(
-          () => WebsiteLeechController()..websiteId = websiteId,
-          from: websiteLeechControllerProvider,
-          name: r'websiteLeechControllerProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$websiteLeechControllerHash,
-          dependencies: WebsiteLeechControllerFamily._dependencies,
-          allTransitiveDependencies:
-              WebsiteLeechControllerFamily._allTransitiveDependencies,
-          websiteId: websiteId,
-        );
+  WebsiteLeechControllerProvider(int websiteId)
+    : this._internal(
+        () => WebsiteLeechController()..websiteId = websiteId,
+        from: websiteLeechControllerProvider,
+        name: r'websiteLeechControllerProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$websiteLeechControllerHash,
+        dependencies: WebsiteLeechControllerFamily._dependencies,
+        allTransitiveDependencies:
+            WebsiteLeechControllerFamily._allTransitiveDependencies,
+        websiteId: websiteId,
+      );
 
   WebsiteLeechControllerProvider._internal(
     super._createNotifier, {
@@ -124,9 +117,7 @@ class WebsiteLeechControllerProvider
   FutureOr<WebsiteLeechDto> runNotifierBuild(
     covariant WebsiteLeechController notifier,
   ) {
-    return notifier.build(
-      websiteId,
-    );
+    return notifier.build(websiteId);
   }
 
   @override
@@ -146,8 +137,11 @@ class WebsiteLeechControllerProvider
   }
 
   @override
-  AutoDisposeAsyncNotifierProviderElement<WebsiteLeechController,
-      WebsiteLeechDto> createElement() {
+  AutoDisposeAsyncNotifierProviderElement<
+    WebsiteLeechController,
+    WebsiteLeechDto
+  >
+  createElement() {
     return _WebsiteLeechControllerProviderElement(this);
   }
 
@@ -173,8 +167,12 @@ mixin WebsiteLeechControllerRef
 }
 
 class _WebsiteLeechControllerProviderElement
-    extends AutoDisposeAsyncNotifierProviderElement<WebsiteLeechController,
-        WebsiteLeechDto> with WebsiteLeechControllerRef {
+    extends
+        AutoDisposeAsyncNotifierProviderElement<
+          WebsiteLeechController,
+          WebsiteLeechDto
+        >
+    with WebsiteLeechControllerRef {
   _WebsiteLeechControllerProviderElement(super.provider);
 
   @override

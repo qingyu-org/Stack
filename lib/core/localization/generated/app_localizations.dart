@@ -23803,6 +23803,12 @@ abstract class AppLocalizations {
   /// **'No databases found'**
   String get baota_databasesEmpty;
 
+  /// Shown when the Baota database list is empty and MySQL is unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'MySQL is not installed or not running'**
+  String get baota_databaseServiceUnavailable;
+
   /// Empty state for the Baota Docker list.
   ///
   /// In en, this message translates to:
@@ -23862,6 +23868,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Site stopped'**
   String get baota_siteStopped;
+
+  /// Title of the Baota site deletion confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete website'**
+  String get baota_deleteSiteTitle;
+
+  /// Baota site deletion confirmation message.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\" together with its configuration, SSL certificate and logs? This cannot be undone.'**
+  String baota_deleteSiteMessage(String name);
+
+  /// Toast after deleting a Baota site.
+  ///
+  /// In en, this message translates to:
+  /// **'Website deleted'**
+  String get baota_siteDeleted;
 
   /// Toast after a Baota operation succeeds.
   ///

@@ -4,10 +4,7 @@ part 'container_by_image_dto.g.dart';
 
 @JsonSerializable()
 class ContainerByImageDto {
-  const ContainerByImageDto({
-    required this.name,
-    required this.state,
-  });
+  const ContainerByImageDto({required this.name, required this.state});
 
   factory ContainerByImageDto.fromJson(Map<String, dynamic> json) =>
       _$ContainerByImageDtoFromJson(json);

@@ -11,21 +11,24 @@ String _$composeTemplateControllerHash() =>
 
 /// See also [ComposeTemplateController].
 @ProviderFor(ComposeTemplateController)
-final composeTemplateControllerProvider = AutoDisposeAsyncNotifierProvider<
-    ComposeTemplateController, ComposeTemplateState>.internal(
-  ComposeTemplateController.new,
-  name: r'composeTemplateControllerProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$composeTemplateControllerHash,
-  dependencies: <ProviderOrFamily>[containerRepositoryProvider],
-  allTransitiveDependencies: <ProviderOrFamily>{
-    containerRepositoryProvider,
-    ...?containerRepositoryProvider.allTransitiveDependencies
-  },
-);
+final composeTemplateControllerProvider =
+    AutoDisposeAsyncNotifierProvider<
+      ComposeTemplateController,
+      ComposeTemplateState
+    >.internal(
+      ComposeTemplateController.new,
+      name: r'composeTemplateControllerProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$composeTemplateControllerHash,
+      dependencies: <ProviderOrFamily>[containerRepositoryProvider],
+      allTransitiveDependencies: <ProviderOrFamily>{
+        containerRepositoryProvider,
+        ...?containerRepositoryProvider.allTransitiveDependencies,
+      },
+    );
 
-typedef _$ComposeTemplateController
-    = AutoDisposeAsyncNotifier<ComposeTemplateState>;
+typedef _$ComposeTemplateController =
+    AutoDisposeAsyncNotifier<ComposeTemplateState>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member

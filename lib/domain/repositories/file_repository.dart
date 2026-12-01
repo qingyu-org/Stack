@@ -27,10 +27,7 @@ abstract class FileRepository {
   });
 
   /// 保存文件内容。
-  Future<void> saveFileContent({
-    required String path,
-    required String content,
-  });
+  Future<void> saveFileContent({required String path, required String content});
 
   /// 获取文件/目录大小。
   Future<int> getFileSize(String path);
@@ -146,10 +143,7 @@ abstract class FileRepository {
   Future<void> deleteFileShare(String path);
 
   /// 重命名文件或目录。
-  Future<void> renameFile({
-    required String oldPath,
-    required String newPath,
-  });
+  Future<void> renameFile({required String oldPath, required String newPath});
 
   /// 获取文件分享详情。
   Future<FileShareDto?> getFileShareDetail(String path);

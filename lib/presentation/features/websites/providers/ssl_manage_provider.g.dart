@@ -11,19 +11,22 @@ String _$sslManageControllerHash() =>
 
 /// See also [SslManageController].
 @ProviderFor(SslManageController)
-final sslManageControllerProvider = AutoDisposeAsyncNotifierProvider<
-    SslManageController, SslManageState>.internal(
-  SslManageController.new,
-  name: r'sslManageControllerProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$sslManageControllerHash,
-  dependencies: <ProviderOrFamily>[websiteRepositoryProvider],
-  allTransitiveDependencies: <ProviderOrFamily>{
-    websiteRepositoryProvider,
-    ...?websiteRepositoryProvider.allTransitiveDependencies
-  },
-);
+final sslManageControllerProvider =
+    AutoDisposeAsyncNotifierProvider<
+      SslManageController,
+      SslManageState
+    >.internal(
+      SslManageController.new,
+      name: r'sslManageControllerProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$sslManageControllerHash,
+      dependencies: <ProviderOrFamily>[websiteRepositoryProvider],
+      allTransitiveDependencies: <ProviderOrFamily>{
+        websiteRepositoryProvider,
+        ...?websiteRepositoryProvider.allTransitiveDependencies,
+      },
+    );
 
 typedef _$SslManageController = AutoDisposeAsyncNotifier<SslManageState>;
 // ignore_for_file: type=lint

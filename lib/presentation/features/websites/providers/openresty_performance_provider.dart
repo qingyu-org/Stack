@@ -4,11 +4,13 @@ import '../../../../data/dto/website/openresty_performance_dto.dart';
 import '../../../../data/repositories_impl/website_repository_impl.dart';
 
 final openrestyPerformanceControllerProvider =
-    AutoDisposeAsyncNotifierProvider<OpenRestyPerformanceController,
-        List<OpenRestyPerformanceItemDto>>(
-  OpenRestyPerformanceController.new,
-  dependencies: [activeServerIdProvider, websiteRepositoryProvider],
-);
+    AutoDisposeAsyncNotifierProvider<
+      OpenRestyPerformanceController,
+      List<OpenRestyPerformanceItemDto>
+    >(
+      OpenRestyPerformanceController.new,
+      dependencies: [activeServerIdProvider, websiteRepositoryProvider],
+    );
 
 class OpenRestyPerformanceController
     extends AutoDisposeAsyncNotifier<List<OpenRestyPerformanceItemDto>> {

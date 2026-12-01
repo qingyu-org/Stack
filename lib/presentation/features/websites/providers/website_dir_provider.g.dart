@@ -34,9 +34,7 @@ abstract class _$WebsiteDirController
     extends BuildlessAutoDisposeAsyncNotifier<WebsiteDirDto> {
   late final int websiteId;
 
-  FutureOr<WebsiteDirDto> build(
-    int websiteId,
-  );
+  FutureOr<WebsiteDirDto> build(int websiteId);
 }
 
 /// See also [WebsiteDirController].
@@ -49,25 +47,19 @@ class WebsiteDirControllerFamily extends Family<AsyncValue<WebsiteDirDto>> {
   const WebsiteDirControllerFamily();
 
   /// See also [WebsiteDirController].
-  WebsiteDirControllerProvider call(
-    int websiteId,
-  ) {
-    return WebsiteDirControllerProvider(
-      websiteId,
-    );
+  WebsiteDirControllerProvider call(int websiteId) {
+    return WebsiteDirControllerProvider(websiteId);
   }
 
   @override
   WebsiteDirControllerProvider getProviderOverride(
     covariant WebsiteDirControllerProvider provider,
   ) {
-    return call(
-      provider.websiteId,
-    );
+    return call(provider.websiteId);
   }
 
   static final Iterable<ProviderOrFamily> _dependencies = <ProviderOrFamily>[
-    websiteRepositoryProvider
+    websiteRepositoryProvider,
   ];
 
   @override
@@ -75,9 +67,9 @@ class WebsiteDirControllerFamily extends Family<AsyncValue<WebsiteDirDto>> {
 
   static final Iterable<ProviderOrFamily> _allTransitiveDependencies =
       <ProviderOrFamily>{
-    websiteRepositoryProvider,
-    ...?websiteRepositoryProvider.allTransitiveDependencies
-  };
+        websiteRepositoryProvider,
+        ...?websiteRepositoryProvider.allTransitiveDependencies,
+      };
 
   @override
   Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
@@ -88,24 +80,26 @@ class WebsiteDirControllerFamily extends Family<AsyncValue<WebsiteDirDto>> {
 }
 
 /// See also [WebsiteDirController].
-class WebsiteDirControllerProvider extends AutoDisposeAsyncNotifierProviderImpl<
-    WebsiteDirController, WebsiteDirDto> {
+class WebsiteDirControllerProvider
+    extends
+        AutoDisposeAsyncNotifierProviderImpl<
+          WebsiteDirController,
+          WebsiteDirDto
+        > {
   /// See also [WebsiteDirController].
-  WebsiteDirControllerProvider(
-    int websiteId,
-  ) : this._internal(
-          () => WebsiteDirController()..websiteId = websiteId,
-          from: websiteDirControllerProvider,
-          name: r'websiteDirControllerProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$websiteDirControllerHash,
-          dependencies: WebsiteDirControllerFamily._dependencies,
-          allTransitiveDependencies:
-              WebsiteDirControllerFamily._allTransitiveDependencies,
-          websiteId: websiteId,
-        );
+  WebsiteDirControllerProvider(int websiteId)
+    : this._internal(
+        () => WebsiteDirController()..websiteId = websiteId,
+        from: websiteDirControllerProvider,
+        name: r'websiteDirControllerProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$websiteDirControllerHash,
+        dependencies: WebsiteDirControllerFamily._dependencies,
+        allTransitiveDependencies:
+            WebsiteDirControllerFamily._allTransitiveDependencies,
+        websiteId: websiteId,
+      );
 
   WebsiteDirControllerProvider._internal(
     super._createNotifier, {
@@ -123,9 +117,7 @@ class WebsiteDirControllerProvider extends AutoDisposeAsyncNotifierProviderImpl<
   FutureOr<WebsiteDirDto> runNotifierBuild(
     covariant WebsiteDirController notifier,
   ) {
-    return notifier.build(
-      websiteId,
-    );
+    return notifier.build(websiteId);
   }
 
   @override
@@ -146,7 +138,7 @@ class WebsiteDirControllerProvider extends AutoDisposeAsyncNotifierProviderImpl<
 
   @override
   AutoDisposeAsyncNotifierProviderElement<WebsiteDirController, WebsiteDirDto>
-      createElement() {
+  createElement() {
     return _WebsiteDirControllerProviderElement(this);
   }
 
@@ -172,8 +164,12 @@ mixin WebsiteDirControllerRef
 }
 
 class _WebsiteDirControllerProviderElement
-    extends AutoDisposeAsyncNotifierProviderElement<WebsiteDirController,
-        WebsiteDirDto> with WebsiteDirControllerRef {
+    extends
+        AutoDisposeAsyncNotifierProviderElement<
+          WebsiteDirController,
+          WebsiteDirDto
+        >
+    with WebsiteDirControllerRef {
   _WebsiteDirControllerProviderElement(super.provider);
 
   @override

@@ -34,9 +34,7 @@ abstract class _$WebsiteLimitController
     extends BuildlessAutoDisposeAsyncNotifier<WebsiteLimitConfigDto> {
   late final int websiteId;
 
-  FutureOr<WebsiteLimitConfigDto> build(
-    int websiteId,
-  );
+  FutureOr<WebsiteLimitConfigDto> build(int websiteId);
 }
 
 /// See also [WebsiteLimitController].
@@ -50,25 +48,19 @@ class WebsiteLimitControllerFamily
   const WebsiteLimitControllerFamily();
 
   /// See also [WebsiteLimitController].
-  WebsiteLimitControllerProvider call(
-    int websiteId,
-  ) {
-    return WebsiteLimitControllerProvider(
-      websiteId,
-    );
+  WebsiteLimitControllerProvider call(int websiteId) {
+    return WebsiteLimitControllerProvider(websiteId);
   }
 
   @override
   WebsiteLimitControllerProvider getProviderOverride(
     covariant WebsiteLimitControllerProvider provider,
   ) {
-    return call(
-      provider.websiteId,
-    );
+    return call(provider.websiteId);
   }
 
   static final Iterable<ProviderOrFamily> _dependencies = <ProviderOrFamily>[
-    websiteRepositoryProvider
+    websiteRepositoryProvider,
   ];
 
   @override
@@ -76,9 +68,9 @@ class WebsiteLimitControllerFamily
 
   static final Iterable<ProviderOrFamily> _allTransitiveDependencies =
       <ProviderOrFamily>{
-    websiteRepositoryProvider,
-    ...?websiteRepositoryProvider.allTransitiveDependencies
-  };
+        websiteRepositoryProvider,
+        ...?websiteRepositoryProvider.allTransitiveDependencies,
+      };
 
   @override
   Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
@@ -90,24 +82,25 @@ class WebsiteLimitControllerFamily
 
 /// See also [WebsiteLimitController].
 class WebsiteLimitControllerProvider
-    extends AutoDisposeAsyncNotifierProviderImpl<WebsiteLimitController,
-        WebsiteLimitConfigDto> {
+    extends
+        AutoDisposeAsyncNotifierProviderImpl<
+          WebsiteLimitController,
+          WebsiteLimitConfigDto
+        > {
   /// See also [WebsiteLimitController].
-  WebsiteLimitControllerProvider(
-    int websiteId,
-  ) : this._internal(
-          () => WebsiteLimitController()..websiteId = websiteId,
-          from: websiteLimitControllerProvider,
-          name: r'websiteLimitControllerProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$websiteLimitControllerHash,
-          dependencies: WebsiteLimitControllerFamily._dependencies,
-          allTransitiveDependencies:
-              WebsiteLimitControllerFamily._allTransitiveDependencies,
-          websiteId: websiteId,
-        );
+  WebsiteLimitControllerProvider(int websiteId)
+    : this._internal(
+        () => WebsiteLimitController()..websiteId = websiteId,
+        from: websiteLimitControllerProvider,
+        name: r'websiteLimitControllerProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$websiteLimitControllerHash,
+        dependencies: WebsiteLimitControllerFamily._dependencies,
+        allTransitiveDependencies:
+            WebsiteLimitControllerFamily._allTransitiveDependencies,
+        websiteId: websiteId,
+      );
 
   WebsiteLimitControllerProvider._internal(
     super._createNotifier, {
@@ -125,9 +118,7 @@ class WebsiteLimitControllerProvider
   FutureOr<WebsiteLimitConfigDto> runNotifierBuild(
     covariant WebsiteLimitController notifier,
   ) {
-    return notifier.build(
-      websiteId,
-    );
+    return notifier.build(websiteId);
   }
 
   @override
@@ -147,8 +138,11 @@ class WebsiteLimitControllerProvider
   }
 
   @override
-  AutoDisposeAsyncNotifierProviderElement<WebsiteLimitController,
-      WebsiteLimitConfigDto> createElement() {
+  AutoDisposeAsyncNotifierProviderElement<
+    WebsiteLimitController,
+    WebsiteLimitConfigDto
+  >
+  createElement() {
     return _WebsiteLimitControllerProviderElement(this);
   }
 
@@ -174,8 +168,12 @@ mixin WebsiteLimitControllerRef
 }
 
 class _WebsiteLimitControllerProviderElement
-    extends AutoDisposeAsyncNotifierProviderElement<WebsiteLimitController,
-        WebsiteLimitConfigDto> with WebsiteLimitControllerRef {
+    extends
+        AutoDisposeAsyncNotifierProviderElement<
+          WebsiteLimitController,
+          WebsiteLimitConfigDto
+        >
+    with WebsiteLimitControllerRef {
   _WebsiteLimitControllerProviderElement(super.provider);
 
   @override

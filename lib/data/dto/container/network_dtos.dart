@@ -27,7 +27,8 @@ class NetworkDto {
     return NetworkDto(
       id: json['id'] as String? ?? '',
       name: json['name'] as String? ?? '',
-      labels: (json['labels'] as List<dynamic>?)
+      labels:
+          (json['labels'] as List<dynamic>?)
               ?.map((e) => e as String)
               .toList() ??
           const [],
@@ -52,7 +53,8 @@ class NetworkSearchDto {
       total: json['total'] is num
           ? (json['total'] as num).toInt()
           : int.tryParse(json['total']?.toString() ?? '') ?? 0,
-      items: (json['items'] as List<dynamic>?)
+      items:
+          (json['items'] as List<dynamic>?)
               ?.map((e) => NetworkDto.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],
@@ -94,21 +96,21 @@ class NetworkCreateReq {
   final List<AuxAddress> auxAddressV6;
 
   Map<String, dynamic> toJson() => {
-        'name': name,
-        'driver': driver,
-        'options': options,
-        'labels': labels,
-        'ipv4': ipv4,
-        'subnet': subnet,
-        'gateway': gateway,
-        'ipRange': ipRange,
-        'auxAddress': auxAddress.map((e) => e.toJson()).toList(),
-        'ipv6': ipv6,
-        'subnetV6': subnetV6,
-        'gatewayV6': gatewayV6,
-        'ipRangeV6': ipRangeV6,
-        'auxAddressV6': auxAddressV6.map((e) => e.toJson()).toList(),
-      };
+    'name': name,
+    'driver': driver,
+    'options': options,
+    'labels': labels,
+    'ipv4': ipv4,
+    'subnet': subnet,
+    'gateway': gateway,
+    'ipRange': ipRange,
+    'auxAddress': auxAddress.map((e) => e.toJson()).toList(),
+    'ipv6': ipv6,
+    'subnetV6': subnetV6,
+    'gatewayV6': gatewayV6,
+    'ipRangeV6': ipRangeV6,
+    'auxAddressV6': auxAddressV6.map((e) => e.toJson()).toList(),
+  };
 }
 
 class AuxAddress {

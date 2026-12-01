@@ -72,11 +72,7 @@ class FileRepositoryImpl implements FileRepository {
     required String path,
     required bool isDir,
     bool forceDelete = false,
-  }) => _fileApi.deleteFile(
-    path: path,
-    isDir: isDir,
-    forceDelete: forceDelete,
-  );
+  }) => _fileApi.deleteFile(path: path, isDir: isDir, forceDelete: forceDelete);
 
   @override
   Future<String> getWebsiteRootDir() async {
@@ -111,14 +107,13 @@ class FileRepositoryImpl implements FileRepository {
     required String user,
     required String group,
     bool sub = true,
-  }) =>
-      _fileApi.updatePermissions(
-        paths: paths,
-        mode: mode,
-        user: user,
-        group: group,
-        sub: sub,
-      );
+  }) => _fileApi.updatePermissions(
+    paths: paths,
+    mode: mode,
+    user: user,
+    group: group,
+    sub: sub,
+  );
 
   @override
   Future<String> wget({
@@ -126,13 +121,12 @@ class FileRepositoryImpl implements FileRepository {
     required String path,
     required String name,
     bool ignoreCertificate = false,
-  }) =>
-      _fileApi.wget(
-        url: url,
-        path: path,
-        name: name,
-        ignoreCertificate: ignoreCertificate,
-      );
+  }) => _fileApi.wget(
+    url: url,
+    path: path,
+    name: name,
+    ignoreCertificate: ignoreCertificate,
+  );
 
   @override
   Future<void> wgetStop(String key) => _fileApi.wgetStop(key);
@@ -148,15 +142,14 @@ class FileRepositoryImpl implements FileRepository {
     required String name,
     bool replace = false,
     String? secret,
-  }) =>
-      _fileApi.compressFiles(
-        files: files,
-        type: type,
-        dst: dst,
-        name: name,
-        replace: replace,
-        secret: secret ?? '',
-      );
+  }) => _fileApi.compressFiles(
+    files: files,
+    type: type,
+    dst: dst,
+    name: name,
+    replace: replace,
+    secret: secret ?? '',
+  );
 
   @override
   Future<void> decompressFile({
@@ -164,13 +157,12 @@ class FileRepositoryImpl implements FileRepository {
     required String type,
     required String dst,
     String? secret,
-  }) =>
-      _fileApi.decompressFile(
-        path: path,
-        type: type,
-        dst: dst,
-        secret: secret ?? '',
-      );
+  }) => _fileApi.decompressFile(
+    path: path,
+    type: type,
+    dst: dst,
+    secret: secret ?? '',
+  );
 
   @override
   Future<bool> checkFileExists(String path) => _fileApi.checkFileExists(path);
@@ -187,15 +179,14 @@ class FileRepositoryImpl implements FileRepository {
     String name = '',
     bool cover = false,
     List<String> coverPaths = const [],
-  }) =>
-      _fileApi.moveCopyFiles(
-        oldPaths: oldPaths,
-        newPath: newPath,
-        type: type,
-        name: name,
-        cover: cover,
-        coverPaths: coverPaths,
-      );
+  }) => _fileApi.moveCopyFiles(
+    oldPaths: oldPaths,
+    newPath: newPath,
+    type: type,
+    name: name,
+    cover: cover,
+    coverPaths: coverPaths,
+  );
 
   static const _maxSingleFileSize = 10 * 1024 * 1024; // 10MB
   static const _chunkSize = 5 * 1024 * 1024; // 5MB
@@ -270,17 +261,16 @@ class FileRepositoryImpl implements FileRepository {
     bool isSymlink = true,
     String content = '',
     bool sub = false,
-  }) =>
-      _fileApi.createFileOrDir(
-        path: path,
-        isDir: isDir,
-        mode: mode,
-        linkPath: linkPath,
-        isLink: isLink,
-        isSymlink: isSymlink,
-        content: content,
-        sub: sub,
-      );
+  }) => _fileApi.createFileOrDir(
+    path: path,
+    isDir: isDir,
+    mode: mode,
+    linkPath: linkPath,
+    isLink: isLink,
+    isSymlink: isSymlink,
+    content: content,
+    sub: sub,
+  );
 
   @override
   Future<FileShareDto> createFileShare({
@@ -300,10 +290,7 @@ class FileRepositoryImpl implements FileRepository {
   Future<void> deleteFileShare(String path) => _fileApi.deleteFileShare(path);
 
   @override
-  Future<void> renameFile({
-    required String oldPath,
-    required String newPath,
-  }) =>
+  Future<void> renameFile({required String oldPath, required String newPath}) =>
       _fileApi.renameFile(oldPath: oldPath, newPath: newPath);
 
   @override
@@ -314,23 +301,20 @@ class FileRepositoryImpl implements FileRepository {
   Future<Map<String, dynamic>> searchFileShares({
     int page = 1,
     int pageSize = 20,
-  }) =>
-      _fileApi.searchFileShares(page: page, pageSize: pageSize);
+  }) => _fileApi.searchFileShares(page: page, pageSize: pageSize);
 
   @override
   Future<Map<String, dynamic>> searchRecycleBin({
     int page = 1,
     int pageSize = 20,
-  }) =>
-      _fileApi.searchRecycleBin(page: page, pageSize: pageSize);
+  }) => _fileApi.searchRecycleBin(page: page, pageSize: pageSize);
 
   @override
   Future<void> restoreRecycleItem({
     required String from,
     required String rName,
     String? name,
-  }) =>
-      _fileApi.restoreRecycleItem(from: from, rName: rName, name: name);
+  }) => _fileApi.restoreRecycleItem(from: from, rName: rName, name: name);
 
   @override
   Future<void> clearRecycleBin() => _fileApi.clearRecycleBin();

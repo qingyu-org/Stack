@@ -12,17 +12,17 @@ String _$websiteGroupsHash() => r'96e6ed86105729af1d812710b202b721cec0d148';
 @ProviderFor(websiteGroups)
 final websiteGroupsProvider =
     AutoDisposeFutureProvider<List<WebsiteGroupDto>>.internal(
-  websiteGroups,
-  name: r'websiteGroupsProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$websiteGroupsHash,
-  dependencies: <ProviderOrFamily>[websiteRepositoryProvider],
-  allTransitiveDependencies: <ProviderOrFamily>{
-    websiteRepositoryProvider,
-    ...?websiteRepositoryProvider.allTransitiveDependencies
-  },
-);
+      websiteGroups,
+      name: r'websiteGroupsProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$websiteGroupsHash,
+      dependencies: <ProviderOrFamily>[websiteRepositoryProvider],
+      allTransitiveDependencies: <ProviderOrFamily>{
+        websiteRepositoryProvider,
+        ...?websiteRepositoryProvider.allTransitiveDependencies,
+      },
+    );
 
 typedef WebsiteGroupsRef = AutoDisposeFutureProviderRef<List<WebsiteGroupDto>>;
 String _$websiteOtherControllerHash() =>
@@ -53,9 +53,7 @@ abstract class _$WebsiteOtherController
     extends BuildlessAutoDisposeAsyncNotifier<void> {
   late final int websiteId;
 
-  FutureOr<void> build(
-    int websiteId,
-  );
+  FutureOr<void> build(int websiteId);
 }
 
 /// See also [WebsiteOtherController].
@@ -68,25 +66,19 @@ class WebsiteOtherControllerFamily extends Family<AsyncValue<void>> {
   const WebsiteOtherControllerFamily();
 
   /// See also [WebsiteOtherController].
-  WebsiteOtherControllerProvider call(
-    int websiteId,
-  ) {
-    return WebsiteOtherControllerProvider(
-      websiteId,
-    );
+  WebsiteOtherControllerProvider call(int websiteId) {
+    return WebsiteOtherControllerProvider(websiteId);
   }
 
   @override
   WebsiteOtherControllerProvider getProviderOverride(
     covariant WebsiteOtherControllerProvider provider,
   ) {
-    return call(
-      provider.websiteId,
-    );
+    return call(provider.websiteId);
   }
 
   static final Iterable<ProviderOrFamily> _dependencies = <ProviderOrFamily>[
-    websiteRepositoryProvider
+    websiteRepositoryProvider,
   ];
 
   @override
@@ -94,9 +86,9 @@ class WebsiteOtherControllerFamily extends Family<AsyncValue<void>> {
 
   static final Iterable<ProviderOrFamily> _allTransitiveDependencies =
       <ProviderOrFamily>{
-    websiteRepositoryProvider,
-    ...?websiteRepositoryProvider.allTransitiveDependencies
-  };
+        websiteRepositoryProvider,
+        ...?websiteRepositoryProvider.allTransitiveDependencies,
+      };
 
   @override
   Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
@@ -110,21 +102,19 @@ class WebsiteOtherControllerFamily extends Family<AsyncValue<void>> {
 class WebsiteOtherControllerProvider
     extends AutoDisposeAsyncNotifierProviderImpl<WebsiteOtherController, void> {
   /// See also [WebsiteOtherController].
-  WebsiteOtherControllerProvider(
-    int websiteId,
-  ) : this._internal(
-          () => WebsiteOtherController()..websiteId = websiteId,
-          from: websiteOtherControllerProvider,
-          name: r'websiteOtherControllerProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$websiteOtherControllerHash,
-          dependencies: WebsiteOtherControllerFamily._dependencies,
-          allTransitiveDependencies:
-              WebsiteOtherControllerFamily._allTransitiveDependencies,
-          websiteId: websiteId,
-        );
+  WebsiteOtherControllerProvider(int websiteId)
+    : this._internal(
+        () => WebsiteOtherController()..websiteId = websiteId,
+        from: websiteOtherControllerProvider,
+        name: r'websiteOtherControllerProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$websiteOtherControllerHash,
+        dependencies: WebsiteOtherControllerFamily._dependencies,
+        allTransitiveDependencies:
+            WebsiteOtherControllerFamily._allTransitiveDependencies,
+        websiteId: websiteId,
+      );
 
   WebsiteOtherControllerProvider._internal(
     super._createNotifier, {
@@ -139,12 +129,8 @@ class WebsiteOtherControllerProvider
   final int websiteId;
 
   @override
-  FutureOr<void> runNotifierBuild(
-    covariant WebsiteOtherController notifier,
-  ) {
-    return notifier.build(
-      websiteId,
-    );
+  FutureOr<void> runNotifierBuild(covariant WebsiteOtherController notifier) {
+    return notifier.build(websiteId);
   }
 
   @override
@@ -165,7 +151,7 @@ class WebsiteOtherControllerProvider
 
   @override
   AutoDisposeAsyncNotifierProviderElement<WebsiteOtherController, void>
-      createElement() {
+  createElement() {
     return _WebsiteOtherControllerProviderElement(this);
   }
 
@@ -190,8 +176,9 @@ mixin WebsiteOtherControllerRef on AutoDisposeAsyncNotifierProviderRef<void> {
 }
 
 class _WebsiteOtherControllerProviderElement
-    extends AutoDisposeAsyncNotifierProviderElement<WebsiteOtherController,
-        void> with WebsiteOtherControllerRef {
+    extends
+        AutoDisposeAsyncNotifierProviderElement<WebsiteOtherController, void>
+    with WebsiteOtherControllerRef {
   _WebsiteOtherControllerProviderElement(super.provider);
 
   @override

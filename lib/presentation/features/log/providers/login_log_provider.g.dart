@@ -11,19 +11,22 @@ String _$loginLogControllerHash() =>
 
 /// See also [LoginLogController].
 @ProviderFor(LoginLogController)
-final loginLogControllerProvider = AutoDisposeAsyncNotifierProvider<
-    LoginLogController, LoginLogState>.internal(
-  LoginLogController.new,
-  name: r'loginLogControllerProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$loginLogControllerHash,
-  dependencies: <ProviderOrFamily>[logRepositoryProvider],
-  allTransitiveDependencies: <ProviderOrFamily>{
-    logRepositoryProvider,
-    ...?logRepositoryProvider.allTransitiveDependencies
-  },
-);
+final loginLogControllerProvider =
+    AutoDisposeAsyncNotifierProvider<
+      LoginLogController,
+      LoginLogState
+    >.internal(
+      LoginLogController.new,
+      name: r'loginLogControllerProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$loginLogControllerHash,
+      dependencies: <ProviderOrFamily>[logRepositoryProvider],
+      allTransitiveDependencies: <ProviderOrFamily>{
+        logRepositoryProvider,
+        ...?logRepositoryProvider.allTransitiveDependencies,
+      },
+    );
 
 typedef _$LoginLogController = AutoDisposeAsyncNotifier<LoginLogState>;
 // ignore_for_file: type=lint

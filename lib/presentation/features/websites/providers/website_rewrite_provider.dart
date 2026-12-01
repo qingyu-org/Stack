@@ -51,7 +51,11 @@ class WebsiteRewriteController extends _$WebsiteRewriteController {
 
   Future<void> saveAsTemplate(String name, String content) async {
     final repo = await ref.read(websiteRepositoryProvider.future);
-    await repo.manageCustomRewrite(name: name, operate: 'create', content: content);
+    await repo.manageCustomRewrite(
+      name: name,
+      operate: 'create',
+      content: content,
+    );
     ref.invalidateSelf();
     await future;
   }

@@ -106,7 +106,10 @@ class DashboardController extends _$DashboardController {
         base: previous.dashboard.base,
         current: current,
       );
-      return _buildNextState(previous, dashboard).copyWith(lastFetchMs: elapsed);
+      return _buildNextState(
+        previous,
+        dashboard,
+      ).copyWith(lastFetchMs: elapsed);
     });
     _refreshingCurrent = false;
   }

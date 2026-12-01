@@ -14,17 +14,17 @@ String _$cronjobRepositoryHash() => r'913749b7727c178617b1b455023511125f37b87f';
 @ProviderFor(cronjobRepository)
 final cronjobRepositoryProvider =
     AutoDisposeFutureProvider<CronjobRepository>.internal(
-  cronjobRepository,
-  name: r'cronjobRepositoryProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$cronjobRepositoryHash,
-  dependencies: <ProviderOrFamily>[activeServerIdProvider],
-  allTransitiveDependencies: <ProviderOrFamily>{
-    activeServerIdProvider,
-    ...?activeServerIdProvider.allTransitiveDependencies
-  },
-);
+      cronjobRepository,
+      name: r'cronjobRepositoryProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$cronjobRepositoryHash,
+      dependencies: <ProviderOrFamily>[activeServerIdProvider],
+      allTransitiveDependencies: <ProviderOrFamily>{
+        activeServerIdProvider,
+        ...?activeServerIdProvider.allTransitiveDependencies,
+      },
+    );
 
 typedef CronjobRepositoryRef = AutoDisposeFutureProviderRef<CronjobRepository>;
 // ignore_for_file: type=lint

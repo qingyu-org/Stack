@@ -34,9 +34,7 @@ abstract class _$FileEditorController
     extends BuildlessAutoDisposeAsyncNotifier<FileItemDto> {
   late final String path;
 
-  FutureOr<FileItemDto> build(
-    String path,
-  );
+  FutureOr<FileItemDto> build(String path);
 }
 
 /// See also [FileEditorController].
@@ -49,25 +47,19 @@ class FileEditorControllerFamily extends Family<AsyncValue<FileItemDto>> {
   const FileEditorControllerFamily();
 
   /// See also [FileEditorController].
-  FileEditorControllerProvider call(
-    String path,
-  ) {
-    return FileEditorControllerProvider(
-      path,
-    );
+  FileEditorControllerProvider call(String path) {
+    return FileEditorControllerProvider(path);
   }
 
   @override
   FileEditorControllerProvider getProviderOverride(
     covariant FileEditorControllerProvider provider,
   ) {
-    return call(
-      provider.path,
-    );
+    return call(provider.path);
   }
 
   static final Iterable<ProviderOrFamily> _dependencies = <ProviderOrFamily>[
-    fileRepositoryProvider
+    fileRepositoryProvider,
   ];
 
   @override
@@ -75,9 +67,9 @@ class FileEditorControllerFamily extends Family<AsyncValue<FileItemDto>> {
 
   static final Iterable<ProviderOrFamily> _allTransitiveDependencies =
       <ProviderOrFamily>{
-    fileRepositoryProvider,
-    ...?fileRepositoryProvider.allTransitiveDependencies
-  };
+        fileRepositoryProvider,
+        ...?fileRepositoryProvider.allTransitiveDependencies,
+      };
 
   @override
   Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
@@ -88,24 +80,26 @@ class FileEditorControllerFamily extends Family<AsyncValue<FileItemDto>> {
 }
 
 /// See also [FileEditorController].
-class FileEditorControllerProvider extends AutoDisposeAsyncNotifierProviderImpl<
-    FileEditorController, FileItemDto> {
+class FileEditorControllerProvider
+    extends
+        AutoDisposeAsyncNotifierProviderImpl<
+          FileEditorController,
+          FileItemDto
+        > {
   /// See also [FileEditorController].
-  FileEditorControllerProvider(
-    String path,
-  ) : this._internal(
-          () => FileEditorController()..path = path,
-          from: fileEditorControllerProvider,
-          name: r'fileEditorControllerProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$fileEditorControllerHash,
-          dependencies: FileEditorControllerFamily._dependencies,
-          allTransitiveDependencies:
-              FileEditorControllerFamily._allTransitiveDependencies,
-          path: path,
-        );
+  FileEditorControllerProvider(String path)
+    : this._internal(
+        () => FileEditorController()..path = path,
+        from: fileEditorControllerProvider,
+        name: r'fileEditorControllerProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$fileEditorControllerHash,
+        dependencies: FileEditorControllerFamily._dependencies,
+        allTransitiveDependencies:
+            FileEditorControllerFamily._allTransitiveDependencies,
+        path: path,
+      );
 
   FileEditorControllerProvider._internal(
     super._createNotifier, {
@@ -123,9 +117,7 @@ class FileEditorControllerProvider extends AutoDisposeAsyncNotifierProviderImpl<
   FutureOr<FileItemDto> runNotifierBuild(
     covariant FileEditorController notifier,
   ) {
-    return notifier.build(
-      path,
-    );
+    return notifier.build(path);
   }
 
   @override
@@ -146,7 +138,7 @@ class FileEditorControllerProvider extends AutoDisposeAsyncNotifierProviderImpl<
 
   @override
   AutoDisposeAsyncNotifierProviderElement<FileEditorController, FileItemDto>
-      createElement() {
+  createElement() {
     return _FileEditorControllerProviderElement(this);
   }
 
@@ -171,8 +163,12 @@ mixin FileEditorControllerRef
 }
 
 class _FileEditorControllerProviderElement
-    extends AutoDisposeAsyncNotifierProviderElement<FileEditorController,
-        FileItemDto> with FileEditorControllerRef {
+    extends
+        AutoDisposeAsyncNotifierProviderElement<
+          FileEditorController,
+          FileItemDto
+        >
+    with FileEditorControllerRef {
   _FileEditorControllerProviderElement(super.provider);
 
   @override

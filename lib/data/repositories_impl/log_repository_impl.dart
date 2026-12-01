@@ -27,15 +27,14 @@ class LogRepositoryImpl implements LogRepository {
     String status = '',
     String node = '',
     String operation = '',
-  }) =>
-      _api.searchOperationLogs(
-        page: page,
-        pageSize: pageSize,
-        source: source,
-        status: status,
-        node: node,
-        operation: operation,
-      );
+  }) => _api.searchOperationLogs(
+    page: page,
+    pageSize: pageSize,
+    source: source,
+    status: status,
+    node: node,
+    operation: operation,
+  );
 
   @override
   Future<PageResult<LoginLogDto>> searchLoginLogs({
@@ -43,13 +42,12 @@ class LogRepositoryImpl implements LogRepository {
     int pageSize = 20,
     String ip = '',
     String status = '',
-  }) =>
-      _api.searchLoginLogs(
-        page: page,
-        pageSize: pageSize,
-        ip: ip,
-        status: status,
-      );
+  }) => _api.searchLoginLogs(
+    page: page,
+    pageSize: pageSize,
+    ip: ip,
+    status: status,
+  );
 
   @override
   Future<void> cleanLogs(String logType) => _api.cleanLogs(logType);
@@ -64,14 +62,13 @@ class LogRepositoryImpl implements LogRepository {
     String status = '',
     String type = '',
     String taskID = '',
-  }) =>
-      _api.searchTaskLogs(
-        page: page,
-        pageSize: pageSize,
-        status: status,
-        type: type,
-        taskID: taskID,
-      );
+  }) => _api.searchTaskLogs(
+    page: page,
+    pageSize: pageSize,
+    status: status,
+    type: type,
+    taskID: taskID,
+  );
 
   @override
   Future<PageResult<SshLogDto>> searchSshLogs({
@@ -79,13 +76,12 @@ class LogRepositoryImpl implements LogRepository {
     int pageSize = 20,
     String info = '',
     String status = 'All',
-  }) =>
-      _api.searchSshLogs(
-        page: page,
-        pageSize: pageSize,
-        info: info,
-        status: status,
-      );
+  }) => _api.searchSshLogs(
+    page: page,
+    pageSize: pageSize,
+    info: info,
+    status: status,
+  );
 }
 
 /// 基于当前激活服务器的日志仓库 Provider。

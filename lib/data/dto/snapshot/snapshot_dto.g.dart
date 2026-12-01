@@ -7,28 +7,29 @@ part of 'snapshot_dto.dart';
 // **************************************************************************
 
 SnapshotInfo _$SnapshotInfoFromJson(Map<String, dynamic> json) => SnapshotInfo(
-      id: (json['id'] as num).toInt(),
-      name: json['name'] as String? ?? '',
-      description: json['description'] as String? ?? '',
-      sourceAccounts: (json['sourceAccounts'] as List<dynamic>?)
-              ?.map((e) => e as String)
-              .toList() ??
-          const [],
-      downloadAccount: json['downloadAccount'] as String? ?? '',
-      status: json['status'] as String? ?? '',
-      message: json['message'] as String? ?? '',
-      createdAt: json['createdAt'] as String? ?? '',
-      version: json['version'] as String? ?? '',
-      size: (json['size'] as num?)?.toInt() ?? 0,
-      taskID: json['taskID'] as String? ?? '',
-      interruptStep: json['interruptStep'] as String? ?? '',
-      recoverStatus: json['recoverStatus'] as String? ?? '',
-      recoverMessage: json['recoverMessage'] as String? ?? '',
-      lastRecoveredAt: json['lastRecoveredAt'] as String? ?? '',
-      rollbackStatus: json['rollbackStatus'] as String? ?? '',
-      rollbackMessage: json['rollbackMessage'] as String? ?? '',
-      lastRollbackedAt: json['lastRollbackedAt'] as String? ?? '',
-    );
+  id: (json['id'] as num).toInt(),
+  name: json['name'] as String? ?? '',
+  description: json['description'] as String? ?? '',
+  sourceAccounts:
+      (json['sourceAccounts'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const [],
+  downloadAccount: json['downloadAccount'] as String? ?? '',
+  status: json['status'] as String? ?? '',
+  message: json['message'] as String? ?? '',
+  createdAt: json['createdAt'] as String? ?? '',
+  version: json['version'] as String? ?? '',
+  size: (json['size'] as num?)?.toInt() ?? 0,
+  taskID: json['taskID'] as String? ?? '',
+  interruptStep: json['interruptStep'] as String? ?? '',
+  recoverStatus: json['recoverStatus'] as String? ?? '',
+  recoverMessage: json['recoverMessage'] as String? ?? '',
+  lastRecoveredAt: json['lastRecoveredAt'] as String? ?? '',
+  rollbackStatus: json['rollbackStatus'] as String? ?? '',
+  rollbackMessage: json['rollbackMessage'] as String? ?? '',
+  lastRollbackedAt: json['lastRollbackedAt'] as String? ?? '',
+);
 
 Map<String, dynamic> _$SnapshotInfoToJson(SnapshotInfo instance) =>
     <String, dynamic>{
@@ -117,58 +118,63 @@ Map<String, dynamic> _$SnapshotImportReqToJson(SnapshotImportReq instance) =>
     };
 
 DataTree _$DataTreeFromJson(Map<String, dynamic> json) => DataTree(
-      id: json['id'] as String? ?? '',
-      label: json['label'] as String? ?? '',
-      key: json['key'] as String? ?? '',
-      name: json['name'] as String? ?? '',
-      isLocal: json['isLocal'] as bool? ?? false,
-      size: (json['size'] as num?)?.toInt() ?? 0,
-      isCheck: json['isCheck'] as bool? ?? false,
-      isDisable: json['isDisable'] as bool? ?? false,
-      path: json['path'] as String? ?? '',
-      children: (json['children'] as List<dynamic>?)
-              ?.map((e) => DataTree.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          const [],
-    );
+  id: json['id'] as String? ?? '',
+  label: json['label'] as String? ?? '',
+  key: json['key'] as String? ?? '',
+  name: json['name'] as String? ?? '',
+  isLocal: json['isLocal'] as bool? ?? false,
+  size: (json['size'] as num?)?.toInt() ?? 0,
+  isCheck: json['isCheck'] as bool? ?? false,
+  isDisable: json['isDisable'] as bool? ?? false,
+  path: json['path'] as String? ?? '',
+  children:
+      (json['children'] as List<dynamic>?)
+          ?.map((e) => DataTree.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
+);
 
 Map<String, dynamic> _$DataTreeToJson(DataTree instance) => <String, dynamic>{
-      'id': instance.id,
-      'label': instance.label,
-      'key': instance.key,
-      'name': instance.name,
-      'isLocal': instance.isLocal,
-      'size': instance.size,
-      'isCheck': instance.isCheck,
-      'isDisable': instance.isDisable,
-      'path': instance.path,
-      'children': instance.children,
-    };
+  'id': instance.id,
+  'label': instance.label,
+  'key': instance.key,
+  'name': instance.name,
+  'isLocal': instance.isLocal,
+  'size': instance.size,
+  'isCheck': instance.isCheck,
+  'isDisable': instance.isDisable,
+  'path': instance.path,
+  'children': instance.children,
+};
 
 SnapshotData _$SnapshotDataFromJson(Map<String, dynamic> json) => SnapshotData(
-      appData: (json['appData'] as List<dynamic>?)
-              ?.map((e) => DataTree.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          const [],
-      backupData: (json['backupData'] as List<dynamic>?)
-              ?.map((e) => DataTree.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          const [],
-      panelData: (json['panelData'] as List<dynamic>?)
-              ?.map((e) => DataTree.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          const [],
-      withDockerConf: json['withDockerConf'] as bool? ?? false,
-      withMonitorData: json['withMonitorData'] as bool? ?? false,
-      withLoginLog: json['withLoginLog'] as bool? ?? false,
-      withOperationLog: json['withOperationLog'] as bool? ?? false,
-      withSystemLog: json['withSystemLog'] as bool? ?? false,
-      withTaskLog: json['withTaskLog'] as bool? ?? false,
-      ignoreFiles: (json['ignoreFiles'] as List<dynamic>?)
-              ?.map((e) => e as String)
-              .toList() ??
-          const [],
-    );
+  appData:
+      (json['appData'] as List<dynamic>?)
+          ?.map((e) => DataTree.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
+  backupData:
+      (json['backupData'] as List<dynamic>?)
+          ?.map((e) => DataTree.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
+  panelData:
+      (json['panelData'] as List<dynamic>?)
+          ?.map((e) => DataTree.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
+  withDockerConf: json['withDockerConf'] as bool? ?? false,
+  withMonitorData: json['withMonitorData'] as bool? ?? false,
+  withLoginLog: json['withLoginLog'] as bool? ?? false,
+  withOperationLog: json['withOperationLog'] as bool? ?? false,
+  withSystemLog: json['withSystemLog'] as bool? ?? false,
+  withTaskLog: json['withTaskLog'] as bool? ?? false,
+  ignoreFiles:
+      (json['ignoreFiles'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const [],
+);
 
 Map<String, dynamic> _$SnapshotDataToJson(SnapshotData instance) =>
     <String, dynamic>{

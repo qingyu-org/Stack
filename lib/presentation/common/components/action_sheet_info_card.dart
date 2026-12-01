@@ -58,11 +58,7 @@ class ActionSheetInfoCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 5),
                 if (chips != null && chips!.isNotEmpty)
-                  Wrap(
-                    spacing: 6,
-                    runSpacing: 6,
-                    children: chips!,
-                  )
+                  Wrap(spacing: 6, runSpacing: 6, children: chips!)
                 else
                   Text(
                     subtitle,

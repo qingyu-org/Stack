@@ -16,13 +16,12 @@ class BackupAccountRepositoryImpl implements BackupAccountRepository {
     required int pageSize,
     String type = '',
     String name = '',
-  }) =>
-      _api.searchBackupAccounts(
-        page: page,
-        pageSize: pageSize,
-        type: type,
-        name: name,
-      );
+  }) => _api.searchBackupAccounts(
+    page: page,
+    pageSize: pageSize,
+    type: type,
+    name: name,
+  );
 
   @override
   Future<void> createAccount(Map<String, dynamic> data) =>
@@ -50,9 +49,11 @@ class BackupAccountRepositoryImpl implements BackupAccountRepository {
   Future<String> getLocalDir() => _api.getLocalDir();
 }
 
-final backupAccountRepositoryProvider =
-    FutureProvider<BackupAccountRepository>((ref) async {
-  final serverId = ref.watch(activeServerIdProvider);
-  final client = await ref.watch(dioClientProvider(serverId).future);
-  return BackupAccountRepositoryImpl(BackupApi(client));
-}, dependencies: [activeServerIdProvider]);
+final backupAccountRepositoryProvider = FutureProvider<BackupAccountRepository>(
+  (ref) async {
+    final serverId = ref.watch(activeServerIdProvider);
+    final client = await ref.watch(dioClientProvider(serverId).future);
+    return BackupAccountRepositoryImpl(BackupApi(client));
+  },
+  dependencies: [activeServerIdProvider],
+);

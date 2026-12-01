@@ -212,10 +212,7 @@ class BackupApi {
   }) async {
     await _client.post<Map<String, dynamic>>(
       '/api/v2/backups/upload',
-      data: {
-        'filePath': filePath,
-        'targetDir': targetDir,
-      },
+      data: {'filePath': filePath, 'targetDir': targetDir},
     );
   }
 
@@ -263,12 +260,7 @@ class BackupApi {
   }) async {
     final resp = await _client.post<Map<String, dynamic>>(
       '/api/v2/backups/search',
-      data: {
-        'page': page,
-        'pageSize': pageSize,
-        'type': type,
-        'name': name,
-      },
+      data: {'page': page, 'pageSize': pageSize, 'type': type, 'name': name},
     );
     return ApiResponseParser.map(resp);
   }
@@ -316,7 +308,9 @@ class BackupApi {
 
   /// 获取本地备份目录。
   Future<String> getLocalDir() async {
-    final resp = await _client.get<Map<String, dynamic>>('/api/v2/backups/local');
+    final resp = await _client.get<Map<String, dynamic>>(
+      '/api/v2/backups/local',
+    );
     return ApiResponseParser.primitive<String>(resp);
   }
 }

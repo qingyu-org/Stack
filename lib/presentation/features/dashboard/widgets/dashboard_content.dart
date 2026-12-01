@@ -85,7 +85,9 @@ class DashboardContent extends StatelessWidget {
           ],
           const SizedBox(height: 12),
           DashboardHostDetailsCard(base: base, loading: loading),
-          if (loading || cur.topCpuItems.isNotEmpty || cur.topMemItems.isNotEmpty) ...[
+          if (loading ||
+              cur.topCpuItems.isNotEmpty ||
+              cur.topMemItems.isNotEmpty) ...[
             const SizedBox(height: 12),
             DashboardProcessSection(current: cur, loading: loading),
           ],

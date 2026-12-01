@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 
-/// A widget that defers the initialization of its content until the 
+/// A widget that defers the initialization of its content until the
 /// current route animation is completed.
-/// This helps in preventing jank during transition animations by 
+/// This helps in preventing jank during transition animations by
 /// delaying heavy build/fetch operations.
 class DeferInit extends StatefulWidget {
   final Widget Function(BuildContext context, bool isReady) builder;
@@ -26,9 +26,10 @@ class _DeferInitState extends State<DeferInit> {
         setState(() => _isReady = true);
         return;
       }
-      
+
       _animation = route.animation;
-      if (_animation == null || _animation!.status == AnimationStatus.completed) {
+      if (_animation == null ||
+          _animation!.status == AnimationStatus.completed) {
         setState(() => _isReady = true);
       } else {
         _animation!.addStatusListener(_onAnimationStatusChanged);

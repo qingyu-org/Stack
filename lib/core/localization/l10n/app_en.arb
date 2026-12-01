@@ -17518,6 +17518,10 @@
   "@baota_databasesEmpty": {
     "description": "Empty state for the Baota databases list."
   },
+  "baota_databaseServiceUnavailable": "MySQL is not installed or not running",
+  "@baota_databaseServiceUnavailable": {
+    "description": "Shown when the Baota database list is empty and MySQL is unavailable."
+  },
   "baota_containersEmpty": "No Docker containers found",
   "@baota_containersEmpty": {
     "description": "Empty state for the Baota Docker list."
@@ -17557,6 +17561,23 @@
   "baota_siteStopped": "Site stopped",
   "@baota_siteStopped": {
     "description": "Toast after stopping a Baota site."
+  },
+  "baota_deleteSiteTitle": "Delete website",
+  "@baota_deleteSiteTitle": {
+    "description": "Title of the Baota site deletion confirmation."
+  },
+  "baota_deleteSiteMessage": "Delete \"{name}\" together with its configuration, SSL certificate and logs? This cannot be undone.",
+  "@baota_deleteSiteMessage": {
+    "description": "Baota site deletion confirmation message.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_siteDeleted": "Website deleted",
+  "@baota_siteDeleted": {
+    "description": "Toast after deleting a Baota site."
   },
   "baota_operationSucceeded": "Operation completed",
   "@baota_operationSucceeded": {

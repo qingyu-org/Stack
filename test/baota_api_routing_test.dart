@@ -48,29 +48,41 @@ void main() {
       final path = request.uri.path;
       if (path.startsWith('/btdocker') && dockerUnsupported) {
         request.response.statusCode = 404;
-      } else if (path.endsWith('/get_list')) {
+      } else if (path == '/btdocker/container/get_list' ||
+          path == '/mod/docker/com/get_list/stype') {
         request.response.write(
           jsonEncode({
-            'data': [
-              {'id': 'c1', 'name': 'nginx', 'state': 'running'},
+            'online_cpus': 2,
+            'mem_total': 4090929152,
+            'container_list': [
+              {
+                'container_id': 'c1',
+                'name': 'nginx',
+                'status': 'running',
+                'image': 'nginx:1.27',
+              },
             ],
+          }),
+        );
+      } else if (path == '/data') {
+        request.response.write(
+          jsonEncode({
+            'data': body['table'] == 'databases'
+                ? [
+                    {'id': 1, 'name': 'db', 'type': 'MySQL'},
+                  ]
+                : [
+                    {'id': 1, 'name': 'example.com', 'status': '1'},
+                  ],
           }),
         );
       } else if (path == '/site') {
-        request.response.write(
-          jsonEncode({
-            'data': [
-              {'id': 1, 'name': 'example.com', 'status': '1'},
-            ],
-          }),
-        );
+        request.response.write(jsonEncode({'status': true}));
       } else if (path == '/database') {
         request.response.write(
-          jsonEncode({
-            'data': [
-              {'id': 1, 'name': 'db', 'type': 'MySQL'},
-            ],
-          }),
+          jsonEncode([
+            ['db'],
+          ]),
         );
       } else if (path == '/crontab') {
         request.response.write(
@@ -98,7 +110,7 @@ void main() {
     await server.close(force: true);
   });
 
-  test('site API uses POST /site with signed form fields', () async {
+  test('site API uses the documented /data table route', () async {
     final api = BaotaSiteApi(client);
 
     final sites = await api.listSites(search: 'example');
@@ -106,8 +118,9 @@ void main() {
 
     final list = requests.first;
     expect(list.method, 'POST');
-    expect(list.path, '/site');
-    expect(list.query['action'], 'GetSiteList');
+    expect(list.path, '/data');
+    expect(list.query['action'], 'getData');
+    expect(list.body['table'], 'sites');
     expect(list.body['p'], '1');
     expect(list.body['limit'], '200');
     expect(list.body['search'], 'example');
@@ -134,7 +147,7 @@ void main() {
 
     expect(
       requests.map((request) => '${request.path}:${request.query['action']}'),
-      ['/database:GetDatabaseList', '/crontab:GetCrontab', '/crontab:StopCron'],
+      ['/data:getData', '/crontab:GetCrontab', '/crontab:StopCron'],
     );
     expect(requests.every((request) => request.method == 'POST'), isTrue);
   });
@@ -170,7 +183,7 @@ void main() {
       expect(containers.single.name, 'nginx');
       expect(requests.map((request) => request.path), [
         '/btdocker/container/get_list',
-        '/mod/docker/container/get_list',
+        '/mod/docker/com/get_list/stype',
       ]);
     },
   );
@@ -188,6 +201,7 @@ void main() {
     expect(
       requests.every(
         (request) =>
+            request.path == '/data' ||
             request.path == '/site' ||
             request.path == '/database' ||
             request.path == '/crontab' ||

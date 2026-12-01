@@ -464,5 +464,4 @@ class _FileListItemState extends ConsumerState<FileListItem> {
     }
     return formatBytes(widget.item.size);
   }
-
 }

@@ -41,8 +41,57 @@ void main() {
       expect(overview.disks.single.path, '/');
       expect(overview.disks.single.totalGb, 100);
       expect(overview.disks.single.usedPercent, 40);
-      expect(overview.networkUp, 2048);
-      expect(overview.networkDown, 4096);
+      expect(overview.networkUpKb, 2048);
+      expect(overview.networkDownKb, 4096);
+    });
+
+    test('merges load and live metrics from the GetNetWork response', () {
+      final overview = BaotaOverview.fromResponses(
+        {'system': 'Debian 12', 'version': '11.7.0'},
+        networkJson: {
+          'cpu': [
+            12.5,
+            4,
+            [15.0, 10.0],
+            'Intel',
+            2,
+            1,
+          ],
+          'mem': {'memTotal': 3901, 'memRealUsed': 623},
+          'load': {'one': 0.15, 'five': 0.08, 'fifteen': 0.02},
+          'disk': [
+            {
+              'path': '/',
+              'byte_size': [53687091200, 21474836480, 32212254720],
+              'size': ['50G', '20G', '30G', '40%'],
+            },
+          ],
+          'up': 10.5,
+          'down': 50.2,
+          'upTotal': 1000000,
+          'downTotal': 5000000,
+          'site_total': 3,
+          'database_total': 2,
+        },
+        fallbackHostname: 'my-server',
+      );
+
+      expect(overview.load1, 0.15);
+      expect(overview.load5, 0.08);
+      expect(overview.load15, 0.02);
+      expect(overview.cpuUsagePercent, 12.5);
+      expect(overview.cpuCores, 4);
+      expect(overview.memoryTotalMb, 3901);
+      expect(overview.memoryUsedMb, 623);
+      expect(overview.networkUpKb, 10.5);
+      expect(overview.networkDownKb, 50.2);
+      expect(overview.siteCount, 3);
+      expect(overview.databaseCount, 2);
+      expect(overview.hostname, 'my-server');
+      expect(overview.version, '11.7.0');
+      expect(overview.disks.single.totalGb, closeTo(50, 0.01));
+      expect(overview.disks.single.usedGb, closeTo(20, 0.01));
+      expect(overview.disks.single.usedPercent, 40);
     });
 
     test('keeps missing values unknown instead of reporting zero', () {
@@ -56,7 +105,7 @@ void main() {
       expect(overview.load1, isNull);
       expect(overview.disks, isEmpty);
       expect(overview.primaryDiskUsedPercent, isNull);
-      expect(overview.networkUp, isNull);
+      expect(overview.networkUpKb, isNull);
     });
 
     test('derives used memory from total and free when used is absent', () {
@@ -154,6 +203,39 @@ void main() {
       expect(containers.single.id, 'abc');
       expect(containers.single.isRunning, isTrue);
       expect(containers.single.ports, ['80:80', '443:443']);
+    });
+
+    test('reads the documented top-level container_list response', () {
+      final containers = BaotaDockerContainer.listFromJson({
+        'online_cpus': 2,
+        'mem_total': 4090929152,
+        'container_list': [
+          {
+            'container_id': 'ead805da4545',
+            'name': 'allinssl',
+            'status': 'running',
+            'image': 'allinssl/allinssl:latest',
+          },
+        ],
+        'gpu': 0,
+      });
+
+      expect(containers.single.id, 'ead805da4545');
+      expect(containers.single.name, 'allinssl');
+      expect(containers.single.image, 'allinssl/allinssl:latest');
+      expect(containers.single.isRunning, isTrue);
+    });
+
+    test('parses names from the GetDatabaseList two-dimensional array', () {
+      final databases = BaotaDatabase.listFromJson([
+        ['information_schema'],
+        ['bt_api_test'],
+      ]);
+
+      expect(databases.map((item) => item.name), [
+        'information_schema',
+        'bt_api_test',
+      ]);
     });
 
     test('keeps unknown Docker states tri-state', () {

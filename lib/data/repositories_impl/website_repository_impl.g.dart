@@ -14,17 +14,17 @@ String _$websiteRepositoryHash() => r'27c755d7ed708e904f41d26b805e04a464884c38';
 @ProviderFor(websiteRepository)
 final websiteRepositoryProvider =
     AutoDisposeFutureProvider<WebsiteRepository>.internal(
-  websiteRepository,
-  name: r'websiteRepositoryProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$websiteRepositoryHash,
-  dependencies: <ProviderOrFamily>[activeServerIdProvider],
-  allTransitiveDependencies: <ProviderOrFamily>{
-    activeServerIdProvider,
-    ...?activeServerIdProvider.allTransitiveDependencies
-  },
-);
+      websiteRepository,
+      name: r'websiteRepositoryProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$websiteRepositoryHash,
+      dependencies: <ProviderOrFamily>[activeServerIdProvider],
+      allTransitiveDependencies: <ProviderOrFamily>{
+        activeServerIdProvider,
+        ...?activeServerIdProvider.allTransitiveDependencies,
+      },
+    );
 
 typedef WebsiteRepositoryRef = AutoDisposeFutureProviderRef<WebsiteRepository>;
 // ignore_for_file: type=lint

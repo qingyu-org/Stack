@@ -245,8 +245,7 @@ class AppRepositoryImpl implements AppRepository {
     required String key,
     required String name,
     required int port,
-  }) =>
-      _appApi.changePort(key: key, name: name, port: port);
+  }) => _appApi.changePort(key: key, name: name, port: port);
 }
 
 /// 基于当前激活服务器的仓库 Provider。

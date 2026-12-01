@@ -25,10 +25,7 @@ class WebsiteAuthItemDto {
 }
 
 class WebsiteAuthDto {
-  const WebsiteAuthDto({
-    required this.enable,
-    required this.items,
-  });
+  const WebsiteAuthDto({required this.enable, required this.items});
 
   final bool enable;
   final List<WebsiteAuthItemDto>? items;

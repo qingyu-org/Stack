@@ -35,10 +35,7 @@ abstract class _$WebsiteLogController
   late final int websiteId;
   late final WebsiteLogType type;
 
-  FutureOr<WebsiteLogFileDto> build(
-    int websiteId,
-    WebsiteLogType type,
-  );
+  FutureOr<WebsiteLogFileDto> build(int websiteId, WebsiteLogType type);
 }
 
 /// See also [WebsiteLogController].
@@ -51,28 +48,19 @@ class WebsiteLogControllerFamily extends Family<AsyncValue<WebsiteLogFileDto>> {
   const WebsiteLogControllerFamily();
 
   /// See also [WebsiteLogController].
-  WebsiteLogControllerProvider call(
-    int websiteId,
-    WebsiteLogType type,
-  ) {
-    return WebsiteLogControllerProvider(
-      websiteId,
-      type,
-    );
+  WebsiteLogControllerProvider call(int websiteId, WebsiteLogType type) {
+    return WebsiteLogControllerProvider(websiteId, type);
   }
 
   @override
   WebsiteLogControllerProvider getProviderOverride(
     covariant WebsiteLogControllerProvider provider,
   ) {
-    return call(
-      provider.websiteId,
-      provider.type,
-    );
+    return call(provider.websiteId, provider.type);
   }
 
   static final Iterable<ProviderOrFamily> _dependencies = <ProviderOrFamily>[
-    websiteRepositoryProvider
+    websiteRepositoryProvider,
   ];
 
   @override
@@ -80,9 +68,9 @@ class WebsiteLogControllerFamily extends Family<AsyncValue<WebsiteLogFileDto>> {
 
   static final Iterable<ProviderOrFamily> _allTransitiveDependencies =
       <ProviderOrFamily>{
-    websiteRepositoryProvider,
-    ...?websiteRepositoryProvider.allTransitiveDependencies
-  };
+        websiteRepositoryProvider,
+        ...?websiteRepositoryProvider.allTransitiveDependencies,
+      };
 
   @override
   Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
@@ -93,28 +81,29 @@ class WebsiteLogControllerFamily extends Family<AsyncValue<WebsiteLogFileDto>> {
 }
 
 /// See also [WebsiteLogController].
-class WebsiteLogControllerProvider extends AutoDisposeAsyncNotifierProviderImpl<
-    WebsiteLogController, WebsiteLogFileDto> {
+class WebsiteLogControllerProvider
+    extends
+        AutoDisposeAsyncNotifierProviderImpl<
+          WebsiteLogController,
+          WebsiteLogFileDto
+        > {
   /// See also [WebsiteLogController].
-  WebsiteLogControllerProvider(
-    int websiteId,
-    WebsiteLogType type,
-  ) : this._internal(
-          () => WebsiteLogController()
-            ..websiteId = websiteId
-            ..type = type,
-          from: websiteLogControllerProvider,
-          name: r'websiteLogControllerProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$websiteLogControllerHash,
-          dependencies: WebsiteLogControllerFamily._dependencies,
-          allTransitiveDependencies:
-              WebsiteLogControllerFamily._allTransitiveDependencies,
-          websiteId: websiteId,
-          type: type,
-        );
+  WebsiteLogControllerProvider(int websiteId, WebsiteLogType type)
+    : this._internal(
+        () => WebsiteLogController()
+          ..websiteId = websiteId
+          ..type = type,
+        from: websiteLogControllerProvider,
+        name: r'websiteLogControllerProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$websiteLogControllerHash,
+        dependencies: WebsiteLogControllerFamily._dependencies,
+        allTransitiveDependencies:
+            WebsiteLogControllerFamily._allTransitiveDependencies,
+        websiteId: websiteId,
+        type: type,
+      );
 
   WebsiteLogControllerProvider._internal(
     super._createNotifier, {
@@ -134,10 +123,7 @@ class WebsiteLogControllerProvider extends AutoDisposeAsyncNotifierProviderImpl<
   FutureOr<WebsiteLogFileDto> runNotifierBuild(
     covariant WebsiteLogController notifier,
   ) {
-    return notifier.build(
-      websiteId,
-      type,
-    );
+    return notifier.build(websiteId, type);
   }
 
   @override
@@ -160,8 +146,11 @@ class WebsiteLogControllerProvider extends AutoDisposeAsyncNotifierProviderImpl<
   }
 
   @override
-  AutoDisposeAsyncNotifierProviderElement<WebsiteLogController,
-      WebsiteLogFileDto> createElement() {
+  AutoDisposeAsyncNotifierProviderElement<
+    WebsiteLogController,
+    WebsiteLogFileDto
+  >
+  createElement() {
     return _WebsiteLogControllerProviderElement(this);
   }
 
@@ -192,8 +181,12 @@ mixin WebsiteLogControllerRef
 }
 
 class _WebsiteLogControllerProviderElement
-    extends AutoDisposeAsyncNotifierProviderElement<WebsiteLogController,
-        WebsiteLogFileDto> with WebsiteLogControllerRef {
+    extends
+        AutoDisposeAsyncNotifierProviderElement<
+          WebsiteLogController,
+          WebsiteLogFileDto
+        >
+    with WebsiteLogControllerRef {
   _WebsiteLogControllerProviderElement(super.provider);
 
   @override

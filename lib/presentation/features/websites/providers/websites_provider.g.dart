@@ -11,24 +11,27 @@ String _$websitesControllerHash() =>
 
 /// See also [WebsitesController].
 @ProviderFor(WebsitesController)
-final websitesControllerProvider = AutoDisposeAsyncNotifierProvider<
-    WebsitesController, WebsitesViewState>.internal(
-  WebsitesController.new,
-  name: r'websitesControllerProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$websitesControllerHash,
-  dependencies: <ProviderOrFamily>[
-    websiteRepositoryProvider,
-    appRepositoryProvider
-  ],
-  allTransitiveDependencies: <ProviderOrFamily>{
-    websiteRepositoryProvider,
-    ...?websiteRepositoryProvider.allTransitiveDependencies,
-    appRepositoryProvider,
-    ...?appRepositoryProvider.allTransitiveDependencies
-  },
-);
+final websitesControllerProvider =
+    AutoDisposeAsyncNotifierProvider<
+      WebsitesController,
+      WebsitesViewState
+    >.internal(
+      WebsitesController.new,
+      name: r'websitesControllerProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$websitesControllerHash,
+      dependencies: <ProviderOrFamily>[
+        websiteRepositoryProvider,
+        appRepositoryProvider,
+      ],
+      allTransitiveDependencies: <ProviderOrFamily>{
+        websiteRepositoryProvider,
+        ...?websiteRepositoryProvider.allTransitiveDependencies,
+        appRepositoryProvider,
+        ...?appRepositoryProvider.allTransitiveDependencies,
+      },
+    );
 
 typedef _$WebsitesController = AutoDisposeAsyncNotifier<WebsitesViewState>;
 // ignore_for_file: type=lint

@@ -129,12 +129,7 @@ class _ImageRepoContentState extends ConsumerState<_ImageRepoContent>
                     return const SliverToBoxAdapter(child: SizedBox.shrink());
                   }
                   return SliverPadding(
-                    padding: EdgeInsets.fromLTRB(
-                      16,
-                      12,
-                      16,
-                      40,
-                    ),
+                    padding: EdgeInsets.fromLTRB(16, 12, 16, 40),
                     sliver: SliverList(
                       delegate: SliverChildBuilderDelegate(
                         (context, index) {
@@ -163,12 +158,7 @@ class _ImageRepoContentState extends ConsumerState<_ImageRepoContent>
                   );
                 },
                 loading: () => SliverPadding(
-                  padding: EdgeInsets.fromLTRB(
-                    16,
-                    12,
-                    16,
-                    40,
-                  ),
+                  padding: EdgeInsets.fromLTRB(16, 12, 16, 40),
                   sliver: SliverList.builder(
                     itemCount: 5,
                     itemBuilder: _buildSkeletonItem,

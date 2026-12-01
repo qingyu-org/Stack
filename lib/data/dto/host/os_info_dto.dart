@@ -24,9 +24,9 @@ class OsInfoDto {
   final String kernelVersion;
 
   OsInfo toEntity() => OsInfo(
-        platform: platform,
-        platformVersion: platformVersion,
-        kernelArch: kernelArch,
-        kernelVersion: kernelVersion,
-      );
+    platform: platform,
+    platformVersion: platformVersion,
+    kernelArch: kernelArch,
+    kernelVersion: kernelVersion,
+  );
 }

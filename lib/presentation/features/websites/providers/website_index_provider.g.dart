@@ -34,9 +34,7 @@ abstract class _$WebsiteIndexController
     extends BuildlessAutoDisposeAsyncNotifier<WebsiteIndexConfigDto> {
   late final int websiteId;
 
-  FutureOr<WebsiteIndexConfigDto> build(
-    int websiteId,
-  );
+  FutureOr<WebsiteIndexConfigDto> build(int websiteId);
 }
 
 /// See also [WebsiteIndexController].
@@ -50,25 +48,19 @@ class WebsiteIndexControllerFamily
   const WebsiteIndexControllerFamily();
 
   /// See also [WebsiteIndexController].
-  WebsiteIndexControllerProvider call(
-    int websiteId,
-  ) {
-    return WebsiteIndexControllerProvider(
-      websiteId,
-    );
+  WebsiteIndexControllerProvider call(int websiteId) {
+    return WebsiteIndexControllerProvider(websiteId);
   }
 
   @override
   WebsiteIndexControllerProvider getProviderOverride(
     covariant WebsiteIndexControllerProvider provider,
   ) {
-    return call(
-      provider.websiteId,
-    );
+    return call(provider.websiteId);
   }
 
   static final Iterable<ProviderOrFamily> _dependencies = <ProviderOrFamily>[
-    websiteRepositoryProvider
+    websiteRepositoryProvider,
   ];
 
   @override
@@ -76,9 +68,9 @@ class WebsiteIndexControllerFamily
 
   static final Iterable<ProviderOrFamily> _allTransitiveDependencies =
       <ProviderOrFamily>{
-    websiteRepositoryProvider,
-    ...?websiteRepositoryProvider.allTransitiveDependencies
-  };
+        websiteRepositoryProvider,
+        ...?websiteRepositoryProvider.allTransitiveDependencies,
+      };
 
   @override
   Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
@@ -90,24 +82,25 @@ class WebsiteIndexControllerFamily
 
 /// See also [WebsiteIndexController].
 class WebsiteIndexControllerProvider
-    extends AutoDisposeAsyncNotifierProviderImpl<WebsiteIndexController,
-        WebsiteIndexConfigDto> {
+    extends
+        AutoDisposeAsyncNotifierProviderImpl<
+          WebsiteIndexController,
+          WebsiteIndexConfigDto
+        > {
   /// See also [WebsiteIndexController].
-  WebsiteIndexControllerProvider(
-    int websiteId,
-  ) : this._internal(
-          () => WebsiteIndexController()..websiteId = websiteId,
-          from: websiteIndexControllerProvider,
-          name: r'websiteIndexControllerProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$websiteIndexControllerHash,
-          dependencies: WebsiteIndexControllerFamily._dependencies,
-          allTransitiveDependencies:
-              WebsiteIndexControllerFamily._allTransitiveDependencies,
-          websiteId: websiteId,
-        );
+  WebsiteIndexControllerProvider(int websiteId)
+    : this._internal(
+        () => WebsiteIndexController()..websiteId = websiteId,
+        from: websiteIndexControllerProvider,
+        name: r'websiteIndexControllerProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$websiteIndexControllerHash,
+        dependencies: WebsiteIndexControllerFamily._dependencies,
+        allTransitiveDependencies:
+            WebsiteIndexControllerFamily._allTransitiveDependencies,
+        websiteId: websiteId,
+      );
 
   WebsiteIndexControllerProvider._internal(
     super._createNotifier, {
@@ -125,9 +118,7 @@ class WebsiteIndexControllerProvider
   FutureOr<WebsiteIndexConfigDto> runNotifierBuild(
     covariant WebsiteIndexController notifier,
   ) {
-    return notifier.build(
-      websiteId,
-    );
+    return notifier.build(websiteId);
   }
 
   @override
@@ -147,8 +138,11 @@ class WebsiteIndexControllerProvider
   }
 
   @override
-  AutoDisposeAsyncNotifierProviderElement<WebsiteIndexController,
-      WebsiteIndexConfigDto> createElement() {
+  AutoDisposeAsyncNotifierProviderElement<
+    WebsiteIndexController,
+    WebsiteIndexConfigDto
+  >
+  createElement() {
     return _WebsiteIndexControllerProviderElement(this);
   }
 
@@ -174,8 +168,12 @@ mixin WebsiteIndexControllerRef
 }
 
 class _WebsiteIndexControllerProviderElement
-    extends AutoDisposeAsyncNotifierProviderElement<WebsiteIndexController,
-        WebsiteIndexConfigDto> with WebsiteIndexControllerRef {
+    extends
+        AutoDisposeAsyncNotifierProviderElement<
+          WebsiteIndexController,
+          WebsiteIndexConfigDto
+        >
+    with WebsiteIndexControllerRef {
   _WebsiteIndexControllerProviderElement(super.provider);
 
   @override

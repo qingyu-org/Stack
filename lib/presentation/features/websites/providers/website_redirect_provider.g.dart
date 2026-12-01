@@ -34,9 +34,7 @@ abstract class _$WebsiteRedirectController
     extends BuildlessAutoDisposeAsyncNotifier<List<WebsiteRedirectDto>> {
   late final int websiteId;
 
-  FutureOr<List<WebsiteRedirectDto>> build(
-    int websiteId,
-  );
+  FutureOr<List<WebsiteRedirectDto>> build(int websiteId);
 }
 
 /// See also [WebsiteRedirectController].
@@ -50,25 +48,19 @@ class WebsiteRedirectControllerFamily
   const WebsiteRedirectControllerFamily();
 
   /// See also [WebsiteRedirectController].
-  WebsiteRedirectControllerProvider call(
-    int websiteId,
-  ) {
-    return WebsiteRedirectControllerProvider(
-      websiteId,
-    );
+  WebsiteRedirectControllerProvider call(int websiteId) {
+    return WebsiteRedirectControllerProvider(websiteId);
   }
 
   @override
   WebsiteRedirectControllerProvider getProviderOverride(
     covariant WebsiteRedirectControllerProvider provider,
   ) {
-    return call(
-      provider.websiteId,
-    );
+    return call(provider.websiteId);
   }
 
   static final Iterable<ProviderOrFamily> _dependencies = <ProviderOrFamily>[
-    websiteRepositoryProvider
+    websiteRepositoryProvider,
   ];
 
   @override
@@ -76,9 +68,9 @@ class WebsiteRedirectControllerFamily
 
   static final Iterable<ProviderOrFamily> _allTransitiveDependencies =
       <ProviderOrFamily>{
-    websiteRepositoryProvider,
-    ...?websiteRepositoryProvider.allTransitiveDependencies
-  };
+        websiteRepositoryProvider,
+        ...?websiteRepositoryProvider.allTransitiveDependencies,
+      };
 
   @override
   Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
@@ -90,24 +82,25 @@ class WebsiteRedirectControllerFamily
 
 /// See also [WebsiteRedirectController].
 class WebsiteRedirectControllerProvider
-    extends AutoDisposeAsyncNotifierProviderImpl<WebsiteRedirectController,
-        List<WebsiteRedirectDto>> {
+    extends
+        AutoDisposeAsyncNotifierProviderImpl<
+          WebsiteRedirectController,
+          List<WebsiteRedirectDto>
+        > {
   /// See also [WebsiteRedirectController].
-  WebsiteRedirectControllerProvider(
-    int websiteId,
-  ) : this._internal(
-          () => WebsiteRedirectController()..websiteId = websiteId,
-          from: websiteRedirectControllerProvider,
-          name: r'websiteRedirectControllerProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$websiteRedirectControllerHash,
-          dependencies: WebsiteRedirectControllerFamily._dependencies,
-          allTransitiveDependencies:
-              WebsiteRedirectControllerFamily._allTransitiveDependencies,
-          websiteId: websiteId,
-        );
+  WebsiteRedirectControllerProvider(int websiteId)
+    : this._internal(
+        () => WebsiteRedirectController()..websiteId = websiteId,
+        from: websiteRedirectControllerProvider,
+        name: r'websiteRedirectControllerProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$websiteRedirectControllerHash,
+        dependencies: WebsiteRedirectControllerFamily._dependencies,
+        allTransitiveDependencies:
+            WebsiteRedirectControllerFamily._allTransitiveDependencies,
+        websiteId: websiteId,
+      );
 
   WebsiteRedirectControllerProvider._internal(
     super._createNotifier, {
@@ -125,9 +118,7 @@ class WebsiteRedirectControllerProvider
   FutureOr<List<WebsiteRedirectDto>> runNotifierBuild(
     covariant WebsiteRedirectController notifier,
   ) {
-    return notifier.build(
-      websiteId,
-    );
+    return notifier.build(websiteId);
   }
 
   @override
@@ -147,8 +138,11 @@ class WebsiteRedirectControllerProvider
   }
 
   @override
-  AutoDisposeAsyncNotifierProviderElement<WebsiteRedirectController,
-      List<WebsiteRedirectDto>> createElement() {
+  AutoDisposeAsyncNotifierProviderElement<
+    WebsiteRedirectController,
+    List<WebsiteRedirectDto>
+  >
+  createElement() {
     return _WebsiteRedirectControllerProviderElement(this);
   }
 
@@ -174,8 +168,12 @@ mixin WebsiteRedirectControllerRef
 }
 
 class _WebsiteRedirectControllerProviderElement
-    extends AutoDisposeAsyncNotifierProviderElement<WebsiteRedirectController,
-        List<WebsiteRedirectDto>> with WebsiteRedirectControllerRef {
+    extends
+        AutoDisposeAsyncNotifierProviderElement<
+          WebsiteRedirectController,
+          List<WebsiteRedirectDto>
+        >
+    with WebsiteRedirectControllerRef {
   _WebsiteRedirectControllerProviderElement(super.provider);
 
   @override

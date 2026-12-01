@@ -119,9 +119,10 @@ class Server {
     if (isSshServer) return PanelEdition.unknown;
     return switch (editionOverride) {
       PanelEditionOverride.pro => PanelEdition.pro,
-      PanelEditionOverride.community => panelType == PanelType.baota
-          ? PanelEdition.basic
-          : PanelEdition.community,
+      PanelEditionOverride.community =>
+        panelType == PanelType.baota
+            ? PanelEdition.basic
+            : PanelEdition.community,
       PanelEditionOverride.auto => resolvedPanelEdition,
     };
   }

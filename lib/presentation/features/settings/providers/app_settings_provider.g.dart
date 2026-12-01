@@ -11,16 +11,19 @@ String _$appSettingsControllerHash() =>
 
 /// See also [AppSettingsController].
 @ProviderFor(AppSettingsController)
-final appSettingsControllerProvider = AutoDisposeAsyncNotifierProvider<
-    AppSettingsController, AppSettings>.internal(
-  AppSettingsController.new,
-  name: r'appSettingsControllerProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$appSettingsControllerHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+final appSettingsControllerProvider =
+    AutoDisposeAsyncNotifierProvider<
+      AppSettingsController,
+      AppSettings
+    >.internal(
+      AppSettingsController.new,
+      name: r'appSettingsControllerProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$appSettingsControllerHash,
+      dependencies: null,
+      allTransitiveDependencies: null,
+    );
 
 typedef _$AppSettingsController = AutoDisposeAsyncNotifier<AppSettings>;
 // ignore_for_file: type=lint

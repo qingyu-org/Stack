@@ -9,6 +9,8 @@ class BaotaSite {
     this.status = '',
     this.remark = '',
     this.type = '',
+    this.domainCount = 0,
+    this.sslEndTime = '',
   });
 
   final String id;
@@ -20,6 +22,12 @@ class BaotaSite {
   final String remark;
   final String type;
 
+  /// 站点绑定的域名数量（面板只给数量，域名列表需要单独接口）。
+  final int domainCount;
+
+  /// SSL 到期时间戳/日期；未配置时为空。
+  final String sslEndTime;
+
   /// 三态运行状态：`true` 运行、`false` 停止、`null` 未知。
   ///
   /// 宝塔不同版本可能不返回 `status`，或返回本客户端未识别的值。此时必须
@@ -27,6 +35,7 @@ class BaotaSite {
   bool? get isRunning => _parseSiteRunning(status);
 
   factory BaotaSite.fromJson(Map<String, dynamic> json) {
+    final ssl = json['ssl'];
     return BaotaSite(
       id: baotaFirstString(json, ['id', 'site_id', 'siteId']),
       name: baotaFirstString(json, ['name', 'site_name', 'siteName']),
@@ -34,6 +43,14 @@ class BaotaSite {
       status: baotaFirstString(json, ['status', 'state']),
       remark: baotaFirstString(json, ['ps', 'remark', 'description']),
       type: baotaFirstString(json, ['type', 'project_type', 'projectType']),
+      domainCount: baotaFirstInt(json, ['domain', 'domain_count']) ?? 0,
+      sslEndTime: ssl is Map
+          ? baotaFirstString(Map<String, dynamic>.from(ssl), [
+              'endtime',
+              'end_time',
+              'not_after',
+            ])
+          : baotaFirstString(json, ['ssl_endtime', 'sslEndTime']),
     );
   }
 
@@ -67,9 +84,21 @@ class BaotaDatabase {
     );
   }
 
-  static List<BaotaDatabase> listFromJson(Object? value) => [
-    for (final item in baotaObjectList(value)) BaotaDatabase.fromJson(item),
-  ];
+  static List<BaotaDatabase> listFromJson(Object? value) {
+    final rows = baotaRawList(value);
+    return [
+      for (final item in rows)
+        if (item is Map)
+          BaotaDatabase.fromJson(Map<String, dynamic>.from(item))
+        // `/database?action=GetDatabaseList` 返回 [["库名"], ...]。
+        else if (item is List && item.isNotEmpty)
+          BaotaDatabase(
+            id: '',
+            name: item.first?.toString() ?? '',
+            remark: item.length > 1 ? item[1]?.toString() ?? '' : '',
+          ),
+    ];
+  }
 }
 
 class BaotaCronJob {
@@ -93,8 +122,8 @@ class BaotaCronJob {
   bool? get isEnabled => _parseCronEnabled(status);
 
   factory BaotaCronJob.fromJson(Map<String, dynamic> json) {
-    final minute = baotaString(json['minute']);
-    final hour = baotaString(json['hour']);
+    final minute = baotaFirstString(json, ['minute', 'where_minute']);
+    final hour = baotaFirstString(json, ['hour', 'where_hour']);
     final where1 = baotaString(json['where1']);
     final period = [
       if (hour.isNotEmpty) hour,

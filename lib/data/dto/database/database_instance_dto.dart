@@ -153,9 +153,8 @@ class FormatCollationOption {
   factory FormatCollationOption.fromJson(Map<String, dynamic> json) {
     return FormatCollationOption(
       format: json['format'] as String? ?? '',
-      collations: (json['collations'] as List?)
-              ?.whereType<String>()
-              .toList() ??
+      collations:
+          (json['collations'] as List?)?.whereType<String>().toList() ??
           const [],
     );
   }

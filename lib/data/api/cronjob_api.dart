@@ -13,7 +13,9 @@ class CronjobApi {
   final DioClient _client;
 
   /// 分页查询计划任务列表。
-  Future<PageResult<CronjobDto>> searchCronjobs(Map<String, dynamic> req) async {
+  Future<PageResult<CronjobDto>> searchCronjobs(
+    Map<String, dynamic> req,
+  ) async {
     final resp = await _client.post<Map<String, dynamic>>(
       '/api/v2/cronjobs/search',
       data: req,

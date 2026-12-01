@@ -12,17 +12,17 @@ String _$sshLogControllerHash() => r'adb05a6b3e6380a8ead60e126e8859c0f6c592dc';
 @ProviderFor(SshLogController)
 final sshLogControllerProvider =
     AutoDisposeAsyncNotifierProvider<SshLogController, SshLogState>.internal(
-  SshLogController.new,
-  name: r'sshLogControllerProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$sshLogControllerHash,
-  dependencies: <ProviderOrFamily>[logRepositoryProvider],
-  allTransitiveDependencies: <ProviderOrFamily>{
-    logRepositoryProvider,
-    ...?logRepositoryProvider.allTransitiveDependencies
-  },
-);
+      SshLogController.new,
+      name: r'sshLogControllerProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$sshLogControllerHash,
+      dependencies: <ProviderOrFamily>[logRepositoryProvider],
+      allTransitiveDependencies: <ProviderOrFamily>{
+        logRepositoryProvider,
+        ...?logRepositoryProvider.allTransitiveDependencies,
+      },
+    );
 
 typedef _$SshLogController = AutoDisposeAsyncNotifier<SshLogState>;
 // ignore_for_file: type=lint

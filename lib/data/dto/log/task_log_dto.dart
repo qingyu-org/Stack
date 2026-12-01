@@ -39,8 +39,11 @@ class TaskLogDto {
       operationLogID: (json['operationLogID'] as num?)?.toInt() ?? 0,
       resourceID: (json['resourceID'] as num?)?.toInt() ?? 0,
       currentStep: json['currentStep'] as String? ?? '',
-      endAt: DateTime.tryParse(json['endAt'] as String? ?? '') ?? DateTime.now(),
-      createdAt: DateTime.tryParse(json['createdAt'] as String? ?? '') ?? DateTime.now(),
+      endAt:
+          DateTime.tryParse(json['endAt'] as String? ?? '') ?? DateTime.now(),
+      createdAt:
+          DateTime.tryParse(json['createdAt'] as String? ?? '') ??
+          DateTime.now(),
     );
   }
 }

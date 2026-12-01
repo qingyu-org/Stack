@@ -16,7 +16,6 @@ import '../../data/dto/container/image_dtos.dart';
 import '../../data/dto/container/network_dtos.dart';
 import '../../data/dto/common/page_result.dart';
 
-
 /// 容器管理数据仓库接口。
 abstract interface class ContainerRepository {
   /// 查询 Docker 服务状态。
@@ -47,9 +46,7 @@ abstract interface class ContainerRepository {
   });
 
   /// 清空单个容器日志。
-  Future<void> cleanContainerLog({
-    required String containerName,
-  });
+  Future<void> cleanContainerLog({required String containerName});
 
   /// 获取容器资源限制信息。
   Future<ContainerLimitDto> getContainerLimit();

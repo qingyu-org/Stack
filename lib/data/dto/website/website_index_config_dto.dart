@@ -1,9 +1,6 @@
 /// 网站「默认文档」配置（nginx index scope）。
 class WebsiteIndexConfigDto {
-  const WebsiteIndexConfigDto({
-    required this.enable,
-    required this.indexFiles,
-  });
+  const WebsiteIndexConfigDto({required this.enable, required this.indexFiles});
 
   final bool enable;
   final List<String> indexFiles;

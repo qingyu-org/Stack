@@ -128,10 +128,10 @@ void main() {
     );
   }
 
-  Widget _app(_FakeDashboardController controller) {
+  Widget _app(_FakeDashboardController controller, {int serverId = 1}) {
     return ProviderScope(
       overrides: [
-        activeServerIdProvider.overrideWithValue(1),
+        activeServerIdProvider.overrideWithValue(serverId),
         serversNotifierProvider.overrideWith(
           () => _FakeServersNotifier([_server()]),
         ),
@@ -234,6 +234,22 @@ void main() {
     expect(find.text('宝塔演示'), findsOneWidget);
     expect(find.text('42%'), findsWidgets);
     expect(find.text('加载概览失败'), findsNothing);
+
+    await _dispose(tester);
+  });
+
+  testWidgets('a missing active server does not blank the whole overview', (
+    tester,
+  ) async {
+    // 旧实现用 firstWhere 且没有 orElse：活动服务器被删除/切换时，
+    // 整个 1Panel 概览会因为 StateError 变成一片灰。
+    final controller = _FakeDashboardController(AsyncValue.data(state()));
+    await tester.pumpWidget(_app(controller, serverId: 999));
+    await tester.pump();
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('CPU'), findsOneWidget);
+    expect(find.text('42%'), findsWidgets);
 
     await _dispose(tester);
   });

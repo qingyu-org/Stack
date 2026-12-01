@@ -21,7 +21,7 @@ final appRepositoryProvider = AutoDisposeFutureProvider<AppRepository>.internal(
   dependencies: <ProviderOrFamily>[activeServerIdProvider],
   allTransitiveDependencies: <ProviderOrFamily>{
     activeServerIdProvider,
-    ...?activeServerIdProvider.allTransitiveDependencies
+    ...?activeServerIdProvider.allTransitiveDependencies,
   },
 );
 

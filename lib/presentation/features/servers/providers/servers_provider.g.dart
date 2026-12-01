@@ -17,14 +17,14 @@ String _$serversNotifierHash() => r'a25ee8cb75e1af3ed4f2e2bbe9c931bd9842b5de';
 @ProviderFor(ServersNotifier)
 final serversNotifierProvider =
     AutoDisposeAsyncNotifierProvider<ServersNotifier, List<Server>>.internal(
-  ServersNotifier.new,
-  name: r'serversNotifierProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$serversNotifierHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+      ServersNotifier.new,
+      name: r'serversNotifierProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$serversNotifierHash,
+      dependencies: null,
+      allTransitiveDependencies: null,
+    );
 
 typedef _$ServersNotifier = AutoDisposeAsyncNotifier<List<Server>>;
 // ignore_for_file: type=lint

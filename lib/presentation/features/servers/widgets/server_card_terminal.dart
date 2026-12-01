@@ -95,11 +95,13 @@ class _DashboardCardContent extends StatelessWidget {
     final base = dashboard.base;
     final current = dashboard.current;
     final disk = primaryDisk(current.disks);
-    final title = titleOverride ??
+    final title =
+        titleOverride ??
         (server.name?.isNotEmpty == true
             ? server.name!
             : (base.hostname.isNotEmpty ? base.hostname : server.displayName));
-    final subtitle = subtitleOverride ??
+    final subtitle =
+        subtitleOverride ??
         serverSubtitle(
           distro: base.prettyDistro,
           ip: base.ipV4Addr,
@@ -239,10 +241,7 @@ class _HeaderLine extends StatelessWidget {
                         ),
                       ),
                     ),
-                    if (badge != null) ...[
-                      const SizedBox(width: 6),
-                      badge!,
-                    ],
+                    if (badge != null) ...[const SizedBox(width: 6), badge!],
                   ],
                 ),
         ),

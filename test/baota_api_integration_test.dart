@@ -97,12 +97,38 @@ class _BaotaPanel {
             },
           ];
         case 'GetNetWork':
-          return {'up': 2048, 'down': 4096};
+          return {
+            'cpu': [
+              7.5,
+              4,
+              [8.0, 7.0],
+              'vCPU',
+              2,
+              1,
+            ],
+            'mem': {'memTotal': 4096, 'memRealUsed': 1024},
+            'load': {'one': 0.1, 'five': 0.2, 'fifteen': 0.3},
+            'disk': [
+              {
+                'path': '/',
+                'byte_size': [107374182400, 42949672960, 64424509440],
+                'size': ['100G', '40G', '60G', '40%'],
+              },
+            ],
+            'up': 2048,
+            'down': 4096,
+            'upTotal': 1048576,
+            'downTotal': 2097152,
+            'site_total': 2,
+            'database_total': 1,
+            'time': '6 days',
+            'system': 'Ubuntu 24.04',
+          };
       }
       return {'status': false, 'msg': '接口不存在'};
     }
-    if (path == '/site') {
-      if (action == 'GetSiteList') {
+    if (path == '/data') {
+      if (body['table'] == 'sites') {
         return {
           'data': [
             for (final entry in siteStatus.entries)
@@ -114,15 +140,28 @@ class _BaotaPanel {
           ],
         };
       }
+      if (body['table'] == 'databases') {
+        return {
+          'data': [
+            {
+              'id': 21,
+              'name': 'e2e_db',
+              'username': 'e2e_user',
+              'type': 'MySQL',
+            },
+          ],
+        };
+      }
+      return {'data': const []};
+    }
+    if (path == '/site') {
       siteStatus[body['id'] ?? ''] = action == 'SiteStart' ? '1' : '0';
       return {'status': true};
     }
     if (path == '/database') {
-      return {
-        'data': [
-          {'id': 21, 'name': 'e2e_db', 'username': 'e2e_user', 'type': 'MySQL'},
-        ],
-      };
+      return [
+        ['e2e_db'],
+      ];
     }
     if (path == '/crontab') {
       if (action == 'GetCrontab') {
@@ -146,16 +185,19 @@ class _BaotaPanel {
     if (path.startsWith('/btdocker/container')) {
       if (path.endsWith('/get_list')) {
         return {
-          'data': [
+          'online_cpus': 2,
+          'mem_total': 4090929152,
+          'container_list': [
             for (final entry in containerState.entries)
               {
-                'id': entry.key,
+                'container_id': entry.key,
                 'name': 'container-${entry.key}',
                 'image': 'nginx:1.27',
-                'state': entry.value,
+                'status': entry.value,
                 'ports': ['8080:80'],
               },
           ],
+          'gpu': 0,
         };
       }
       final operation = path.split('/').last;
@@ -180,7 +222,9 @@ void main() {
       expect(overview.cpuUsagePercent, 7.5);
       expect(overview.memoryUsedPercent, 25);
       expect(overview.disks.single.usedPercent, 40);
-      expect(overview.networkUp, 2048);
+      expect(overview.networkUpKb, 2048);
+      expect(overview.load1, 0.1);
+      expect(overview.siteCount, 2);
 
       final sites = await repository.listSites();
       expect(sites.map((site) => site.name), ['site-1', 'site-2']);
@@ -219,10 +263,10 @@ void main() {
         panel.calls,
         containsAll([
           'POST /system:GetSystemTotal',
-          'POST /site:GetSiteList',
+          'POST /system:GetNetWork',
+          'POST /data:getData',
           'POST /site:SiteStop',
           'POST /site:SiteStart',
-          'POST /database:GetDatabaseList',
           'POST /crontab:GetCrontab',
           'POST /crontab:StopCron',
           'GET /btdocker/container/get_list:',

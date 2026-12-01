@@ -158,10 +158,7 @@ class DashboardServerHeaderCard extends StatelessWidget {
             Row(
               children: [
                 if (base.ipV4Addr.isNotEmpty)
-                  _MetaText(
-                    icon: TablerIcons.network,
-                    text: base.ipV4Addr,
-                  ),
+                  _MetaText(icon: TablerIcons.network, text: base.ipV4Addr),
                 if (server?.panelVersion.isNotEmpty == true) ...[
                   if (base.ipV4Addr.isNotEmpty) const SizedBox(width: 12),
                   _MetaText(

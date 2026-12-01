@@ -43,7 +43,9 @@ class OperationLogDto {
       message: json['message'] as String? ?? '',
       detailZH: json['detailZH'] as String? ?? '',
       detailEN: json['detailEN'] as String? ?? '',
-      createdAt: DateTime.tryParse(json['createdAt'] as String? ?? '') ?? DateTime.now(),
+      createdAt:
+          DateTime.tryParse(json['createdAt'] as String? ?? '') ??
+          DateTime.now(),
     );
   }
 }

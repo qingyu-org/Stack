@@ -25,7 +25,9 @@ class LoginLogDto {
       agent: json['agent'] as String? ?? '',
       status: json['status'] as String? ?? '',
       message: json['message'] as String? ?? '',
-      createdAt: DateTime.tryParse(json['createdAt'] as String? ?? '') ?? DateTime.now(),
+      createdAt:
+          DateTime.tryParse(json['createdAt'] as String? ?? '') ??
+          DateTime.now(),
     );
   }
 }

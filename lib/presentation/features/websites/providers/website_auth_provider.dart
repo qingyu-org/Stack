@@ -25,18 +25,22 @@ class WebsiteAuthController extends _$WebsiteAuthController {
   }
 
   Future<void> setEnabled(bool enabled) async {
-    await updateAuth(WebsiteAuthUpdateReq(
-      websiteId: websiteId,
-      operate: enabled ? 'enable' : 'disable',
-    ));
+    await updateAuth(
+      WebsiteAuthUpdateReq(
+        websiteId: websiteId,
+        operate: enabled ? 'enable' : 'disable',
+      ),
+    );
   }
 
   Future<void> deleteAccount(String username) async {
-    await updateAuth(WebsiteAuthUpdateReq(
-      websiteId: websiteId,
-      operate: 'delete',
-      username: username,
-    ));
+    await updateAuth(
+      WebsiteAuthUpdateReq(
+        websiteId: websiteId,
+        operate: 'delete',
+        username: username,
+      ),
+    );
   }
 }
 
@@ -65,14 +69,16 @@ class WebsitePathAuthController extends _$WebsitePathAuthController {
     required String username,
     required String remark,
   }) async {
-    await updatePathAuth(WebsitePathAuthUpdateReq(
-      websiteId: websiteId,
-      path: path,
-      name: name,
-      username: username,
-      remark: remark,
-      operate: 'delete',
-      password: '', // Password not needed for delete
-    ));
+    await updatePathAuth(
+      WebsitePathAuthUpdateReq(
+        websiteId: websiteId,
+        path: path,
+        name: name,
+        username: username,
+        remark: remark,
+        operate: 'delete',
+        password: '', // Password not needed for delete
+      ),
+    );
   }
 }

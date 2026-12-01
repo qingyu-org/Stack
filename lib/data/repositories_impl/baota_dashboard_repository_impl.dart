@@ -9,10 +9,13 @@ import '../baota/baota_dashboard_mapper.dart';
 /// 使用同一个响应，避免概览页每次刷新发两条请求。计划任务与插件数量
 /// 只在基础信息刷新时额外统计，失败不影响主数据。
 class BaotaDashboardRepository implements DashboardRepository {
-  BaotaDashboardRepository(this._api, {required this.host});
+  BaotaDashboardRepository(this._api, {required this.host, this.hostname = ''});
 
   final BaotaApi _api;
   final String host;
+
+  /// 响应里没有 hostname 时显示给用户的服务器名称。
+  final String hostname;
 
   @override
   Future<Dashboard> getDashboard({
@@ -24,6 +27,7 @@ class BaotaDashboardRepository implements DashboardRepository {
     return BaotaDashboardMapper.parse(
       info,
       host: host,
+      hostname: hostname,
       cronjobCount: counts.cronjobCount,
       appCount: counts.appCount,
     );
@@ -39,6 +43,7 @@ class BaotaDashboardRepository implements DashboardRepository {
     return BaotaDashboardMapper.parseBase(
       info,
       host: host,
+      hostname: hostname,
       cronjobCount: counts.cronjobCount,
       appCount: counts.appCount,
     );

@@ -10,7 +10,14 @@ Map<String, dynamic> _fixture() {
     'time': '4天',
     'site_total': 3,
     'database_total': 2,
-    'cpu': [12.5, 2, [10.0, 15.0], 'Intel Xeon', 2, 4],
+    'cpu': [
+      12.5,
+      2,
+      [10.0, 15.0],
+      'Intel Xeon',
+      2,
+      4,
+    ],
     'cpu_times': {'总进程数': 115, '活动进程数': 1},
     'mem': {
       'memTotal': 1806,
@@ -108,14 +115,23 @@ void main() {
     });
 
     test('parses compound uptime strings', () {
-      final dashboard = BaotaDashboardMapper.parse(
-        {'time': '1天2小时30分钟'},
-        host: 'h',
-      );
-      expect(
-        dashboard.current.uptimeSeconds,
-        86400 + 2 * 3600 + 30 * 60,
-      );
+      final dashboard = BaotaDashboardMapper.parse({
+        'time': '1天2小时30分钟',
+      }, host: 'h');
+      expect(dashboard.current.uptimeSeconds, 86400 + 2 * 3600 + 30 * 60);
+    });
+
+    test('accepts load returned as a list by older panels', () {
+      final dashboard = BaotaDashboardMapper.parse({
+        'load': [0.4, 0.3, 0.2],
+        'cpu': [50, 4],
+        'mem': {'memTotal': 2048, 'memRealUsed': 512},
+      }, host: 'h');
+
+      expect(dashboard.current.load1, 0.4);
+      expect(dashboard.current.load5, 0.3);
+      expect(dashboard.current.load15, 0.2);
+      expect(dashboard.current.memoryUsed, 512 * 1024 * 1024);
     });
   });
 }

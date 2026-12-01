@@ -14,10 +14,7 @@ class ContainerComposeController extends _$ContainerComposeController {
   FutureOr<ContainerComposeState> build() async {
     final repo = await ref.watch(containerRepositoryProvider.future);
     final data = await repo.searchCompose();
-    return ContainerComposeState(
-      items: data.items,
-      total: data.total,
-    );
+    return ContainerComposeState(items: data.items, total: data.total);
   }
 
   Future<void> refresh() async {
@@ -26,7 +23,7 @@ class ContainerComposeController extends _$ContainerComposeController {
     if (current == null) {
       state = const AsyncLoading();
     }
-    
+
     state = await AsyncValue.guard(() async {
       final repo = await ref.read(containerRepositoryProvider.future);
       final data = await repo.searchCompose(

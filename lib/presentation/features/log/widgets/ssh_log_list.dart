@@ -104,10 +104,7 @@ class _SshLogListState extends ConsumerState<SshLogList> {
             slivers: [
               FrostedRefreshControl(onRefresh: notifier.refresh),
               SliverPadding(
-                padding: EdgeInsets.only(
-                  top: 8,
-                  bottom: widget.bottomPadding,
-                ),
+                padding: EdgeInsets.only(top: 8, bottom: widget.bottomPadding),
                 sliver: SliverList.builder(
                   itemCount: state.items.length + (state.hasMore ? 1 : 0),
                   itemBuilder: (context, index) {

@@ -28,8 +28,11 @@ class AppInstalledParamsDto {
   factory AppInstalledParamsDto.fromJson(Map<String, dynamic> json) {
     final rawParams = json['params'] as List?;
     return AppInstalledParamsDto(
-      params: rawParams
-              ?.map((e) => AppInstalledFieldDto.fromJson(e as Map<String, dynamic>))
+      params:
+          rawParams
+              ?.map(
+                (e) => AppInstalledFieldDto.fromJson(e as Map<String, dynamic>),
+              )
               .toList() ??
           const [],
       dockerCompose: json['dockerCompose'] as String? ?? '',

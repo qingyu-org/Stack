@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/network/baota_client.dart';
+import '../../../../core/network/baota_client_provider.dart';
 import '../../../../core/storage/storage_service.dart';
+import '../../../../data/api/baota_api.dart';
 import '../../../../data/dto/baota/baota_dto.dart';
 import '../../../../data/repositories_impl/baota_repository_impl.dart';
 import '../../../../domain/repositories/baota_repository.dart';
@@ -32,12 +34,13 @@ final baotaRepositoryProvider = FutureProvider.autoDispose
         allowInsecureConnections: server.allowInsecureConnections,
       );
       ref.onDispose(client.dispose);
-      return BaotaRepositoryImpl(client);
+      return BaotaRepositoryImpl(client, fallbackHostname: server.displayName);
     });
 
 final baotaOverviewProvider = FutureProvider.autoDispose
     .family<BaotaOverview, int>((ref, serverId) async {
       final repo = await ref.watch(baotaRepositoryProvider(serverId).future);
+      // 宝塔没有公开的“读取主机名”接口，仓库已用服务器名称兜底。
       return repo.getOverview();
     });
 
@@ -51,6 +54,25 @@ final baotaDatabasesProvider = FutureProvider.autoDispose
     .family<List<BaotaDatabase>, int>((ref, serverId) async {
       final repo = await ref.watch(baotaRepositoryProvider(serverId).future);
       return repo.listDatabases();
+    });
+
+/// 数据库服务是否可用；`null` 表示面板没有返回该信息。
+///
+/// 宝塔在 MySQL 未安装/未启动时也会返回空数据库列表，单看列表无法区分
+/// “还没有建库”和“服务没跑”，这里用环境配置补充说明。
+final baotaDatabaseServiceProvider = FutureProvider.autoDispose
+    .family<bool?, int>((ref, serverId) async {
+      try {
+        final client = await ref.watch(baotaClientProvider(serverId).future);
+        final config = await BaotaApi(client).getConcifInfo();
+        final mysql = config['mysql'];
+        if (mysql is! Map) return null;
+        final setup = mysql['setup'] == true || mysql['setup'] == 1;
+        final status = mysql['status'] == true || mysql['status'] == 1;
+        return setup && status;
+      } catch (_) {
+        return null;
+      }
     });
 
 final baotaCronJobsProvider = FutureProvider.autoDispose

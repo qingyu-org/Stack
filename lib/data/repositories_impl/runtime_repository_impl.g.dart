@@ -14,17 +14,17 @@ String _$runtimeRepositoryHash() => r'51e7ffc8a6a55e12c734d37d17046e52f866e3e6';
 @ProviderFor(runtimeRepository)
 final runtimeRepositoryProvider =
     AutoDisposeFutureProvider<RuntimeRepository>.internal(
-  runtimeRepository,
-  name: r'runtimeRepositoryProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$runtimeRepositoryHash,
-  dependencies: <ProviderOrFamily>[activeServerIdProvider],
-  allTransitiveDependencies: <ProviderOrFamily>{
-    activeServerIdProvider,
-    ...?activeServerIdProvider.allTransitiveDependencies
-  },
-);
+      runtimeRepository,
+      name: r'runtimeRepositoryProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$runtimeRepositoryHash,
+      dependencies: <ProviderOrFamily>[activeServerIdProvider],
+      allTransitiveDependencies: <ProviderOrFamily>{
+        activeServerIdProvider,
+        ...?activeServerIdProvider.allTransitiveDependencies,
+      },
+    );
 
 typedef RuntimeRepositoryRef = AutoDisposeFutureProviderRef<RuntimeRepository>;
 // ignore_for_file: type=lint

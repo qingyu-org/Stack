@@ -40,13 +40,26 @@ bool? baotaBool(Object? value) {
   return null;
 }
 
-/// 从可能被 `data` / `list` / `items` 包裹的响应中取出对象列表。
-List<Map<String, dynamic>> baotaObjectList(Object? value) {
+/// 从可能被 `data` / `list` / `items` 包裹的响应中取出原始列表。
+///
+/// 宝塔不同接口的包裹字段不同：站点/数据库用 `data`，Docker 用
+/// `container_list`，计划任务有时直接返回数组。这里统一展开。
+List<Object?> baotaRawList(Object? value) {
   Object? current = value;
   for (var depth = 0; depth < 3 && current is Map; depth++) {
     final map = Map<String, dynamic>.from(current);
     Object? next;
-    for (final key in ['data', 'list', 'items', 'containers', 'sites']) {
+    for (final key in [
+      'data',
+      'list',
+      'items',
+      'containers',
+      'container_list',
+      'sites',
+      'databases',
+      'rows',
+      'result',
+    ]) {
       if (map[key] != null) {
         next = map[key];
         break;
@@ -55,13 +68,51 @@ List<Map<String, dynamic>> baotaObjectList(Object? value) {
     if (next == null) break;
     current = next;
   }
-  if (current is List) {
-    return [
-      for (final item in current)
-        if (item is Map) Map<String, dynamic>.from(item),
-    ];
+  return current is List ? current : const [];
+}
+
+/// 从可能被 `data` / `list` / `items` 包裹的响应中取出对象列表。
+List<Map<String, dynamic>> baotaObjectList(Object? value) {
+  return [
+    for (final item in baotaRawList(value))
+      if (item is Map) Map<String, dynamic>.from(item),
+  ];
+}
+
+/// 把 `8.3G` / `512M` / `1.5T` / `40%` 之类的面板字符串换算成 GB。
+///
+/// 返回 `null` 表示无法识别，调用方应显示“未知”而不是 0。
+double? baotaSizeToGb(Object? value) {
+  if (value == null) return null;
+  if (value is num) return value.toDouble();
+  final text = value.toString().trim();
+  if (text.isEmpty) return null;
+  final match = RegExp(
+    r'^([\d.]+)\s*([kmgtp]?)(i?b)?$',
+    caseSensitive: false,
+  ).firstMatch(text);
+  if (match == null) return null;
+  final amount = double.tryParse(match.group(1)!);
+  if (amount == null) return null;
+  final unit = (match.group(2) ?? '').toLowerCase();
+  return switch (unit) {
+    'k' => amount / (1024 * 1024),
+    'm' => amount / 1024,
+    'g' || '' => amount,
+    't' => amount * 1024,
+    'p' => amount * 1024 * 1024,
+    _ => amount,
+  };
+}
+
+/// 面板 `<百分比>` 字符串（如 `49%`）转数字。
+double? baotaPercent(Object? value) {
+  if (value is num) return value.toDouble();
+  if (value is String) {
+    final match = RegExp(r'(\d+(?:\.\d+)?)').firstMatch(value);
+    return match == null ? null : double.tryParse(match.group(1)!);
   }
-  return const [];
+  return null;
 }
 
 int? baotaTotal(Object? value) {

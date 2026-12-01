@@ -82,6 +82,7 @@ class BaotaApi {
       'p': page,
       'limit': limit,
       'type': -1,
+      'order': 'id desc',
       if (search.trim().isNotEmpty) 'search': search.trim(),
     };
     final data = await _client.post(dataRoute, params);

@@ -114,7 +114,9 @@ class _DiskUsageLine extends StatelessWidget {
                     children: [
                       DashboardLinearMeter(
                         percent: 100,
-                        color: AppColors.separator(context).withValues(alpha: 0.05),
+                        color: AppColors.separator(
+                          context,
+                        ).withValues(alpha: 0.05),
                       ),
                       DashboardLinearMeter(percent: percent, color: color),
                     ],

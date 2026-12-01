@@ -24,7 +24,9 @@ class RecycleBinDto {
       name: json['name'] as String? ?? '',
       size: json['size'] as int? ?? 0,
       type: json['type'] as String? ?? 'file',
-      deleteTime: DateTime.parse(json['deleteTime'] as String? ?? DateTime.now().toIso8601String()),
+      deleteTime: DateTime.parse(
+        json['deleteTime'] as String? ?? DateTime.now().toIso8601String(),
+      ),
       rName: json['rName'] as String? ?? '',
       sourcePath: json['sourcePath'] as String? ?? '',
       isDir: json['isDir'] as bool? ?? false,

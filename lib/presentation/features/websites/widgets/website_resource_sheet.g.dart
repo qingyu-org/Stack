@@ -48,25 +48,19 @@ class _WebsiteResourcesFamily
   /// 网站资源列表 Provider
   ///
   /// Copied from [_websiteResources].
-  _WebsiteResourcesProvider call(
-    int websiteId,
-  ) {
-    return _WebsiteResourcesProvider(
-      websiteId,
-    );
+  _WebsiteResourcesProvider call(int websiteId) {
+    return _WebsiteResourcesProvider(websiteId);
   }
 
   @override
   _WebsiteResourcesProvider getProviderOverride(
     covariant _WebsiteResourcesProvider provider,
   ) {
-    return call(
-      provider.websiteId,
-    );
+    return call(provider.websiteId);
   }
 
   static final Iterable<ProviderOrFamily> _dependencies = <ProviderOrFamily>[
-    websiteRepositoryProvider
+    websiteRepositoryProvider,
   ];
 
   @override
@@ -74,9 +68,9 @@ class _WebsiteResourcesFamily
 
   static final Iterable<ProviderOrFamily> _allTransitiveDependencies =
       <ProviderOrFamily>{
-    websiteRepositoryProvider,
-    ...?websiteRepositoryProvider.allTransitiveDependencies
-  };
+        websiteRepositoryProvider,
+        ...?websiteRepositoryProvider.allTransitiveDependencies,
+      };
 
   @override
   Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
@@ -94,24 +88,19 @@ class _WebsiteResourcesProvider
   /// 网站资源列表 Provider
   ///
   /// Copied from [_websiteResources].
-  _WebsiteResourcesProvider(
-    int websiteId,
-  ) : this._internal(
-          (ref) => _websiteResources(
-            ref as _WebsiteResourcesRef,
-            websiteId,
-          ),
-          from: _websiteResourcesProvider,
-          name: r'_websiteResourcesProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$websiteResourcesHash,
-          dependencies: _WebsiteResourcesFamily._dependencies,
-          allTransitiveDependencies:
-              _WebsiteResourcesFamily._allTransitiveDependencies,
-          websiteId: websiteId,
-        );
+  _WebsiteResourcesProvider(int websiteId)
+    : this._internal(
+        (ref) => _websiteResources(ref as _WebsiteResourcesRef, websiteId),
+        from: _websiteResourcesProvider,
+        name: r'_websiteResourcesProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$websiteResourcesHash,
+        dependencies: _WebsiteResourcesFamily._dependencies,
+        allTransitiveDependencies:
+            _WebsiteResourcesFamily._allTransitiveDependencies,
+        websiteId: websiteId,
+      );
 
   _WebsiteResourcesProvider._internal(
     super._createNotifier, {
@@ -128,7 +117,7 @@ class _WebsiteResourcesProvider
   @override
   Override overrideWith(
     FutureOr<List<WebsiteResourceDto>> Function(_WebsiteResourcesRef provider)
-        create,
+    create,
   ) {
     return ProviderOverride(
       origin: this,
@@ -186,19 +175,19 @@ String _$websiteDatabasesHash() => r'14e6120dbe21c79268d677859786c026d1c2afe8';
 @ProviderFor(_websiteDatabases)
 final _websiteDatabasesProvider =
     AutoDisposeFutureProvider<List<WebsiteDatabaseDto>>.internal(
-  _websiteDatabases,
-  name: r'_websiteDatabasesProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$websiteDatabasesHash,
-  dependencies: <ProviderOrFamily>[websiteRepositoryProvider],
-  allTransitiveDependencies: <ProviderOrFamily>{
-    websiteRepositoryProvider,
-    ...?websiteRepositoryProvider.allTransitiveDependencies
-  },
-);
+      _websiteDatabases,
+      name: r'_websiteDatabasesProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$websiteDatabasesHash,
+      dependencies: <ProviderOrFamily>[websiteRepositoryProvider],
+      allTransitiveDependencies: <ProviderOrFamily>{
+        websiteRepositoryProvider,
+        ...?websiteRepositoryProvider.allTransitiveDependencies,
+      },
+    );
 
-typedef _WebsiteDatabasesRef
-    = AutoDisposeFutureProviderRef<List<WebsiteDatabaseDto>>;
+typedef _WebsiteDatabasesRef =
+    AutoDisposeFutureProviderRef<List<WebsiteDatabaseDto>>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member

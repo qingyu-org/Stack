@@ -1,8 +1,5 @@
 class OpenRestyPerformanceItemDto {
-  const OpenRestyPerformanceItemDto({
-    required this.name,
-    required this.params,
-  });
+  const OpenRestyPerformanceItemDto({required this.name, required this.params});
 
   final String name;
   final List<String> params;

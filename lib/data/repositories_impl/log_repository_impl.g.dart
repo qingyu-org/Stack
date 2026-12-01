@@ -21,7 +21,7 @@ final logRepositoryProvider = AutoDisposeFutureProvider<LogRepository>.internal(
   dependencies: <ProviderOrFamily>[activeServerIdProvider],
   allTransitiveDependencies: <ProviderOrFamily>{
     activeServerIdProvider,
-    ...?activeServerIdProvider.allTransitiveDependencies
+    ...?activeServerIdProvider.allTransitiveDependencies,
   },
 );
 

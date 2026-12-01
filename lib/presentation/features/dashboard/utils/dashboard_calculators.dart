@@ -22,7 +22,8 @@ class NetworkSpeedSeries {
     return [...history.where((item) => item.time.isAfter(windowStart)), point];
   }
 
-  static ({List<SpeedPoint> download, List<SpeedPoint> upload}) appendWithGapCheck({
+  static ({List<SpeedPoint> download, List<SpeedPoint> upload})
+  appendWithGapCheck({
     required List<SpeedPoint> downloadHistory,
     required List<SpeedPoint> uploadHistory,
     required double downloadSpeed,
@@ -45,8 +46,16 @@ class NetworkSpeedSeries {
       }
     }
 
-    down = appendPoint(down, SpeedPoint(downloadSpeed < 0 ? 0 : downloadSpeed, now), now);
-    up = appendPoint(up, SpeedPoint(uploadSpeed < 0 ? 0 : uploadSpeed, now), now);
+    down = appendPoint(
+      down,
+      SpeedPoint(downloadSpeed < 0 ? 0 : downloadSpeed, now),
+      now,
+    );
+    up = appendPoint(
+      up,
+      SpeedPoint(uploadSpeed < 0 ? 0 : uploadSpeed, now),
+      now,
+    );
 
     return (download: down, upload: up);
   }

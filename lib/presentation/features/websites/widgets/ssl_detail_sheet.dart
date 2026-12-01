@@ -84,7 +84,11 @@ class _SslDetailSheetState extends State<_SslDetailSheet> {
         title: _ssl.primaryDomain.isEmpty
             ? context.l10n.websites_certificateNumber(_ssl.id)
             : _ssl.primaryDomain,
-        subtitle: SslUIHelper.getProviderLabel(context, _ssl.provider, _ssl.type),
+        subtitle: SslUIHelper.getProviderLabel(
+          context,
+          _ssl.provider,
+          _ssl.type,
+        ),
         trailing: Container(
           height: 34,
           padding: const EdgeInsets.symmetric(horizontal: 9),

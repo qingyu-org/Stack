@@ -3,6 +3,7 @@ import 'dart:io' show Platform;
 
 import 'package:dynamic_app_icon_flutter_plus/dynamic_app_icon_flutter_plus.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
@@ -20,8 +21,36 @@ import 'presentation/features/settings/providers/app_settings_provider.dart';
 import 'presentation/features/settings/widgets/app_lock_gate.dart';
 import 'presentation/common/components/terminal/floating_terminal_bubble.dart';
 
+/// Release 构建里 Flutter 默认把 build 异常画成一块纯灰色，用户只能看到
+/// 「一片灰」，既没有信息也无法反馈。这里换成可读的提示，并在最后附上
+/// 异常摘要，方便截图反馈。
+void _installReleaseErrorWidget() {
+  if (!kReleaseMode) return;
+  ErrorWidget.builder = (details) {
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Container(
+        color: const Color(0xFFF2F2F7),
+        padding: const EdgeInsets.all(16),
+        alignment: Alignment.center,
+        child: Text(
+          '界面渲染出错 / UI error\n\n${details.exceptionAsString()}',
+          maxLines: 10,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+            color: Color(0xFFB3261E),
+            fontSize: 12,
+            height: 1.4,
+          ),
+        ),
+      ),
+    );
+  };
+}
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  _installReleaseErrorWidget();
   await LiquidGlassWidgets.initialize();
   debugPrint('FeatherStack booted');
 

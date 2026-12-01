@@ -18,19 +18,22 @@ String _$dashboardControllerHash() =>
 ///
 /// Copied from [DashboardController].
 @ProviderFor(DashboardController)
-final dashboardControllerProvider = AutoDisposeAsyncNotifierProvider<
-    DashboardController, DashboardViewState>.internal(
-  DashboardController.new,
-  name: r'dashboardControllerProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$dashboardControllerHash,
-  dependencies: <ProviderOrFamily>[dashboardRepositoryProvider],
-  allTransitiveDependencies: <ProviderOrFamily>{
-    dashboardRepositoryProvider,
-    ...?dashboardRepositoryProvider.allTransitiveDependencies
-  },
-);
+final dashboardControllerProvider =
+    AutoDisposeAsyncNotifierProvider<
+      DashboardController,
+      DashboardViewState
+    >.internal(
+      DashboardController.new,
+      name: r'dashboardControllerProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$dashboardControllerHash,
+      dependencies: <ProviderOrFamily>[dashboardRepositoryProvider],
+      allTransitiveDependencies: <ProviderOrFamily>{
+        dashboardRepositoryProvider,
+        ...?dashboardRepositoryProvider.allTransitiveDependencies,
+      },
+    );
 
 typedef _$DashboardController = AutoDisposeAsyncNotifier<DashboardViewState>;
 // ignore_for_file: type=lint

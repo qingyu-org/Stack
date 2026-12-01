@@ -1,8 +1,5 @@
 class ContainerSearchDto {
-  const ContainerSearchDto({
-    required this.total,
-    required this.items,
-  });
+  const ContainerSearchDto({required this.total, required this.items});
 
   final int total;
   final List<ContainerItemDto> items;
@@ -10,7 +7,8 @@ class ContainerSearchDto {
   factory ContainerSearchDto.fromJson(Map<String, dynamic> json) {
     return ContainerSearchDto(
       total: json['total'] as int? ?? 0,
-      items: (json['items'] as List<dynamic>?)
+      items:
+          (json['items'] as List<dynamic>?)
               ?.map((e) => ContainerItemDto.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
@@ -64,13 +62,19 @@ class ContainerItemDto {
       createTime: json['createTime'] as String? ?? '',
       state: json['state'] as String? ?? '',
       runTime: json['runTime'] as String? ?? '',
-      network: (json['network'] as List<dynamic>?)?.map((e) => e as String).toList(),
-      ports: (json['ports'] as List<dynamic>?)?.map((e) => e as String).toList(),
+      network: (json['network'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
+      ports: (json['ports'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
       isFromApp: json['isFromApp'] as bool? ?? false,
       isFromCompose: json['isFromCompose'] as bool? ?? false,
       appName: json['appName'] as String?,
       appInstallName: json['appInstallName'] as String?,
-      websites: (json['websites'] as List<dynamic>?)?.map((e) => e as String).toList(),
+      websites: (json['websites'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
       isPinned: json['isPinned'] as bool? ?? false,
       description: json['description'] as String? ?? '',
     );

@@ -54,6 +54,9 @@ class _TabRepository implements BaotaRepository {
   }
 
   @override
+  Future<void> deleteSite(BaotaSite site) async => setSiteRunning(site, false);
+
+  @override
   Future<List<BaotaDatabase>> listDatabases() async => const [];
 
   @override
@@ -80,7 +83,8 @@ class _TabRepository implements BaotaRepository {
   }
 
   @override
-  Future<BaotaOverview> getOverview() async => const BaotaOverview();
+  Future<BaotaOverview> getOverview({String fallbackHostname = ''}) async =>
+      const BaotaOverview();
 }
 
 Widget _host(Widget child, {List<Override> overrides = const []}) {
@@ -340,6 +344,34 @@ void main() {
     // Restart does not depend on the current running state and stays available.
     expect(find.text('Restart'), findsOneWidget);
   });
+
+  testWidgets(
+    'deleting a site asks for confirmation and calls the repository',
+    (tester) async {
+      final repo = _TabRepository(
+        sites: const [BaotaSite(id: '1', name: 'old.example.com', status: '1')],
+      );
+      await tester.pumpWidget(
+        _host(const BaotaSitesTab(serverId: 17), overrides: [_repo(repo)]),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const ValueKey('baota-site-menu-1')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Delete'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Delete website'), findsOneWidget);
+      expect(find.textContaining('This cannot be undone'), findsOneWidget);
+
+      await tester.tap(find.text('Delete').last);
+      await tester.pumpAndSettle();
+
+      expect(repo.siteCalls, 1);
+      expect(find.text('Website deleted'), findsOneWidget);
+      await _drainToast(tester);
+    },
+  );
 
   testWidgets('a failed site operation surfaces an error and stays usable', (
     tester,

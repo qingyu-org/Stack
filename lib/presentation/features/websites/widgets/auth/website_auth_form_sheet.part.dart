@@ -58,11 +58,17 @@ class _WebsiteAuthFormSheetState extends ConsumerState<_WebsiteAuthFormSheet> {
       text: widget.initialPathAccount?.name ?? '',
     );
     _usernameController = TextEditingController(
-      text: widget.initialAccount?.username ?? widget.initialPathAccount?.username ?? '',
+      text:
+          widget.initialAccount?.username ??
+          widget.initialPathAccount?.username ??
+          '',
     );
     _passwordController = TextEditingController();
     _remarkController = TextEditingController(
-      text: widget.initialAccount?.remark ?? widget.initialPathAccount?.remark ?? '',
+      text:
+          widget.initialAccount?.remark ??
+          widget.initialPathAccount?.remark ??
+          '',
     );
   }
 
@@ -130,7 +136,8 @@ class _WebsiteAuthFormSheetState extends ConsumerState<_WebsiteAuthFormSheet> {
         Navigator.pop(context);
       }
     } catch (e) {
-      if (mounted) showAppErrorToast(l10n.websites_saveFailed, description: '$e');
+      if (mounted)
+        showAppErrorToast(l10n.websites_saveFailed, description: '$e');
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -140,7 +147,9 @@ class _WebsiteAuthFormSheetState extends ConsumerState<_WebsiteAuthFormSheet> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final isPath = widget.scope == 'path';
-    final title = _isEdit ? l10n.websites_editAccount : l10n.websites_addAccount;
+    final title = _isEdit
+        ? l10n.websites_editAccount
+        : l10n.websites_addAccount;
 
     return ActionSheetScaffold(
       panelHeader: Padding(
@@ -181,11 +190,14 @@ class _WebsiteAuthFormSheetState extends ConsumerState<_WebsiteAuthFormSheet> {
                 controller: _pathController,
                 placeholder: l10n.websites_pathExampleAdmin,
                 enabled: !_isEdit,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 12,
+                ),
                 decoration: BoxDecoration(
-                  color: AppColors.secondaryBackground(context)
-                      .withValues(alpha: 0.5),
+                  color: AppColors.secondaryBackground(
+                    context,
+                  ).withValues(alpha: 0.5),
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
@@ -198,11 +210,14 @@ class _WebsiteAuthFormSheetState extends ConsumerState<_WebsiteAuthFormSheet> {
                 controller: _nameController,
                 placeholder: l10n.websites_authNameExample,
                 enabled: !_isEdit,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 12,
+                ),
                 decoration: BoxDecoration(
-                  color: AppColors.secondaryBackground(context)
-                      .withValues(alpha: 0.5),
+                  color: AppColors.secondaryBackground(
+                    context,
+                  ).withValues(alpha: 0.5),
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
@@ -218,8 +233,9 @@ class _WebsiteAuthFormSheetState extends ConsumerState<_WebsiteAuthFormSheet> {
               enabled: !_isEdit,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
               decoration: BoxDecoration(
-                color: AppColors.secondaryBackground(context)
-                    .withValues(alpha: 0.5),
+                color: AppColors.secondaryBackground(
+                  context,
+                ).withValues(alpha: 0.5),
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
@@ -230,13 +246,15 @@ class _WebsiteAuthFormSheetState extends ConsumerState<_WebsiteAuthFormSheet> {
             icon: TablerIcons.key,
             child: CupertinoTextField(
               controller: _passwordController,
-              placeholder:
-                  _isEdit ? l10n.websites_leaveBlankToKeep : l10n.websites_passwordRequired,
+              placeholder: _isEdit
+                  ? l10n.websites_leaveBlankToKeep
+                  : l10n.websites_passwordRequired,
               obscureText: true,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
               decoration: BoxDecoration(
-                color: AppColors.secondaryBackground(context)
-                    .withValues(alpha: 0.5),
+                color: AppColors.secondaryBackground(
+                  context,
+                ).withValues(alpha: 0.5),
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
@@ -250,8 +268,9 @@ class _WebsiteAuthFormSheetState extends ConsumerState<_WebsiteAuthFormSheet> {
               placeholder: l10n.websites_accountRemarkPlaceholder,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
               decoration: BoxDecoration(
-                color: AppColors.secondaryBackground(context)
-                    .withValues(alpha: 0.5),
+                color: AppColors.secondaryBackground(
+                  context,
+                ).withValues(alpha: 0.5),
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
@@ -261,8 +280,11 @@ class _WebsiteAuthFormSheetState extends ConsumerState<_WebsiteAuthFormSheet> {
               padding: const EdgeInsets.only(top: 12, left: 4),
               child: Row(
                 children: [
-                  Icon(TablerIcons.info_circle,
-                      size: 12, color: AppColors.tertiaryLabel(context)),
+                  Icon(
+                    TablerIcons.info_circle,
+                    size: 12,
+                    color: AppColors.tertiaryLabel(context),
+                  ),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
@@ -270,8 +292,9 @@ class _WebsiteAuthFormSheetState extends ConsumerState<_WebsiteAuthFormSheet> {
                           ? l10n.websites_pathAuthImmutableHint
                           : l10n.websites_globalAuthPasswordResetHint,
                       style: TextStyle(
-                          fontSize: 11,
-                          color: AppColors.tertiaryLabel(context)),
+                        fontSize: 11,
+                        color: AppColors.tertiaryLabel(context),
+                      ),
                     ),
                   ),
                 ],
@@ -288,13 +311,15 @@ class _WebsiteAuthFormSheetState extends ConsumerState<_WebsiteAuthFormSheet> {
               onPressed: _isLoading ? null : _save,
               child: _isLoading
                   ? const CupertinoActivityIndicator(
-                      color: CupertinoColors.white)
+                      color: CupertinoColors.white,
+                    )
                   : Text(
                       l10n.websites_confirmSave,
                       style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
-                          color: CupertinoColors.white),
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        color: CupertinoColors.white,
+                      ),
                     ),
             ),
           ),

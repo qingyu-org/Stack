@@ -104,10 +104,14 @@ class BaotaClient {
     Map<String, Object?> params = const {},
     bool failOnStatusFalse = false,
   ]) async {
+    // 宝塔用 query 里的 `action` 分发接口；放进表单体时部分版本会直接
+    // 返回「指定参数无效」。因此这里统一把 action 提到 query。
+    final action = params['action']?.toString();
     final fields = <String, String>{
       ...BaotaAuth.parameters(_apiKey),
       for (final entry in params.entries)
-        if (entry.value != null) entry.key: entry.value.toString(),
+        if (entry.key != 'action' && entry.value != null)
+          entry.key: entry.value.toString(),
     };
     final body = fields.entries
         .map(
@@ -120,6 +124,9 @@ class BaotaClient {
     try {
       final response = await _dio.post<dynamic>(
         endpoint,
+        queryParameters: action == null || action.isEmpty
+            ? null
+            : {'action': action},
         data: body,
         options: Options(
           contentType: Headers.formUrlEncodedContentType,

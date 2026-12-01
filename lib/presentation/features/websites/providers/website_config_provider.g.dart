@@ -34,9 +34,7 @@ abstract class _$WebsiteConfigController
     extends BuildlessAutoDisposeAsyncNotifier<WebsiteConfigFileDto> {
   late final int websiteId;
 
-  FutureOr<WebsiteConfigFileDto> build(
-    int websiteId,
-  );
+  FutureOr<WebsiteConfigFileDto> build(int websiteId);
 }
 
 /// See also [WebsiteConfigController].
@@ -50,25 +48,19 @@ class WebsiteConfigControllerFamily
   const WebsiteConfigControllerFamily();
 
   /// See also [WebsiteConfigController].
-  WebsiteConfigControllerProvider call(
-    int websiteId,
-  ) {
-    return WebsiteConfigControllerProvider(
-      websiteId,
-    );
+  WebsiteConfigControllerProvider call(int websiteId) {
+    return WebsiteConfigControllerProvider(websiteId);
   }
 
   @override
   WebsiteConfigControllerProvider getProviderOverride(
     covariant WebsiteConfigControllerProvider provider,
   ) {
-    return call(
-      provider.websiteId,
-    );
+    return call(provider.websiteId);
   }
 
   static final Iterable<ProviderOrFamily> _dependencies = <ProviderOrFamily>[
-    websiteRepositoryProvider
+    websiteRepositoryProvider,
   ];
 
   @override
@@ -76,9 +68,9 @@ class WebsiteConfigControllerFamily
 
   static final Iterable<ProviderOrFamily> _allTransitiveDependencies =
       <ProviderOrFamily>{
-    websiteRepositoryProvider,
-    ...?websiteRepositoryProvider.allTransitiveDependencies
-  };
+        websiteRepositoryProvider,
+        ...?websiteRepositoryProvider.allTransitiveDependencies,
+      };
 
   @override
   Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
@@ -90,24 +82,25 @@ class WebsiteConfigControllerFamily
 
 /// See also [WebsiteConfigController].
 class WebsiteConfigControllerProvider
-    extends AutoDisposeAsyncNotifierProviderImpl<WebsiteConfigController,
-        WebsiteConfigFileDto> {
+    extends
+        AutoDisposeAsyncNotifierProviderImpl<
+          WebsiteConfigController,
+          WebsiteConfigFileDto
+        > {
   /// See also [WebsiteConfigController].
-  WebsiteConfigControllerProvider(
-    int websiteId,
-  ) : this._internal(
-          () => WebsiteConfigController()..websiteId = websiteId,
-          from: websiteConfigControllerProvider,
-          name: r'websiteConfigControllerProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$websiteConfigControllerHash,
-          dependencies: WebsiteConfigControllerFamily._dependencies,
-          allTransitiveDependencies:
-              WebsiteConfigControllerFamily._allTransitiveDependencies,
-          websiteId: websiteId,
-        );
+  WebsiteConfigControllerProvider(int websiteId)
+    : this._internal(
+        () => WebsiteConfigController()..websiteId = websiteId,
+        from: websiteConfigControllerProvider,
+        name: r'websiteConfigControllerProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$websiteConfigControllerHash,
+        dependencies: WebsiteConfigControllerFamily._dependencies,
+        allTransitiveDependencies:
+            WebsiteConfigControllerFamily._allTransitiveDependencies,
+        websiteId: websiteId,
+      );
 
   WebsiteConfigControllerProvider._internal(
     super._createNotifier, {
@@ -125,9 +118,7 @@ class WebsiteConfigControllerProvider
   FutureOr<WebsiteConfigFileDto> runNotifierBuild(
     covariant WebsiteConfigController notifier,
   ) {
-    return notifier.build(
-      websiteId,
-    );
+    return notifier.build(websiteId);
   }
 
   @override
@@ -147,8 +138,11 @@ class WebsiteConfigControllerProvider
   }
 
   @override
-  AutoDisposeAsyncNotifierProviderElement<WebsiteConfigController,
-      WebsiteConfigFileDto> createElement() {
+  AutoDisposeAsyncNotifierProviderElement<
+    WebsiteConfigController,
+    WebsiteConfigFileDto
+  >
+  createElement() {
     return _WebsiteConfigControllerProviderElement(this);
   }
 
@@ -174,8 +168,12 @@ mixin WebsiteConfigControllerRef
 }
 
 class _WebsiteConfigControllerProviderElement
-    extends AutoDisposeAsyncNotifierProviderElement<WebsiteConfigController,
-        WebsiteConfigFileDto> with WebsiteConfigControllerRef {
+    extends
+        AutoDisposeAsyncNotifierProviderElement<
+          WebsiteConfigController,
+          WebsiteConfigFileDto
+        >
+    with WebsiteConfigControllerRef {
   _WebsiteConfigControllerProviderElement(super.provider);
 
   @override

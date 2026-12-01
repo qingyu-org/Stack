@@ -50,11 +50,7 @@ class ApiFormatException extends AppNetworkException {
 
 /// 当前面板类型/版本不支持该能力。
 class PanelCapabilityException extends AppNetworkException {
-  const PanelCapabilityException(
-    super.message, {
-    this.capability = '',
-  });
+  const PanelCapabilityException(super.message, {this.capability = ''});
 
   final String capability;
 }
-

@@ -31,11 +31,21 @@ abstract interface class SettingRepository {
 
   Future<void> updatePort(int serverPort);
   Future<List<String>> loadInterfaceAddr();
-  Future<void> updateBindInfo({required String ipv6, required String bindAddress});
+  Future<void> updateBindInfo({
+    required String ipv6,
+    required String bindAddress,
+  });
   Future<void> updateSSL(Map<String, dynamic> data);
   Future<Map<String, dynamic>> loadSSLInfo();
-  Future<Map<String, dynamic>> loadMFA({required String title, required int interval});
-  Future<void> bindMFA({required String secret, required String code, required String interval});
+  Future<Map<String, dynamic>> loadMFA({
+    required String title,
+    required int interval,
+  });
+  Future<void> bindMFA({
+    required String secret,
+    required String code,
+    required String interval,
+  });
   Future<List<Map<String, dynamic>>> listPasskeys();
   Future<void> deletePasskey(int id);
 
@@ -57,9 +67,22 @@ abstract interface class SettingRepository {
     String order = 'null',
   });
   Future<Map<String, dynamic>> loadSnapshotData();
-  Future<void> deleteSnapshots({required List<int> ids, bool deleteWithFile = false});
-  Future<void> recoverSnapshot({required int id, bool isNew = false, bool reDownload = false, String taskID = '', String secret = ''});
-  Future<void> rollbackSnapshot({required int id, String taskID = '', String secret = ''});
+  Future<void> deleteSnapshots({
+    required List<int> ids,
+    bool deleteWithFile = false,
+  });
+  Future<void> recoverSnapshot({
+    required int id,
+    bool isNew = false,
+    bool reDownload = false,
+    String taskID = '',
+    String secret = '',
+  });
+  Future<void> rollbackSnapshot({
+    required int id,
+    String taskID = '',
+    String secret = '',
+  });
   Future<void> recreateSnapshot(int id);
   Future<void> updateSnapshotDescription(int id, String description);
 }

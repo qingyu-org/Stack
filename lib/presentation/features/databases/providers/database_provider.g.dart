@@ -40,25 +40,19 @@ class MysqlDatabaseListFamily
   const MysqlDatabaseListFamily();
 
   /// See also [mysqlDatabaseList].
-  MysqlDatabaseListProvider call(
-    ({String dbName, String dbType}) key,
-  ) {
-    return MysqlDatabaseListProvider(
-      key,
-    );
+  MysqlDatabaseListProvider call(({String dbName, String dbType}) key) {
+    return MysqlDatabaseListProvider(key);
   }
 
   @override
   MysqlDatabaseListProvider getProviderOverride(
     covariant MysqlDatabaseListProvider provider,
   ) {
-    return call(
-      provider.key,
-    );
+    return call(provider.key);
   }
 
   static final Iterable<ProviderOrFamily> _dependencies = <ProviderOrFamily>[
-    databaseRepositoryProvider
+    databaseRepositoryProvider,
   ];
 
   @override
@@ -66,9 +60,9 @@ class MysqlDatabaseListFamily
 
   static final Iterable<ProviderOrFamily> _allTransitiveDependencies =
       <ProviderOrFamily>{
-    databaseRepositoryProvider,
-    ...?databaseRepositoryProvider.allTransitiveDependencies
-  };
+        databaseRepositoryProvider,
+        ...?databaseRepositoryProvider.allTransitiveDependencies,
+      };
 
   @override
   Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
@@ -82,24 +76,19 @@ class MysqlDatabaseListFamily
 class MysqlDatabaseListProvider
     extends AutoDisposeFutureProvider<List<DatabaseSearchItemDto>> {
   /// See also [mysqlDatabaseList].
-  MysqlDatabaseListProvider(
-    ({String dbName, String dbType}) key,
-  ) : this._internal(
-          (ref) => mysqlDatabaseList(
-            ref as MysqlDatabaseListRef,
-            key,
-          ),
-          from: mysqlDatabaseListProvider,
-          name: r'mysqlDatabaseListProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$mysqlDatabaseListHash,
-          dependencies: MysqlDatabaseListFamily._dependencies,
-          allTransitiveDependencies:
-              MysqlDatabaseListFamily._allTransitiveDependencies,
-          key: key,
-        );
+  MysqlDatabaseListProvider(({String dbName, String dbType}) key)
+    : this._internal(
+        (ref) => mysqlDatabaseList(ref as MysqlDatabaseListRef, key),
+        from: mysqlDatabaseListProvider,
+        name: r'mysqlDatabaseListProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$mysqlDatabaseListHash,
+        dependencies: MysqlDatabaseListFamily._dependencies,
+        allTransitiveDependencies:
+            MysqlDatabaseListFamily._allTransitiveDependencies,
+        key: key,
+      );
 
   MysqlDatabaseListProvider._internal(
     super._createNotifier, {
@@ -116,8 +105,9 @@ class MysqlDatabaseListProvider
   @override
   Override overrideWith(
     FutureOr<List<DatabaseSearchItemDto>> Function(
-            MysqlDatabaseListRef provider)
-        create,
+      MysqlDatabaseListRef provider,
+    )
+    create,
   ) {
     return ProviderOverride(
       origin: this,
@@ -135,7 +125,7 @@ class MysqlDatabaseListProvider
 
   @override
   AutoDisposeFutureProviderElement<List<DatabaseSearchItemDto>>
-      createElement() {
+  createElement() {
     return _MysqlDatabaseListProviderElement(this);
   }
 
@@ -182,25 +172,19 @@ class PgDatabaseListFamily
   const PgDatabaseListFamily();
 
   /// See also [pgDatabaseList].
-  PgDatabaseListProvider call(
-    ({String dbName, String dbType}) key,
-  ) {
-    return PgDatabaseListProvider(
-      key,
-    );
+  PgDatabaseListProvider call(({String dbName, String dbType}) key) {
+    return PgDatabaseListProvider(key);
   }
 
   @override
   PgDatabaseListProvider getProviderOverride(
     covariant PgDatabaseListProvider provider,
   ) {
-    return call(
-      provider.key,
-    );
+    return call(provider.key);
   }
 
   static final Iterable<ProviderOrFamily> _dependencies = <ProviderOrFamily>[
-    databaseRepositoryProvider
+    databaseRepositoryProvider,
   ];
 
   @override
@@ -208,9 +192,9 @@ class PgDatabaseListFamily
 
   static final Iterable<ProviderOrFamily> _allTransitiveDependencies =
       <ProviderOrFamily>{
-    databaseRepositoryProvider,
-    ...?databaseRepositoryProvider.allTransitiveDependencies
-  };
+        databaseRepositoryProvider,
+        ...?databaseRepositoryProvider.allTransitiveDependencies,
+      };
 
   @override
   Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
@@ -224,24 +208,19 @@ class PgDatabaseListFamily
 class PgDatabaseListProvider
     extends AutoDisposeFutureProvider<List<DatabaseSearchItemDto>> {
   /// See also [pgDatabaseList].
-  PgDatabaseListProvider(
-    ({String dbName, String dbType}) key,
-  ) : this._internal(
-          (ref) => pgDatabaseList(
-            ref as PgDatabaseListRef,
-            key,
-          ),
-          from: pgDatabaseListProvider,
-          name: r'pgDatabaseListProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$pgDatabaseListHash,
-          dependencies: PgDatabaseListFamily._dependencies,
-          allTransitiveDependencies:
-              PgDatabaseListFamily._allTransitiveDependencies,
-          key: key,
-        );
+  PgDatabaseListProvider(({String dbName, String dbType}) key)
+    : this._internal(
+        (ref) => pgDatabaseList(ref as PgDatabaseListRef, key),
+        from: pgDatabaseListProvider,
+        name: r'pgDatabaseListProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$pgDatabaseListHash,
+        dependencies: PgDatabaseListFamily._dependencies,
+        allTransitiveDependencies:
+            PgDatabaseListFamily._allTransitiveDependencies,
+        key: key,
+      );
 
   PgDatabaseListProvider._internal(
     super._createNotifier, {
@@ -258,7 +237,7 @@ class PgDatabaseListProvider
   @override
   Override overrideWith(
     FutureOr<List<DatabaseSearchItemDto>> Function(PgDatabaseListRef provider)
-        create,
+    create,
   ) {
     return ProviderOverride(
       origin: this,
@@ -276,7 +255,7 @@ class PgDatabaseListProvider
 
   @override
   AutoDisposeFutureProviderElement<List<DatabaseSearchItemDto>>
-      createElement() {
+  createElement() {
     return _PgDatabaseListProviderElement(this);
   }
 
@@ -322,25 +301,19 @@ class MysqlStatusFamily extends Family<AsyncValue<Map<String, String>>> {
   const MysqlStatusFamily();
 
   /// See also [mysqlStatus].
-  MysqlStatusProvider call(
-    ({String dbName, String dbType}) key,
-  ) {
-    return MysqlStatusProvider(
-      key,
-    );
+  MysqlStatusProvider call(({String dbName, String dbType}) key) {
+    return MysqlStatusProvider(key);
   }
 
   @override
   MysqlStatusProvider getProviderOverride(
     covariant MysqlStatusProvider provider,
   ) {
-    return call(
-      provider.key,
-    );
+    return call(provider.key);
   }
 
   static final Iterable<ProviderOrFamily> _dependencies = <ProviderOrFamily>[
-    databaseRepositoryProvider
+    databaseRepositoryProvider,
   ];
 
   @override
@@ -348,9 +321,9 @@ class MysqlStatusFamily extends Family<AsyncValue<Map<String, String>>> {
 
   static final Iterable<ProviderOrFamily> _allTransitiveDependencies =
       <ProviderOrFamily>{
-    databaseRepositoryProvider,
-    ...?databaseRepositoryProvider.allTransitiveDependencies
-  };
+        databaseRepositoryProvider,
+        ...?databaseRepositoryProvider.allTransitiveDependencies,
+      };
 
   @override
   Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
@@ -364,24 +337,18 @@ class MysqlStatusFamily extends Family<AsyncValue<Map<String, String>>> {
 class MysqlStatusProvider
     extends AutoDisposeFutureProvider<Map<String, String>> {
   /// See also [mysqlStatus].
-  MysqlStatusProvider(
-    ({String dbName, String dbType}) key,
-  ) : this._internal(
-          (ref) => mysqlStatus(
-            ref as MysqlStatusRef,
-            key,
-          ),
-          from: mysqlStatusProvider,
-          name: r'mysqlStatusProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$mysqlStatusHash,
-          dependencies: MysqlStatusFamily._dependencies,
-          allTransitiveDependencies:
-              MysqlStatusFamily._allTransitiveDependencies,
-          key: key,
-        );
+  MysqlStatusProvider(({String dbName, String dbType}) key)
+    : this._internal(
+        (ref) => mysqlStatus(ref as MysqlStatusRef, key),
+        from: mysqlStatusProvider,
+        name: r'mysqlStatusProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$mysqlStatusHash,
+        dependencies: MysqlStatusFamily._dependencies,
+        allTransitiveDependencies: MysqlStatusFamily._allTransitiveDependencies,
+        key: key,
+      );
 
   MysqlStatusProvider._internal(
     super._createNotifier, {
@@ -459,25 +426,19 @@ class RedisStatusFamily extends Family<AsyncValue<Map<String, String>>> {
   const RedisStatusFamily();
 
   /// See also [redisStatus].
-  RedisStatusProvider call(
-    ({String dbName, String dbType}) key,
-  ) {
-    return RedisStatusProvider(
-      key,
-    );
+  RedisStatusProvider call(({String dbName, String dbType}) key) {
+    return RedisStatusProvider(key);
   }
 
   @override
   RedisStatusProvider getProviderOverride(
     covariant RedisStatusProvider provider,
   ) {
-    return call(
-      provider.key,
-    );
+    return call(provider.key);
   }
 
   static final Iterable<ProviderOrFamily> _dependencies = <ProviderOrFamily>[
-    databaseRepositoryProvider
+    databaseRepositoryProvider,
   ];
 
   @override
@@ -485,9 +446,9 @@ class RedisStatusFamily extends Family<AsyncValue<Map<String, String>>> {
 
   static final Iterable<ProviderOrFamily> _allTransitiveDependencies =
       <ProviderOrFamily>{
-    databaseRepositoryProvider,
-    ...?databaseRepositoryProvider.allTransitiveDependencies
-  };
+        databaseRepositoryProvider,
+        ...?databaseRepositoryProvider.allTransitiveDependencies,
+      };
 
   @override
   Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
@@ -501,24 +462,18 @@ class RedisStatusFamily extends Family<AsyncValue<Map<String, String>>> {
 class RedisStatusProvider
     extends AutoDisposeFutureProvider<Map<String, String>> {
   /// See also [redisStatus].
-  RedisStatusProvider(
-    ({String dbName, String dbType}) key,
-  ) : this._internal(
-          (ref) => redisStatus(
-            ref as RedisStatusRef,
-            key,
-          ),
-          from: redisStatusProvider,
-          name: r'redisStatusProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$redisStatusHash,
-          dependencies: RedisStatusFamily._dependencies,
-          allTransitiveDependencies:
-              RedisStatusFamily._allTransitiveDependencies,
-          key: key,
-        );
+  RedisStatusProvider(({String dbName, String dbType}) key)
+    : this._internal(
+        (ref) => redisStatus(ref as RedisStatusRef, key),
+        from: redisStatusProvider,
+        name: r'redisStatusProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$redisStatusHash,
+        dependencies: RedisStatusFamily._dependencies,
+        allTransitiveDependencies: RedisStatusFamily._allTransitiveDependencies,
+        key: key,
+      );
 
   RedisStatusProvider._internal(
     super._createNotifier, {
@@ -596,25 +551,17 @@ class RedisConfFamily extends Family<AsyncValue<RedisConfDto>> {
   const RedisConfFamily();
 
   /// See also [redisConf].
-  RedisConfProvider call(
-    ({String dbName, String dbType}) key,
-  ) {
-    return RedisConfProvider(
-      key,
-    );
+  RedisConfProvider call(({String dbName, String dbType}) key) {
+    return RedisConfProvider(key);
   }
 
   @override
-  RedisConfProvider getProviderOverride(
-    covariant RedisConfProvider provider,
-  ) {
-    return call(
-      provider.key,
-    );
+  RedisConfProvider getProviderOverride(covariant RedisConfProvider provider) {
+    return call(provider.key);
   }
 
   static final Iterable<ProviderOrFamily> _dependencies = <ProviderOrFamily>[
-    databaseRepositoryProvider
+    databaseRepositoryProvider,
   ];
 
   @override
@@ -622,9 +569,9 @@ class RedisConfFamily extends Family<AsyncValue<RedisConfDto>> {
 
   static final Iterable<ProviderOrFamily> _allTransitiveDependencies =
       <ProviderOrFamily>{
-    databaseRepositoryProvider,
-    ...?databaseRepositoryProvider.allTransitiveDependencies
-  };
+        databaseRepositoryProvider,
+        ...?databaseRepositoryProvider.allTransitiveDependencies,
+      };
 
   @override
   Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
@@ -637,23 +584,18 @@ class RedisConfFamily extends Family<AsyncValue<RedisConfDto>> {
 /// See also [redisConf].
 class RedisConfProvider extends AutoDisposeFutureProvider<RedisConfDto> {
   /// See also [redisConf].
-  RedisConfProvider(
-    ({String dbName, String dbType}) key,
-  ) : this._internal(
-          (ref) => redisConf(
-            ref as RedisConfRef,
-            key,
-          ),
-          from: redisConfProvider,
-          name: r'redisConfProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$redisConfHash,
-          dependencies: RedisConfFamily._dependencies,
-          allTransitiveDependencies: RedisConfFamily._allTransitiveDependencies,
-          key: key,
-        );
+  RedisConfProvider(({String dbName, String dbType}) key)
+    : this._internal(
+        (ref) => redisConf(ref as RedisConfRef, key),
+        from: redisConfProvider,
+        name: r'redisConfProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$redisConfHash,
+        dependencies: RedisConfFamily._dependencies,
+        allTransitiveDependencies: RedisConfFamily._allTransitiveDependencies,
+        key: key,
+      );
 
   RedisConfProvider._internal(
     super._createNotifier, {
@@ -710,7 +652,8 @@ mixin RedisConfRef on AutoDisposeFutureProviderRef<RedisConfDto> {
 }
 
 class _RedisConfProviderElement
-    extends AutoDisposeFutureProviderElement<RedisConfDto> with RedisConfRef {
+    extends AutoDisposeFutureProviderElement<RedisConfDto>
+    with RedisConfRef {
   _RedisConfProviderElement(super.provider);
 
   @override
@@ -729,25 +672,19 @@ class RedisPersistenceFamily extends Family<AsyncValue<RedisPersistenceDto>> {
   const RedisPersistenceFamily();
 
   /// See also [redisPersistence].
-  RedisPersistenceProvider call(
-    ({String dbName, String dbType}) key,
-  ) {
-    return RedisPersistenceProvider(
-      key,
-    );
+  RedisPersistenceProvider call(({String dbName, String dbType}) key) {
+    return RedisPersistenceProvider(key);
   }
 
   @override
   RedisPersistenceProvider getProviderOverride(
     covariant RedisPersistenceProvider provider,
   ) {
-    return call(
-      provider.key,
-    );
+    return call(provider.key);
   }
 
   static final Iterable<ProviderOrFamily> _dependencies = <ProviderOrFamily>[
-    databaseRepositoryProvider
+    databaseRepositoryProvider,
   ];
 
   @override
@@ -755,9 +692,9 @@ class RedisPersistenceFamily extends Family<AsyncValue<RedisPersistenceDto>> {
 
   static final Iterable<ProviderOrFamily> _allTransitiveDependencies =
       <ProviderOrFamily>{
-    databaseRepositoryProvider,
-    ...?databaseRepositoryProvider.allTransitiveDependencies
-  };
+        databaseRepositoryProvider,
+        ...?databaseRepositoryProvider.allTransitiveDependencies,
+      };
 
   @override
   Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
@@ -771,24 +708,19 @@ class RedisPersistenceFamily extends Family<AsyncValue<RedisPersistenceDto>> {
 class RedisPersistenceProvider
     extends AutoDisposeFutureProvider<RedisPersistenceDto> {
   /// See also [redisPersistence].
-  RedisPersistenceProvider(
-    ({String dbName, String dbType}) key,
-  ) : this._internal(
-          (ref) => redisPersistence(
-            ref as RedisPersistenceRef,
-            key,
-          ),
-          from: redisPersistenceProvider,
-          name: r'redisPersistenceProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$redisPersistenceHash,
-          dependencies: RedisPersistenceFamily._dependencies,
-          allTransitiveDependencies:
-              RedisPersistenceFamily._allTransitiveDependencies,
-          key: key,
-        );
+  RedisPersistenceProvider(({String dbName, String dbType}) key)
+    : this._internal(
+        (ref) => redisPersistence(ref as RedisPersistenceRef, key),
+        from: redisPersistenceProvider,
+        name: r'redisPersistenceProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$redisPersistenceHash,
+        dependencies: RedisPersistenceFamily._dependencies,
+        allTransitiveDependencies:
+            RedisPersistenceFamily._allTransitiveDependencies,
+        key: key,
+      );
 
   RedisPersistenceProvider._internal(
     super._createNotifier, {
@@ -861,24 +793,27 @@ String _$databaseControllerHash() =>
 ///
 /// Copied from [DatabaseController].
 @ProviderFor(DatabaseController)
-final databaseControllerProvider = AutoDisposeAsyncNotifierProvider<
-    DatabaseController, DatabaseState>.internal(
-  DatabaseController.new,
-  name: r'databaseControllerProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$databaseControllerHash,
-  dependencies: <ProviderOrFamily>[
-    databaseRepositoryProvider,
-    activeServerIdProvider
-  ],
-  allTransitiveDependencies: <ProviderOrFamily>{
-    databaseRepositoryProvider,
-    ...?databaseRepositoryProvider.allTransitiveDependencies,
-    activeServerIdProvider,
-    ...?activeServerIdProvider.allTransitiveDependencies
-  },
-);
+final databaseControllerProvider =
+    AutoDisposeAsyncNotifierProvider<
+      DatabaseController,
+      DatabaseState
+    >.internal(
+      DatabaseController.new,
+      name: r'databaseControllerProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$databaseControllerHash,
+      dependencies: <ProviderOrFamily>[
+        databaseRepositoryProvider,
+        activeServerIdProvider,
+      ],
+      allTransitiveDependencies: <ProviderOrFamily>{
+        databaseRepositoryProvider,
+        ...?databaseRepositoryProvider.allTransitiveDependencies,
+        activeServerIdProvider,
+        ...?activeServerIdProvider.allTransitiveDependencies,
+      },
+    );
 
 typedef _$DatabaseController = AutoDisposeAsyncNotifier<DatabaseState>;
 String _$databaseManagementControllerHash() =>
@@ -889,10 +824,7 @@ abstract class _$DatabaseManagementController
   late final String dbType;
   late final String dbName;
 
-  FutureOr<DatabaseManagementState> build(
-    String dbType,
-    String dbName,
-  );
+  FutureOr<DatabaseManagementState> build(String dbType, String dbName);
 }
 
 /// MySQL 管理页面控制器。
@@ -927,28 +859,19 @@ class DatabaseManagementControllerFamily
   /// [dbName] 为数据库实例名称（如 mysql-2）。
   ///
   /// Copied from [DatabaseManagementController].
-  DatabaseManagementControllerProvider call(
-    String dbType,
-    String dbName,
-  ) {
-    return DatabaseManagementControllerProvider(
-      dbType,
-      dbName,
-    );
+  DatabaseManagementControllerProvider call(String dbType, String dbName) {
+    return DatabaseManagementControllerProvider(dbType, dbName);
   }
 
   @override
   DatabaseManagementControllerProvider getProviderOverride(
     covariant DatabaseManagementControllerProvider provider,
   ) {
-    return call(
-      provider.dbType,
-      provider.dbName,
-    );
+    return call(provider.dbType, provider.dbName);
   }
 
   static final Iterable<ProviderOrFamily> _dependencies = <ProviderOrFamily>[
-    databaseRepositoryProvider
+    databaseRepositoryProvider,
   ];
 
   @override
@@ -956,9 +879,9 @@ class DatabaseManagementControllerFamily
 
   static final Iterable<ProviderOrFamily> _allTransitiveDependencies =
       <ProviderOrFamily>{
-    databaseRepositoryProvider,
-    ...?databaseRepositoryProvider.allTransitiveDependencies
-  };
+        databaseRepositoryProvider,
+        ...?databaseRepositoryProvider.allTransitiveDependencies,
+      };
 
   @override
   Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
@@ -975,33 +898,33 @@ class DatabaseManagementControllerFamily
 ///
 /// Copied from [DatabaseManagementController].
 class DatabaseManagementControllerProvider
-    extends AutoDisposeAsyncNotifierProviderImpl<DatabaseManagementController,
-        DatabaseManagementState> {
+    extends
+        AutoDisposeAsyncNotifierProviderImpl<
+          DatabaseManagementController,
+          DatabaseManagementState
+        > {
   /// MySQL 管理页面控制器。
   ///
   /// [dbType] 为数据库类型 key（如 mysql、postgresql），
   /// [dbName] 为数据库实例名称（如 mysql-2）。
   ///
   /// Copied from [DatabaseManagementController].
-  DatabaseManagementControllerProvider(
-    String dbType,
-    String dbName,
-  ) : this._internal(
-          () => DatabaseManagementController()
-            ..dbType = dbType
-            ..dbName = dbName,
-          from: databaseManagementControllerProvider,
-          name: r'databaseManagementControllerProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$databaseManagementControllerHash,
-          dependencies: DatabaseManagementControllerFamily._dependencies,
-          allTransitiveDependencies:
-              DatabaseManagementControllerFamily._allTransitiveDependencies,
-          dbType: dbType,
-          dbName: dbName,
-        );
+  DatabaseManagementControllerProvider(String dbType, String dbName)
+    : this._internal(
+        () => DatabaseManagementController()
+          ..dbType = dbType
+          ..dbName = dbName,
+        from: databaseManagementControllerProvider,
+        name: r'databaseManagementControllerProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$databaseManagementControllerHash,
+        dependencies: DatabaseManagementControllerFamily._dependencies,
+        allTransitiveDependencies:
+            DatabaseManagementControllerFamily._allTransitiveDependencies,
+        dbType: dbType,
+        dbName: dbName,
+      );
 
   DatabaseManagementControllerProvider._internal(
     super._createNotifier, {
@@ -1021,10 +944,7 @@ class DatabaseManagementControllerProvider
   FutureOr<DatabaseManagementState> runNotifierBuild(
     covariant DatabaseManagementController notifier,
   ) {
-    return notifier.build(
-      dbType,
-      dbName,
-    );
+    return notifier.build(dbType, dbName);
   }
 
   @override
@@ -1047,8 +967,11 @@ class DatabaseManagementControllerProvider
   }
 
   @override
-  AutoDisposeAsyncNotifierProviderElement<DatabaseManagementController,
-      DatabaseManagementState> createElement() {
+  AutoDisposeAsyncNotifierProviderElement<
+    DatabaseManagementController,
+    DatabaseManagementState
+  >
+  createElement() {
     return _DatabaseManagementControllerProviderElement(this);
   }
 
@@ -1079,9 +1002,12 @@ mixin DatabaseManagementControllerRef
 }
 
 class _DatabaseManagementControllerProviderElement
-    extends AutoDisposeAsyncNotifierProviderElement<
-        DatabaseManagementController,
-        DatabaseManagementState> with DatabaseManagementControllerRef {
+    extends
+        AutoDisposeAsyncNotifierProviderElement<
+          DatabaseManagementController,
+          DatabaseManagementState
+        >
+    with DatabaseManagementControllerRef {
   _DatabaseManagementControllerProviderElement(super.provider);
 
   @override

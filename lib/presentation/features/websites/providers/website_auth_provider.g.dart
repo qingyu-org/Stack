@@ -34,9 +34,7 @@ abstract class _$WebsiteAuthController
     extends BuildlessAutoDisposeAsyncNotifier<WebsiteAuthDto> {
   late final int websiteId;
 
-  FutureOr<WebsiteAuthDto> build(
-    int websiteId,
-  );
+  FutureOr<WebsiteAuthDto> build(int websiteId);
 }
 
 /// See also [WebsiteAuthController].
@@ -49,25 +47,19 @@ class WebsiteAuthControllerFamily extends Family<AsyncValue<WebsiteAuthDto>> {
   const WebsiteAuthControllerFamily();
 
   /// See also [WebsiteAuthController].
-  WebsiteAuthControllerProvider call(
-    int websiteId,
-  ) {
-    return WebsiteAuthControllerProvider(
-      websiteId,
-    );
+  WebsiteAuthControllerProvider call(int websiteId) {
+    return WebsiteAuthControllerProvider(websiteId);
   }
 
   @override
   WebsiteAuthControllerProvider getProviderOverride(
     covariant WebsiteAuthControllerProvider provider,
   ) {
-    return call(
-      provider.websiteId,
-    );
+    return call(provider.websiteId);
   }
 
   static final Iterable<ProviderOrFamily> _dependencies = <ProviderOrFamily>[
-    websiteRepositoryProvider
+    websiteRepositoryProvider,
   ];
 
   @override
@@ -75,9 +67,9 @@ class WebsiteAuthControllerFamily extends Family<AsyncValue<WebsiteAuthDto>> {
 
   static final Iterable<ProviderOrFamily> _allTransitiveDependencies =
       <ProviderOrFamily>{
-    websiteRepositoryProvider,
-    ...?websiteRepositoryProvider.allTransitiveDependencies
-  };
+        websiteRepositoryProvider,
+        ...?websiteRepositoryProvider.allTransitiveDependencies,
+      };
 
   @override
   Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
@@ -89,24 +81,25 @@ class WebsiteAuthControllerFamily extends Family<AsyncValue<WebsiteAuthDto>> {
 
 /// See also [WebsiteAuthController].
 class WebsiteAuthControllerProvider
-    extends AutoDisposeAsyncNotifierProviderImpl<WebsiteAuthController,
-        WebsiteAuthDto> {
+    extends
+        AutoDisposeAsyncNotifierProviderImpl<
+          WebsiteAuthController,
+          WebsiteAuthDto
+        > {
   /// See also [WebsiteAuthController].
-  WebsiteAuthControllerProvider(
-    int websiteId,
-  ) : this._internal(
-          () => WebsiteAuthController()..websiteId = websiteId,
-          from: websiteAuthControllerProvider,
-          name: r'websiteAuthControllerProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$websiteAuthControllerHash,
-          dependencies: WebsiteAuthControllerFamily._dependencies,
-          allTransitiveDependencies:
-              WebsiteAuthControllerFamily._allTransitiveDependencies,
-          websiteId: websiteId,
-        );
+  WebsiteAuthControllerProvider(int websiteId)
+    : this._internal(
+        () => WebsiteAuthController()..websiteId = websiteId,
+        from: websiteAuthControllerProvider,
+        name: r'websiteAuthControllerProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$websiteAuthControllerHash,
+        dependencies: WebsiteAuthControllerFamily._dependencies,
+        allTransitiveDependencies:
+            WebsiteAuthControllerFamily._allTransitiveDependencies,
+        websiteId: websiteId,
+      );
 
   WebsiteAuthControllerProvider._internal(
     super._createNotifier, {
@@ -124,9 +117,7 @@ class WebsiteAuthControllerProvider
   FutureOr<WebsiteAuthDto> runNotifierBuild(
     covariant WebsiteAuthController notifier,
   ) {
-    return notifier.build(
-      websiteId,
-    );
+    return notifier.build(websiteId);
   }
 
   @override
@@ -147,7 +138,7 @@ class WebsiteAuthControllerProvider
 
   @override
   AutoDisposeAsyncNotifierProviderElement<WebsiteAuthController, WebsiteAuthDto>
-      createElement() {
+  createElement() {
     return _WebsiteAuthControllerProviderElement(this);
   }
 
@@ -173,8 +164,12 @@ mixin WebsiteAuthControllerRef
 }
 
 class _WebsiteAuthControllerProviderElement
-    extends AutoDisposeAsyncNotifierProviderElement<WebsiteAuthController,
-        WebsiteAuthDto> with WebsiteAuthControllerRef {
+    extends
+        AutoDisposeAsyncNotifierProviderElement<
+          WebsiteAuthController,
+          WebsiteAuthDto
+        >
+    with WebsiteAuthControllerRef {
   _WebsiteAuthControllerProviderElement(super.provider);
 
   @override
@@ -188,9 +183,7 @@ abstract class _$WebsitePathAuthController
     extends BuildlessAutoDisposeAsyncNotifier<List<WebsitePathAuthItemDto>> {
   late final int websiteId;
 
-  FutureOr<List<WebsitePathAuthItemDto>> build(
-    int websiteId,
-  );
+  FutureOr<List<WebsitePathAuthItemDto>> build(int websiteId);
 }
 
 /// See also [WebsitePathAuthController].
@@ -204,25 +197,19 @@ class WebsitePathAuthControllerFamily
   const WebsitePathAuthControllerFamily();
 
   /// See also [WebsitePathAuthController].
-  WebsitePathAuthControllerProvider call(
-    int websiteId,
-  ) {
-    return WebsitePathAuthControllerProvider(
-      websiteId,
-    );
+  WebsitePathAuthControllerProvider call(int websiteId) {
+    return WebsitePathAuthControllerProvider(websiteId);
   }
 
   @override
   WebsitePathAuthControllerProvider getProviderOverride(
     covariant WebsitePathAuthControllerProvider provider,
   ) {
-    return call(
-      provider.websiteId,
-    );
+    return call(provider.websiteId);
   }
 
   static final Iterable<ProviderOrFamily> _dependencies = <ProviderOrFamily>[
-    websiteRepositoryProvider
+    websiteRepositoryProvider,
   ];
 
   @override
@@ -230,9 +217,9 @@ class WebsitePathAuthControllerFamily
 
   static final Iterable<ProviderOrFamily> _allTransitiveDependencies =
       <ProviderOrFamily>{
-    websiteRepositoryProvider,
-    ...?websiteRepositoryProvider.allTransitiveDependencies
-  };
+        websiteRepositoryProvider,
+        ...?websiteRepositoryProvider.allTransitiveDependencies,
+      };
 
   @override
   Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
@@ -244,24 +231,25 @@ class WebsitePathAuthControllerFamily
 
 /// See also [WebsitePathAuthController].
 class WebsitePathAuthControllerProvider
-    extends AutoDisposeAsyncNotifierProviderImpl<WebsitePathAuthController,
-        List<WebsitePathAuthItemDto>> {
+    extends
+        AutoDisposeAsyncNotifierProviderImpl<
+          WebsitePathAuthController,
+          List<WebsitePathAuthItemDto>
+        > {
   /// See also [WebsitePathAuthController].
-  WebsitePathAuthControllerProvider(
-    int websiteId,
-  ) : this._internal(
-          () => WebsitePathAuthController()..websiteId = websiteId,
-          from: websitePathAuthControllerProvider,
-          name: r'websitePathAuthControllerProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$websitePathAuthControllerHash,
-          dependencies: WebsitePathAuthControllerFamily._dependencies,
-          allTransitiveDependencies:
-              WebsitePathAuthControllerFamily._allTransitiveDependencies,
-          websiteId: websiteId,
-        );
+  WebsitePathAuthControllerProvider(int websiteId)
+    : this._internal(
+        () => WebsitePathAuthController()..websiteId = websiteId,
+        from: websitePathAuthControllerProvider,
+        name: r'websitePathAuthControllerProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$websitePathAuthControllerHash,
+        dependencies: WebsitePathAuthControllerFamily._dependencies,
+        allTransitiveDependencies:
+            WebsitePathAuthControllerFamily._allTransitiveDependencies,
+        websiteId: websiteId,
+      );
 
   WebsitePathAuthControllerProvider._internal(
     super._createNotifier, {
@@ -279,9 +267,7 @@ class WebsitePathAuthControllerProvider
   FutureOr<List<WebsitePathAuthItemDto>> runNotifierBuild(
     covariant WebsitePathAuthController notifier,
   ) {
-    return notifier.build(
-      websiteId,
-    );
+    return notifier.build(websiteId);
   }
 
   @override
@@ -301,8 +287,11 @@ class WebsitePathAuthControllerProvider
   }
 
   @override
-  AutoDisposeAsyncNotifierProviderElement<WebsitePathAuthController,
-      List<WebsitePathAuthItemDto>> createElement() {
+  AutoDisposeAsyncNotifierProviderElement<
+    WebsitePathAuthController,
+    List<WebsitePathAuthItemDto>
+  >
+  createElement() {
     return _WebsitePathAuthControllerProviderElement(this);
   }
 
@@ -328,8 +317,12 @@ mixin WebsitePathAuthControllerRef
 }
 
 class _WebsitePathAuthControllerProviderElement
-    extends AutoDisposeAsyncNotifierProviderElement<WebsitePathAuthController,
-        List<WebsitePathAuthItemDto>> with WebsitePathAuthControllerRef {
+    extends
+        AutoDisposeAsyncNotifierProviderElement<
+          WebsitePathAuthController,
+          List<WebsitePathAuthItemDto>
+        >
+    with WebsitePathAuthControllerRef {
   _WebsitePathAuthControllerProviderElement(super.provider);
 
   @override

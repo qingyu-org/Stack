@@ -8,11 +8,14 @@ import '../../../common/components/floating_tab_bar.dart';
 import '../../../common/components/frosted_header.dart';
 import '../../../common/components/frosted_scaffold.dart';
 import '../../servers/providers/servers_provider.dart';
+import '../../websites/screens/create/website_create_static_page.dart';
+import '../providers/baota_providers.dart';
 import '../tabs/baota_containers_tab.dart';
 import '../tabs/baota_cron_tab.dart';
 import '../tabs/baota_databases_tab.dart';
 import '../tabs/baota_overview_tab.dart';
 import '../tabs/baota_sites_tab.dart';
+import 'baota_tools_page.dart';
 
 /// 宝塔面板详情页。
 ///
@@ -88,7 +91,10 @@ class _BaotaServerDetailPageState extends ConsumerState<BaotaServerDetailPage> {
                     index: _selectedIndex,
                     children: [
                       if (_mountedTabs.contains(0))
-                        BaotaOverviewTab(serverId: widget.serverId)
+                        BaotaOverviewTab(
+                          serverId: widget.serverId,
+                          isActive: _selectedIndex == 0,
+                        )
                       else
                         const SizedBox.shrink(),
                       if (_mountedTabs.contains(1))
@@ -135,6 +141,56 @@ class _BaotaServerDetailPageState extends ConsumerState<BaotaServerDetailPage> {
             child: FrostedHeader(
               title: title,
               onBack: () => Navigator.of(context).maybePop(),
+              rightAvoidance: 92,
+              trailingBuilder: (isDark, isOverlapping) => Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  CupertinoButton(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 6,
+                    ),
+                    minimumSize: Size.zero,
+                    onPressed: () async {
+                      await Navigator.of(context).push(
+                        CupertinoPageRoute<void>(
+                          builder: (_) => WebsiteCreateStaticPage(
+                            serverId: widget.serverId,
+                          ),
+                        ),
+                      );
+                      if (!mounted) return;
+                      ref.invalidate(baotaSitesProvider(widget.serverId));
+                      ref.invalidate(baotaOverviewProvider(widget.serverId));
+                    },
+                    child: Icon(
+                      CupertinoIcons.add,
+                      size: 21,
+                      color: AppColors.label(context),
+                      semanticLabel: context.l10n.serverDetail_new,
+                    ),
+                  ),
+                  CupertinoButton(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 6,
+                    ),
+                    minimumSize: Size.zero,
+                    onPressed: () => Navigator.of(context).push(
+                      CupertinoPageRoute<void>(
+                        builder: (_) =>
+                            BaotaToolsPage(serverId: widget.serverId),
+                      ),
+                    ),
+                    child: Icon(
+                      TablerIcons.tool,
+                      size: 20,
+                      color: AppColors.label(context),
+                      semanticLabel: l10n.baotaTools_title,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ],

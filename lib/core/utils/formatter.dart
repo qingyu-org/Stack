@@ -60,7 +60,7 @@ class Formatter {
     int Function(double amount, int unitIndex) fractionFor,
   ) {
     if (value is String) return value;
-    if (value is! num || value <= 0) return '0 B';
+    if (value is! num || !value.isFinite || value <= 0) return '0 B';
 
     var amount = value.toDouble();
     var unitIndex = 0;

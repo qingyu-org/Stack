@@ -82,7 +82,7 @@ class FileTypeUtils {
     if (item.isDir) return false;
     final ext = item.extension.toLowerCase();
     if (_archiveExts.contains(ext)) return true;
-    
+
     // 处理多重后缀如 .tar.gz
     final name = item.name.toLowerCase();
     return _archiveExts.any((e) => name.endsWith(e));

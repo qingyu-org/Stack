@@ -15,6 +15,7 @@ class BaotaDatabasesTab extends ConsumerWidget {
 
   Future<void> _refresh(WidgetRef ref) async {
     ref.invalidate(baotaDatabasesProvider(serverId));
+    ref.invalidate(baotaDatabaseServiceProvider(serverId));
     await ref.read(baotaDatabasesProvider(serverId).future);
   }
 
@@ -26,13 +27,23 @@ class BaotaDatabasesTab extends ConsumerWidget {
       loading: () => const BaotaLoadingView(),
       error: (error, _) => BaotaErrorView(
         error: error,
-        onRetry: () => ref.invalidate(baotaDatabasesProvider(serverId)),
+        onRetry: () {
+          ref.invalidate(baotaDatabasesProvider(serverId));
+          ref.invalidate(baotaDatabaseServiceProvider(serverId));
+        },
       ),
       data: (items) {
         if (items.isEmpty) {
+          // MySQL 未安装/未启动时面板同样返回空列表，明确提示原因，
+          // 避免用户误以为客户端没有解析到数据。
+          final serviceAvailable = ref
+              .watch(baotaDatabaseServiceProvider(serverId))
+              .valueOrNull;
           return BaotaEmptyView(
             icon: TablerIcons.database,
-            title: l10n.baota_databasesEmpty,
+            title: serviceAvailable == false
+                ? l10n.baota_databaseServiceUnavailable
+                : l10n.baota_databasesEmpty,
             onRefresh: () => _refresh(ref),
           );
         }

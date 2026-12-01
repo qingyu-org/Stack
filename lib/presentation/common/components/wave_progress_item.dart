@@ -25,9 +25,11 @@ class WaveBackgroundPainter extends CustomPainter {
     path.moveTo(0, 0);
     for (double y = 0; y <= size.height; y++) {
       final amplitude = 4.0 * (1.0 - (y / size.height));
-      final dx = fillWidth +
-          math.sin((y / size.height * 2 * math.pi) +
-                  (waveValue * 2 * math.pi)) *
+      final dx =
+          fillWidth +
+          math.sin(
+                (y / size.height * 2 * math.pi) + (waveValue * 2 * math.pi),
+              ) *
               amplitude;
       path.lineTo(dx, y);
     }

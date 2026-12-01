@@ -22,7 +22,9 @@ class DockerImageInfo {
       id: json['id'] as String? ?? '',
       createdAt: json['createdAt'] as String? ?? '',
       isUsed: json['isUsed'] as bool? ?? false,
-      tags: (json['tags'] as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
+      tags:
+          (json['tags'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+          [],
       size: json['size'],
       description: json['description'] as String?,
       isPinned: json['isPinned'] as bool?,
@@ -73,14 +75,14 @@ class ImageRepoDto {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'downloadUrl': downloadUrl,
-        'protocol': protocol,
-        'auth': auth,
-        'username': username,
-        'password': password,
-      };
+    'id': id,
+    'name': name,
+    'downloadUrl': downloadUrl,
+    'protocol': protocol,
+    'auth': auth,
+    'username': username,
+    'password': password,
+  };
 }
 
 class ImageRepoSearchDto {
@@ -94,7 +96,8 @@ class ImageRepoSearchDto {
       total: json['total'] is num
           ? (json['total'] as num).toInt()
           : int.tryParse(json['total']?.toString() ?? '') ?? 0,
-      items: (json['items'] as List<dynamic>?)
+      items:
+          (json['items'] as List<dynamic>?)
               ?.map((e) => ImageRepoDto.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],
@@ -118,12 +121,12 @@ class PageImageReq {
   final String order;
 
   Map<String, dynamic> toJson() => {
-        'page': page,
-        'pageSize': pageSize,
-        'name': name,
-        'orderBy': orderBy,
-        'order': order,
-      };
+    'page': page,
+    'pageSize': pageSize,
+    'name': name,
+    'orderBy': orderBy,
+    'order': order,
+  };
 }
 
 class ImageBuildReq {
@@ -144,31 +147,27 @@ class ImageBuildReq {
   final List<String> args;
 
   Map<String, dynamic> toJson() => {
-        if (taskID != null) 'taskID': taskID,
-        'from': from,
-        'name': name,
-        'dockerfile': dockerfile,
-        if (tags.isNotEmpty) 'tags': tags,
-        if (args.isNotEmpty) 'args': args,
-      };
+    if (taskID != null) 'taskID': taskID,
+    'from': from,
+    'name': name,
+    'dockerfile': dockerfile,
+    if (tags.isNotEmpty) 'tags': tags,
+    if (args.isNotEmpty) 'args': args,
+  };
 }
 
 class ImagePullReq {
-  const ImagePullReq({
-    this.taskID,
-    this.repoID = 0,
-    required this.imageName,
-  });
+  const ImagePullReq({this.taskID, this.repoID = 0, required this.imageName});
 
   final String? taskID;
   final int repoID;
   final List<String> imageName;
 
   Map<String, dynamic> toJson() => {
-        if (taskID != null) 'taskID': taskID,
-        'repoID': repoID,
-        'imageName': imageName,
-      };
+    if (taskID != null) 'taskID': taskID,
+    'repoID': repoID,
+    'imageName': imageName,
+  };
 }
 
 class ImagePushReq {
@@ -185,29 +184,25 @@ class ImagePushReq {
   final String name;
 
   Map<String, dynamic> toJson() => {
-        if (taskID != null) 'taskID': taskID,
-        'repoID': repoID,
-        'tagName': tagName,
-        'name': name,
-      };
+    if (taskID != null) 'taskID': taskID,
+    'repoID': repoID,
+    'tagName': tagName,
+    'name': name,
+  };
 }
 
 class BatchDeleteReq {
-  const BatchDeleteReq({
-    this.taskID,
-    this.force = false,
-    required this.names,
-  });
+  const BatchDeleteReq({this.taskID, this.force = false, required this.names});
 
   final String? taskID;
   final bool force;
   final List<String> names;
 
   Map<String, dynamic> toJson() => {
-        if (taskID != null) 'taskID': taskID,
-        'force': force,
-        'names': names,
-      };
+    if (taskID != null) 'taskID': taskID,
+    'force': force,
+    'names': names,
+  };
 }
 
 class ImageSaveReq {
@@ -224,39 +219,30 @@ class ImageSaveReq {
   final String name;
 
   Map<String, dynamic> toJson() => {
-        if (taskID != null) 'taskID': taskID,
-        'tagName': tagName,
-        'path': path,
-        'name': name,
-      };
+    if (taskID != null) 'taskID': taskID,
+    'tagName': tagName,
+    'path': path,
+    'name': name,
+  };
 }
 
 class ImageTagReq {
-  const ImageTagReq({
-    required this.sourceID,
-    required this.tags,
-  });
+  const ImageTagReq({required this.sourceID, required this.tags});
 
   final String sourceID;
   final List<String> tags;
 
-  Map<String, dynamic> toJson() => {
-        'sourceID': sourceID,
-        'tags': tags,
-      };
+  Map<String, dynamic> toJson() => {'sourceID': sourceID, 'tags': tags};
 }
 
 class ImageLoadReq {
-  const ImageLoadReq({
-    this.taskID,
-    required this.paths,
-  });
+  const ImageLoadReq({this.taskID, required this.paths});
 
   final String? taskID;
   final List<String> paths;
 
   Map<String, dynamic> toJson() => {
-        if (taskID != null) 'taskID': taskID,
-        'paths': paths,
-      };
+    if (taskID != null) 'taskID': taskID,
+    'paths': paths,
+  };
 }

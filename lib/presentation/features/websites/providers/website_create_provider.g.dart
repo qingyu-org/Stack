@@ -13,20 +13,20 @@ String _$websiteCreateMetadataHash() =>
 @ProviderFor(websiteCreateMetadata)
 final websiteCreateMetadataProvider =
     AutoDisposeFutureProvider<WebsiteCreateMetadata>.internal(
-  websiteCreateMetadata,
-  name: r'websiteCreateMetadataProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$websiteCreateMetadataHash,
-  dependencies: <ProviderOrFamily>[websiteRepositoryProvider],
-  allTransitiveDependencies: <ProviderOrFamily>{
-    websiteRepositoryProvider,
-    ...?websiteRepositoryProvider.allTransitiveDependencies
-  },
-);
+      websiteCreateMetadata,
+      name: r'websiteCreateMetadataProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$websiteCreateMetadataHash,
+      dependencies: <ProviderOrFamily>[websiteRepositoryProvider],
+      allTransitiveDependencies: <ProviderOrFamily>{
+        websiteRepositoryProvider,
+        ...?websiteRepositoryProvider.allTransitiveDependencies,
+      },
+    );
 
-typedef WebsiteCreateMetadataRef
-    = AutoDisposeFutureProviderRef<WebsiteCreateMetadata>;
+typedef WebsiteCreateMetadataRef =
+    AutoDisposeFutureProviderRef<WebsiteCreateMetadata>;
 String _$websiteAcmeAccountsHash() =>
     r'b55d0b0550448b50c6412fc1dae18b43c3f5e690';
 
@@ -34,20 +34,20 @@ String _$websiteAcmeAccountsHash() =>
 @ProviderFor(websiteAcmeAccounts)
 final websiteAcmeAccountsProvider =
     AutoDisposeFutureProvider<List<WebsiteAcmeAccountDto>>.internal(
-  websiteAcmeAccounts,
-  name: r'websiteAcmeAccountsProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$websiteAcmeAccountsHash,
-  dependencies: <ProviderOrFamily>[websiteRepositoryProvider],
-  allTransitiveDependencies: <ProviderOrFamily>{
-    websiteRepositoryProvider,
-    ...?websiteRepositoryProvider.allTransitiveDependencies
-  },
-);
+      websiteAcmeAccounts,
+      name: r'websiteAcmeAccountsProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$websiteAcmeAccountsHash,
+      dependencies: <ProviderOrFamily>[websiteRepositoryProvider],
+      allTransitiveDependencies: <ProviderOrFamily>{
+        websiteRepositoryProvider,
+        ...?websiteRepositoryProvider.allTransitiveDependencies,
+      },
+    );
 
-typedef WebsiteAcmeAccountsRef
-    = AutoDisposeFutureProviderRef<List<WebsiteAcmeAccountDto>>;
+typedef WebsiteAcmeAccountsRef =
+    AutoDisposeFutureProviderRef<List<WebsiteAcmeAccountDto>>;
 String _$websiteSslListHash() => r'490dd0b9ea2c95e08dead5f7734fff1b57b330b3';
 
 /// Copied from Dart SDK
@@ -81,25 +81,19 @@ class WebsiteSslListFamily extends Family<AsyncValue<List<WebsiteSslDto>>> {
   const WebsiteSslListFamily();
 
   /// See also [websiteSslList].
-  WebsiteSslListProvider call(
-    int acmeAccountId,
-  ) {
-    return WebsiteSslListProvider(
-      acmeAccountId,
-    );
+  WebsiteSslListProvider call(int acmeAccountId) {
+    return WebsiteSslListProvider(acmeAccountId);
   }
 
   @override
   WebsiteSslListProvider getProviderOverride(
     covariant WebsiteSslListProvider provider,
   ) {
-    return call(
-      provider.acmeAccountId,
-    );
+    return call(provider.acmeAccountId);
   }
 
   static final Iterable<ProviderOrFamily> _dependencies = <ProviderOrFamily>[
-    websiteRepositoryProvider
+    websiteRepositoryProvider,
   ];
 
   @override
@@ -107,9 +101,9 @@ class WebsiteSslListFamily extends Family<AsyncValue<List<WebsiteSslDto>>> {
 
   static final Iterable<ProviderOrFamily> _allTransitiveDependencies =
       <ProviderOrFamily>{
-    websiteRepositoryProvider,
-    ...?websiteRepositoryProvider.allTransitiveDependencies
-  };
+        websiteRepositoryProvider,
+        ...?websiteRepositoryProvider.allTransitiveDependencies,
+      };
 
   @override
   Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
@@ -123,24 +117,19 @@ class WebsiteSslListFamily extends Family<AsyncValue<List<WebsiteSslDto>>> {
 class WebsiteSslListProvider
     extends AutoDisposeFutureProvider<List<WebsiteSslDto>> {
   /// See also [websiteSslList].
-  WebsiteSslListProvider(
-    int acmeAccountId,
-  ) : this._internal(
-          (ref) => websiteSslList(
-            ref as WebsiteSslListRef,
-            acmeAccountId,
-          ),
-          from: websiteSslListProvider,
-          name: r'websiteSslListProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$websiteSslListHash,
-          dependencies: WebsiteSslListFamily._dependencies,
-          allTransitiveDependencies:
-              WebsiteSslListFamily._allTransitiveDependencies,
-          acmeAccountId: acmeAccountId,
-        );
+  WebsiteSslListProvider(int acmeAccountId)
+    : this._internal(
+        (ref) => websiteSslList(ref as WebsiteSslListRef, acmeAccountId),
+        from: websiteSslListProvider,
+        name: r'websiteSslListProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$websiteSslListHash,
+        dependencies: WebsiteSslListFamily._dependencies,
+        allTransitiveDependencies:
+            WebsiteSslListFamily._allTransitiveDependencies,
+        acmeAccountId: acmeAccountId,
+      );
 
   WebsiteSslListProvider._internal(
     super._createNotifier, {
@@ -218,25 +207,19 @@ class WebsiteRuntimesFamily extends Family<AsyncValue<List<RuntimeDto>>> {
   const WebsiteRuntimesFamily();
 
   /// See also [websiteRuntimes].
-  WebsiteRuntimesProvider call(
-    String type,
-  ) {
-    return WebsiteRuntimesProvider(
-      type,
-    );
+  WebsiteRuntimesProvider call(String type) {
+    return WebsiteRuntimesProvider(type);
   }
 
   @override
   WebsiteRuntimesProvider getProviderOverride(
     covariant WebsiteRuntimesProvider provider,
   ) {
-    return call(
-      provider.type,
-    );
+    return call(provider.type);
   }
 
   static final Iterable<ProviderOrFamily> _dependencies = <ProviderOrFamily>[
-    runtimeRepositoryProvider
+    runtimeRepositoryProvider,
   ];
 
   @override
@@ -244,9 +227,9 @@ class WebsiteRuntimesFamily extends Family<AsyncValue<List<RuntimeDto>>> {
 
   static final Iterable<ProviderOrFamily> _allTransitiveDependencies =
       <ProviderOrFamily>{
-    runtimeRepositoryProvider,
-    ...?runtimeRepositoryProvider.allTransitiveDependencies
-  };
+        runtimeRepositoryProvider,
+        ...?runtimeRepositoryProvider.allTransitiveDependencies,
+      };
 
   @override
   Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
@@ -260,24 +243,19 @@ class WebsiteRuntimesFamily extends Family<AsyncValue<List<RuntimeDto>>> {
 class WebsiteRuntimesProvider
     extends AutoDisposeFutureProvider<List<RuntimeDto>> {
   /// See also [websiteRuntimes].
-  WebsiteRuntimesProvider(
-    String type,
-  ) : this._internal(
-          (ref) => websiteRuntimes(
-            ref as WebsiteRuntimesRef,
-            type,
-          ),
-          from: websiteRuntimesProvider,
-          name: r'websiteRuntimesProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$websiteRuntimesHash,
-          dependencies: WebsiteRuntimesFamily._dependencies,
-          allTransitiveDependencies:
-              WebsiteRuntimesFamily._allTransitiveDependencies,
-          type: type,
-        );
+  WebsiteRuntimesProvider(String type)
+    : this._internal(
+        (ref) => websiteRuntimes(ref as WebsiteRuntimesRef, type),
+        from: websiteRuntimesProvider,
+        name: r'websiteRuntimesProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$websiteRuntimesHash,
+        dependencies: WebsiteRuntimesFamily._dependencies,
+        allTransitiveDependencies:
+            WebsiteRuntimesFamily._allTransitiveDependencies,
+        type: type,
+      );
 
   WebsiteRuntimesProvider._internal(
     super._createNotifier, {
@@ -355,25 +333,19 @@ class WebsiteDbInstancesFamily extends Family<AsyncValue<List<AppServiceDto>>> {
   const WebsiteDbInstancesFamily();
 
   /// See also [websiteDbInstances].
-  WebsiteDbInstancesProvider call(
-    String key,
-  ) {
-    return WebsiteDbInstancesProvider(
-      key,
-    );
+  WebsiteDbInstancesProvider call(String key) {
+    return WebsiteDbInstancesProvider(key);
   }
 
   @override
   WebsiteDbInstancesProvider getProviderOverride(
     covariant WebsiteDbInstancesProvider provider,
   ) {
-    return call(
-      provider.key,
-    );
+    return call(provider.key);
   }
 
   static final Iterable<ProviderOrFamily> _dependencies = <ProviderOrFamily>[
-    activeServerIdProvider
+    activeServerIdProvider,
   ];
 
   @override
@@ -381,9 +353,9 @@ class WebsiteDbInstancesFamily extends Family<AsyncValue<List<AppServiceDto>>> {
 
   static final Iterable<ProviderOrFamily> _allTransitiveDependencies =
       <ProviderOrFamily>{
-    activeServerIdProvider,
-    ...?activeServerIdProvider.allTransitiveDependencies
-  };
+        activeServerIdProvider,
+        ...?activeServerIdProvider.allTransitiveDependencies,
+      };
 
   @override
   Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
@@ -397,24 +369,19 @@ class WebsiteDbInstancesFamily extends Family<AsyncValue<List<AppServiceDto>>> {
 class WebsiteDbInstancesProvider
     extends AutoDisposeFutureProvider<List<AppServiceDto>> {
   /// See also [websiteDbInstances].
-  WebsiteDbInstancesProvider(
-    String key,
-  ) : this._internal(
-          (ref) => websiteDbInstances(
-            ref as WebsiteDbInstancesRef,
-            key,
-          ),
-          from: websiteDbInstancesProvider,
-          name: r'websiteDbInstancesProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$websiteDbInstancesHash,
-          dependencies: WebsiteDbInstancesFamily._dependencies,
-          allTransitiveDependencies:
-              WebsiteDbInstancesFamily._allTransitiveDependencies,
-          key: key,
-        );
+  WebsiteDbInstancesProvider(String key)
+    : this._internal(
+        (ref) => websiteDbInstances(ref as WebsiteDbInstancesRef, key),
+        from: websiteDbInstancesProvider,
+        name: r'websiteDbInstancesProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$websiteDbInstancesHash,
+        dependencies: WebsiteDbInstancesFamily._dependencies,
+        allTransitiveDependencies:
+            WebsiteDbInstancesFamily._allTransitiveDependencies,
+        key: key,
+      );
 
   WebsiteDbInstancesProvider._internal(
     super._createNotifier, {
@@ -431,7 +398,7 @@ class WebsiteDbInstancesProvider
   @override
   Override overrideWith(
     FutureOr<List<AppServiceDto>> Function(WebsiteDbInstancesRef provider)
-        create,
+    create,
   ) {
     return ProviderOverride(
       origin: this,
@@ -486,24 +453,27 @@ String _$websiteCreateControllerHash() =>
 
 /// See also [WebsiteCreateController].
 @ProviderFor(WebsiteCreateController)
-final websiteCreateControllerProvider = AutoDisposeNotifierProvider<
-    WebsiteCreateController, AsyncValue<void>>.internal(
-  WebsiteCreateController.new,
-  name: r'websiteCreateControllerProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$websiteCreateControllerHash,
-  dependencies: <ProviderOrFamily>[
-    websiteRepositoryProvider,
-    websitesControllerProvider
-  ],
-  allTransitiveDependencies: <ProviderOrFamily>{
-    websiteRepositoryProvider,
-    ...?websiteRepositoryProvider.allTransitiveDependencies,
-    websitesControllerProvider,
-    ...?websitesControllerProvider.allTransitiveDependencies
-  },
-);
+final websiteCreateControllerProvider =
+    AutoDisposeNotifierProvider<
+      WebsiteCreateController,
+      AsyncValue<void>
+    >.internal(
+      WebsiteCreateController.new,
+      name: r'websiteCreateControllerProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$websiteCreateControllerHash,
+      dependencies: <ProviderOrFamily>[
+        websiteRepositoryProvider,
+        websitesControllerProvider,
+      ],
+      allTransitiveDependencies: <ProviderOrFamily>{
+        websiteRepositoryProvider,
+        ...?websiteRepositoryProvider.allTransitiveDependencies,
+        websitesControllerProvider,
+        ...?websitesControllerProvider.allTransitiveDependencies,
+      },
+    );
 
 typedef _$WebsiteCreateController = AutoDisposeNotifier<AsyncValue<void>>;
 // ignore_for_file: type=lint

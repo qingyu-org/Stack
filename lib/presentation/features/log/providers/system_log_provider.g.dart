@@ -11,24 +11,27 @@ String _$systemLogControllerHash() =>
 
 /// See also [SystemLogController].
 @ProviderFor(SystemLogController)
-final systemLogControllerProvider = AutoDisposeAsyncNotifierProvider<
-    SystemLogController, SystemLogState>.internal(
-  SystemLogController.new,
-  name: r'systemLogControllerProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$systemLogControllerHash,
-  dependencies: <ProviderOrFamily>[
-    logRepositoryProvider,
-    activeServerIdProvider
-  ],
-  allTransitiveDependencies: <ProviderOrFamily>{
-    logRepositoryProvider,
-    ...?logRepositoryProvider.allTransitiveDependencies,
-    activeServerIdProvider,
-    ...?activeServerIdProvider.allTransitiveDependencies
-  },
-);
+final systemLogControllerProvider =
+    AutoDisposeAsyncNotifierProvider<
+      SystemLogController,
+      SystemLogState
+    >.internal(
+      SystemLogController.new,
+      name: r'systemLogControllerProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$systemLogControllerHash,
+      dependencies: <ProviderOrFamily>[
+        logRepositoryProvider,
+        activeServerIdProvider,
+      ],
+      allTransitiveDependencies: <ProviderOrFamily>{
+        logRepositoryProvider,
+        ...?logRepositoryProvider.allTransitiveDependencies,
+        activeServerIdProvider,
+        ...?activeServerIdProvider.allTransitiveDependencies,
+      },
+    );
 
 typedef _$SystemLogController = AutoDisposeAsyncNotifier<SystemLogState>;
 // ignore_for_file: type=lint

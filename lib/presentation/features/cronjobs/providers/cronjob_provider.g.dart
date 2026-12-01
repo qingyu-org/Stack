@@ -12,17 +12,17 @@ String _$cronjobControllerHash() => r'2e02662decdfd84db809a27b106ba12c0b9abde9';
 @ProviderFor(CronjobController)
 final cronjobControllerProvider =
     AutoDisposeAsyncNotifierProvider<CronjobController, CronjobState>.internal(
-  CronjobController.new,
-  name: r'cronjobControllerProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$cronjobControllerHash,
-  dependencies: <ProviderOrFamily>[cronjobRepositoryProvider],
-  allTransitiveDependencies: <ProviderOrFamily>{
-    cronjobRepositoryProvider,
-    ...?cronjobRepositoryProvider.allTransitiveDependencies
-  },
-);
+      CronjobController.new,
+      name: r'cronjobControllerProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$cronjobControllerHash,
+      dependencies: <ProviderOrFamily>[cronjobRepositoryProvider],
+      allTransitiveDependencies: <ProviderOrFamily>{
+        cronjobRepositoryProvider,
+        ...?cronjobRepositoryProvider.allTransitiveDependencies,
+      },
+    );
 
 typedef _$CronjobController = AutoDisposeAsyncNotifier<CronjobState>;
 // ignore_for_file: type=lint
