@@ -315,6 +315,11 @@ class _SparklinePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    // 极端布局（无界宽度或尚未测量）下不做任何绘制，避免把 Infinity
+    // 交给渐变/Skia 后整块区域画不出来。
+    if (!size.width.isFinite || size.width <= 0) return;
+    if (!size.height.isFinite || size.height <= 0) return;
+
     final gridPaint = Paint()
       ..color = gridColor
       ..strokeWidth = 1;
