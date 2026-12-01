@@ -223,121 +223,125 @@ jobs:
           path: dist/*
           if-no-files-found: error
 
-  ios:
-    name: iOS unsigned IPA
-    needs: verify
-    runs-on: macos-latest
-    # macOS 运行器偶发排队超时/不可用；iOS 是可选产物，失败或取消不应
-    # 阻塞 Android / Windows 已成功的发布。
-    continue-on-error: true
-    env:
-      RELEASE_TAG: ${{ github.event_name == 'push' && github.ref_name || inputs.version }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          flutter-version: "3.50.1"
-          channel: stable
-          cache: true
-
-      - name: Resolve version
-        run: |
-          TAG="$RELEASE_TAG"
-          if [ -z "$TAG" ]; then
-            TAG="v$(grep '^version:' pubspec.yaml | sed 's/version:[[:space:]]*//' | cut -d+ -f1)"
-          fi
-          case "$TAG" in v*) ;; *) TAG="v$TAG" ;; esac
-          echo "VERSION_NAME=${TAG#v}" >> "$GITHUB_ENV"
-          echo "VERSION_CODE=$(grep '^version:' pubspec.yaml | sed 's/version:[[:space:]]*//' | cut -d+ -f2)" >> "$GITHUB_ENV"
-
-      - name: Resolve dependencies
-        run: flutter pub get
-
-      - name: Build unsigned app
-        run: |
-          flutter build ios --release --no-codesign \
-            --build-name="$VERSION_NAME" \
-            --build-number="$VERSION_CODE"
-
-      - name: Package IPA
-        run: |
-          mkdir -p dist/Payload
-          cp -R build/ios/iphoneos/Runner.app dist/Payload/
-          cd dist
-          zip -qry "FeatherStack-${VERSION_NAME}-ios-unsigned.ipa" Payload
-          rm -rf Payload
-          ls -lh
-
-      - name: Upload iOS artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: ios
-          path: dist/*.ipa
-          if-no-files-found: error
-
-  windows:
-    name: Windows x64 zip
-    needs: verify
-    runs-on: windows-latest
-    env:
-      RELEASE_TAG: ${{ github.event_name == 'push' && github.ref_name || inputs.version }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          flutter-version: "3.50.1"
-          channel: stable
-          cache: true
-
-      - name: Resolve version
-        shell: bash
-        run: |
-          TAG="$RELEASE_TAG"
-          if [ -z "$TAG" ]; then
-            TAG="v$(grep '^version:' pubspec.yaml | sed 's/version:[[:space:]]*//' | cut -d+ -f1)"
-          fi
-          case "$TAG" in v*) ;; *) TAG="v$TAG" ;; esac
-          echo "VERSION_NAME=${TAG#v}" >> "$GITHUB_ENV"
-          echo "VERSION_CODE=$(grep '^version:' pubspec.yaml | sed 's/version:[[:space:]]*//' | cut -d+ -f2)" >> "$GITHUB_ENV"
-
-      - name: Resolve dependencies
-        run: flutter pub get
-
-      - name: Build Windows app
-        run: |
-          flutter build windows --release `
-            --build-name="$env:VERSION_NAME" `
-            --build-number="$env:VERSION_CODE"
-
-      - name: Package zip
-        shell: pwsh
-        run: |
-          $exe = Get-ChildItem build\windows -Recurse -Filter FeatherStack.exe | Select-Object -First 1
-          if (-not $exe) { throw "FeatherStack.exe not found" }
-          $dir = $exe.Directory.FullName
-          New-Item -ItemType Directory -Force dist | Out-Null
-          Compress-Archive -Path "$dir\*" -DestinationPath "dist\FeatherStack-$env:VERSION_NAME-windows-x64.zip" -Force
-          Get-ChildItem dist
-
-      - name: Upload Windows artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: windows
-          path: dist/*.zip
-          if-no-files-found: error
-
+  # 暂时停用 iOS：当前只发布 Android。恢复时取消下面整段注释，并把
+  # release 任务的 needs / if 一并恢复。
+#   ios:
+#     name: iOS unsigned IPA
+#     needs: verify
+#     runs-on: macos-latest
+#     # macOS 运行器偶发排队超时/不可用；iOS 是可选产物，失败或取消不应
+#     # 阻塞 Android / Windows 已成功的发布。
+#     continue-on-error: true
+#     env:
+#       RELEASE_TAG: ${{ github.event_name == 'push' && github.ref_name || inputs.version }}
+#     steps:
+#       - name: Checkout
+#         uses: actions/checkout@v4
+#
+#       - name: Set up Flutter
+#         uses: subosito/flutter-action@v2
+#         with:
+#           flutter-version: "3.50.1"
+#           channel: stable
+#           cache: true
+#
+#       - name: Resolve version
+#         run: |
+#           TAG="$RELEASE_TAG"
+#           if [ -z "$TAG" ]; then
+#             TAG="v$(grep '^version:' pubspec.yaml | sed 's/version:[[:space:]]*//' | cut -d+ -f1)"
+#           fi
+#           case "$TAG" in v*) ;; *) TAG="v$TAG" ;; esac
+#           echo "VERSION_NAME=${TAG#v}" >> "$GITHUB_ENV"
+#           echo "VERSION_CODE=$(grep '^version:' pubspec.yaml | sed 's/version:[[:space:]]*//' | cut -d+ -f2)" >> "$GITHUB_ENV"
+#
+#       - name: Resolve dependencies
+#         run: flutter pub get
+#
+#       - name: Build unsigned app
+#         run: |
+#           flutter build ios --release --no-codesign \
+#             --build-name="$VERSION_NAME" \
+#             --build-number="$VERSION_CODE"
+#
+#       - name: Package IPA
+#         run: |
+#           mkdir -p dist/Payload
+#           cp -R build/ios/iphoneos/Runner.app dist/Payload/
+#           cd dist
+#           zip -qry "FeatherStack-${VERSION_NAME}-ios-unsigned.ipa" Payload
+#           rm -rf Payload
+#           ls -lh
+#
+#       - name: Upload iOS artifact
+#         uses: actions/upload-artifact@v4
+#         with:
+#           name: ios
+#           path: dist/*.ipa
+#           if-no-files-found: error
+#
+  # 暂时停用 Windows：当前只发布 Android。恢复时取消下面整段注释，并把
+  # release 任务的 needs / if 一并恢复。
+#   windows:
+#     name: Windows x64 zip
+#     needs: verify
+#     runs-on: windows-latest
+#     env:
+#       RELEASE_TAG: ${{ github.event_name == 'push' && github.ref_name || inputs.version }}
+#     steps:
+#       - name: Checkout
+#         uses: actions/checkout@v4
+#
+#       - name: Set up Flutter
+#         uses: subosito/flutter-action@v2
+#         with:
+#           flutter-version: "3.50.1"
+#           channel: stable
+#           cache: true
+#
+#       - name: Resolve version
+#         shell: bash
+#         run: |
+#           TAG="$RELEASE_TAG"
+#           if [ -z "$TAG" ]; then
+#             TAG="v$(grep '^version:' pubspec.yaml | sed 's/version:[[:space:]]*//' | cut -d+ -f1)"
+#           fi
+#           case "$TAG" in v*) ;; *) TAG="v$TAG" ;; esac
+#           echo "VERSION_NAME=${TAG#v}" >> "$GITHUB_ENV"
+#           echo "VERSION_CODE=$(grep '^version:' pubspec.yaml | sed 's/version:[[:space:]]*//' | cut -d+ -f2)" >> "$GITHUB_ENV"
+#
+#       - name: Resolve dependencies
+#         run: flutter pub get
+#
+#       - name: Build Windows app
+#         run: |
+#           flutter build windows --release `
+#             --build-name="$env:VERSION_NAME" `
+#             --build-number="$env:VERSION_CODE"
+#
+#       - name: Package zip
+#         shell: pwsh
+#         run: |
+#           $exe = Get-ChildItem build\windows -Recurse -Filter FeatherStack.exe | Select-Object -First 1
+#           if (-not $exe) { throw "FeatherStack.exe not found" }
+#           $dir = $exe.Directory.FullName
+#           New-Item -ItemType Directory -Force dist | Out-Null
+#           Compress-Archive -Path "$dir\*" -DestinationPath "dist\FeatherStack-$env:VERSION_NAME-windows-x64.zip" -Force
+#           Get-ChildItem dist
+#
+#       - name: Upload Windows artifact
+#         uses: actions/upload-artifact@v4
+#         with:
+#           name: windows
+#           path: dist/*.zip
+#           if-no-files-found: error
+#
   release:
     name: Publish GitHub Release
-    needs: [android, ios, windows]
-    # 只要求真正要发布的 Android / Windows 成功；iOS 失败或被取消时
-    # 仍然发布已有产物。
-    if: always() && needs.android.result == 'success' && needs.windows.result == 'success'
+    needs: [android]
+    # 目前只发布 Android。iOS / Windows 任务已暂时注释；恢复时把这里
+    # 的 needs 与 if 一并改回。
+    if: needs.android.result == 'success'
     runs-on: ubuntu-latest
     env:
       RELEASE_TAG: ${{ github.event_name == 'push' && github.ref_name || inputs.version }}
