@@ -227,6 +227,9 @@ jobs:
     name: iOS unsigned IPA
     needs: verify
     runs-on: macos-latest
+    # macOS 运行器偶发排队超时/不可用；iOS 是可选产物，失败或取消不应
+    # 阻塞 Android / Windows 已成功的发布。
+    continue-on-error: true
     env:
       RELEASE_TAG: ${{ github.event_name == 'push' && github.ref_name || inputs.version }}
     steps:
@@ -332,6 +335,9 @@ jobs:
   release:
     name: Publish GitHub Release
     needs: [android, ios, windows]
+    # 只要求真正要发布的 Android / Windows 成功；iOS 失败或被取消时
+    # 仍然发布已有产物。
+    if: always() && needs.android.result == 'success' && needs.windows.result == 'success'
     runs-on: ubuntu-latest
     env:
       RELEASE_TAG: ${{ github.event_name == 'push' && github.ref_name || inputs.version }}
