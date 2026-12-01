@@ -1,5 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
@@ -10,7 +9,6 @@ import '../../../common/components/skeleton_item.dart';
 import '../../app_store/screens/app_store_page.dart';
 import '../../cronjobs/screens/cronjob_page.dart';
 import '../../databases/screens/database_page.dart';
-import '../../server_detail/providers/active_server_provider.dart';
 import '../../server_detail/screens/server_detail_page.dart';
 import 'server_card_shared.dart';
 
@@ -144,10 +142,7 @@ class SimpleServerCard extends StatelessWidget {
   void _openWebsitesPage(BuildContext context) {
     Navigator.of(context).push(
       CupertinoPageRoute<void>(
-        builder: (_) => ProviderScope(
-          overrides: [activeServerIdProvider.overrideWithValue(server.id)],
-          child: const ServerDetailPage(initialIndex: 1),
-        ),
+        builder: (_) => ServerDetailPage(serverId: server.id, initialIndex: 1),
       ),
     );
   }

@@ -22,7 +22,7 @@ typedef DbBackupKey = ({String type, String name, String dbName});
 final databaseBackupControllerProvider = AsyncNotifierProvider.autoDispose
     .family<DatabaseBackupController, AppBackupState, DbBackupKey>(
       DatabaseBackupController.new,
-      dependencies: [backupRepositoryProvider],
+      dependencies: [backupRepositoryProvider, activeServerIdProvider],
     );
 
 class DatabaseBackupController

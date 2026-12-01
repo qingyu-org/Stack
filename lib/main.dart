@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert' show LineSplitter;
 import 'dart:io' show Platform;
 
 import 'package:dynamic_app_icon_flutter_plus/dynamic_app_icon_flutter_plus.dart';
@@ -23,10 +24,18 @@ import 'presentation/common/components/terminal/floating_terminal_bubble.dart';
 
 /// Release 构建里 Flutter 默认把 build 异常画成一块纯灰色，用户只能看到
 /// 「一片灰」，既没有信息也无法反馈。这里换成可读的提示，并在最后附上
-/// 异常摘要，方便截图反馈。
+/// 异常摘要和前几层调用栈，方便截图定位。
 void _installReleaseErrorWidget() {
   if (!kReleaseMode) return;
   ErrorWidget.builder = (details) {
+    final frames = const LineSplitter()
+        .convert(details.stack?.toString() ?? '')
+        .where((line) => line.trim().startsWith('#'))
+        .take(6)
+        .join('\n');
+    final message = frames.isEmpty
+        ? details.exceptionAsString()
+        : '${details.exceptionAsString()}\n\n$frames';
     return Directionality(
       textDirection: TextDirection.ltr,
       child: Container(
@@ -34,8 +43,8 @@ void _installReleaseErrorWidget() {
         padding: const EdgeInsets.all(16),
         alignment: Alignment.center,
         child: Text(
-          '界面渲染出错 / UI error\n\n${details.exceptionAsString()}',
-          maxLines: 10,
+          '界面渲染出错 / UI error\n\n$message',
+          maxLines: 14,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(
             color: Color(0xFFB3261E),

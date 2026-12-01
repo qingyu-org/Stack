@@ -7,7 +7,7 @@ import '../models/panel_settings_view_state.dart';
 
 part 'panel_settings_provider.g.dart';
 
-@Riverpod(dependencies: [settingRepository])
+@Riverpod(dependencies: [settingRepository, activeServerId])
 class PanelSettingsController extends _$PanelSettingsController {
   @override
   Future<PanelSettingsViewState> build() async {

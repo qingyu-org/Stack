@@ -17,7 +17,11 @@ typedef DbImportKey = ({String type, String name, String dbName});
 final databaseImportBackupProvider = AsyncNotifierProvider.autoDispose
     .family<DatabaseImportBackupNotifier, ImportBackupState, DbImportKey>(
       DatabaseImportBackupNotifier.new,
-      dependencies: [backupRepositoryProvider, settingRepositoryProvider],
+      dependencies: [
+        backupRepositoryProvider,
+        settingRepositoryProvider,
+        activeServerIdProvider,
+      ],
     );
 
 class ImportBackupState {

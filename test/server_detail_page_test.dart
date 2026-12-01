@@ -11,15 +11,15 @@ import 'package:mono_dash/presentation/features/dashboard/models/dashboard_view_
 import 'package:mono_dash/presentation/features/dashboard/models/disk_io_rate.dart';
 import 'package:mono_dash/presentation/features/dashboard/models/speed_point.dart';
 import 'package:mono_dash/presentation/features/dashboard/providers/dashboard_provider.dart';
-import 'package:mono_dash/presentation/features/server_detail/providers/active_server_provider.dart';
 import 'package:mono_dash/presentation/features/server_detail/screens/server_detail_page.dart';
 import 'package:mono_dash/presentation/features/servers/providers/servers_provider.dart';
 
 /// 1Panel 服务器详情页回归测试。
 ///
-/// 用户反馈「1Panel 打开后一片灰」。灰屏在 release 构建里通常意味着 build
-/// 抛异常（release 的 ErrorWidget 是一块灰）。这里用一台 1Panel 服务器
-/// 真实构建整个详情页，确保概览、标题栏和悬浮 Tab 都能正常渲染。
+/// 用户反馈「1Panel 打开后一片灰」，beta.4 的 ErrorWidget 显示真实原因是
+/// `activeServerIdProvider must be overridden`。现在 [ServerDetailPage]
+/// 自己用 serverId 注入 ProviderScope，这里故意不在外层提供任何 override，
+/// 以确保页面从任意入口都能独立渲染。
 void main() {
   Server _onePanelServer() {
     final server = Server()
@@ -113,7 +113,6 @@ void main() {
   Widget app({int serverId = 42}) {
     return ProviderScope(
       overrides: [
-        activeServerIdProvider.overrideWithValue(serverId),
         serversNotifierProvider.overrideWith(
           () => _FakeServersNotifier([_onePanelServer()]),
         ),
@@ -125,7 +124,7 @@ void main() {
         locale: const Locale('zh'),
         supportedLocales: AppLocalizations.supportedLocales,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
-        home: const ServerDetailPage(),
+        home: ServerDetailPage(serverId: serverId),
       ),
     );
   }

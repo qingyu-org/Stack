@@ -22,10 +22,15 @@ final panelCapabilitiesProvider = Provider.family<PanelCapabilities, int>((
 });
 
 /// 当前激活服务器的能力矩阵。
+///
+/// 必须声明 `dependencies: [activeServerIdProvider]`：详情页会在自己的
+/// `ProviderScope` 里覆盖 activeServerId，缺少这条声明时 Riverpod 会把
+/// 本 Provider 初始化在父容器中（release 下没有断言），读到未覆盖的
+/// activeServerId 就会抛 UnimplementedError，整页变成灰屏。
 final activePanelCapabilitiesProvider = Provider<PanelCapabilities>((ref) {
   final serverId = ref.watch(activeServerIdProvider);
   return ref.watch(panelCapabilitiesProvider(serverId));
-});
+}, dependencies: [activeServerIdProvider]);
 
 /// 面板是否为宝塔；用于少量产品级文案/入口。
 final activePanelIsBaotaProvider = Provider<bool>((ref) {
@@ -39,4 +44,4 @@ final activePanelIsBaotaProvider = Provider<bool>((ref) {
     }
   }
   return false;
-});
+}, dependencies: [activeServerIdProvider]);

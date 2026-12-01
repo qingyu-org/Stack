@@ -1,8 +1,6 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../presentation/features/server_detail/providers/active_server_provider.dart';
 import '../../presentation/features/server_detail/screens/server_detail_page.dart';
 import '../../presentation/features/servers/screens/servers_page.dart';
 import 'sheet_route_tracker.dart';
@@ -33,10 +31,8 @@ final appRouter = GoRouter(
         final id = int.tryParse(idStr) ?? 0;
         return CupertinoPage<void>(
           key: state.pageKey,
-          child: ProviderScope(
-            overrides: [activeServerIdProvider.overrideWithValue(id)],
-            child: const ServerDetailPage(),
-          ),
+          // 页面内部自己 override activeServerIdProvider，这里只传 id。
+          child: ServerDetailPage(serverId: id),
         );
       },
     ),

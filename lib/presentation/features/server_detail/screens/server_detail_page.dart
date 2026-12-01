@@ -33,18 +33,39 @@ import '../widgets/menus/websites_overlay_menu.dart';
 
 /// 面板详情页容器：5 个 Tab（概览 / 网站 / 文件 / 容器 / 更多）。
 ///
-/// 通过父级 `ProviderScope.overrides` 注入 `activeServerIdProvider`，
-/// 各 Tab 内部可直接 `ref.watch(activeServerIdProvider)` 获取当前服务器 id。
-class ServerDetailPage extends ConsumerStatefulWidget {
-  const ServerDetailPage({super.key, this.initialIndex = 0});
+/// 页面接收 [serverId] 并在内部注入 `activeServerIdProvider`。这样任何
+/// 入口（路由、服务器卡片、未来的深链）都不再依赖调用方是否记得 override。
+/// 此前 1Panel 页面会抛 `activeServerIdProvider must be overridden` 并整页
+/// 变成 ErrorWidget。
+class ServerDetailPage extends StatelessWidget {
+  const ServerDetailPage({
+    super.key,
+    required this.serverId,
+    this.initialIndex = 0,
+  });
+
+  final int serverId;
+  final int initialIndex;
+
+  @override
+  Widget build(BuildContext context) {
+    return ProviderScope(
+      overrides: [activeServerIdProvider.overrideWithValue(serverId)],
+      child: _ServerDetailView(initialIndex: initialIndex),
+    );
+  }
+}
+
+class _ServerDetailView extends ConsumerStatefulWidget {
+  const _ServerDetailView({required this.initialIndex});
 
   final int initialIndex;
 
   @override
-  ConsumerState<ServerDetailPage> createState() => _ServerDetailPageState();
+  ConsumerState<_ServerDetailView> createState() => _ServerDetailViewState();
 }
 
-class _ServerDetailPageState extends ConsumerState<ServerDetailPage> {
+class _ServerDetailViewState extends ConsumerState<_ServerDetailView> {
   List<FloatingTabItemData> _tabItems(BuildContext context) => [
     FloatingTabItemData(
       icon: CupertinoIcons.chart_bar_alt_fill,
