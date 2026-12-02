@@ -6,6 +6,20 @@ import '../../../../core/localization/l10n_x.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../data/dto/baota/baota_dto.dart';
 import '../../../common/app_toast.dart';
+import '../../../common/components/app_confirm_sheet.dart';
+import '../../../common/components/panel_site_card.dart';
+import '../../../common/components/status_pill.dart';
+import '../../../common/components/action_sheet_launcher.dart';
+import '../../../common/components/action_sheet_scaffold.dart';
+import '../../../common/components/app_action_components.dart';
+import '../../../common/components/action_sheet_info_card.dart';
+import '../../../../data/dto/website/website_detail_dto.dart';
+import '../../files/screens/files_page.dart';
+import '../../server_detail/providers/active_server_provider.dart';
+import '../../websites/providers/website_detail_provider.dart';
+import '../../websites/widgets/website_domain_sheet.dart';
+import '../../websites/widgets/website_https_sheet.dart';
+import '../../websites/widgets/website_log_sheet.dart';
 import '../providers/baota_providers.dart';
 import '../widgets/baota_state_views.dart';
 
@@ -51,25 +65,15 @@ class _BaotaSitesTabState extends ConsumerState<BaotaSitesTab> {
 
   Future<void> _confirmDelete(BaotaSite site) async {
     final l10n = context.l10n;
-    final confirmed = await showCupertinoDialog<bool>(
-      context: context,
-      builder: (dialogContext) => CupertinoAlertDialog(
-        title: Text(l10n.baota_deleteSiteTitle),
-        content: Text(l10n.baota_deleteSiteMessage(site.name)),
-        actions: [
-          CupertinoDialogAction(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(l10n.common_cancel),
-          ),
-          CupertinoDialogAction(
-            isDestructiveAction: true,
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(l10n.common_delete),
-          ),
-        ],
-      ),
+    final confirmed = await showAppConfirmSheet(
+      context,
+      title: l10n.baota_deleteSiteTitle,
+      content: l10n.baota_deleteSiteMessage(site.name),
+      icon: TablerIcons.trash,
+      confirmText: l10n.common_delete,
+      destructive: true,
     );
-    if (confirmed != true || !mounted) return;
+    if (!confirmed || !mounted) return;
     await _delete(site);
   }
 
@@ -96,23 +100,88 @@ class _BaotaSitesTabState extends ConsumerState<BaotaSitesTab> {
 
   void _showActions(BaotaSite site) {
     final l10n = context.l10n;
-    showCupertinoModalPopup<void>(
+    showActionSheet<void>(
       context: context,
-      builder: (sheetContext) => CupertinoActionSheet(
-        title: Text(site.name),
-        actions: [
-          CupertinoActionSheetAction(
-            isDestructiveAction: true,
-            onPressed: () {
-              Navigator.of(sheetContext).pop();
-              _confirmDelete(site);
-            },
-            child: Text(l10n.common_delete),
-          ),
-        ],
-        cancelButton: CupertinoActionSheetAction(
-          onPressed: () => Navigator.of(sheetContext).pop(),
-          child: Text(l10n.common_cancel),
+      builder: (sheetContext) => ActionSheetScaffold(
+        isAdaptive: true,
+        showHandle: false,
+        isFloating: true,
+        infoCard: _SiteInfoCard(site: site),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AppActionGroup(
+              children: [
+                AppActionRow(
+                  icon: TablerIcons.settings,
+                  iconColor: CupertinoColors.activeBlue,
+                  title: l10n.baota_siteManage,
+                  subtitle: Text(l10n.baota_siteManageSubtitle),
+                  onTap: () {
+                    Navigator.of(sheetContext).pop();
+                    _openSiteManagement(site);
+                  },
+                ),
+                AppActionRow(
+                  icon: TablerIcons.folder,
+                  iconColor: CupertinoColors.systemOrange,
+                  title: l10n.baota_siteFiles,
+                  subtitle: Text(site.path.isEmpty ? '—' : site.path),
+                  onTap: () {
+                    Navigator.of(sheetContext).pop();
+                    _openSiteFiles(site);
+                  },
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            AppActionGroup(
+              children: [
+                AppActionRow(
+                  icon: TablerIcons.trash,
+                  iconColor: CupertinoColors.systemRed,
+                  title: l10n.common_delete,
+                  subtitle: Text(l10n.baota_deleteSiteTitle),
+                  isDestructive: true,
+                  trailing: const SizedBox.shrink(),
+                  onTap: () {
+                    Navigator.of(sheetContext).pop();
+                    _confirmDelete(site);
+                  },
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _openSiteManagement(BaotaSite site) {
+    final id = int.tryParse(site.id);
+    if (id == null) {
+      showAppErrorToast(context.l10n.baota_operationFailed);
+      return;
+    }
+    final serverId = widget.serverId;
+    showActionSheet<void>(
+      context: context,
+      builder: (_) => ProviderScope(
+        overrides: [activeServerIdProvider.overrideWithValue(serverId)],
+        child: _BaotaSiteManagementSheet(websiteId: id),
+      ),
+    );
+  }
+
+  void _openSiteFiles(BaotaSite site) {
+    if (site.path.isEmpty) return;
+    Navigator.of(context).push(
+      CupertinoPageRoute<void>(
+        builder: (_) => ProviderScope(
+          overrides: [
+            activeServerIdProvider.overrideWithValue(widget.serverId),
+          ],
+          child: StandaloneFilesPage(initialPath: site.path),
         ),
       ),
     );
@@ -190,108 +259,27 @@ class _SiteCard extends StatelessWidget {
         ? AppColors.secondaryLabel(context)
         : AppColors.tertiaryLabel(context);
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: AppColors.secondaryBackground(context).withValues(alpha: 0.58),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: AppColors.separator(context).withValues(alpha: 0.14),
-          width: 0.5,
-        ),
-      ),
-      child: Row(
+    final statusText = running == null
+        ? l10n.common_unknown
+        : running
+        ? l10n.baota_statusRunning
+        : l10n.baota_statusStopped;
+
+    return PanelSiteCard(
+      name: site.name,
+      subtitle: site.path,
+      statusLabel: statusText,
+      active: running,
+      statusColor: color,
+      tags: [
+        if (site.type.isNotEmpty) site.type.toUpperCase(),
+        if (site.domainCount > 0) l10n.websites_domainCount(site.domainCount),
+        if (site.sslEndTime.isNotEmpty) 'SSL',
+      ],
+      remark: site.remark,
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            width: 38,
-            height: 38,
-            decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(11),
-            ),
-            child: Icon(TablerIcons.world_www, size: 19, color: color),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  site.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.label(context),
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  site.path.isEmpty ? '—' : site.path,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 11,
-                    color: AppColors.secondaryLabel(context),
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 3,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(
-                          width: 6,
-                          height: 6,
-                          decoration: BoxDecoration(
-                            color: color,
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                        const SizedBox(width: 5),
-                        Text(
-                          running == null
-                              ? l10n.common_unknown
-                              : running
-                              ? l10n.baota_statusRunning
-                              : l10n.baota_statusStopped,
-                          style: TextStyle(fontSize: 11, color: color),
-                        ),
-                      ],
-                    ),
-                    if (site.type.isNotEmpty)
-                      _SiteMeta(text: site.type.toUpperCase()),
-                    if (site.domainCount > 0)
-                      _SiteMeta(
-                        icon: TablerIcons.world,
-                        text: '${site.domainCount}',
-                      ),
-                    if (site.sslEndTime.isNotEmpty)
-                      _SiteMeta(icon: TablerIcons.lock, text: 'SSL'),
-                  ],
-                ),
-                if (site.remark.isNotEmpty) ...[
-                  const SizedBox(height: 3),
-                  Text(
-                    site.remark,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 10.5,
-                      color: AppColors.tertiaryLabel(context),
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-          const SizedBox(width: 8),
           if (busy)
             const CupertinoActivityIndicator(radius: 8)
           else
@@ -348,30 +336,152 @@ class _SiteCard extends StatelessWidget {
   }
 }
 
-class _SiteMeta extends StatelessWidget {
-  const _SiteMeta({this.icon, required this.text});
+/// 复用 1Panel 的网站管理面板：宝塔站点同样映射为 [WebsiteDto]，
+/// 域名、HTTPS、日志等能力由仓库按面板类型实现。
+class _BaotaSiteManagementSheet extends ConsumerWidget {
+  const _BaotaSiteManagementSheet({required this.websiteId});
 
-  final IconData? icon;
-  final String text;
+  final int websiteId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final async = ref.watch(websiteDetailProvider(websiteId));
+    return async.when(
+      loading: () => const ActionSheetScaffold(
+        isAdaptive: true,
+        showHandle: false,
+        isFloating: true,
+        child: Padding(
+          padding: EdgeInsets.symmetric(vertical: 42),
+          child: Center(child: CupertinoActivityIndicator()),
+        ),
+      ),
+      error: (error, _) => ActionSheetScaffold(
+        isAdaptive: true,
+        showHandle: false,
+        isFloating: true,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 32),
+          child: Text(
+            '$error',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 12,
+              color: AppColors.secondaryLabel(context),
+            ),
+          ),
+        ),
+      ),
+      data: (detail) => _BaotaSiteManagementBody(detail: detail),
+    );
+  }
+}
+
+class _BaotaSiteManagementBody extends StatelessWidget {
+  const _BaotaSiteManagementBody({required this.detail});
+
+  final WebsiteDetailDto detail;
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (icon != null) ...[
-          Icon(icon, size: 10, color: AppColors.tertiaryLabel(context)),
-          const SizedBox(width: 2),
-        ],
-        Text(
-          text,
-          style: TextStyle(
-            fontSize: 10,
-            fontWeight: FontWeight.w500,
-            color: AppColors.tertiaryLabel(context),
-          ),
+    final l10n = context.l10n;
+    final website = detail.website;
+    return ActionSheetScaffold(
+      isAdaptive: true,
+      showHandle: false,
+      isFloating: true,
+      infoCard: _SiteInfoCard(
+        site: BaotaSite(
+          id: '${website.id}',
+          name: website.primaryDomain,
+          path: website.sitePath,
         ),
-      ],
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          AppSectionHeader(
+            title: l10n.websites_settings,
+            icon: TablerIcons.world_cog,
+          ),
+          AppActionGroup(
+            children: [
+              AppActionRow(
+                icon: TablerIcons.at,
+                iconColor: CupertinoColors.systemBlue,
+                title: l10n.websites_domainSettings,
+                subtitle: Text(
+                  l10n.websites_domainCount(detail.domains.length),
+                ),
+                onTap: () => showWebsiteDomainSheet(
+                  context,
+                  websiteId: website.id,
+                  title: website.primaryDomain,
+                ),
+              ),
+              AppActionRow(
+                icon: TablerIcons.shield_lock,
+                iconColor: CupertinoColors.systemGreen,
+                title: 'HTTPS',
+                subtitle: Text(
+                  detail.ssl == null
+                      ? l10n.websites_sslDisabledTitle
+                      : l10n.websites_sslEnabledTitle,
+                ),
+                onTap: () => showWebsiteHttpsSheet(
+                  context,
+                  websiteId: website.id,
+                  title: website.primaryDomain,
+                ),
+              ),
+              AppActionRow(
+                icon: TablerIcons.file_text,
+                iconColor: CupertinoColors.systemIndigo,
+                title: l10n.websites_logs,
+                subtitle: Text(l10n.websites_logsSubtitle),
+                onTap: () => showWebsiteLogSheet(context, detail: detail),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SiteInfoCard extends StatelessWidget {
+  const _SiteInfoCard({required this.site});
+
+  final BaotaSite site;
+
+  @override
+  Widget build(BuildContext context) {
+    return ActionSheetInfoCard(
+      leading: Container(
+        width: 52,
+        height: 52,
+        decoration: BoxDecoration(
+          color: CupertinoColors.systemGreen.resolveFrom(context).withValues(
+            alpha: 0.12,
+          ),
+          borderRadius: BorderRadius.circular(15),
+        ),
+        child: Icon(
+          TablerIcons.world_www,
+          size: 26,
+          color: CupertinoColors.systemGreen.resolveFrom(context),
+        ),
+      ),
+      title: site.name,
+      subtitle: site.path,
+      trailing: StatusPill(
+        label: site.isRunning == true
+            ? context.l10n.baota_statusRunning
+            : site.isRunning == false
+            ? context.l10n.baota_statusStopped
+            : context.l10n.common_unknown,
+        active: site.isRunning,
+      ),
     );
   }
 }

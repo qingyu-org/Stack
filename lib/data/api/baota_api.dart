@@ -64,6 +64,23 @@ class BaotaApi {
   Future<List<dynamic>> getPlugins() =>
       _list(pluginRoute, {'action': 'get_index_list'});
 
+  /// 插件方法分发：`/plugin?action=a&name=<plugin>&s=<method>`。
+  ///
+  /// 宝塔的插件（如 Nginx 防火墙 `btwaf`）不走独立路由，全部通过这个
+  /// 入口调用；不同面板版本的方法名可能不同，调用方需要容忍失败。
+  Future<dynamic> pluginAction(
+    String plugin,
+    String method, [
+    Map<String, Object?> params = const {},
+  ]) {
+    return _client.post(pluginRoute, {
+      'action': 'a',
+      'name': plugin,
+      's': method,
+      ...params,
+    });
+  }
+
   Future<Map<String, dynamic>> getSecurityScan() =>
       _map(warningRoute, {'action': 'get_list'});
 

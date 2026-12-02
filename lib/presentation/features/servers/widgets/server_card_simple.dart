@@ -157,7 +157,7 @@ class SimpleServerCard extends StatelessWidget {
     );
   }
 
-  /// SSH 卡片底栏：容器数、总内存、CPU 逻辑核数。
+  /// SSH 卡片底栏：容器数、总内存、CPU 逻辑核数、进程数。
   List<_SimpleStatData> _sshStats(
     BuildContext context,
     DashboardBase? base,
@@ -168,6 +168,7 @@ class SimpleServerCard extends StatelessWidget {
     final containers = base?.containerNumber;
     final memory = current?.memoryTotal;
     final cores = base?.cpuLogicalCores;
+    final procs = current?.procs;
     return [
       _SimpleStatData(
         icon: TablerIcons.brand_docker,
@@ -187,6 +188,12 @@ class SimpleServerCard extends StatelessWidget {
         icon: TablerIcons.cpu,
         label: l10n.servers_cpu,
         value: cores == null || cores <= 0 ? null : '$cores',
+        loading: loading,
+      ),
+      _SimpleStatData(
+        icon: TablerIcons.activity,
+        label: l10n.dashboard_processes,
+        value: procs == null || procs <= 0 ? null : '$procs',
         loading: loading,
       ),
     ];

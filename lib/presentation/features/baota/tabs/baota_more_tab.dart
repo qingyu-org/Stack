@@ -1,23 +1,28 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import '../../../../core/localization/l10n_x.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../common/components/frosted_scaffold.dart';
+import '../providers/baota_providers.dart';
+import '../screens/baota_waf_page.dart';
 import '../tabs/baota_cron_tab.dart';
 import '../tabs/baota_databases_tab.dart';
 import '../screens/baota_tools_page.dart';
 
 /// 宝塔“更多”页：把数据库、计划任务和工具箱从主底栏移到二级入口，
 /// 让主导航与 1Panel 的“概览、网站、文件、容器、更多”保持一致。
-class BaotaMoreTab extends StatelessWidget {
+class BaotaMoreTab extends ConsumerWidget {
   const BaotaMoreTab({super.key, required this.serverId});
 
   final int serverId;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final wafAvailable =
+        ref.watch(baotaWafAvailableProvider(serverId)).valueOrNull ?? false;
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(
         parent: BouncingScrollPhysics(),
@@ -48,6 +53,20 @@ class BaotaMoreTab extends StatelessWidget {
             child: BaotaCronTab(serverId: serverId),
           ),
         ),
+        if (wafAvailable) ...[
+          const SizedBox(height: 8),
+          _MoreTile(
+            icon: TablerIcons.shield_check,
+            color: CupertinoColors.systemGreen,
+            title: l10n.baota_wafTitle,
+            subtitle: l10n.baota_wafSubtitle,
+            onTap: () => Navigator.of(context).push(
+              CupertinoPageRoute<void>(
+                builder: (_) => BaotaWafPage(serverId: serverId),
+              ),
+            ),
+          ),
+        ],
         const SizedBox(height: 20),
         _MoreGroupLabel(text: l10n.baota_moreToolsGroup),
         _MoreTile(

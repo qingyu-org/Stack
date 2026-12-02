@@ -2,10 +2,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import '../../../../core/localization/l10n_x.dart';
-import '../../../../core/theme/app_theme.dart';
 import '../../../../data/services/ssh/ssh_containers.dart';
-import '../../../common/components/status_pill.dart';
-import '../../../common/components/thin_divider.dart';
+import '../../../common/components/panel_container_card.dart';
 
 class SshContainerCard extends StatelessWidget {
   const SshContainerCard({
@@ -37,170 +35,63 @@ class SshContainerCard extends StatelessWidget {
     ].join(' / ');
     final ports = _prettyPorts(container.ports);
 
-    return CupertinoButton(
-      padding: EdgeInsets.zero,
-      onPressed: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: AppColors.secondaryBackground(context).withValues(alpha: 0.58),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: AppColors.separator(context).withValues(alpha: 0.1),
-            width: 0.5,
+    return PanelContainerCard(
+      name: container.name.isEmpty ? container.shortId : container.name,
+      image: container.image,
+      statusLabel: container.state.toUpperCase(),
+      active: container.isRunning,
+      statusColor: statusColor,
+      icon: TablerIcons.box,
+      onTap: onTap,
+      meta: [
+        if (compose.isNotEmpty)
+          PanelContainerMeta(
+            icon: TablerIcons.stack_2,
+            text: '${context.l10n.ssh_containers_compose} · $compose',
           ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Container(
-                  width: 42,
-                  height: 42,
-                  decoration: BoxDecoration(
-                    color: statusColor.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Icon(TablerIcons.box, size: 24, color: statusColor),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        container.name.isEmpty
-                            ? container.shortId
-                            : container.name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.label(context),
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        container.image,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: AppColors.secondaryLabel(context),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 8),
-                StatusPill(
-                  label: container.state.toUpperCase(),
-                  active: container.isRunning,
-                  activeColor: statusColor,
-                  inactiveColor: statusColor,
-                ),
-              ],
+        if (container.status.isNotEmpty)
+          PanelContainerMeta(
+            icon: TablerIcons.info_circle,
+            text: container.status,
+          ),
+        if (ports.isNotEmpty)
+          PanelContainerMeta(
+            icon: TablerIcons.plug_connected,
+            text: '${context.l10n.ssh_containers_ports} · $ports',
+          ),
+      ],
+      footer: Row(
+        children: [
+          Expanded(
+            child: _CardAction(
+              icon: TablerIcons.player_play,
+              label: context.l10n.ssh_containers_start,
+              color: CupertinoColors.systemGreen,
+              enabled: !container.isRunning && !paused,
+              onTap: onStart,
             ),
-            if (compose.isNotEmpty) ...[
-              const SizedBox(height: 10),
-              Row(
-                children: [
-                  Icon(
-                    TablerIcons.stack_2,
-                    size: 14,
-                    color: AppColors.tertiaryLabel(context),
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    '${context.l10n.ssh_containers_compose} · $compose',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 11.5,
-                      color: AppColors.tertiaryLabel(context),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-            if (container.status.isNotEmpty) ...[
-              const SizedBox(height: 8),
-              Text(
-                container.status,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: AppColors.secondaryLabel(context),
-                ),
-              ),
-            ],
-            if (ports.isNotEmpty) ...[
-              const SizedBox(height: 8),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(
-                    TablerIcons.plug_connected,
-                    size: 14,
-                    color: AppColors.tertiaryLabel(context),
-                  ),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: Text(
-                      '${context.l10n.ssh_containers_ports} · $ports',
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        height: 1.35,
-                        color: AppColors.tertiaryLabel(context),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-            const SizedBox(height: 12),
-            const ThinDivider(indent: 0),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(
-                  child: _CardAction(
-                    icon: TablerIcons.player_play,
-                    label: context.l10n.ssh_containers_start,
-                    color: CupertinoColors.systemGreen,
-                    enabled: !container.isRunning && !paused,
-                    onTap: onStart,
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: _CardAction(
-                    icon: TablerIcons.player_stop,
-                    label: context.l10n.ssh_containers_stop,
-                    color: CupertinoColors.systemRed,
-                    enabled: container.isRunning,
-                    onTap: onStop,
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: _CardAction(
-                    icon: TablerIcons.refresh,
-                    label: context.l10n.ssh_containers_restart,
-                    color: CupertinoColors.systemBlue,
-                    enabled: container.isRunning,
-                    onTap: onRestart,
-                  ),
-                ),
-              ],
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: _CardAction(
+              icon: TablerIcons.player_stop,
+              label: context.l10n.ssh_containers_stop,
+              color: CupertinoColors.systemRed,
+              enabled: container.isRunning,
+              onTap: onStop,
             ),
-          ],
-        ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: _CardAction(
+              icon: TablerIcons.refresh,
+              label: context.l10n.ssh_containers_restart,
+              color: CupertinoColors.systemBlue,
+              enabled: container.isRunning,
+              onTap: onRestart,
+            ),
+          ),
+        ],
       ),
     );
   }

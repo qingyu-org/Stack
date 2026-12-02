@@ -62,9 +62,15 @@ class PanelBadge extends StatelessWidget {
     final color = panelTypeColor(context, panelType);
     final product = panelProductLabel(l10n, panelType);
     final editionLabel = panelEditionLabel(l10n, edition);
-    final label = compact || !showEdition || edition == PanelEdition.unknown
-        ? product
-        : l10n.panel_badgeLabel(product, editionLabel);
+    // 紧凑样式默认只显示产品名，但专业版/企业版是付费权益，首页也必须
+    // 让用户一眼看到，否则会误以为授权没有生效。
+    final showTier =
+        showEdition &&
+        edition != PanelEdition.unknown &&
+        (!compact || edition.isPro);
+    final label = showTier
+        ? l10n.panel_badgeLabel(product, editionLabel)
+        : product;
 
     return AppMetaChip(
       icon: panelTypeIcon(panelType),

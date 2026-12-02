@@ -4091,6 +4091,55 @@
   "baota_moreTools": "工具箱",
   "baota_moreDatabasesSubtitle": "管理 MySQL / MariaDB 数据库",
   "baota_moreCronSubtitle": "查看与启停计划任务",
+  "baota_siteManage": "网站管理",
+  "@baota_siteManage": {"description": "宝塔站点操作菜单中的网站管理入口。"},
+  "baota_siteManageSubtitle": "域名、HTTPS 与日志",
+  "@baota_siteManageSubtitle": {"description": "宝塔网站管理入口说明。"},
+  "baota_siteFiles": "站点文件",
+  "@baota_siteFiles": {"description": "从宝塔站点直接打开站点目录。"},
+  "baota_wafTitle": "Nginx 防火墙",
+  "@baota_wafTitle": {
+    "description": "宝塔详情页 Nginx 防火墙入口标题。"
+  },
+  "baota_wafOn": "已开启",
+  "@baota_wafOn": {
+    "description": "防火墙开启状态。"
+  },
+  "baota_wafOff": "已关闭",
+  "@baota_wafOff": {
+    "description": "防火墙关闭状态。"
+  },
+  "baota_wafBlocks": "已拦截 {count} 次攻击",
+  "@baota_wafBlocks": {
+    "description": "防火墙累计拦截次数。"
+  },
+  "@baota_wafBlocks": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "baota_wafRules": "拦截规则",
+  "@baota_wafRules": {
+    "description": "防火墙拦截规则分组标题。"
+  },
+  "baota_wafRecentLogs": "最近拦截",
+  "@baota_wafRecentLogs": {
+    "description": "防火墙最近拦截记录标题。"
+  },
+  "baota_wafNoLogs": "暂无拦截记录",
+  "@baota_wafNoLogs": {
+    "description": "防火墙没有拦截记录时的提示。"
+  },
+  "baota_wafUnavailable": "防火墙不可用",
+  "@baota_wafUnavailable": {
+    "description": "防火墙不可用时的标题。"
+  },
+  "baota_wafUnavailableHint": "当前面板未安装 Nginx 防火墙插件，或版本不提供该接口",
+  "@baota_wafUnavailableHint": {
+    "description": "防火墙不可用时的说明。"
+  },
+  "baota_wafSubtitle": "查看拦截统计与最近攻击记录",
+  "@baota_wafSubtitle": {
+    "description": "宝塔更多页防火墙入口的说明。"
+  },
   "baota_moreToolsSubtitle": "服务状态、安全扫描与插件",
   "baota_filesEmpty": "此目录为空",
   "baota_filesNewFolder": "新建文件夹",

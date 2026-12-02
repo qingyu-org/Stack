@@ -1,4 +1,5 @@
 import '../../data/dto/baota/baota_dto.dart';
+import '../../data/dto/baota/baota_waf_dtos.dart';
 
 /// 宝塔面板数据仓库。
 ///
@@ -45,4 +46,7 @@ abstract interface class BaotaRepository {
     required String fileName,
     required List<int> bytes,
   });
+
+  /// Nginx 防火墙概览；插件未安装或版本不提供接口时返回 `null`。
+  Future<BaotaWafOverview?> getWafOverview();
 }

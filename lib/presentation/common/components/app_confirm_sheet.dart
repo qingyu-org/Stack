@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import '../../../core/localization/l10n_x.dart';
 import '../../../core/theme/app_theme.dart';
+import 'action_sheet_launcher.dart';
 import 'action_sheet_scaffold.dart';
 
 /// 通用的确认对话框面板，遵循 Apple 'Content Unavailable' 设计风格。
@@ -119,4 +120,38 @@ class AppConfirmSheet extends StatelessWidget {
       ),
     );
   }
+}
+
+/// 以统一的底部确认面板展示确认操作，返回用户是否确认。
+///
+/// 页面里不要再直接使用 `CupertinoAlertDialog` 做删除/停机确认，否则不同
+/// 平台会出现系统弹窗与自定义面板混用、边框和间距不一致的问题。
+Future<bool> showAppConfirmSheet(
+  BuildContext context, {
+  required String title,
+  required String content,
+  IconData icon = TablerIcons.alert_triangle,
+  Color? iconColor,
+  String? cancelText,
+  String? confirmText,
+  Color? confirmColor,
+  bool destructive = false,
+}) async {
+  final result = await showActionSheet<bool>(
+    context: context,
+    builder: (sheetContext) => AppConfirmSheet(
+      title: title,
+      content: content,
+      icon: icon,
+      iconColor: iconColor,
+      cancelText: cancelText,
+      confirmText: confirmText,
+      confirmColor:
+          confirmColor ??
+          (destructive ? CupertinoColors.systemRed : CupertinoColors.activeBlue),
+      onCancel: () => Navigator.of(sheetContext).pop(false),
+      onConfirm: () => Navigator.of(sheetContext).pop(true),
+    ),
+  );
+  return result == true;
 }

@@ -7,6 +7,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../data/services/ssh/ssh_connection_manager.dart';
 import '../../../../data/services/ssh/ssh_keys.dart';
 import '../../../common/app_toast.dart';
+import '../../../common/components/app_confirm_sheet.dart';
 import '../../../common/components/app_empty_state.dart';
 import '../../../common/components/frosted_scaffold.dart';
 
@@ -161,25 +162,15 @@ class _SshKeysPageState extends ConsumerState<SshKeysPage> {
 
   Future<void> _delete(SshAuthorizedKey key) async {
     final l10n = context.l10n;
-    final confirmed = await showCupertinoDialog<bool>(
-      context: context,
-      builder: (dialogContext) => CupertinoAlertDialog(
-        title: Text(l10n.ssh_keys_deleteTitle),
-        content: Text(l10n.ssh_keys_deleteConfirm),
-        actions: [
-          CupertinoDialogAction(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(l10n.common_cancel),
-          ),
-          CupertinoDialogAction(
-            isDestructiveAction: true,
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(l10n.common_delete),
-          ),
-        ],
-      ),
+    final confirmed = await showAppConfirmSheet(
+      context,
+      title: l10n.ssh_keys_deleteTitle,
+      content: l10n.ssh_keys_deleteConfirm,
+      icon: TablerIcons.trash,
+      confirmText: l10n.common_delete,
+      destructive: true,
     );
-    if (confirmed != true || !mounted) return;
+    if (!confirmed || !mounted) return;
     final lines = [..._data!.lines];
     if (key.lineIndex < 0 || key.lineIndex >= lines.length) {
       await _load();

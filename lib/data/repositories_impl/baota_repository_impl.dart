@@ -1,11 +1,13 @@
 import '../../core/network/baota_client.dart';
 import '../../domain/repositories/baota_repository.dart';
 import '../api/baota/baota_cron_api.dart';
+import '../api/baota_api.dart';
 import '../api/baota/baota_database_api.dart';
 import '../api/baota/baota_docker_api.dart';
 import '../api/baota/baota_file_api.dart';
 import '../api/baota/baota_site_api.dart';
 import '../api/baota/baota_system_api.dart';
+import '../api/baota/baota_waf_api.dart';
 import '../dto/baota/baota_dto.dart';
 
 /// [BaotaRepository] 的默认实现。
@@ -16,7 +18,8 @@ class BaotaRepositoryImpl implements BaotaRepository {
       _databaseApi = BaotaDatabaseApi(client),
       _cronApi = BaotaCronApi(client),
       _dockerApi = BaotaDockerApi(client),
-      _fileApi = BaotaFileApi(client);
+      _fileApi = BaotaFileApi(client),
+      _wafApi = BaotaWafApi(BaotaApi(client));
 
   final BaotaSystemApi _systemApi;
 
@@ -27,6 +30,7 @@ class BaotaRepositoryImpl implements BaotaRepository {
   final BaotaCronApi _cronApi;
   final BaotaDockerApi _dockerApi;
   final BaotaFileApi _fileApi;
+  final BaotaWafApi _wafApi;
 
   @override
   Future<BaotaOverview> getOverview({String fallbackHostname = ''}) =>
@@ -98,4 +102,7 @@ class BaotaRepositoryImpl implements BaotaRepository {
     required String fileName,
     required List<int> bytes,
   }) => _fileApi.upload(dirPath: dirPath, fileName: fileName, bytes: bytes);
+
+  @override
+  Future<BaotaWafOverview?> getWafOverview() => _wafApi.getOverview();
 }

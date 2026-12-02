@@ -6,6 +6,7 @@ import '../../../../core/localization/l10n_x.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../data/dto/baota/baota_dto.dart';
 import '../../../common/app_toast.dart';
+import '../../../common/components/panel_container_card.dart';
 import '../providers/baota_providers.dart';
 import '../widgets/baota_state_views.dart';
 
@@ -124,131 +125,52 @@ class _ContainerCard extends StatelessWidget {
         ? l10n.baota_statusRunning
         : l10n.baota_statusStopped;
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: AppColors.secondaryBackground(context).withValues(alpha: 0.58),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: AppColors.separator(context).withValues(alpha: 0.14),
-          width: 0.5,
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 36,
-                height: 36,
-                decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Icon(TablerIcons.brand_docker, size: 18, color: color),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      container.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.label(context),
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      container.image.isEmpty ? '—' : container.image,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: AppColors.secondaryLabel(context),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-                decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                child: Text(
-                  state,
-                  style: TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w600,
-                    color: color,
-                  ),
-                ),
-              ),
-            ],
+    return PanelContainerCard(
+      name: container.name,
+      image: container.image,
+      statusLabel: state,
+      active: running,
+      statusColor: color,
+      icon: TablerIcons.brand_docker,
+      meta: [
+        if (container.ports.isNotEmpty)
+          PanelContainerMeta(
+            icon: TablerIcons.plug_connected,
+            text: container.ports.join(' · '),
           ),
-          if (container.ports.isNotEmpty) ...[
-            const SizedBox(height: 6),
-            Text(
-              container.ports.join(' · '),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 10.5,
-                color: AppColors.tertiaryLabel(context),
-              ),
-            ),
-          ],
-          const SizedBox(height: 8),
-          if (busy)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              child: Center(child: CupertinoActivityIndicator(radius: 8)),
+      ],
+      busy: busy,
+      footer: Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          if (running == null)
+            _MiniAction(
+              key: const ValueKey('baota-container-toggle'),
+              icon: TablerIcons.help_circle,
+              color: AppColors.secondaryLabel(context),
+              label: l10n.common_unknown,
+              onTap: null,
             )
           else
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                if (running == null)
-                  _MiniAction(
-                    key: const ValueKey('baota-container-toggle'),
-                    icon: TablerIcons.help_circle,
-                    color: AppColors.secondaryLabel(context),
-                    label: l10n.common_unknown,
-                    onTap: null,
-                  )
-                else
-                  _MiniAction(
-                    key: const ValueKey('baota-container-toggle'),
-                    icon: running
-                        ? TablerIcons.player_stop
-                        : TablerIcons.player_play,
-                    color: running
-                        ? CupertinoColors.systemRed.resolveFrom(context)
-                        : CupertinoColors.systemGreen.resolveFrom(context),
-                    label: running
-                        ? l10n.containers_stop
-                        : l10n.containers_start,
-                    onTap: () => onOperate(running ? 'stop' : 'start'),
-                  ),
-                const SizedBox(width: 8),
-                _MiniAction(
-                  key: const ValueKey('baota-container-restart'),
-                  icon: TablerIcons.refresh,
-                  color: CupertinoColors.activeBlue.resolveFrom(context),
-                  label: l10n.containers_restart,
-                  onTap: () => onOperate('restart'),
-                ),
-              ],
+            _MiniAction(
+              key: const ValueKey('baota-container-toggle'),
+              icon: running
+                  ? TablerIcons.player_stop
+                  : TablerIcons.player_play,
+              color: running
+                  ? CupertinoColors.systemRed.resolveFrom(context)
+                  : CupertinoColors.systemGreen.resolveFrom(context),
+              label: running ? l10n.containers_stop : l10n.containers_start,
+              onTap: () => onOperate(running ? 'stop' : 'start'),
             ),
+          const SizedBox(width: 8),
+          _MiniAction(
+            key: const ValueKey('baota-container-restart'),
+            icon: TablerIcons.refresh,
+            color: CupertinoColors.activeBlue.resolveFrom(context),
+            label: l10n.containers_restart,
+            onTap: () => onOperate('restart'),
+          ),
         ],
       ),
     );

@@ -12615,6 +12615,47 @@ class AppLocalizationsZh extends AppLocalizations {
   String get baota_moreCronSubtitle => '查看与启停计划任务';
 
   @override
+  String get baota_siteManage => '网站管理';
+
+  @override
+  String get baota_siteManageSubtitle => '域名、HTTPS 与日志';
+
+  @override
+  String get baota_siteFiles => '站点文件';
+
+  @override
+  String get baota_wafTitle => 'Nginx 防火墙';
+
+  @override
+  String get baota_wafOn => '已开启';
+
+  @override
+  String get baota_wafOff => '已关闭';
+
+  @override
+  String baota_wafBlocks(int count) {
+    return '已拦截 $count 次攻击';
+  }
+
+  @override
+  String get baota_wafRules => '拦截规则';
+
+  @override
+  String get baota_wafRecentLogs => '最近拦截';
+
+  @override
+  String get baota_wafNoLogs => '暂无拦截记录';
+
+  @override
+  String get baota_wafUnavailable => '防火墙不可用';
+
+  @override
+  String get baota_wafUnavailableHint => '当前面板未安装 Nginx 防火墙插件，或版本不提供该接口';
+
+  @override
+  String get baota_wafSubtitle => '查看拦截统计与最近攻击记录';
+
+  @override
   String get baota_moreToolsSubtitle => '服务状态、安全扫描与插件';
 
   @override

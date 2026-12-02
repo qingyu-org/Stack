@@ -13132,6 +13132,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String get baota_moreCronSubtitle => 'View and toggle scheduled tasks';
 
   @override
+  String get baota_siteManage => 'Manage site';
+
+  @override
+  String get baota_siteManageSubtitle => 'Domains, HTTPS and logs';
+
+  @override
+  String get baota_siteFiles => 'Site files';
+
+  @override
+  String get baota_wafTitle => 'Nginx Firewall';
+
+  @override
+  String get baota_wafOn => 'Enabled';
+
+  @override
+  String get baota_wafOff => 'Disabled';
+
+  @override
+  String baota_wafBlocks(int count) {
+    return '$count attacks blocked';
+  }
+
+  @override
+  String get baota_wafRules => 'Blocked by rule';
+
+  @override
+  String get baota_wafRecentLogs => 'Recent blocks';
+
+  @override
+  String get baota_wafNoLogs => 'No blocked requests yet';
+
+  @override
+  String get baota_wafUnavailable => 'Firewall unavailable';
+
+  @override
+  String get baota_wafUnavailableHint =>
+      'The Nginx firewall plugin is not installed, or this panel version does not expose its API';
+
+  @override
+  String get baota_wafSubtitle => 'Blocked stats and recent attack log';
+
+  @override
   String get baota_moreToolsSubtitle => 'Services, security scan and plugins';
 
   @override

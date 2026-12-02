@@ -17631,6 +17631,55 @@
   "@baota_moreCronSubtitle": {
     "description": "Subtitle of the cron jobs entry in the Baota More tab."
   },
+  "baota_siteManage": "Manage site",
+  "@baota_siteManage": {"description": "Site management entry in the BT site action sheet."},
+  "baota_siteManageSubtitle": "Domains, HTTPS and logs",
+  "@baota_siteManageSubtitle": {"description": "Subtitle of the BT site management entry."},
+  "baota_siteFiles": "Site files",
+  "@baota_siteFiles": {"description": "Open the site directory from a BT site."},
+  "baota_wafTitle": "Nginx Firewall",
+  "@baota_wafTitle": {
+    "description": "Title of the BT Panel Nginx firewall page."
+  },
+  "baota_wafOn": "Enabled",
+  "@baota_wafOn": {
+    "description": "Firewall enabled status."
+  },
+  "baota_wafOff": "Disabled",
+  "@baota_wafOff": {
+    "description": "Firewall disabled status."
+  },
+  "baota_wafBlocks": "{count} attacks blocked",
+  "@baota_wafBlocks": {
+    "description": "Total number of blocked attacks."
+  },
+  "@baota_wafBlocks": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "baota_wafRules": "Blocked by rule",
+  "@baota_wafRules": {
+    "description": "Section title for firewall block rules."
+  },
+  "baota_wafRecentLogs": "Recent blocks",
+  "@baota_wafRecentLogs": {
+    "description": "Section title for recent firewall blocks."
+  },
+  "baota_wafNoLogs": "No blocked requests yet",
+  "@baota_wafNoLogs": {
+    "description": "Shown when the firewall has no blocked requests."
+  },
+  "baota_wafUnavailable": "Firewall unavailable",
+  "@baota_wafUnavailable": {
+    "description": "Title shown when the firewall is unavailable."
+  },
+  "baota_wafUnavailableHint": "The Nginx firewall plugin is not installed, or this panel version does not expose its API",
+  "@baota_wafUnavailableHint": {
+    "description": "Explanation shown when the firewall is unavailable."
+  },
+  "baota_wafSubtitle": "Blocked stats and recent attack log",
+  "@baota_wafSubtitle": {
+    "description": "Subtitle of the firewall entry in the BT More tab."
+  },
   "baota_moreToolsSubtitle": "Services, security scan and plugins",
   "@baota_moreToolsSubtitle": {
     "description": "Subtitle of the toolbox entry in the Baota More tab."

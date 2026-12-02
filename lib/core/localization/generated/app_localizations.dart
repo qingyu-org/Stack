@@ -23965,6 +23965,84 @@ abstract class AppLocalizations {
   /// **'View and toggle scheduled tasks'**
   String get baota_moreCronSubtitle;
 
+  /// Site management entry in the BT site action sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage site'**
+  String get baota_siteManage;
+
+  /// Subtitle of the BT site management entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Domains, HTTPS and logs'**
+  String get baota_siteManageSubtitle;
+
+  /// Open the site directory from a BT site.
+  ///
+  /// In en, this message translates to:
+  /// **'Site files'**
+  String get baota_siteFiles;
+
+  /// Title of the BT Panel Nginx firewall page.
+  ///
+  /// In en, this message translates to:
+  /// **'Nginx Firewall'**
+  String get baota_wafTitle;
+
+  /// Firewall enabled status.
+  ///
+  /// In en, this message translates to:
+  /// **'Enabled'**
+  String get baota_wafOn;
+
+  /// Firewall disabled status.
+  ///
+  /// In en, this message translates to:
+  /// **'Disabled'**
+  String get baota_wafOff;
+
+  /// No description provided for @baota_wafBlocks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} attacks blocked'**
+  String baota_wafBlocks(int count);
+
+  /// Section title for firewall block rules.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked by rule'**
+  String get baota_wafRules;
+
+  /// Section title for recent firewall blocks.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent blocks'**
+  String get baota_wafRecentLogs;
+
+  /// Shown when the firewall has no blocked requests.
+  ///
+  /// In en, this message translates to:
+  /// **'No blocked requests yet'**
+  String get baota_wafNoLogs;
+
+  /// Title shown when the firewall is unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Firewall unavailable'**
+  String get baota_wafUnavailable;
+
+  /// Explanation shown when the firewall is unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The Nginx firewall plugin is not installed, or this panel version does not expose its API'**
+  String get baota_wafUnavailableHint;
+
+  /// Subtitle of the firewall entry in the BT More tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked stats and recent attack log'**
+  String get baota_wafSubtitle;
+
   /// Subtitle of the toolbox entry in the Baota More tab.
   ///
   /// In en, this message translates to:

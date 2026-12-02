@@ -97,3 +97,17 @@ final baotaFilesProvider = FutureProvider.autoDispose
       );
       return repo.listFiles(key.path);
     });
+
+/// Nginx 防火墙概览；未安装插件时为 `null`。
+final baotaWafProvider = FutureProvider.autoDispose
+    .family<BaotaWafOverview?, int>((ref, serverId) async {
+      final repo = await ref.watch(baotaRepositoryProvider(serverId).future);
+      return repo.getWafOverview();
+    });
+
+/// WAF 入口是否展示：只在已安装并启用插件时出现。
+final baotaWafAvailableProvider = FutureProvider.autoDispose
+    .family<bool, int>((ref, serverId) async {
+      final waf = await ref.watch(baotaWafProvider(serverId).future);
+      return waf != null;
+    });

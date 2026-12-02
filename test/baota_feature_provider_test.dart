@@ -79,6 +79,9 @@ class _FakeBaotaRepository implements BaotaRepository {
     required String fileName,
     required List<int> bytes,
   }) async {}
+
+  @override
+  Future<BaotaWafOverview?> getWafOverview() async => null;
 }
 
 void main() {

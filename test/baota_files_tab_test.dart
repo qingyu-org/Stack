@@ -2,46 +2,70 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mono_dash/core/localization/generated/app_localizations.dart';
-import 'package:mono_dash/data/dto/baota/baota_file_dtos.dart';
-import 'package:mono_dash/presentation/features/baota/providers/baota_providers.dart';
-import 'package:mono_dash/presentation/features/baota/tabs/baota_files_tab.dart';
+import 'package:mono_dash/presentation/common/file/panel_file_source.dart';
+import 'package:mono_dash/presentation/common/file/panel_files_view.dart';
+
+class _FakeFileSource implements PanelFileSource {
+  @override
+  String get initialPath => '/www/wwwroot';
+
+  @override
+  Future<PanelFileListing> list(String path) async => const PanelFileListing(
+    path: '/www/wwwroot',
+    entries: [
+      PanelFileEntry(
+        name: 'site-a',
+        path: '/www/wwwroot/site-a',
+        isDirectory: true,
+      ),
+      PanelFileEntry(
+        name: 'index.html',
+        path: '/www/wwwroot/index.html',
+        isDirectory: false,
+        size: 128,
+      ),
+    ],
+  );
+
+  @override
+  Future<PanelFileContent> read(String path) async =>
+      const PanelFileContent(text: '');
+
+  @override
+  Future<void> save(String path, String content, {int? stMtime}) async {}
+
+  @override
+  Future<void> createDirectory(String path) async {}
+
+  @override
+  Future<void> delete(String path, {required bool isDirectory}) async {}
+
+  @override
+  Future<void> rename(String source, String target) async {}
+
+  @override
+  Future<void> upload({
+    required String dirPath,
+    required String fileName,
+    required List<int> bytes,
+  }) async {}
+
+  @override
+  Future<void> download(String remotePath, String savePath) async {}
+}
 
 void main() {
-  testWidgets('file browser renders directories and files', (tester) async {
-    const key = (serverId: 1, path: '/www/wwwroot');
+  testWidgets('shared file browser renders directories and files', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [
-          baotaFilesProvider(key).overrideWith(
-            (ref) async => const BaotaFileList(
-              path: '/www/wwwroot',
-              directories: [
-                BaotaFileEntry(
-                  name: 'site-a',
-                  path: '/www/wwwroot/site-a',
-                  isDirectory: true,
-                  size: 4096,
-                  modifiedAt: null,
-                ),
-              ],
-              files: [
-                BaotaFileEntry(
-                  name: 'index.html',
-                  path: '/www/wwwroot/index.html',
-                  isDirectory: false,
-                  size: 128,
-                  modifiedAt: null,
-                ),
-              ],
-            ),
-          ),
-        ],
         child: CupertinoApp(
           locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const CupertinoPageScaffold(
-            child: BaotaFilesTab(serverId: 1),
+          home: CupertinoPageScaffold(
+            child: PanelFilesView(source: _FakeFileSource()),
           ),
         ),
       ),

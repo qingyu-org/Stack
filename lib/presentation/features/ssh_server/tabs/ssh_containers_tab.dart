@@ -11,6 +11,7 @@ import '../../../../data/services/ssh/ssh_connection_manager.dart';
 import '../../../../data/services/ssh/ssh_connection.dart';
 import '../../../../data/services/ssh/ssh_containers.dart';
 import '../../../common/app_toast.dart';
+import '../../../common/components/app_confirm_sheet.dart';
 import '../../../common/components/app_empty_state.dart';
 import '../../../common/components/frosted_filter_bar.dart';
 import '../../../common/components/skeleton_item.dart';
@@ -139,35 +140,21 @@ class _SshContainersTabState extends ConsumerState<SshContainersTab>
     final l10n = context.l10n;
     if (action == 'stop' || action == 'restart') {
       final isStop = action == 'stop';
-      final confirmed = await showCupertinoDialog<bool>(
-        context: context,
-        builder: (dialogContext) => CupertinoAlertDialog(
-          title: Text(
-            isStop
-                ? l10n.ssh_containers_confirmStopTitle
-                : l10n.ssh_containers_confirmRestartTitle,
-          ),
-          content: Text(
-            isStop
-                ? l10n.ssh_containers_confirmStopMessage(container.name)
-                : l10n.ssh_containers_confirmRestartMessage(container.name),
-          ),
-          actions: [
-            CupertinoDialogAction(
-              onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: Text(l10n.common_cancel),
-            ),
-            CupertinoDialogAction(
-              isDestructiveAction: true,
-              onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: Text(
-                isStop ? l10n.ssh_containers_stop : l10n.ssh_containers_restart,
-              ),
-            ),
-          ],
-        ),
+      final confirmed = await showAppConfirmSheet(
+        context,
+        title: isStop
+            ? l10n.ssh_containers_confirmStopTitle
+            : l10n.ssh_containers_confirmRestartTitle,
+        content: isStop
+            ? l10n.ssh_containers_confirmStopMessage(container.name)
+            : l10n.ssh_containers_confirmRestartMessage(container.name),
+        icon: isStop ? TablerIcons.player_stop : TablerIcons.refresh,
+        confirmText: isStop
+            ? l10n.ssh_containers_stop
+            : l10n.ssh_containers_restart,
+        destructive: true,
       );
-      if (confirmed != true || !mounted) return;
+      if (!confirmed || !mounted) return;
     }
 
     _operationInFlight = true;
