@@ -67,6 +67,7 @@ class BaotaDashboardMapper {
       cronjobNumber: cronjobCount ?? 0,
       appInstalledNumber: appCount ?? 0,
       agentNumber: 0,
+      containerNumber: _int(info['docker_run']),
     );
   }
 

@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import '../../../../core/localization/l10n_x.dart';
+import '../../../../core/utils/formatter.dart';
 import '../../../../domain/entities/dashboard.dart';
 import '../../../../domain/entities/server.dart';
 import '../../../common/components/skeleton_item.dart';
@@ -111,26 +112,35 @@ class SimpleServerCard extends StatelessWidget {
                 const SizedBox(height: 16),
                 const _SimpleDivider(),
                 const SizedBox(height: 13),
-                _SimpleCountRow(
-                  base: base,
-                  loading: loading,
-                  onWebsitesTap: showCountLinks
-                      ? () => _openWebsitesPage(context)
-                      : null,
-                  onDatabasesTap: showCountLinks
-                      ? () => showDatabaseSheet(context, server.id)
-                      : null,
-                  onAppsTap: showCountLinks
-                      ? () => Navigator.of(context).push(
-                          CupertinoPageRoute<void>(
-                            builder: (_) => AppStorePage(serverId: server.id),
-                          ),
-                        )
-                      : null,
-                  onTasksTap: showCountLinks
-                      ? () => openCronjobPage(context, server.id)
-                      : null,
-                ),
+                if (server.isSshServer)
+                  _SimpleStatRow(
+                    items: _sshStats(context, base, current, loading: loading),
+                  )
+                else if (server.isBaota)
+                  _SimpleStatRow(
+                    items: _baotaStats(context, base, loading: loading),
+                  )
+                else
+                  _SimpleCountRow(
+                    base: base,
+                    loading: loading,
+                    onWebsitesTap: showCountLinks
+                        ? () => _openWebsitesPage(context)
+                        : null,
+                    onDatabasesTap: showCountLinks
+                        ? () => showDatabaseSheet(context, server.id)
+                        : null,
+                    onAppsTap: showCountLinks
+                        ? () => Navigator.of(context).push(
+                            CupertinoPageRoute<void>(
+                              builder: (_) => AppStorePage(serverId: server.id),
+                            ),
+                          )
+                        : null,
+                    onTasksTap: showCountLinks
+                        ? () => openCronjobPage(context, server.id)
+                        : null,
+                  ),
               ],
             ],
           ),
@@ -145,6 +155,77 @@ class SimpleServerCard extends StatelessWidget {
         builder: (_) => ServerDetailPage(serverId: server.id, initialIndex: 1),
       ),
     );
+  }
+
+  /// SSH 卡片底栏：容器数、总内存、CPU 逻辑核数。
+  List<_SimpleStatData> _sshStats(
+    BuildContext context,
+    DashboardBase? base,
+    DashboardCurrent? current, {
+    required bool loading,
+  }) {
+    final l10n = context.l10n;
+    final containers = base?.containerNumber;
+    final memory = current?.memoryTotal;
+    final cores = base?.cpuLogicalCores;
+    return [
+      _SimpleStatData(
+        icon: TablerIcons.brand_docker,
+        label: l10n.ssh_tabContainers,
+        value: containers == null || containers < 0 ? null : '$containers',
+        loading: loading,
+      ),
+      _SimpleStatData(
+        icon: TablerIcons.server,
+        label: l10n.servers_memory,
+        value: memory == null || memory <= 0
+            ? null
+            : Formatter.adaptiveBytes(memory),
+        loading: loading,
+      ),
+      _SimpleStatData(
+        icon: TablerIcons.cpu,
+        label: l10n.servers_cpu,
+        value: cores == null || cores <= 0 ? null : '$cores',
+        loading: loading,
+      ),
+    ];
+  }
+
+  /// 宝塔卡片底栏：网站、数据库、容器、计划任务。
+  List<_SimpleStatData> _baotaStats(
+    BuildContext context,
+    DashboardBase? base, {
+    required bool loading,
+  }) {
+    final l10n = context.l10n;
+    final containers = base?.containerNumber;
+    return [
+      _SimpleStatData(
+        icon: TablerIcons.world,
+        label: l10n.servers_websites,
+        value: base == null ? null : '${base.websiteNumber}',
+        loading: loading,
+      ),
+      _SimpleStatData(
+        icon: TablerIcons.database,
+        label: l10n.servers_databases,
+        value: base == null ? null : '${base.databaseNumber}',
+        loading: loading,
+      ),
+      _SimpleStatData(
+        icon: TablerIcons.brand_docker,
+        label: l10n.ssh_tabContainers,
+        value: containers == null || containers < 0 ? null : '$containers',
+        loading: loading,
+      ),
+      _SimpleStatData(
+        icon: TablerIcons.calendar_time,
+        label: l10n.servers_tasks,
+        value: base == null ? null : '${base.cronjobNumber}',
+        loading: loading,
+      ),
+    ];
   }
 }
 
@@ -460,6 +541,65 @@ class _SimpleDivider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(height: 1, color: _SimpleCardColors.divider(context));
+  }
+}
+
+class _SimpleStatData {
+  const _SimpleStatData({
+    required this.icon,
+    required this.label,
+    required this.value,
+    this.loading = false,
+  });
+
+  final IconData icon;
+  final String label;
+  final String? value;
+  final bool loading;
+}
+
+class _SimpleStatRow extends StatelessWidget {
+  const _SimpleStatRow({required this.items});
+
+  final List<_SimpleStatData> items;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [for (final item in items) _SimpleStatItem(data: item)],
+    );
+  }
+}
+
+class _SimpleStatItem extends StatelessWidget {
+  const _SimpleStatItem({required this.data});
+
+  final _SimpleStatData data;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Icon(data.icon, size: 15, color: _SimpleCardColors.countIcon(context)),
+        const SizedBox(width: 5),
+        if (data.loading)
+          const SkeletonItem.text(width: 24, height: 11)
+        else
+          Text(
+            '${data.label} ${data.value ?? '--'}',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+              color: _SimpleCardColors.countText(context),
+            ),
+          ),
+      ],
+    );
   }
 }
 

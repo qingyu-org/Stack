@@ -11,9 +11,8 @@ import '../../../common/components/frosted_scaffold.dart';
 import '../../servers/providers/servers_provider.dart';
 import '../tabs/ssh_containers_tab.dart';
 import '../tabs/ssh_files_tab.dart';
+import '../tabs/ssh_more_tab.dart';
 import '../tabs/ssh_overview_tab.dart';
-import '../tabs/ssh_processes_tab.dart';
-import '../tabs/ssh_terminal_tab.dart';
 import '../widgets/ssh_tools_sheets.dart';
 
 /// 纯 SSH 服务器详情页。
@@ -55,24 +54,19 @@ class _SshServerDetailPageState extends ConsumerState<SshServerDetailPage> {
         label: l10n.ssh_tabOverview,
       ),
       FloatingTabItemData(
-        icon: TablerIcons.box,
-        activeIcon: TablerIcons.box,
-        label: l10n.ssh_tabContainers,
-      ),
-      FloatingTabItemData(
         icon: TablerIcons.folder,
         activeIcon: TablerIcons.folder,
         label: l10n.ssh_tabFiles,
       ),
       FloatingTabItemData(
-        icon: TablerIcons.terminal_2,
-        activeIcon: TablerIcons.terminal_2,
-        label: l10n.ssh_tabTerminal,
+        icon: TablerIcons.box,
+        activeIcon: TablerIcons.box,
+        label: l10n.ssh_tabContainers,
       ),
       FloatingTabItemData(
-        icon: TablerIcons.cpu,
-        activeIcon: TablerIcons.cpu,
-        label: l10n.ssh_tabProcesses,
+        icon: TablerIcons.dots,
+        activeIcon: TablerIcons.dots,
+        label: l10n.ssh_tabMore,
       ),
     ];
     // 键盘打开时隐藏标签栏，把空间留给终端输入与快捷键栏。
@@ -103,37 +97,24 @@ class _SshServerDetailPageState extends ConsumerState<SshServerDetailPage> {
                       else
                         const SizedBox.shrink(),
                       if (_mountedTabs.contains(1))
-                        TickerMode(
-                          enabled: _selectedIndex == 1,
-                          child: SshContainersTab(
-                            serverId: widget.serverId,
-                            isActive: _selectedIndex == 1,
-                          ),
+                        SshFilesTab(
+                          serverId: widget.serverId,
+                          isActive: _selectedIndex == 1,
                         )
                       else
                         const SizedBox.shrink(),
                       if (_mountedTabs.contains(2))
-                        SshFilesTab(
-                          serverId: widget.serverId,
-                          isActive: _selectedIndex == 2,
-                        )
-                      else
-                        const SizedBox.shrink(),
-                      if (_mountedTabs.contains(3))
                         TickerMode(
-                          enabled: _selectedIndex == 3,
-                          child: SshTerminalTab(
+                          enabled: _selectedIndex == 2,
+                          child: SshContainersTab(
                             serverId: widget.serverId,
-                            isActive: _selectedIndex == 3,
+                            isActive: _selectedIndex == 2,
                           ),
                         )
                       else
                         const SizedBox.shrink(),
-                      if (_mountedTabs.contains(4))
-                        SshProcessesTab(
-                          serverId: widget.serverId,
-                          isActive: _selectedIndex == 4,
-                        )
+                      if (_mountedTabs.contains(3))
+                        SshMoreTab(serverId: widget.serverId)
                       else
                         const SizedBox.shrink(),
                     ],

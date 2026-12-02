@@ -2913,6 +2913,139 @@
   "@ssh_tabProcesses": {
     "description": "SSH server detail processes tab."
   },
+  "ssh_tabMore": "More",
+  "@ssh_tabMore": {
+    "description": "SSH server detail secondary features tab."
+  },
+  "ssh_more_hostGroup": "Host",
+  "@ssh_more_hostGroup": {
+    "description": "SSH More tab group title for host management."
+  },
+  "ssh_more_toolsGroup": "Tools",
+  "@ssh_more_toolsGroup": {
+    "description": "SSH More tab group title for tools."
+  },
+  "ssh_more_cronSubtitle": "View and manage the user crontab",
+  "@ssh_more_cronSubtitle": {
+    "description": "Subtitle of the cron entry in the SSH More tab."
+  },
+  "ssh_more_terminalSubtitle": "Interactive shell",
+  "@ssh_more_terminalSubtitle": {
+    "description": "Subtitle of the terminal entry in the SSH More tab."
+  },
+  "ssh_more_processesSubtitle": "View processes and resource usage",
+  "@ssh_more_processesSubtitle": {
+    "description": "Subtitle of the processes entry in the SSH More tab."
+  },
+  "ssh_more_keysSubtitle": "Manage authorized_keys",
+  "@ssh_more_keysSubtitle": {
+    "description": "Subtitle of the SSH keys entry in the More tab."
+  },
+  "ssh_more_toolsSubtitle": "Services, ports and disks",
+  "@ssh_more_toolsSubtitle": {
+    "description": "Subtitle of the tools entry in the SSH More tab."
+  },
+  "ssh_cron_title": "Cron Jobs",
+  "@ssh_cron_title": {
+    "description": "Title of the SSH cron jobs page."
+  },
+  "ssh_cron_empty": "No cron jobs for this user",
+  "@ssh_cron_empty": {
+    "description": "Empty state of the SSH cron jobs page."
+  },
+  "ssh_cron_add": "Add Task",
+  "@ssh_cron_add": {
+    "description": "Action to add a cron job."
+  },
+  "ssh_cron_expression": "Cron expression",
+  "@ssh_cron_expression": {
+    "description": "Label of the cron expression field."
+  },
+  "ssh_cron_command": "Command",
+  "@ssh_cron_command": {
+    "description": "Label of the cron command field."
+  },
+  "ssh_cron_invalid": "Enter a 5-field cron expression and a command",
+  "@ssh_cron_invalid": {
+    "description": "Validation message for an invalid cron job."
+  },
+  "ssh_cron_deleteTitle": "Delete task",
+  "@ssh_cron_deleteTitle": {
+    "description": "Title of the cron deletion dialog."
+  },
+  "ssh_cron_deleteConfirm": "Delete \"{command}\"?",
+  "@ssh_cron_deleteConfirm": {
+    "description": "Confirmation message before deleting a cron job.",
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "ssh_cron_saved": "Cron jobs updated",
+  "@ssh_cron_saved": {
+    "description": "Toast after saving the crontab."
+  },
+  "ssh_cron_conflict": "Cron jobs changed elsewhere; refresh and try again",
+  "@ssh_cron_conflict": {
+    "description": "Error when the remote crontab changed before saving."
+  },
+  "ssh_cron_loadFailed": "Could not load cron jobs",
+  "@ssh_cron_loadFailed": {
+    "description": "Error title when reading the crontab fails."
+  },
+  "ssh_cron_hint": "Only the current user's crontab is managed; system cron files are left untouched",
+  "@ssh_cron_hint": {
+    "description": "Informational hint on the SSH cron jobs page."
+  },
+  "ssh_keys_title": "SSH Keys",
+  "@ssh_keys_title": {
+    "description": "Title of the SSH authorized keys page."
+  },
+  "ssh_keys_empty": "No authorized public keys",
+  "@ssh_keys_empty": {
+    "description": "Empty state of the SSH authorized keys page."
+  },
+  "ssh_keys_add": "Add Key",
+  "@ssh_keys_add": {
+    "description": "Action to add an authorized public key."
+  },
+  "ssh_keys_publicKey": "Public key",
+  "@ssh_keys_publicKey": {
+    "description": "Label of the public key field."
+  },
+  "ssh_keys_invalid": "The public key format is invalid",
+  "@ssh_keys_invalid": {
+    "description": "Validation message for an invalid public key."
+  },
+  "ssh_keys_deleteTitle": "Delete key",
+  "@ssh_keys_deleteTitle": {
+    "description": "Title of the authorized key deletion dialog."
+  },
+  "ssh_keys_deleteConfirm": "Delete this public key?",
+  "@ssh_keys_deleteConfirm": {
+    "description": "Confirmation message before deleting an authorized key."
+  },
+  "ssh_keys_saved": "Authorized keys updated",
+  "@ssh_keys_saved": {
+    "description": "Toast after saving authorized_keys."
+  },
+  "ssh_keys_conflict": "Authorized keys changed elsewhere; refresh and try again",
+  "@ssh_keys_conflict": {
+    "description": "Error when authorized_keys changed before saving."
+  },
+  "ssh_keys_loadFailed": "Could not load authorized keys",
+  "@ssh_keys_loadFailed": {
+    "description": "Error title when reading authorized_keys fails."
+  },
+  "ssh_keys_backup": "The original file is backed up before writing",
+  "@ssh_keys_backup": {
+    "description": "Informational hint on the SSH keys page."
+  },
+  "ssh_keys_path": "File",
+  "@ssh_keys_path": {
+    "description": "Label of the authorized_keys path."
+  },
   "ssh_tools_title": "Server tools",
   "@ssh_tools_title": {
     "description": "Read-only SSH server tools sheet title."
@@ -3528,6 +3661,10 @@
   "servers_memory": "Memory",
   "@servers_memory": {
     "description": "Server card memory metric label."
+  },
+  "servers_cpu": "CPU",
+  "@servers_cpu": {
+    "description": "Server card CPU core count label."
   },
   "servers_disk": "Disk",
   "@servers_disk": {
@@ -17333,6 +17470,10 @@
   "@panel_editionPro": {
     "description": "Pro edition label."
   },
+  "panel_editionEnterprise": "Enterprise",
+  "@panel_editionEnterprise": {
+    "description": "Enterprise edition label."
+  },
   "panel_editionUnknown": "Unknown",
   "@panel_editionUnknown": {
     "description": "Unknown edition label."
@@ -17461,6 +17602,151 @@
   "baota_tabCron": "Cron Jobs",
   "@baota_tabCron": {
     "description": "Baota detail tab label for scheduled tasks."
+  },
+  "baota_tabFiles": "Files",
+  "@baota_tabFiles": {
+    "description": "Baota detail tab label for file management."
+  },
+  "baota_tabMore": "More",
+  "@baota_tabMore": {
+    "description": "Baota detail tab label for secondary features."
+  },
+  "baota_moreResourceGroup": "Resources",
+  "@baota_moreResourceGroup": {
+    "description": "Baota More tab group title for resource management."
+  },
+  "baota_moreToolsGroup": "Tools",
+  "@baota_moreToolsGroup": {
+    "description": "Baota More tab group title for tools and diagnostics."
+  },
+  "baota_moreTools": "Toolbox",
+  "@baota_moreTools": {
+    "description": "Baota More tab entry for the toolbox page."
+  },
+  "baota_moreDatabasesSubtitle": "Manage MySQL and MariaDB databases",
+  "@baota_moreDatabasesSubtitle": {
+    "description": "Subtitle of the databases entry in the Baota More tab."
+  },
+  "baota_moreCronSubtitle": "View and toggle scheduled tasks",
+  "@baota_moreCronSubtitle": {
+    "description": "Subtitle of the cron jobs entry in the Baota More tab."
+  },
+  "baota_moreToolsSubtitle": "Services, security scan and plugins",
+  "@baota_moreToolsSubtitle": {
+    "description": "Subtitle of the toolbox entry in the Baota More tab."
+  },
+  "baota_filesEmpty": "This folder is empty",
+  "@baota_filesEmpty": {
+    "description": "Empty state of a BaoTa directory."
+  },
+  "baota_filesNewFolder": "New Folder",
+  "@baota_filesNewFolder": {
+    "description": "Action to create a folder in BaoTa file manager."
+  },
+  "baota_filesUpload": "Upload",
+  "@baota_filesUpload": {
+    "description": "Action to upload a file in the BaoTa file manager."
+  },
+  "baota_filesUploaded": "Uploaded",
+  "@baota_filesUploaded": {
+    "description": "Toast after uploading a file."
+  },
+  "baota_filesUploadFailed": "Upload failed",
+  "@baota_filesUploadFailed": {
+    "description": "Error title when uploading a file fails."
+  },
+  "baota_filesFolderName": "Folder name",
+  "@baota_filesFolderName": {
+    "description": "Title of the new folder dialog."
+  },
+  "baota_filesNamePlaceholder": "Enter a name",
+  "@baota_filesNamePlaceholder": {
+    "description": "Placeholder of the file or folder name field."
+  },
+  "baota_filesInvalidName": "The name cannot be empty or contain / or \\",
+  "@baota_filesInvalidName": {
+    "description": "Validation message for an invalid file name."
+  },
+  "baota_filesFolderCreated": "Folder created",
+  "@baota_filesFolderCreated": {
+    "description": "Toast after creating a BaoTa folder."
+  },
+  "baota_filesDeleted": "Deleted",
+  "@baota_filesDeleted": {
+    "description": "Toast after deleting a BaoTa file or folder."
+  },
+  "baota_filesRenamed": "Renamed",
+  "@baota_filesRenamed": {
+    "description": "Toast after renaming a BaoTa file or folder."
+  },
+  "baota_filesRenameTitle": "Rename",
+  "@baota_filesRenameTitle": {
+    "description": "Title of the rename dialog."
+  },
+  "baota_filesDeleteTitle": "Delete",
+  "@baota_filesDeleteTitle": {
+    "description": "Title of the delete confirmation dialog."
+  },
+  "baota_filesDeleteConfirm": "Delete \"{name}\"? Deleted files go to the BaoTa recycle bin when it is enabled.",
+  "@baota_filesDeleteConfirm": {
+    "description": "Confirmation message before deleting a file or folder.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_filesTooLarge": "This file is too large to edit",
+  "@baota_filesTooLarge": {
+    "description": "Error when a file exceeds the editor size limit."
+  },
+  "baota_filesBinary": "This file is not a text file",
+  "@baota_filesBinary": {
+    "description": "Error when a file cannot be shown in the text editor."
+  },
+  "baota_filesReadOnly": "This file is read-only",
+  "@baota_filesReadOnly": {
+    "description": "Notice when a BaoTa file is marked read-only."
+  },
+  "baota_filesSaved": "Saved",
+  "@baota_filesSaved": {
+    "description": "Toast after saving a file."
+  },
+  "baota_filesSaveFailed": "Save failed",
+  "@baota_filesSaveFailed": {
+    "description": "Error title when saving a file fails."
+  },
+  "baota_filesDownload": "Download",
+  "@baota_filesDownload": {
+    "description": "Action to download a file."
+  },
+  "baota_filesEdit": "Edit",
+  "@baota_filesEdit": {
+    "description": "Action to edit a text file."
+  },
+  "baota_filesRename": "Rename",
+  "@baota_filesRename": {
+    "description": "Action to rename a file."
+  },
+  "baota_filesDelete": "Delete",
+  "@baota_filesDelete": {
+    "description": "Action to delete a file."
+  },
+  "baota_filesOpenFailed": "Could not open the file",
+  "@baota_filesOpenFailed": {
+    "description": "Error when reading a file fails."
+  },
+  "baota_filesParent": "Parent folder",
+  "@baota_filesParent": {
+    "description": "Accessibility label for going to the parent folder."
+  },
+  "baota_filesRefresh": "Refresh",
+  "@baota_filesRefresh": {
+    "description": "Accessibility label for refreshing a directory."
+  },
+  "baota_filesRoot": "Root",
+  "@baota_filesRoot": {
+    "description": "Label of the filesystem root in breadcrumbs."
   },
   "baota_overviewSystemTitle": "System",
   "@baota_overviewSystemTitle": {

@@ -2,7 +2,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
-import '../../../../domain/entities/panel_type.dart';
 import '../../../../domain/entities/server.dart';
 import '../../settings/providers/app_settings_provider.dart';
 import '../../../common/components/app_meta_chip.dart';
@@ -31,7 +30,6 @@ class ServerCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isBaota = server.panelType == PanelType.baota;
     final snapshot = server.isSshServer
         ? ref.watch(sshDashboardSnapshotProvider(server.id))
         : ref.watch(serverDashboardSnapshotProvider(server.id));
@@ -67,7 +65,7 @@ class ServerCard extends ConsumerWidget {
         onTap: onTap,
         isSelected: isSelected,
         loading: status.isLoading && !status.hasData,
-        showCounts: !server.isSshServer && !isBaota,
+        showCounts: true,
         titleBadge: titleBadge,
       ),
       ServerCardStyle.terminal => TerminalServerCard(

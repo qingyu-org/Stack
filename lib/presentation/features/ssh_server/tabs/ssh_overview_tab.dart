@@ -6,22 +6,23 @@ import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import '../../../../core/localization/l10n_x.dart';
 
-import '../../../../core/utils/formatter.dart';
 import '../../../../data/repositories_impl/server_repository_impl.dart';
 import '../../../../data/services/ssh/ssh_connection.dart';
 import '../../../../data/services/ssh/ssh_connection_manager.dart';
 import '../../../../data/services/ssh/ssh_metrics.dart';
 import '../../../../domain/entities/dashboard.dart';
+import '../../../../domain/entities/server.dart';
 import '../../../common/components/app_empty_state.dart';
 import '../../../common/components/skeleton_item.dart';
 
+import '../../dashboard/models/speed_point.dart';
 import '../../dashboard/utils/dashboard_display_helpers.dart';
 import '../../dashboard/widgets/disk_usage_list_card.dart';
 import '../../dashboard/widgets/host_details_card.dart';
-import '../../dashboard/widgets/info_card.dart';
 import '../../dashboard/widgets/network_traffic_card.dart';
 import '../../dashboard/widgets/process_section.dart';
-import '../../dashboard/widgets/resource_usage_card.dart';
+import '../../dashboard/widgets/server_header_card.dart';
+import '../../dashboard/widgets/dashboard_metric_grid.dart';
 
 class SshOverviewTab extends ConsumerStatefulWidget {
   const SshOverviewTab({
@@ -43,6 +44,7 @@ class _SshOverviewTabState extends ConsumerState<SshOverviewTab>
 
   Dashboard? _dashboard;
   SshMetricsResult? _result;
+  Server? _server;
   Object? _error;
   bool _loading = true;
   bool _inFlight = false;
@@ -104,6 +106,7 @@ class _SshOverviewTabState extends ConsumerState<SshOverviewTab>
       if (!mounted) return;
       setState(() {
         _dashboard = result.dashboard;
+        _server = server;
         _result = result;
         _error = null;
         _loading = false;
@@ -152,31 +155,7 @@ class _SshOverviewTabState extends ConsumerState<SshOverviewTab>
     final current = data.current;
     final disks = visibleDashboardDisks(current.disks);
     final primaryDisk = primaryDashboardDisk(current.disks);
-    final l10n = context.l10n;
     final result = _result;
-
-    final metaRows = <(String, String)>[
-      (
-        l10n.ssh_overview_uptime,
-        formatDashboardUptime(current.uptimeSeconds, l10n),
-      ),
-      (
-        l10n.ssh_overview_load,
-        '${current.load1.toStringAsFixed(2)} / '
-            '${current.load5.toStringAsFixed(2)} / '
-            '${current.load15.toStringAsFixed(2)}',
-      ),
-      (l10n.ssh_overview_processes, '${current.procs}'),
-      (
-        l10n.ssh_overview_downloadRate,
-        '${Formatter.adaptiveBytes(result?.rxBytesPerSecond.round() ?? 0)}/s',
-      ),
-      (
-        l10n.ssh_overview_uploadRate,
-        '${Formatter.adaptiveBytes(result?.txBytesPerSecond.round() ?? 0)}/s',
-      ),
-      (l10n.ssh_overview_latency, '${result?.fetchMs ?? 0} ms'),
-    ];
 
     return CustomScrollView(
       physics: const AlwaysScrollableScrollPhysics(
@@ -195,19 +174,28 @@ class _SshOverviewTabState extends ConsumerState<SshOverviewTab>
             ),
           ),
         SliverPadding(
-          padding: const EdgeInsets.fromLTRB(10, 8, 10, 32),
+          padding: const EdgeInsets.fromLTRB(10, 8, 10, 132),
           sliver: SliverList.list(
             children: [
-              InfoCard(
-                title: l10n.ssh_overview_metaTitle,
-                icon: TablerIcons.gauge,
-                rows: metaRows,
+              DashboardServerHeaderCard(
+                base: base,
+                current: current,
+                lastFetchMs: result?.fetchMs ?? 0,
+                displayName: (_server?.name?.isNotEmpty ?? false)
+                    ? _server!.name
+                    : null,
+                server: _server,
+                updatedAt: DateTime.now(),
               ),
               const SizedBox(height: 12),
-              DashboardResourceUsageCard(
+              DashboardMetricGrid(
                 base: base,
                 current: current,
                 disk: primaryDisk,
+                cpuHistory: const <SpeedPoint>[],
+                memoryHistory: const <SpeedPoint>[],
+                downloadSpeed: result?.rxBytesPerSecond ?? 0,
+                uploadSpeed: result?.txBytesPerSecond ?? 0,
               ),
               const SizedBox(height: 12),
               DashboardNetworkTrafficCard(current: current),

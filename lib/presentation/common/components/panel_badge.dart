@@ -10,6 +10,7 @@ import 'app_meta_chip.dart';
 String panelEditionLabel(AppLocalizations l10n, PanelEdition edition) {
   return switch (edition) {
     PanelEdition.pro => l10n.panel_editionPro,
+    PanelEdition.enterprise => l10n.panel_editionEnterprise,
     PanelEdition.community => l10n.panel_editionCommunity,
     PanelEdition.basic => l10n.panel_editionBasic,
     PanelEdition.unknown => l10n.panel_editionUnknown,

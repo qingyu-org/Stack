@@ -29,6 +29,7 @@ class DashboardBase {
     required this.cronjobNumber,
     required this.appInstalledNumber,
     required this.agentNumber,
+    this.containerNumber = 0,
   });
 
   final String hostname;
@@ -51,6 +52,9 @@ class DashboardBase {
   final int cronjobNumber;
   final int appInstalledNumber;
   final int agentNumber;
+
+  /// Docker 容器数量；`-1` 表示目标主机没有可用的 Docker。
+  final int containerNumber;
 }
 
 /// 实时性能指标。

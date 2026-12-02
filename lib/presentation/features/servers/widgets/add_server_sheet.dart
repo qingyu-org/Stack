@@ -109,6 +109,12 @@ class _AddServerSheetState extends ConsumerState<AddServerSheet> {
     _isHttps = server.isHttps;
     _allowInsecureConnections = server.allowInsecureConnections;
     _editionOverride = server.editionOverride;
+    // 企业版档位只对宝塔开放；切换到其他面板类型时回退到自动探测，
+    // 避免分段控件拿到不在选项里的 groupValue。
+    if (_panelType != PanelType.baota &&
+        _editionOverride == PanelEditionOverride.enterprise) {
+      _editionOverride = PanelEditionOverride.auto;
+    }
     _loadApiKey(server.id);
   }
 
@@ -496,6 +502,11 @@ class _AddServerSheetState extends ConsumerState<AddServerSheet> {
             padding: const EdgeInsets.symmetric(vertical: 6),
             child: Text(l10n.serverEdition_pro, style: style),
           ),
+          if (isBaota)
+            PanelEditionOverride.enterprise: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Text(l10n.panel_editionEnterprise, style: style),
+            ),
         },
       ),
     );

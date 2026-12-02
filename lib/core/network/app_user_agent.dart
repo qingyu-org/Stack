@@ -27,7 +27,7 @@ class AppUserAgent {
   }) async {
     final version = await _version();
     final platform = platformLabel ?? _platformLabel();
-    final osVersion = _commentValue(Platform.operatingSystemVersion);
+    final osVersion = commentValue(Platform.operatingSystemVersion);
 
     return '$productToken/$version ($platform; $osVersion)';
   }
@@ -59,9 +59,13 @@ class AppUserAgent {
     return value.trim().replaceAll(RegExp(r'[^A-Za-z0-9._+-]'), '_');
   }
 
-  static String _commentValue(String value) {
+  static String commentValue(String value) {
+    // HTTP header 只接受可打印 ASCII；Windows 的 OS 版本会带本地化名称和引号
+    // （例如 "Windows 11 家庭版 中文版"），直接发送会让 HttpClient 抛
+    // FormatException，导致面板请求全部失败。
     final normalized = value
-        .replaceAll(RegExp(r'[\r\n()]'), ' ')
+        .replaceAll(RegExp(r'[^\x20-\x7E]'), ' ')
+        .replaceAll(RegExp(r'[\r\n()"\\]'), ' ')
         .replaceAll(RegExp(r'\s+'), ' ')
         .trim();
     return normalized.isEmpty ? 'Unknown OS' : normalized;

@@ -11,11 +11,10 @@ import '../../servers/providers/servers_provider.dart';
 import '../../websites/screens/create/website_create_static_page.dart';
 import '../providers/baota_providers.dart';
 import '../tabs/baota_containers_tab.dart';
-import '../tabs/baota_cron_tab.dart';
-import '../tabs/baota_databases_tab.dart';
+import '../tabs/baota_files_tab.dart';
+import '../tabs/baota_more_tab.dart';
 import '../tabs/baota_overview_tab.dart';
 import '../tabs/baota_sites_tab.dart';
-import 'baota_tools_page.dart';
 
 /// 宝塔面板详情页。
 ///
@@ -60,9 +59,9 @@ class _BaotaServerDetailPageState extends ConsumerState<BaotaServerDetailPage> {
         label: l10n.baota_tabSites,
       ),
       FloatingTabItemData(
-        icon: TablerIcons.database,
-        activeIcon: TablerIcons.database,
-        label: l10n.baota_tabDatabases,
+        icon: TablerIcons.folder,
+        activeIcon: TablerIcons.folder,
+        label: l10n.baota_tabFiles,
       ),
       FloatingTabItemData(
         icon: TablerIcons.brand_docker,
@@ -70,9 +69,9 @@ class _BaotaServerDetailPageState extends ConsumerState<BaotaServerDetailPage> {
         label: l10n.baota_tabContainers,
       ),
       FloatingTabItemData(
-        icon: TablerIcons.clock,
-        activeIcon: TablerIcons.clock,
-        label: l10n.baota_tabCron,
+        icon: TablerIcons.dots,
+        activeIcon: TablerIcons.dots,
+        label: l10n.baota_tabMore,
       ),
     ];
 
@@ -102,7 +101,10 @@ class _BaotaServerDetailPageState extends ConsumerState<BaotaServerDetailPage> {
                       else
                         const SizedBox.shrink(),
                       if (_mountedTabs.contains(2))
-                        BaotaDatabasesTab(serverId: widget.serverId)
+                        BaotaFilesTab(
+                          serverId: widget.serverId,
+                          isActive: _selectedIndex == 2,
+                        )
                       else
                         const SizedBox.shrink(),
                       if (_mountedTabs.contains(3))
@@ -110,7 +112,7 @@ class _BaotaServerDetailPageState extends ConsumerState<BaotaServerDetailPage> {
                       else
                         const SizedBox.shrink(),
                       if (_mountedTabs.contains(4))
-                        BaotaCronTab(serverId: widget.serverId)
+                        BaotaMoreTab(serverId: widget.serverId)
                       else
                         const SizedBox.shrink(),
                     ],
@@ -142,55 +144,33 @@ class _BaotaServerDetailPageState extends ConsumerState<BaotaServerDetailPage> {
               title: title,
               onBack: () => Navigator.of(context).maybePop(),
               rightAvoidance: 92,
-              trailingBuilder: (isDark, isOverlapping) => Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  CupertinoButton(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 6,
-                    ),
-                    minimumSize: Size.zero,
-                    onPressed: () async {
-                      await Navigator.of(context).push(
-                        CupertinoPageRoute<void>(
-                          builder: (_) => WebsiteCreateStaticPage(
-                            serverId: widget.serverId,
-                          ),
-                        ),
-                      );
-                      if (!mounted) return;
-                      ref.invalidate(baotaSitesProvider(widget.serverId));
-                      ref.invalidate(baotaOverviewProvider(widget.serverId));
-                    },
-                    child: Icon(
-                      CupertinoIcons.add,
-                      size: 21,
-                      color: AppColors.label(context),
-                      semanticLabel: context.l10n.serverDetail_new,
-                    ),
+              trailingBuilder: (isDark, isOverlapping) {
+                if (_selectedIndex > 1) return const SizedBox.shrink();
+                return CupertinoButton(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 6,
                   ),
-                  CupertinoButton(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 6,
-                    ),
-                    minimumSize: Size.zero,
-                    onPressed: () => Navigator.of(context).push(
+                  minimumSize: Size.zero,
+                  onPressed: () async {
+                    await Navigator.of(context).push(
                       CupertinoPageRoute<void>(
                         builder: (_) =>
-                            BaotaToolsPage(serverId: widget.serverId),
+                            WebsiteCreateStaticPage(serverId: widget.serverId),
                       ),
-                    ),
-                    child: Icon(
-                      TablerIcons.tool,
-                      size: 20,
-                      color: AppColors.label(context),
-                      semanticLabel: l10n.baotaTools_title,
-                    ),
+                    );
+                    if (!mounted) return;
+                    ref.invalidate(baotaSitesProvider(widget.serverId));
+                    ref.invalidate(baotaOverviewProvider(widget.serverId));
+                  },
+                  child: Icon(
+                    CupertinoIcons.add,
+                    size: 21,
+                    color: AppColors.label(context),
+                    semanticLabel: context.l10n.serverDetail_new,
                   ),
-                ],
-              ),
+                );
+              },
             ),
           ),
         ],

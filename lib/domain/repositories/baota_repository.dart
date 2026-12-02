@@ -25,4 +25,24 @@ abstract interface class BaotaRepository {
     BaotaDockerContainer container,
     String operation,
   );
+
+  Future<BaotaFileList> listFiles(String path);
+
+  Future<BaotaFileBody> readFile(String path);
+
+  Future<void> saveFile(String path, String content, {int? stMtime});
+
+  Future<void> createDirectory(String path);
+
+  Future<void> deleteFile(String path, {required bool isDirectory});
+
+  Future<void> renameFile(String source, String target);
+
+  Future<void> downloadFile(String remotePath, String savePath);
+
+  Future<void> uploadFile({
+    required String dirPath,
+    required String fileName,
+    required List<int> bytes,
+  });
 }

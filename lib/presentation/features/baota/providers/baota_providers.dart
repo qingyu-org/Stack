@@ -86,3 +86,14 @@ final baotaDockerContainersProvider = FutureProvider.autoDispose
       final repo = await ref.watch(baotaRepositoryProvider(serverId).future);
       return repo.listDockerContainers();
     });
+
+typedef BaotaFilesKey = ({int serverId, String path});
+
+/// 宝塔文件列表。路径与服务器一起作为 family key，切换目录时各自缓存。
+final baotaFilesProvider = FutureProvider.autoDispose
+    .family<BaotaFileList, BaotaFilesKey>((ref, key) async {
+      final repo = await ref.watch(
+        baotaRepositoryProvider(key.serverId).future,
+      );
+      return repo.listFiles(key.path);
+    });

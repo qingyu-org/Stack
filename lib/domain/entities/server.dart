@@ -11,6 +11,7 @@ import 'ssh_credentials.dart';
 enum PanelEditionOverride {
   auto('auto'),
   pro('pro'),
+  enterprise('enterprise'),
   community('community');
 
   const PanelEditionOverride(this.storageName);
@@ -86,6 +87,7 @@ class Server {
     if (isSshServer) return false;
     return switch (editionOverride) {
       PanelEditionOverride.pro => true,
+      PanelEditionOverride.enterprise => true,
       PanelEditionOverride.community => false,
       PanelEditionOverride.auto => isPro,
     };
@@ -119,6 +121,7 @@ class Server {
     if (isSshServer) return PanelEdition.unknown;
     return switch (editionOverride) {
       PanelEditionOverride.pro => PanelEdition.pro,
+      PanelEditionOverride.enterprise => PanelEdition.enterprise,
       PanelEditionOverride.community =>
         panelType == PanelType.baota
             ? PanelEdition.basic

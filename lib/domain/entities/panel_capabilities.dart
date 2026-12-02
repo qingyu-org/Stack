@@ -110,9 +110,8 @@ class PanelCapabilities {
 
   /// 宝塔面板当前已接入的能力。
   ///
-  /// 只读/写入边界与设计文档一致：先保证列表、创建、启停、域名、SSL 查询、
-  /// 日志和配置读取；软件商店、数据库、计划任务等入口在后续增量接入前
-  /// 不作为可点击页面展示。
+  /// 列表、创建、启停、域名、SSL 查询、日志、文件、数据库、计划任务与
+  /// Docker 均已接入；软件商店、防火墙等入口在验证前保持关闭。
   static const baota = PanelCapabilities(
     websiteList: true,
     websiteCreate: true,
@@ -134,12 +133,12 @@ class PanelCapabilities {
     openResty: false,
     phpRuntime: false,
     appStore: false,
-    databases: false,
-    cronjobs: false,
+    databases: true,
+    cronjobs: true,
     firewall: false,
     sslManage: false,
-    files: false,
-    containers: false,
+    files: true,
+    containers: true,
     proFeatures: false,
     baotaTools: true,
   );

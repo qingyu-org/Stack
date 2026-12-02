@@ -177,6 +177,70 @@ class BaotaClient {
     );
   }
 
+  /// 上传文件到面板目录。
+  ///
+  /// 宝塔上传接口使用分片协议；[bytes] 一次性上传整个文件（`f_start=0`，
+  /// `f_size` 为总大小），面板写入临时文件后自动重命名。
+  Future<void> uploadSigned(
+    String path, {
+    required String dirPath,
+    required String fileName,
+    required List<int> bytes,
+  }) async {
+    final form = FormData.fromMap({
+      ...BaotaAuth.signedFields(_apiKey, now: clock()),
+      'f_name': fileName,
+      'f_path': dirPath,
+      'f_size': bytes.length,
+      'f_start': 0,
+      'blob': MultipartFile.fromBytes(bytes, filename: fileName),
+    });
+    try {
+      final response = await _dio.post<dynamic>(
+        path,
+        queryParameters: {'action': 'upload'},
+        data: form,
+        options: Options(
+          contentType: 'multipart/form-data',
+          responseType: ResponseType.json,
+          sendTimeout: const Duration(minutes: 5),
+          receiveTimeout: const Duration(minutes: 5),
+        ),
+      );
+      _unwrap(path, response.data, true);
+    } on DioException catch (error) {
+      throw _toAppException(path, error);
+    }
+  }
+
+  /// 下载文件到本地路径。
+  ///
+  /// 宝塔的 `/download` 路由是普通 GET 文件流，但同样要求签名参数。这里不复用
+  /// [getSigned]，因为它会把响应当 JSON/文本解析；二进制文件必须按流写入。
+  Future<void> downloadSigned(
+    String path,
+    String savePath, {
+    Map<String, dynamic>? query,
+  }) async {
+    final params = <String, dynamic>{
+      ...?query,
+      ...BaotaAuth.signedFields(_apiKey, now: clock()),
+    };
+    try {
+      await _dio.download(
+        path,
+        savePath,
+        queryParameters: params,
+        options: Options(
+          responseType: ResponseType.bytes,
+          receiveTimeout: const Duration(minutes: 5),
+        ),
+      );
+    } on DioException catch (error) {
+      throw _mapDioException(error);
+    }
+  }
+
   Future<Object?> _run(Future<Response<Object?>> Function() action) async {
     try {
       final response = await action();

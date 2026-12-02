@@ -85,6 +85,36 @@ class _TabRepository implements BaotaRepository {
   @override
   Future<BaotaOverview> getOverview({String fallbackHostname = ''}) async =>
       const BaotaOverview();
+
+  @override
+  Future<BaotaFileList> listFiles(String path) async =>
+      BaotaFileList(path: path, directories: const [], files: const []);
+
+  @override
+  Future<BaotaFileBody> readFile(String path) async =>
+      const BaotaFileBody(data: '', size: 0);
+
+  @override
+  Future<void> saveFile(String path, String content, {int? stMtime}) async {}
+
+  @override
+  Future<void> createDirectory(String path) async {}
+
+  @override
+  Future<void> deleteFile(String path, {required bool isDirectory}) async {}
+
+  @override
+  Future<void> renameFile(String source, String target) async {}
+
+  @override
+  Future<void> downloadFile(String remotePath, String savePath) async {}
+
+  @override
+  Future<void> uploadFile({
+    required String dirPath,
+    required String fileName,
+    required List<int> bytes,
+  }) async {}
 }
 
 Widget _host(Widget child, {List<Override> overrides = const []}) {
@@ -298,16 +328,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Unknown'), findsWidgets);
-    final toggle = tester.widget<CupertinoSwitch>(
-      find.byKey(const ValueKey('baota-cron-switch-1')),
-    );
-    expect(toggle.onChanged, isNull);
-
-    await tester.tap(
-      find.byKey(const ValueKey('baota-cron-switch-1')),
-      warnIfMissed: false,
-    );
-    await tester.pump();
+    expect(find.byKey(const ValueKey('baota-cron-switch-1')), findsNothing);
 
     expect(repo.cronCalls, 0);
   });

@@ -1,18 +1,22 @@
 /// 面板版本/授权档位。
 ///
-/// 1Panel 只有社区版/专业版；宝塔面板常见的是基础版/专业版。这里用同一
-/// 套模型表达，UI 只负责把档位翻译成对应产品的文案。
+/// 1Panel 只有社区版/专业版；宝塔面板常见的是基础版/专业版/企业版。这里用
+/// 同一套模型表达，UI 只负责把档位翻译成对应产品的文案。
 enum PanelEdition {
   unknown('unknown'),
   community('community'),
   basic('basic'),
-  pro('pro');
+  pro('pro'),
+  enterprise('enterprise');
 
   const PanelEdition(this.storageName);
 
   final String storageName;
 
-  bool get isPro => this == PanelEdition.pro;
+  /// 专业版及以上（企业版包含专业版能力）。
+  bool get isPro => this == PanelEdition.pro || this == PanelEdition.enterprise;
+
+  bool get isEnterprise => this == PanelEdition.enterprise;
 
   static PanelEdition fromName(String? name) {
     return values.firstWhere(

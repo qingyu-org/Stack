@@ -1,0 +1,200 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
+
+import '../../../../core/localization/l10n_x.dart';
+import '../../../../core/theme/app_theme.dart';
+import '../../../common/components/frosted_scaffold.dart';
+import '../tabs/baota_cron_tab.dart';
+import '../tabs/baota_databases_tab.dart';
+import '../screens/baota_tools_page.dart';
+
+/// 宝塔“更多”页：把数据库、计划任务和工具箱从主底栏移到二级入口，
+/// 让主导航与 1Panel 的“概览、网站、文件、容器、更多”保持一致。
+class BaotaMoreTab extends StatelessWidget {
+  const BaotaMoreTab({super.key, required this.serverId});
+
+  final int serverId;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return ListView(
+      physics: const AlwaysScrollableScrollPhysics(
+        parent: BouncingScrollPhysics(),
+      ),
+      padding: const EdgeInsets.fromLTRB(10, 8, 10, 32),
+      children: [
+        _MoreGroupLabel(text: l10n.baota_moreResourceGroup),
+        _MoreTile(
+          icon: TablerIcons.database,
+          color: CupertinoColors.systemTeal,
+          title: l10n.baota_tabDatabases,
+          subtitle: l10n.baota_moreDatabasesSubtitle,
+          onTap: () => _openFeature(
+            context,
+            title: l10n.baota_tabDatabases,
+            child: BaotaDatabasesTab(serverId: serverId),
+          ),
+        ),
+        const SizedBox(height: 8),
+        _MoreTile(
+          icon: TablerIcons.clock,
+          color: CupertinoColors.systemOrange,
+          title: l10n.baota_tabCron,
+          subtitle: l10n.baota_moreCronSubtitle,
+          onTap: () => _openFeature(
+            context,
+            title: l10n.baota_tabCron,
+            child: BaotaCronTab(serverId: serverId),
+          ),
+        ),
+        const SizedBox(height: 20),
+        _MoreGroupLabel(text: l10n.baota_moreToolsGroup),
+        _MoreTile(
+          icon: TablerIcons.tool,
+          color: CupertinoColors.systemGreen,
+          title: l10n.baota_moreTools,
+          subtitle: l10n.baota_moreToolsSubtitle,
+          onTap: () => Navigator.of(context).push(
+            CupertinoPageRoute<void>(
+              builder: (_) => BaotaToolsPage(serverId: serverId),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  void _openFeature(
+    BuildContext context, {
+    required String title,
+    required Widget child,
+  }) {
+    Navigator.of(context).push(
+      CupertinoPageRoute<void>(
+        builder: (_) => _BaotaFeaturePage(title: title, child: child),
+      ),
+    );
+  }
+}
+
+class _BaotaFeaturePage extends StatelessWidget {
+  const _BaotaFeaturePage({required this.title, required this.child});
+
+  final String title;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return FrostedScaffold(
+      title: title,
+      body: Padding(
+        padding: EdgeInsets.only(
+          top: FrostedScaffold.contentTopPadding(context) + 4,
+        ),
+        child: child,
+      ),
+    );
+  }
+}
+
+class _MoreGroupLabel extends StatelessWidget {
+  const _MoreGroupLabel({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(6, 8, 6, 8),
+      child: Text(
+        text,
+        style: TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w700,
+          color: AppColors.tertiaryLabel(context),
+          letterSpacing: 0.3,
+        ),
+      ),
+    );
+  }
+}
+
+class _MoreTile extends StatelessWidget {
+  const _MoreTile({
+    required this.icon,
+    required this.color,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final Color color;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.secondaryBackground(context).withValues(alpha: 0.58),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: AppColors.separator(context).withValues(alpha: 0.14),
+          width: 0.5,
+        ),
+      ),
+      child: CupertinoButton(
+        padding: const EdgeInsets.fromLTRB(12, 11, 10, 11),
+        borderRadius: BorderRadius.circular(14),
+        onPressed: onTap,
+        child: Row(
+          children: [
+            Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(11),
+              ),
+              child: Icon(icon, size: 19, color: color),
+            ),
+            const SizedBox(width: 11),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.label(context),
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: AppColors.secondaryLabel(context),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Icon(
+              CupertinoIcons.chevron_right,
+              size: 16,
+              color: AppColors.tertiaryLabel(context),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

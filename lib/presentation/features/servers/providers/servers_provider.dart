@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/localization/locale_controller.dart';
+import '../../../../core/network/baota_client.dart';
 import '../../../../core/network/baota_client_provider.dart';
 import '../../../../core/network/dio_client_provider.dart';
 import '../../../../core/network/network_exceptions.dart';
@@ -20,6 +21,7 @@ import '../../../../data/services/baota_probe_service.dart';
 import '../../../../data/services/panel_probe_service.dart';
 import '../../../../data/services/ssh/ssh_connection_manager.dart';
 import '../../../../domain/entities/dashboard.dart';
+import '../../../../domain/entities/panel_edition.dart';
 import '../../../../domain/entities/panel_node.dart';
 import '../../../../domain/entities/panel_probe_result.dart';
 import '../../../../domain/entities/panel_type.dart';
@@ -47,7 +49,98 @@ class ServersNotifier extends _$ServersNotifier {
     final repo = ref.watch(serverRepositoryProvider);
     final servers = await repo.list();
     unawaited(_syncServerWidgetData(repo, servers));
+    unawaited(_refreshBaotaEditionsOnce(storage, repo, servers));
     return servers;
+  }
+
+  /// 升级到支持企业版识别后，对已有宝塔服务器补做一次授权探测。
+  ///
+  /// 旧版本把企业版记录成基础版，单靠用户重新编辑服务器不会自动纠正。
+  /// 这里用一次性的本地标记做迁移；探测全部失败时不写标记，下次启动重试。
+  static bool _baotaEditionMigrationRunning = false;
+
+  Future<void> _refreshBaotaEditionsOnce(
+    StorageService storage,
+    ServerRepository repo,
+    List<Server> servers,
+  ) async {
+    const markerKey = 'baotaEditionProbeVersion';
+    const markerValue = '2';
+    if (storage.getString(markerKey) == markerValue) return;
+    if (_baotaEditionMigrationRunning) return;
+    _baotaEditionMigrationRunning = true;
+    var disposed = false;
+    ref.onDispose(() => disposed = true);
+    try {
+      final targets = servers
+          .where(
+            (server) => server.panelType == PanelType.baota && server.id > 0,
+          )
+          .toList(growable: false);
+      if (targets.isEmpty) {
+        await storage.setString(markerKey, markerValue);
+        return;
+      }
+
+      final settings = await ref.read(appSettingsControllerProvider.future);
+      var attempted = 0;
+      var succeeded = 0;
+      var changed = false;
+      for (final server in targets) {
+        final apiKey = await storage.getApiKey(server.id);
+        if (apiKey == null || apiKey.isEmpty) continue;
+        attempted++;
+        BaotaClient? client;
+        try {
+          client = await createBaotaProbeClient(
+            host: server.host,
+            port: server.port,
+            apiKey: apiKey,
+            isHttps: server.isHttps,
+            requestTimeoutSeconds: settings.requestTimeoutSeconds,
+            customHeaders: settings.customHeaders,
+            allowInsecureConnections: server.allowInsecureConnections,
+          );
+          final probe = await BaotaProbeService.detect(BaotaApi(client));
+          succeeded++;
+          if (probe.edition == PanelEdition.unknown &&
+              server.panelEdition != PanelEdition.unknown) {
+            continue;
+          }
+          if (probe.edition == server.panelEdition &&
+              probe.panelVersion == server.panelVersion) {
+            continue;
+          }
+          server
+            ..isPro = probe.isPro
+            ..nodes = probe.nodes
+            ..proCheckedAt = DateTime.now()
+            ..panelVersion = probe.panelVersion
+            ..panelProductName = probe.panelProductName
+            ..panelEdition = probe.edition;
+          await repo.update(server);
+          changed = true;
+        } catch (_) {
+          // 单个服务器不可达时保留旧数据，不影响其他服务器。
+        } finally {
+          client?.dispose();
+        }
+      }
+
+      if (attempted == 0 || succeeded > 0) {
+        await storage.setString(markerKey, markerValue);
+      }
+      if (changed && !disposed) {
+        final current = state.valueOrNull;
+        if (current != null) {
+          state = AsyncValue.data(List<Server>.of(current));
+        }
+      }
+    } catch (_) {
+      // 授权迁移是尽力而为，失败不能影响服务器列表。
+    } finally {
+      _baotaEditionMigrationRunning = false;
+    }
   }
 
   /// Probes authentication with candidate settings before adding a panel.

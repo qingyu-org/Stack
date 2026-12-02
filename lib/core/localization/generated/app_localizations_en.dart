@@ -2103,6 +2103,108 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ssh_tabProcesses => 'Processes';
 
   @override
+  String get ssh_tabMore => 'More';
+
+  @override
+  String get ssh_more_hostGroup => 'Host';
+
+  @override
+  String get ssh_more_toolsGroup => 'Tools';
+
+  @override
+  String get ssh_more_cronSubtitle => 'View and manage the user crontab';
+
+  @override
+  String get ssh_more_terminalSubtitle => 'Interactive shell';
+
+  @override
+  String get ssh_more_processesSubtitle => 'View processes and resource usage';
+
+  @override
+  String get ssh_more_keysSubtitle => 'Manage authorized_keys';
+
+  @override
+  String get ssh_more_toolsSubtitle => 'Services, ports and disks';
+
+  @override
+  String get ssh_cron_title => 'Cron Jobs';
+
+  @override
+  String get ssh_cron_empty => 'No cron jobs for this user';
+
+  @override
+  String get ssh_cron_add => 'Add Task';
+
+  @override
+  String get ssh_cron_expression => 'Cron expression';
+
+  @override
+  String get ssh_cron_command => 'Command';
+
+  @override
+  String get ssh_cron_invalid =>
+      'Enter a 5-field cron expression and a command';
+
+  @override
+  String get ssh_cron_deleteTitle => 'Delete task';
+
+  @override
+  String ssh_cron_deleteConfirm(String command) {
+    return 'Delete \"$command\"?';
+  }
+
+  @override
+  String get ssh_cron_saved => 'Cron jobs updated';
+
+  @override
+  String get ssh_cron_conflict =>
+      'Cron jobs changed elsewhere; refresh and try again';
+
+  @override
+  String get ssh_cron_loadFailed => 'Could not load cron jobs';
+
+  @override
+  String get ssh_cron_hint =>
+      'Only the current user\'s crontab is managed; system cron files are left untouched';
+
+  @override
+  String get ssh_keys_title => 'SSH Keys';
+
+  @override
+  String get ssh_keys_empty => 'No authorized public keys';
+
+  @override
+  String get ssh_keys_add => 'Add Key';
+
+  @override
+  String get ssh_keys_publicKey => 'Public key';
+
+  @override
+  String get ssh_keys_invalid => 'The public key format is invalid';
+
+  @override
+  String get ssh_keys_deleteTitle => 'Delete key';
+
+  @override
+  String get ssh_keys_deleteConfirm => 'Delete this public key?';
+
+  @override
+  String get ssh_keys_saved => 'Authorized keys updated';
+
+  @override
+  String get ssh_keys_conflict =>
+      'Authorized keys changed elsewhere; refresh and try again';
+
+  @override
+  String get ssh_keys_loadFailed => 'Could not load authorized keys';
+
+  @override
+  String get ssh_keys_backup => 'The original file is backed up before writing';
+
+  @override
+  String get ssh_keys_path => 'File';
+
+  @override
   String get ssh_tools_title => 'Server tools';
 
   @override
@@ -2554,6 +2656,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get servers_memory => 'Memory';
+
+  @override
+  String get servers_cpu => 'CPU';
 
   @override
   String get servers_disk => 'Disk';
@@ -12905,6 +13010,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get panel_editionPro => 'Pro';
 
   @override
+  String get panel_editionEnterprise => 'Enterprise';
+
+  @override
   String get panel_editionUnknown => 'Unknown';
 
   @override
@@ -13000,6 +13108,115 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get baota_tabCron => 'Cron Jobs';
+
+  @override
+  String get baota_tabFiles => 'Files';
+
+  @override
+  String get baota_tabMore => 'More';
+
+  @override
+  String get baota_moreResourceGroup => 'Resources';
+
+  @override
+  String get baota_moreToolsGroup => 'Tools';
+
+  @override
+  String get baota_moreTools => 'Toolbox';
+
+  @override
+  String get baota_moreDatabasesSubtitle =>
+      'Manage MySQL and MariaDB databases';
+
+  @override
+  String get baota_moreCronSubtitle => 'View and toggle scheduled tasks';
+
+  @override
+  String get baota_moreToolsSubtitle => 'Services, security scan and plugins';
+
+  @override
+  String get baota_filesEmpty => 'This folder is empty';
+
+  @override
+  String get baota_filesNewFolder => 'New Folder';
+
+  @override
+  String get baota_filesUpload => 'Upload';
+
+  @override
+  String get baota_filesUploaded => 'Uploaded';
+
+  @override
+  String get baota_filesUploadFailed => 'Upload failed';
+
+  @override
+  String get baota_filesFolderName => 'Folder name';
+
+  @override
+  String get baota_filesNamePlaceholder => 'Enter a name';
+
+  @override
+  String get baota_filesInvalidName =>
+      'The name cannot be empty or contain / or \\';
+
+  @override
+  String get baota_filesFolderCreated => 'Folder created';
+
+  @override
+  String get baota_filesDeleted => 'Deleted';
+
+  @override
+  String get baota_filesRenamed => 'Renamed';
+
+  @override
+  String get baota_filesRenameTitle => 'Rename';
+
+  @override
+  String get baota_filesDeleteTitle => 'Delete';
+
+  @override
+  String baota_filesDeleteConfirm(String name) {
+    return 'Delete \"$name\"? Deleted files go to the BaoTa recycle bin when it is enabled.';
+  }
+
+  @override
+  String get baota_filesTooLarge => 'This file is too large to edit';
+
+  @override
+  String get baota_filesBinary => 'This file is not a text file';
+
+  @override
+  String get baota_filesReadOnly => 'This file is read-only';
+
+  @override
+  String get baota_filesSaved => 'Saved';
+
+  @override
+  String get baota_filesSaveFailed => 'Save failed';
+
+  @override
+  String get baota_filesDownload => 'Download';
+
+  @override
+  String get baota_filesEdit => 'Edit';
+
+  @override
+  String get baota_filesRename => 'Rename';
+
+  @override
+  String get baota_filesDelete => 'Delete';
+
+  @override
+  String get baota_filesOpenFailed => 'Could not open the file';
+
+  @override
+  String get baota_filesParent => 'Parent folder';
+
+  @override
+  String get baota_filesRefresh => 'Refresh';
+
+  @override
+  String get baota_filesRoot => 'Root';
 
   @override
   String get baota_overviewSystemTitle => 'System';

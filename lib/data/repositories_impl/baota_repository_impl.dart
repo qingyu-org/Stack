@@ -3,6 +3,7 @@ import '../../domain/repositories/baota_repository.dart';
 import '../api/baota/baota_cron_api.dart';
 import '../api/baota/baota_database_api.dart';
 import '../api/baota/baota_docker_api.dart';
+import '../api/baota/baota_file_api.dart';
 import '../api/baota/baota_site_api.dart';
 import '../api/baota/baota_system_api.dart';
 import '../dto/baota/baota_dto.dart';
@@ -14,7 +15,8 @@ class BaotaRepositoryImpl implements BaotaRepository {
       _siteApi = BaotaSiteApi(client),
       _databaseApi = BaotaDatabaseApi(client),
       _cronApi = BaotaCronApi(client),
-      _dockerApi = BaotaDockerApi(client);
+      _dockerApi = BaotaDockerApi(client),
+      _fileApi = BaotaFileApi(client);
 
   final BaotaSystemApi _systemApi;
 
@@ -24,6 +26,7 @@ class BaotaRepositoryImpl implements BaotaRepository {
   final BaotaDatabaseApi _databaseApi;
   final BaotaCronApi _cronApi;
   final BaotaDockerApi _dockerApi;
+  final BaotaFileApi _fileApi;
 
   @override
   Future<BaotaOverview> getOverview({String fallbackHostname = ''}) =>
@@ -63,4 +66,36 @@ class BaotaRepositoryImpl implements BaotaRepository {
     BaotaDockerContainer container,
     String operation,
   ) => _dockerApi.operate(container, operation);
+
+  @override
+  Future<BaotaFileList> listFiles(String path) => _fileApi.listDir(path);
+
+  @override
+  Future<BaotaFileBody> readFile(String path) => _fileApi.getFileBody(path);
+
+  @override
+  Future<void> saveFile(String path, String content, {int? stMtime}) =>
+      _fileApi.saveFileBody(path, content, stMtime: stMtime);
+
+  @override
+  Future<void> createDirectory(String path) => _fileApi.createDirectory(path);
+
+  @override
+  Future<void> deleteFile(String path, {required bool isDirectory}) =>
+      _fileApi.deleteEntry(path, isDirectory: isDirectory);
+
+  @override
+  Future<void> renameFile(String source, String target) =>
+      _fileApi.rename(source, target);
+
+  @override
+  Future<void> downloadFile(String remotePath, String savePath) =>
+      _fileApi.download(remotePath, savePath);
+
+  @override
+  Future<void> uploadFile({
+    required String dirPath,
+    required String fileName,
+    required List<int> bytes,
+  }) => _fileApi.upload(dirPath: dirPath, fileName: fileName, bytes: bytes);
 }

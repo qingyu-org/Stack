@@ -81,6 +81,17 @@ echo '__FT_PSMEM__'
 (ps -eo pid=,user=,stat=,pcpu=,pmem=,rss=,nlwp=,args= --sort=-rss 2>/dev/null || ps -eo pid,user,stat,pcpu,pmem,rss,nlwp,args 2>/dev/null || true) | head -n 6
 echo '__FT_VIRT__'
 (systemd-detect-virt 2>/dev/null || true)
+echo '__FT_DOCKER__'
+if command -v docker >/dev/null 2>&1; then
+  if command -v timeout >/dev/null 2>&1; then
+    out=\$(timeout 5 docker ps -q 2>/dev/null)
+  else
+    out=\$(docker ps -q 2>/dev/null)
+  fi
+  if [ \$? -eq 0 ]; then printf '%s\n' "\$out" | grep -c . ; else echo unavailable; fi
+else
+  echo unavailable
+fi
 echo '__FT_PROXY__'
 (printenv http_proxy https_proxy all_proxy 2>/dev/null | head -n 1 || true)
 echo '__FT_END__'
@@ -197,6 +208,7 @@ echo '__FT_END__'
       cronjobNumber: 0,
       appInstalledNumber: 0,
       agentNumber: 0,
+      containerNumber: _containerCount(sections),
     );
 
     final current = DashboardCurrent(
@@ -250,6 +262,13 @@ echo '__FT_END__'
     final model = _text(sections, 'cpumodel');
     final mhz = double.tryParse(_text(sections, 'cpumhz')) ?? 0;
     return (model, mhz);
+  }
+
+  /// Docker 不可用或当前用户无权限时返回 `-1`，避免把“未安装”显示成 0 个容器。
+  int _containerCount(Map<String, List<String>> sections) {
+    final raw = _text(sections, 'docker').trim();
+    if (raw.isEmpty || raw.toLowerCase() == 'unavailable') return -1;
+    return int.tryParse(raw) ?? -1;
   }
 
   Map<String, String> _parseKeyValues(String raw) {

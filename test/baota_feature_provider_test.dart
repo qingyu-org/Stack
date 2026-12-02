@@ -49,6 +49,36 @@ class _FakeBaotaRepository implements BaotaRepository {
 
   @override
   Future<void> deleteSite(BaotaSite site) async {}
+
+  @override
+  Future<BaotaFileList> listFiles(String path) async =>
+      BaotaFileList(path: path, directories: const [], files: const []);
+
+  @override
+  Future<BaotaFileBody> readFile(String path) async =>
+      const BaotaFileBody(data: '', size: 0);
+
+  @override
+  Future<void> saveFile(String path, String content, {int? stMtime}) async {}
+
+  @override
+  Future<void> createDirectory(String path) async {}
+
+  @override
+  Future<void> deleteFile(String path, {required bool isDirectory}) async {}
+
+  @override
+  Future<void> renameFile(String source, String target) async {}
+
+  @override
+  Future<void> downloadFile(String remotePath, String savePath) async {}
+
+  @override
+  Future<void> uploadFile({
+    required String dirPath,
+    required String fileName,
+    required List<int> bytes,
+  }) async {}
 }
 
 void main() {

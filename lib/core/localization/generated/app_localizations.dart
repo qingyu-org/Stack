@@ -3920,6 +3920,198 @@ abstract class AppLocalizations {
   /// **'Processes'**
   String get ssh_tabProcesses;
 
+  /// SSH server detail secondary features tab.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get ssh_tabMore;
+
+  /// SSH More tab group title for host management.
+  ///
+  /// In en, this message translates to:
+  /// **'Host'**
+  String get ssh_more_hostGroup;
+
+  /// SSH More tab group title for tools.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get ssh_more_toolsGroup;
+
+  /// Subtitle of the cron entry in the SSH More tab.
+  ///
+  /// In en, this message translates to:
+  /// **'View and manage the user crontab'**
+  String get ssh_more_cronSubtitle;
+
+  /// Subtitle of the terminal entry in the SSH More tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Interactive shell'**
+  String get ssh_more_terminalSubtitle;
+
+  /// Subtitle of the processes entry in the SSH More tab.
+  ///
+  /// In en, this message translates to:
+  /// **'View processes and resource usage'**
+  String get ssh_more_processesSubtitle;
+
+  /// Subtitle of the SSH keys entry in the More tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage authorized_keys'**
+  String get ssh_more_keysSubtitle;
+
+  /// Subtitle of the tools entry in the SSH More tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Services, ports and disks'**
+  String get ssh_more_toolsSubtitle;
+
+  /// Title of the SSH cron jobs page.
+  ///
+  /// In en, this message translates to:
+  /// **'Cron Jobs'**
+  String get ssh_cron_title;
+
+  /// Empty state of the SSH cron jobs page.
+  ///
+  /// In en, this message translates to:
+  /// **'No cron jobs for this user'**
+  String get ssh_cron_empty;
+
+  /// Action to add a cron job.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Task'**
+  String get ssh_cron_add;
+
+  /// Label of the cron expression field.
+  ///
+  /// In en, this message translates to:
+  /// **'Cron expression'**
+  String get ssh_cron_expression;
+
+  /// Label of the cron command field.
+  ///
+  /// In en, this message translates to:
+  /// **'Command'**
+  String get ssh_cron_command;
+
+  /// Validation message for an invalid cron job.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a 5-field cron expression and a command'**
+  String get ssh_cron_invalid;
+
+  /// Title of the cron deletion dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete task'**
+  String get ssh_cron_deleteTitle;
+
+  /// Confirmation message before deleting a cron job.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{command}\"?'**
+  String ssh_cron_deleteConfirm(String command);
+
+  /// Toast after saving the crontab.
+  ///
+  /// In en, this message translates to:
+  /// **'Cron jobs updated'**
+  String get ssh_cron_saved;
+
+  /// Error when the remote crontab changed before saving.
+  ///
+  /// In en, this message translates to:
+  /// **'Cron jobs changed elsewhere; refresh and try again'**
+  String get ssh_cron_conflict;
+
+  /// Error title when reading the crontab fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load cron jobs'**
+  String get ssh_cron_loadFailed;
+
+  /// Informational hint on the SSH cron jobs page.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the current user\'s crontab is managed; system cron files are left untouched'**
+  String get ssh_cron_hint;
+
+  /// Title of the SSH authorized keys page.
+  ///
+  /// In en, this message translates to:
+  /// **'SSH Keys'**
+  String get ssh_keys_title;
+
+  /// Empty state of the SSH authorized keys page.
+  ///
+  /// In en, this message translates to:
+  /// **'No authorized public keys'**
+  String get ssh_keys_empty;
+
+  /// Action to add an authorized public key.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Key'**
+  String get ssh_keys_add;
+
+  /// Label of the public key field.
+  ///
+  /// In en, this message translates to:
+  /// **'Public key'**
+  String get ssh_keys_publicKey;
+
+  /// Validation message for an invalid public key.
+  ///
+  /// In en, this message translates to:
+  /// **'The public key format is invalid'**
+  String get ssh_keys_invalid;
+
+  /// Title of the authorized key deletion dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete key'**
+  String get ssh_keys_deleteTitle;
+
+  /// Confirmation message before deleting an authorized key.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this public key?'**
+  String get ssh_keys_deleteConfirm;
+
+  /// Toast after saving authorized_keys.
+  ///
+  /// In en, this message translates to:
+  /// **'Authorized keys updated'**
+  String get ssh_keys_saved;
+
+  /// Error when authorized_keys changed before saving.
+  ///
+  /// In en, this message translates to:
+  /// **'Authorized keys changed elsewhere; refresh and try again'**
+  String get ssh_keys_conflict;
+
+  /// Error title when reading authorized_keys fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load authorized keys'**
+  String get ssh_keys_loadFailed;
+
+  /// Informational hint on the SSH keys page.
+  ///
+  /// In en, this message translates to:
+  /// **'The original file is backed up before writing'**
+  String get ssh_keys_backup;
+
+  /// Label of the authorized_keys path.
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get ssh_keys_path;
+
   /// Read-only SSH server tools sheet title.
   ///
   /// In en, this message translates to:
@@ -4759,6 +4951,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Memory'**
   String get servers_memory;
+
+  /// Server card CPU core count label.
+  ///
+  /// In en, this message translates to:
+  /// **'CPU'**
+  String get servers_cpu;
 
   /// Server card disk metric label.
   ///
@@ -23551,6 +23749,12 @@ abstract class AppLocalizations {
   /// **'Pro'**
   String get panel_editionPro;
 
+  /// Enterprise edition label.
+  ///
+  /// In en, this message translates to:
+  /// **'Enterprise'**
+  String get panel_editionEnterprise;
+
   /// Unknown edition label.
   ///
   /// In en, this message translates to:
@@ -23718,6 +23922,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cron Jobs'**
   String get baota_tabCron;
+
+  /// Baota detail tab label for file management.
+  ///
+  /// In en, this message translates to:
+  /// **'Files'**
+  String get baota_tabFiles;
+
+  /// Baota detail tab label for secondary features.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get baota_tabMore;
+
+  /// Baota More tab group title for resource management.
+  ///
+  /// In en, this message translates to:
+  /// **'Resources'**
+  String get baota_moreResourceGroup;
+
+  /// Baota More tab group title for tools and diagnostics.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get baota_moreToolsGroup;
+
+  /// Baota More tab entry for the toolbox page.
+  ///
+  /// In en, this message translates to:
+  /// **'Toolbox'**
+  String get baota_moreTools;
+
+  /// Subtitle of the databases entry in the Baota More tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage MySQL and MariaDB databases'**
+  String get baota_moreDatabasesSubtitle;
+
+  /// Subtitle of the cron jobs entry in the Baota More tab.
+  ///
+  /// In en, this message translates to:
+  /// **'View and toggle scheduled tasks'**
+  String get baota_moreCronSubtitle;
+
+  /// Subtitle of the toolbox entry in the Baota More tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Services, security scan and plugins'**
+  String get baota_moreToolsSubtitle;
+
+  /// Empty state of a BaoTa directory.
+  ///
+  /// In en, this message translates to:
+  /// **'This folder is empty'**
+  String get baota_filesEmpty;
+
+  /// Action to create a folder in BaoTa file manager.
+  ///
+  /// In en, this message translates to:
+  /// **'New Folder'**
+  String get baota_filesNewFolder;
+
+  /// Action to upload a file in the BaoTa file manager.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload'**
+  String get baota_filesUpload;
+
+  /// Toast after uploading a file.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploaded'**
+  String get baota_filesUploaded;
+
+  /// Error title when uploading a file fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload failed'**
+  String get baota_filesUploadFailed;
+
+  /// Title of the new folder dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder name'**
+  String get baota_filesFolderName;
+
+  /// Placeholder of the file or folder name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name'**
+  String get baota_filesNamePlaceholder;
+
+  /// Validation message for an invalid file name.
+  ///
+  /// In en, this message translates to:
+  /// **'The name cannot be empty or contain / or \\'**
+  String get baota_filesInvalidName;
+
+  /// Toast after creating a BaoTa folder.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder created'**
+  String get baota_filesFolderCreated;
+
+  /// Toast after deleting a BaoTa file or folder.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get baota_filesDeleted;
+
+  /// Toast after renaming a BaoTa file or folder.
+  ///
+  /// In en, this message translates to:
+  /// **'Renamed'**
+  String get baota_filesRenamed;
+
+  /// Title of the rename dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get baota_filesRenameTitle;
+
+  /// Title of the delete confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get baota_filesDeleteTitle;
+
+  /// Confirmation message before deleting a file or folder.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\"? Deleted files go to the BaoTa recycle bin when it is enabled.'**
+  String baota_filesDeleteConfirm(String name);
+
+  /// Error when a file exceeds the editor size limit.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is too large to edit'**
+  String get baota_filesTooLarge;
+
+  /// Error when a file cannot be shown in the text editor.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a text file'**
+  String get baota_filesBinary;
+
+  /// Notice when a BaoTa file is marked read-only.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is read-only'**
+  String get baota_filesReadOnly;
+
+  /// Toast after saving a file.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get baota_filesSaved;
+
+  /// Error title when saving a file fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Save failed'**
+  String get baota_filesSaveFailed;
+
+  /// Action to download a file.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get baota_filesDownload;
+
+  /// Action to edit a text file.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get baota_filesEdit;
+
+  /// Action to rename a file.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get baota_filesRename;
+
+  /// Action to delete a file.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get baota_filesDelete;
+
+  /// Error when reading a file fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the file'**
+  String get baota_filesOpenFailed;
+
+  /// Accessibility label for going to the parent folder.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent folder'**
+  String get baota_filesParent;
+
+  /// Accessibility label for refreshing a directory.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get baota_filesRefresh;
+
+  /// Label of the filesystem root in breadcrumbs.
+  ///
+  /// In en, this message translates to:
+  /// **'Root'**
+  String get baota_filesRoot;
 
   /// Baota overview section title for host information.
   ///

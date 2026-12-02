@@ -169,23 +169,19 @@ class _CronCard extends StatelessWidget {
           const SizedBox(width: 8),
           if (busy)
             const CupertinoActivityIndicator(radius: 8)
+          else if (enabled == null)
+            Text(
+              l10n.common_unknown,
+              style: TextStyle(fontSize: 10.5, color: color),
+            )
           else
             CupertinoSwitch(
               key: ValueKey(
                 'baota-cron-switch-${job.id.isNotEmpty ? job.id : job.name}',
               ),
-              value: enabled ?? false,
-              onChanged: enabled == null ? null : onChanged,
+              value: enabled,
+              onChanged: onChanged,
             ),
-          const SizedBox(width: 4),
-          Text(
-            enabled == null
-                ? l10n.common_unknown
-                : enabled
-                ? l10n.baota_enabled
-                : l10n.baota_disabled,
-            style: TextStyle(fontSize: 10.5, color: color),
-          ),
         ],
       ),
     );

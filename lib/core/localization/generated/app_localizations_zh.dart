@@ -2048,6 +2048,104 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ssh_tabProcesses => '进程';
 
   @override
+  String get ssh_tabMore => '更多';
+
+  @override
+  String get ssh_more_hostGroup => '主机';
+
+  @override
+  String get ssh_more_toolsGroup => '工具';
+
+  @override
+  String get ssh_more_cronSubtitle => '查看与管理当前用户的 crontab';
+
+  @override
+  String get ssh_more_terminalSubtitle => '交互式 shell';
+
+  @override
+  String get ssh_more_processesSubtitle => '查看进程与资源占用';
+
+  @override
+  String get ssh_more_keysSubtitle => '管理 authorized_keys';
+
+  @override
+  String get ssh_more_toolsSubtitle => '服务、端口与磁盘';
+
+  @override
+  String get ssh_cron_title => '计划任务';
+
+  @override
+  String get ssh_cron_empty => '当前用户没有计划任务';
+
+  @override
+  String get ssh_cron_add => '新增任务';
+
+  @override
+  String get ssh_cron_expression => 'Cron 表达式';
+
+  @override
+  String get ssh_cron_command => '命令';
+
+  @override
+  String get ssh_cron_invalid => '请输入 5 段 Cron 表达式和命令';
+
+  @override
+  String get ssh_cron_deleteTitle => '删除任务';
+
+  @override
+  String ssh_cron_deleteConfirm(String command) {
+    return '确定删除「$command」？';
+  }
+
+  @override
+  String get ssh_cron_saved => '已更新计划任务';
+
+  @override
+  String get ssh_cron_conflict => '计划任务已被其他操作修改，请刷新后重试';
+
+  @override
+  String get ssh_cron_loadFailed => '读取计划任务失败';
+
+  @override
+  String get ssh_cron_hint => '仅管理当前用户的 crontab，不会修改系统级任务';
+
+  @override
+  String get ssh_keys_title => 'SSH 密钥';
+
+  @override
+  String get ssh_keys_empty => '没有授权的公钥';
+
+  @override
+  String get ssh_keys_add => '添加公钥';
+
+  @override
+  String get ssh_keys_publicKey => '公钥';
+
+  @override
+  String get ssh_keys_invalid => '公钥格式不正确';
+
+  @override
+  String get ssh_keys_deleteTitle => '删除公钥';
+
+  @override
+  String get ssh_keys_deleteConfirm => '确定删除该公钥？';
+
+  @override
+  String get ssh_keys_saved => '已更新授权公钥';
+
+  @override
+  String get ssh_keys_conflict => '授权公钥已被其他操作修改，请刷新后重试';
+
+  @override
+  String get ssh_keys_loadFailed => '读取授权公钥失败';
+
+  @override
+  String get ssh_keys_backup => '写入前会备份原文件';
+
+  @override
+  String get ssh_keys_path => '文件';
+
+  @override
   String get ssh_tools_title => '运维工具';
 
   @override
@@ -2488,6 +2586,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get servers_memory => '内存';
+
+  @override
+  String get servers_cpu => 'CPU';
 
   @override
   String get servers_disk => '磁盘';
@@ -12395,6 +12496,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get panel_editionPro => '专业版';
 
   @override
+  String get panel_editionEnterprise => '企业版';
+
+  @override
   String get panel_editionUnknown => '未知版本';
 
   @override
@@ -12488,6 +12592,113 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get baota_tabCron => '计划任务';
+
+  @override
+  String get baota_tabFiles => '文件';
+
+  @override
+  String get baota_tabMore => '更多';
+
+  @override
+  String get baota_moreResourceGroup => '资源管理';
+
+  @override
+  String get baota_moreToolsGroup => '工具与诊断';
+
+  @override
+  String get baota_moreTools => '工具箱';
+
+  @override
+  String get baota_moreDatabasesSubtitle => '管理 MySQL / MariaDB 数据库';
+
+  @override
+  String get baota_moreCronSubtitle => '查看与启停计划任务';
+
+  @override
+  String get baota_moreToolsSubtitle => '服务状态、安全扫描与插件';
+
+  @override
+  String get baota_filesEmpty => '此目录为空';
+
+  @override
+  String get baota_filesNewFolder => '新建文件夹';
+
+  @override
+  String get baota_filesUpload => '上传';
+
+  @override
+  String get baota_filesUploaded => '已上传';
+
+  @override
+  String get baota_filesUploadFailed => '上传失败';
+
+  @override
+  String get baota_filesFolderName => '文件夹名称';
+
+  @override
+  String get baota_filesNamePlaceholder => '输入名称';
+
+  @override
+  String get baota_filesInvalidName => '名称不能为空或包含 / 或 \\';
+
+  @override
+  String get baota_filesFolderCreated => '文件夹已创建';
+
+  @override
+  String get baota_filesDeleted => '已删除';
+
+  @override
+  String get baota_filesRenamed => '已重命名';
+
+  @override
+  String get baota_filesRenameTitle => '重命名';
+
+  @override
+  String get baota_filesDeleteTitle => '删除';
+
+  @override
+  String baota_filesDeleteConfirm(String name) {
+    return '确定删除「$name」？开启回收站时文件会进入宝塔回收站。';
+  }
+
+  @override
+  String get baota_filesTooLarge => '文件过大，无法在线编辑';
+
+  @override
+  String get baota_filesBinary => '该文件不是文本文件';
+
+  @override
+  String get baota_filesReadOnly => '该文件为只读';
+
+  @override
+  String get baota_filesSaved => '已保存';
+
+  @override
+  String get baota_filesSaveFailed => '保存失败';
+
+  @override
+  String get baota_filesDownload => '下载';
+
+  @override
+  String get baota_filesEdit => '编辑';
+
+  @override
+  String get baota_filesRename => '重命名';
+
+  @override
+  String get baota_filesDelete => '删除';
+
+  @override
+  String get baota_filesOpenFailed => '无法打开文件';
+
+  @override
+  String get baota_filesParent => '上级目录';
+
+  @override
+  String get baota_filesRefresh => '刷新';
+
+  @override
+  String get baota_filesRoot => '根目录';
 
   @override
   String get baota_overviewSystemTitle => '系统';
