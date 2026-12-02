@@ -256,6 +256,98 @@ class BaotaApi {
     }, true);
   }
 
+  /// 站点当前 PHP 版本（`GetSitePHPVersion`）。
+  Future<Map<String, dynamic>> getSitePhpVersion(String siteName) =>
+      _map(siteRoute, {'action': 'GetSitePHPVersion', 'siteName': siteName});
+
+  /// 切换站点 PHP 版本；`version` 为 `00`（静态）或 `74` 之类的面板版本号。
+  Future<dynamic> setSitePhpVersion({
+    required int id,
+    required String siteName,
+    required String version,
+  }) {
+    return _client.post(siteRoute, {
+      'action': 'SetPHPVersion',
+      'id': id,
+      'siteName': siteName,
+      'version': version,
+    }, true);
+  }
+
+  /// 保存默认文档；面板要求逗号分隔的完整文件名。
+  Future<dynamic> setSiteIndex(int id, List<String> files) {
+    return _client.post(siteRoute, {
+      'action': 'SetIndex',
+      'id': id,
+      'Index': files.join(','),
+    }, true);
+  }
+
+  /// 设置站点运行目录；`runPath` 必须是 `/` 或 `/subdir`。
+  Future<dynamic> setSiteRunPath(int id, String runPath) {
+    return _client.post(siteRoute, {
+      'action': 'SetSiteRunPath',
+      'id': id,
+      'runPath': runPath,
+    }, true);
+  }
+
+  /// 站点流量限制：站点并发、单 IP 并发、限速 KB/s。
+  Future<Map<String, dynamic>> getSiteLimitNet(int id) =>
+      _map(siteRoute, {'action': 'GetLimitNet', 'id': id});
+
+  Future<dynamic> setSiteLimitNet({
+    required int id,
+    required int perServer,
+    required int perIp,
+    required int rateKb,
+  }) {
+    return _client.post(siteRoute, {
+      'action': 'SetLimitNet',
+      'id': id,
+      'perserver': perServer,
+      'perip': perIp,
+      'limit_rate': rateKb,
+    }, true);
+  }
+
+  Future<dynamic> closeSiteLimitNet(int id) {
+    return _client.post(siteRoute, {'action': 'CloseLimitNet', 'id': id}, true);
+  }
+
+  /// 站点是否启用了全局密码访问（`GetHasPwd`）。
+  Future<bool> getSiteHasPwd(int id) async {
+    final data = await _client.post(siteRoute, {
+      'action': 'GetHasPwd',
+      'id': id,
+    });
+    return data == true || data == 1 || '$data'.toLowerCase() == 'true';
+  }
+
+  /// 设置全局密码访问。宝塔会覆盖原有账号，密码限制 3-8 位。
+  Future<dynamic> setSiteHasPwd({
+    required int id,
+    required String siteName,
+    required String username,
+    required String password,
+  }) {
+    return _client.post(siteRoute, {
+      'action': 'SetHasPwd',
+      'id': id,
+      'siteName': siteName,
+      'username': username,
+      'password': password,
+    }, true);
+  }
+
+  Future<dynamic> closeSiteHasPwd({required int id, required String siteName}) {
+    return _client.post(siteRoute, {
+      'action': 'CloseHasPwd',
+      'id': id,
+      'siteName': siteName,
+    }, true);
+  }
+
   Future<Map<String, dynamic>> getFileBody(String path) async {
     final data = await _client.post(filesRoute, {
       'action': 'GetFileBody',

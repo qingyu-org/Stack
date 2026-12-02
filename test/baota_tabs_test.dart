@@ -107,6 +107,29 @@ class _TabRepository implements BaotaRepository {
   Future<void> renameFile(String source, String target) async {}
 
   @override
+  Future<void> copyFile(String source, String target) async {}
+
+  @override
+  Future<void> compressFiles({
+    required String dirPath,
+    required List<String> names,
+    required String archivePath,
+  }) async {}
+
+  @override
+  Future<void> extractArchive({
+    required String archivePath,
+    required String targetDir,
+  }) async {}
+
+  @override
+  Future<void> setFilePermissions({
+    required String path,
+    required String mode,
+    required String owner,
+  }) async {}
+
+  @override
   Future<void> downloadFile(String remotePath, String savePath) async {}
 
   @override

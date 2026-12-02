@@ -1,5 +1,4 @@
 import '../../data/dto/baota/baota_dto.dart';
-import '../../data/dto/baota/baota_waf_dtos.dart';
 
 /// 宝塔面板数据仓库。
 ///
@@ -38,6 +37,25 @@ abstract interface class BaotaRepository {
   Future<void> deleteFile(String path, {required bool isDirectory});
 
   Future<void> renameFile(String source, String target);
+
+  Future<void> copyFile(String source, String target);
+
+  Future<void> compressFiles({
+    required String dirPath,
+    required List<String> names,
+    required String archivePath,
+  });
+
+  Future<void> extractArchive({
+    required String archivePath,
+    required String targetDir,
+  });
+
+  Future<void> setFilePermissions({
+    required String path,
+    required String mode,
+    required String owner,
+  });
 
   Future<void> downloadFile(String remotePath, String savePath);
 

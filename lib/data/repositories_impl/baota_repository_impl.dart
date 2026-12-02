@@ -93,6 +93,34 @@ class BaotaRepositoryImpl implements BaotaRepository {
       _fileApi.rename(source, target);
 
   @override
+  Future<void> copyFile(String source, String target) =>
+      _fileApi.copy(source, target);
+
+  @override
+  Future<void> compressFiles({
+    required String dirPath,
+    required List<String> names,
+    required String archivePath,
+  }) => _fileApi.compress(
+    dirPath: dirPath,
+    names: names,
+    archivePath: archivePath,
+  );
+
+  @override
+  Future<void> extractArchive({
+    required String archivePath,
+    required String targetDir,
+  }) => _fileApi.extract(archivePath: archivePath, targetDir: targetDir);
+
+  @override
+  Future<void> setFilePermissions({
+    required String path,
+    required String mode,
+    required String owner,
+  }) => _fileApi.setPermissions(path: path, mode: mode, owner: owner);
+
+  @override
   Future<void> downloadFile(String remotePath, String savePath) =>
       _fileApi.download(remotePath, savePath);
 

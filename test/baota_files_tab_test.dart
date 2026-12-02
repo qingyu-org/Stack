@@ -70,10 +70,56 @@ class _FakeFileSource implements PanelFileSource {
   Future<void> createDirectory(String path) async {}
 
   @override
+  Future<void> createFile(String path) async {}
+
+  @override
   Future<void> delete(String path, {required bool isDirectory}) async {}
 
   @override
   Future<void> rename(String source, String target) async {}
+
+  @override
+  bool get supportsFileCopy => false;
+
+  @override
+  bool get supportsArchive => false;
+
+  @override
+  bool get supportsPermissions => false;
+
+  @override
+  bool get requiresAbsolutePaths => false;
+
+  @override
+  Future<void> copy(String source, String target) async {
+    throw UnsupportedError('copy');
+  }
+
+  @override
+  Future<void> compress({
+    required String dirPath,
+    required List<String> names,
+    required String archivePath,
+  }) async {
+    throw UnsupportedError('compress');
+  }
+
+  @override
+  Future<void> extract({
+    required String archivePath,
+    required String targetDir,
+  }) async {
+    throw UnsupportedError('extract');
+  }
+
+  @override
+  Future<void> setPermissions({
+    required String path,
+    required String mode,
+    required String owner,
+  }) async {
+    throw UnsupportedError('permissions');
+  }
 
   @override
   Future<void> upload({

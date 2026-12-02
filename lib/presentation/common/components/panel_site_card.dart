@@ -23,6 +23,8 @@ class PanelSiteCard extends StatelessWidget {
     this.remark = '',
     this.trailing,
     this.onTap,
+    this.onNameTap,
+    this.onSubtitleTap,
   });
 
   final String name;
@@ -41,6 +43,12 @@ class PanelSiteCard extends StatelessWidget {
   /// 右侧操作按钮（启停、更多菜单）。
   final Widget? trailing;
   final VoidCallback? onTap;
+
+  /// 点击名称（通常是域名）执行的动作，例如在浏览器中打开站点。
+  final VoidCallback? onNameTap;
+
+  /// 点击路径执行的动作，例如直接进入站点目录。
+  final VoidCallback? onSubtitleTap;
 
   @override
   Widget build(BuildContext context) {
@@ -62,26 +70,75 @@ class PanelSiteCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.label(context),
+                if (onNameTap == null)
+                  Text(
+                    name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.label(context),
+                    ),
+                  )
+                else
+                  CupertinoButton(
+                    padding: EdgeInsets.zero,
+                    minimumSize: const Size(0, 20),
+                    alignment: Alignment.centerLeft,
+                    onPressed: onNameTap,
+                    child: Text(
+                      name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.label(context),
+                      ),
+                    ),
                   ),
-                ),
                 const SizedBox(height: 2),
-                Text(
-                  subtitle.isEmpty ? '—' : subtitle,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 11,
-                    color: AppColors.secondaryLabel(context),
+                if (onSubtitleTap == null)
+                  Text(
+                    subtitle.isEmpty ? '—' : subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: AppColors.secondaryLabel(context),
+                    ),
+                  )
+                else
+                  CupertinoButton(
+                    padding: EdgeInsets.zero,
+                    minimumSize: const Size(0, 18),
+                    alignment: Alignment.centerLeft,
+                    onPressed: onSubtitleTap,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(
+                          child: Text(
+                            subtitle.isEmpty ? '—' : subtitle,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: CupertinoColors.systemOrange
+                                  .resolveFrom(context),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 3),
+                        Icon(
+                          CupertinoIcons.chevron_right,
+                          size: 9,
+                          color: AppColors.tertiaryLabel(context),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
                 const SizedBox(height: 4),
                 Wrap(
                   spacing: 8,

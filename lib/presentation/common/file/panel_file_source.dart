@@ -40,9 +40,40 @@ abstract class PanelFileSource {
 
   Future<void> createDirectory(String path);
 
+  /// 新建一个空文本文件。默认用保存接口写入空内容，两种传输方式都适用。
+  Future<void> createFile(String path) => save(path, '');
+
   Future<void> delete(String path, {required bool isDirectory});
 
   Future<void> rename(String source, String target);
+
+  /// 是否支持复制、压缩/解压、权限修改；不同传输方式能力不同。
+  bool get supportsFileCopy => false;
+  bool get supportsArchive => false;
+  bool get supportsPermissions => false;
+
+  /// 目标路径是否必须是绝对路径（宝塔接口只接受绝对路径）。
+  bool get requiresAbsolutePaths => false;
+
+  Future<void> copy(String source, String target) =>
+      throw UnsupportedError('copy is not supported');
+
+  Future<void> compress({
+    required String dirPath,
+    required List<String> names,
+    required String archivePath,
+  }) => throw UnsupportedError('compress is not supported');
+
+  Future<void> extract({
+    required String archivePath,
+    required String targetDir,
+  }) => throw UnsupportedError('extract is not supported');
+
+  Future<void> setPermissions({
+    required String path,
+    required String mode,
+    required String owner,
+  }) => throw UnsupportedError('permissions are not supported');
 
   Future<void> upload({
     required String dirPath,
@@ -85,6 +116,17 @@ class PanelFileContent {
 
   final String text;
   final int? stMtime;
+}
+
+/// 校验复制/解压的目标路径，拒绝空路径、`.`、`..` 段和重复分隔符。
+///
+/// [absolute] 为 true 时（宝塔）还要求路径以单个 `/` 开头。
+bool isValidPanelTargetPath(String value, {required bool absolute}) {
+  final path = value.trim();
+  if (path.isEmpty || path == '.' || path == '..') return false;
+  if (path.split(RegExp(r'[/\\]')).contains('..')) return false;
+  if (!absolute) return true;
+  return path.startsWith('/') && !path.contains('//');
 }
 
 /// 宝塔文件数据源。
@@ -169,6 +211,11 @@ class BaotaPanelFileSource implements PanelFileSource {
   }
 
   @override
+  Future<void> createFile(String path) async {
+    await (await _repository()).saveFile(path, '');
+  }
+
+  @override
   Future<void> delete(String path, {required bool isDirectory}) async {
     await (await _repository()).deleteFile(path, isDirectory: isDirectory);
   }
@@ -176,6 +223,60 @@ class BaotaPanelFileSource implements PanelFileSource {
   @override
   Future<void> rename(String source, String target) async {
     await (await _repository()).renameFile(source, target);
+  }
+
+  @override
+  bool get supportsFileCopy => true;
+
+  @override
+  bool get supportsArchive => true;
+
+  @override
+  bool get supportsPermissions => true;
+
+  @override
+  bool get requiresAbsolutePaths => true;
+
+  @override
+  Future<void> copy(String source, String target) async {
+    await (await _repository()).copyFile(source, target);
+  }
+
+  @override
+  Future<void> compress({
+    required String dirPath,
+    required List<String> names,
+    required String archivePath,
+  }) async {
+    await (await _repository()).compressFiles(
+      dirPath: dirPath,
+      names: names,
+      archivePath: archivePath,
+    );
+  }
+
+  @override
+  Future<void> extract({
+    required String archivePath,
+    required String targetDir,
+  }) async {
+    await (await _repository()).extractArchive(
+      archivePath: archivePath,
+      targetDir: targetDir,
+    );
+  }
+
+  @override
+  Future<void> setPermissions({
+    required String path,
+    required String mode,
+    required String owner,
+  }) async {
+    await (await _repository()).setFilePermissions(
+      path: path,
+      mode: mode,
+      owner: owner,
+    );
   }
 
   @override
@@ -205,6 +306,18 @@ class SshPanelFileSource implements PanelFileSource {
 
   @override
   final String initialPath;
+
+  @override
+  bool get supportsFileCopy => false;
+
+  @override
+  bool get supportsArchive => false;
+
+  @override
+  bool get supportsPermissions => false;
+
+  @override
+  bool get requiresAbsolutePaths => false;
 
   @override
   int get maxEditBytes => SshFileService.maxEditBytes;
@@ -284,6 +397,11 @@ class SshPanelFileSource implements PanelFileSource {
   }
 
   @override
+  Future<void> createFile(String path) async {
+    await _service.writeBytes(await _connection(), path, const []);
+  }
+
+  @override
   Future<void> delete(String path, {required bool isDirectory}) async {
     await _service.delete(
       await _connection(),
@@ -302,6 +420,37 @@ class SshPanelFileSource implements PanelFileSource {
   @override
   Future<void> rename(String source, String target) async {
     await _service.rename(await _connection(), source, target);
+  }
+
+  @override
+  Future<void> copy(String source, String target) async {
+    throw UnsupportedError('copy is not supported over SFTP');
+  }
+
+  @override
+  Future<void> compress({
+    required String dirPath,
+    required List<String> names,
+    required String archivePath,
+  }) async {
+    throw UnsupportedError('compress is not supported over SFTP');
+  }
+
+  @override
+  Future<void> extract({
+    required String archivePath,
+    required String targetDir,
+  }) async {
+    throw UnsupportedError('extract is not supported over SFTP');
+  }
+
+  @override
+  Future<void> setPermissions({
+    required String path,
+    required String mode,
+    required String owner,
+  }) async {
+    throw UnsupportedError('permissions are not supported over SFTP');
   }
 
   @override

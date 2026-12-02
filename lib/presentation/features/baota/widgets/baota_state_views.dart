@@ -2,8 +2,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import '../../../../core/localization/l10n_x.dart';
-import '../../../../core/theme/app_theme.dart';
 import '../../../common/components/app_empty_state.dart';
+import '../../../common/components/panel_list_skeleton.dart';
 
 /// 宝塔页面统一的错误 + 重试状态。
 class BaotaErrorView extends StatelessWidget {
@@ -86,29 +86,16 @@ class BaotaEmptyView extends StatelessWidget {
 }
 
 /// 宝塔页面统一的加载状态。
+///
+/// 与 1Panel / SSH 共用同一组圆角骨架，不再使用半透明灰块 + 转圈。
 class BaotaLoadingView extends StatelessWidget {
-  const BaotaLoadingView({super.key});
+  const BaotaLoadingView({super.key, this.itemCount = 4, this.itemHeight = 78});
+
+  final int itemCount;
+  final double itemHeight;
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      physics: const NeverScrollableScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(16, 24, 16, 32),
-      children: [
-        for (var i = 0; i < 4; i++)
-          Container(
-            height: i == 0 ? 96 : 64,
-            margin: const EdgeInsets.only(bottom: 12),
-            decoration: BoxDecoration(
-              color: AppColors.secondaryBackground(
-                context,
-              ).withValues(alpha: 0.45),
-              borderRadius: BorderRadius.circular(16),
-            ),
-          ),
-        const SizedBox(height: 8),
-        const Center(child: CupertinoActivityIndicator()),
-      ],
-    );
+    return PanelListSkeleton(itemCount: itemCount, itemHeight: itemHeight);
   }
 }

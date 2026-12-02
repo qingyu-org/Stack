@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/localization/l10n_x.dart';
 import '../../../common/file/panel_file_source.dart';
+import '../../../common/file/panel_files_controller.dart';
+import '../../../common/file/panel_files_labels.dart';
 import '../../../common/file/panel_files_view.dart';
 import '../../../../data/services/ssh/ssh_connection_manager.dart';
 
@@ -12,48 +14,24 @@ class SshFilesTab extends ConsumerWidget {
     super.key,
     required this.serverId,
     required this.isActive,
+    this.controller,
   });
 
   final int serverId;
   final bool isActive;
+  final PanelFilesController? controller;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     return PanelFilesView(
       isActive: isActive,
+      controller: controller,
       source: SshPanelFileSource(
         () => ref.read(sshConnectionManagerProvider).get(serverId),
       ),
       rootLabel: l10n.ssh_files_home,
-      labels: PanelFilesLabels(
-        empty: l10n.ssh_files_empty,
-        loadFailed: l10n.ssh_files_loadFailed,
-        edit: l10n.ssh_files_edit,
-        download: l10n.ssh_files_download,
-        rename: l10n.ssh_files_rename,
-        delete: l10n.ssh_files_delete,
-        newFolder: l10n.ssh_files_newFolder,
-        upload: l10n.ssh_files_upload,
-        refresh: l10n.common_refresh,
-        folderName: l10n.ssh_files_newFolder,
-        renameTitle: l10n.ssh_files_rename,
-        namePlaceholder: l10n.ssh_files_namePlaceholder,
-        invalidName: l10n.ssh_files_invalidName,
-        folderCreated: l10n.ssh_files_folderCreated,
-        uploaded: l10n.ssh_files_uploaded,
-        uploadFailed: l10n.ssh_files_actionFailed,
-        renamed: l10n.ssh_files_renamed,
-        deleted: l10n.ssh_files_deleted,
-        saved: l10n.common_saved,
-        openFailed: l10n.ssh_files_actionFailed,
-        tooLarge: l10n.ssh_files_tooLarge,
-        deleteTitleFor: l10n.ssh_files_deleteTitle,
-        deleteConfirmFor: l10n.ssh_files_deleteConfirm,
-        operationFailed: l10n.ssh_files_actionFailed,
-        parent: l10n.common_back,
-        root: l10n.ssh_files_home,
-      ),
+      labels: sshFilesLabels(l10n),
     );
   }
 }

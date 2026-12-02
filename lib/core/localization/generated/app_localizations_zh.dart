@@ -2377,6 +2377,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ssh_files_newFolder => '新建文件夹';
 
   @override
+  String get ssh_files_newFile => '新建文件';
+
+  @override
   String get ssh_files_download => '下载 / 分享';
 
   @override
@@ -12668,6 +12671,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get baota_filesNewFolder => '新建文件夹';
 
   @override
+  String get baota_filesNewFile => '新建文件';
+
+  @override
+  String get baota_filesFileName => '文件名';
+
+  @override
+  String get baota_filesFileCreated => '文件已创建';
+
+  @override
   String get baota_filesUpload => '上传';
 
   @override
@@ -12743,6 +12755,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get baota_filesRoot => '根目录';
+
+  @override
+  String get baota_siteFilterAll => '全部';
+
+  @override
+  String get baota_siteFilterRunning => '运行中';
+
+  @override
+  String get baota_siteFilterStopped => '已停止';
+
+  @override
+  String get baota_siteOpen => '在浏览器中打开';
+
+  @override
+  String get baota_siteOpenFailed => '无法打开浏览器';
+
+  @override
+  String get baota_siteNoMatch => '没有符合条件的站点';
 
   @override
   String get baota_overviewSystemTitle => '系统';
@@ -12881,4 +12911,323 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get baota_advancedTitle => '数据库、容器与计划任务';
+
+  @override
+  String get baota_firewallTitle => '系统防火墙';
+
+  @override
+  String get baota_firewallSubtitle => '放行端口、SSH 与 Ping 开关';
+
+  @override
+  String get baota_firewallEnabled => '系统防火墙';
+
+  @override
+  String get baota_firewallSsh => 'SSH 服务';
+
+  @override
+  String get baota_firewallPing => '允许 Ping';
+
+  @override
+  String get baota_firewallSshPort => 'SSH 端口';
+
+  @override
+  String get baota_firewallRules => '放行端口';
+
+  @override
+  String get baota_firewallAddPort => '放行端口';
+
+  @override
+  String get baota_firewallPort => '端口';
+
+  @override
+  String get baota_firewallPortPlaceholder => '例如 80 或 8000-9000';
+
+  @override
+  String get baota_firewallRemark => '备注';
+
+  @override
+  String get baota_firewallDeleteRule => '删除规则';
+
+  @override
+  String baota_firewallDeleteConfirm(String port) {
+    return '确定删除端口「$port」？';
+  }
+
+  @override
+  String get baota_firewallEmpty => '暂无放行规则';
+
+  @override
+  String get baota_firewallLoadFailed => '加载防火墙失败';
+
+  @override
+  String get baota_firewallPortInvalid => '端口格式不正确';
+
+  @override
+  String get baota_sshTitle => 'SSH 管理';
+
+  @override
+  String get baota_sshSubtitle => '登录方式、端口与安全检测';
+
+  @override
+  String get baota_sshPasswordLogin => '密码登录';
+
+  @override
+  String get baota_sshPubkeyLogin => '公钥登录';
+
+  @override
+  String get baota_sshRootLogin => 'Root 登录';
+
+  @override
+  String get baota_sshRootLoginYes => '允许';
+
+  @override
+  String get baota_sshRootLoginNo => '禁止';
+
+  @override
+  String get baota_sshRootLoginForced => '仅密钥';
+
+  @override
+  String get baota_sshScan => '安全检测';
+
+  @override
+  String get baota_sshScanRun => '立即检测';
+
+  @override
+  String get baota_sshScanRunning => '检测中...';
+
+  @override
+  String get baota_sshScanEmpty => '暂无检测结果';
+
+  @override
+  String get baota_sshScanPassed => '已通过';
+
+  @override
+  String get baota_sshScanRisk => '存在风险';
+
+  @override
+  String get baota_sshLoadFailed => '加载 SSH 配置失败';
+
+  @override
+  String get baota_envTitle => '环境管理';
+
+  @override
+  String get baota_envSubtitle => 'Nginx / MySQL / Redis / PHP';
+
+  @override
+  String get baota_envLoadFailed => '加载环境信息失败';
+
+  @override
+  String get baota_envEmpty => '面板未返回已安装的软件';
+
+  @override
+  String get baota_envRestart => '重启';
+
+  @override
+  String get baota_envStarted => '服务已启动';
+
+  @override
+  String get baota_envStopped => '服务已停止';
+
+  @override
+  String get baota_envRestarted => '服务已重启';
+
+  @override
+  String get baota_monitorTitle => '系统监控';
+
+  @override
+  String get baota_monitorSubtitle => '实时 CPU、内存、负载与网络';
+
+  @override
+  String get baota_monitorCpu => 'CPU';
+
+  @override
+  String get baota_monitorMemory => '内存';
+
+  @override
+  String get baota_monitorLoad => '负载';
+
+  @override
+  String get baota_monitorDisk => '磁盘';
+
+  @override
+  String get baota_monitorNetwork => '网络';
+
+  @override
+  String get baota_monitorUplink => '上行';
+
+  @override
+  String get baota_monitorDownlink => '下行';
+
+  @override
+  String get baota_monitorTotal => '累计';
+
+  @override
+  String baota_monitorUpdated(String time) {
+    return '更新于 $time';
+  }
+
+  @override
+  String get baota_monitorLive => '实时刷新';
+
+  @override
+  String baota_monitorCores(int count) {
+    return '$count 核';
+  }
+
+  @override
+  String get baota_moreSecurityGroup => '安全与监控';
+
+  @override
+  String get baota_moreFirewallSubtitle => '放行端口、SSH 与 Ping';
+
+  @override
+  String get baota_moreSshSubtitle => '登录方式与安全基线检测';
+
+  @override
+  String get baota_moreEnvSubtitle => '查看并启停 Nginx、MySQL、Redis、PHP';
+
+  @override
+  String get baota_moreMonitorSubtitle => '实时 CPU、内存、磁盘与网络';
+
+  @override
+  String get baota_moreSystemGroup => '系统与环境';
+
+  @override
+  String get baota_siteSettingsTitle => '站点设置';
+
+  @override
+  String get baota_siteSettingsSubtitle => '默认文档、运行目录、限流、密码访问与 PHP';
+
+  @override
+  String get baota_sitePhpVersion => 'PHP 版本';
+
+  @override
+  String baota_sitePhpCurrent(String version) {
+    return '当前版本：$version';
+  }
+
+  @override
+  String get baota_sitePhpStatic => '静态';
+
+  @override
+  String baota_sitePhpSwitchConfirm(String version) {
+    return '切换站点 PHP 版本到 $version？';
+  }
+
+  @override
+  String get baota_siteDefaultDocs => '默认文档';
+
+  @override
+  String get baota_siteDefaultDocsHint => '按顺序尝试，逗号分隔';
+
+  @override
+  String get baota_siteAddDocument => '添加文档';
+
+  @override
+  String get baota_siteDocumentName => '文档名称';
+
+  @override
+  String get baota_siteDocumentPlaceholder => '例如 index.html';
+
+  @override
+  String get baota_siteDocumentInvalid => '文件名不能包含逗号或路径分隔符';
+
+  @override
+  String get baota_siteSectionUnavailable => '加载失败，点击重试';
+
+  @override
+  String get baota_siteRunDirectory => '运行目录';
+
+  @override
+  String get baota_siteRunDirectoryHint => '站点根目录下的子目录';
+
+  @override
+  String get baota_siteLimit => '流量限制';
+
+  @override
+  String get baota_siteLimitPerServer => '站点并发';
+
+  @override
+  String get baota_siteLimitPerIp => '单 IP 并发';
+
+  @override
+  String get baota_siteLimitRate => '限速 (KB/s)';
+
+  @override
+  String get baota_siteLimitDisable => '关闭限制';
+
+  @override
+  String get baota_siteLimitInvalid => '并发与限速必须是大于 0 的整数';
+
+  @override
+  String get baota_sitePassword => '密码访问';
+
+  @override
+  String get baota_sitePasswordHint => '宝塔密码限制 3-8 位，用户名至少 3 位';
+
+  @override
+  String get baota_siteUsername => '用户名';
+
+  @override
+  String get baota_sitePasswordField => '密码';
+
+  @override
+  String get baota_sitePasswordEnable => '启用密码访问';
+
+  @override
+  String get baota_sitePasswordDisable => '关闭密码访问';
+
+  @override
+  String get baota_siteSettingsSaved => '站点设置已保存';
+
+  @override
+  String get baota_siteSettingsLoadFailed => '加载站点设置失败';
+
+  @override
+  String get baota_siteSettingsNone => '未启用';
+
+  @override
+  String get baota_siteSettingsOn => '已启用';
+
+  @override
+  String get baota_filesCopy => '复制';
+
+  @override
+  String get baota_filesCopyTo => '复制到';
+
+  @override
+  String get baota_filesTargetPath => '目标路径';
+
+  @override
+  String get baota_filesCompress => '压缩';
+
+  @override
+  String get baota_filesArchiveName => '压缩包名称';
+
+  @override
+  String get baota_filesExtract => '解压';
+
+  @override
+  String get baota_filesExtractTo => '解压到';
+
+  @override
+  String get baota_filesPermissions => '权限';
+
+  @override
+  String get baota_filesMode => '权限位';
+
+  @override
+  String get baota_filesOwner => '属主';
+
+  @override
+  String get baota_filesCopied => '已复制';
+
+  @override
+  String get baota_filesCompressed => '压缩任务已开始';
+
+  @override
+  String get baota_filesExtracted => '解压任务已开始';
+
+  @override
+  String get baota_filesPermissionSaved => '权限已更新';
 }

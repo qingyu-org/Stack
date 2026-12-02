@@ -2440,6 +2440,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ssh_files_newFolder => 'New folder';
 
   @override
+  String get ssh_files_newFile => 'New file';
+
+  @override
   String get ssh_files_download => 'Download / Share';
 
   @override
@@ -13186,6 +13189,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get baota_filesNewFolder => 'New Folder';
 
   @override
+  String get baota_filesNewFile => 'New File';
+
+  @override
+  String get baota_filesFileName => 'File name';
+
+  @override
+  String get baota_filesFileCreated => 'File created';
+
+  @override
   String get baota_filesUpload => 'Upload';
 
   @override
@@ -13262,6 +13274,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get baota_filesRoot => 'Root';
+
+  @override
+  String get baota_siteFilterAll => 'All';
+
+  @override
+  String get baota_siteFilterRunning => 'Running';
+
+  @override
+  String get baota_siteFilterStopped => 'Stopped';
+
+  @override
+  String get baota_siteOpen => 'Open in browser';
+
+  @override
+  String get baota_siteOpenFailed => 'Could not open the browser';
+
+  @override
+  String get baota_siteNoMatch => 'No sites match this filter';
 
   @override
   String get baota_overviewSystemTitle => 'System';
@@ -13412,4 +13442,328 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get baota_advancedTitle => 'Databases, containers & cron';
+
+  @override
+  String get baota_firewallTitle => 'System firewall';
+
+  @override
+  String get baota_firewallSubtitle => 'Allowed ports, SSH and ping';
+
+  @override
+  String get baota_firewallEnabled => 'System firewall';
+
+  @override
+  String get baota_firewallSsh => 'SSH service';
+
+  @override
+  String get baota_firewallPing => 'Allow ping';
+
+  @override
+  String get baota_firewallSshPort => 'SSH port';
+
+  @override
+  String get baota_firewallRules => 'Allowed ports';
+
+  @override
+  String get baota_firewallAddPort => 'Allow port';
+
+  @override
+  String get baota_firewallPort => 'Port';
+
+  @override
+  String get baota_firewallPortPlaceholder => 'e.g. 80 or 8000-9000';
+
+  @override
+  String get baota_firewallRemark => 'Remark';
+
+  @override
+  String get baota_firewallDeleteRule => 'Delete rule';
+
+  @override
+  String baota_firewallDeleteConfirm(String port) {
+    return 'Delete port \"$port\"?';
+  }
+
+  @override
+  String get baota_firewallEmpty => 'No allowed ports';
+
+  @override
+  String get baota_firewallLoadFailed => 'Failed to load firewall';
+
+  @override
+  String get baota_firewallPortInvalid => 'Invalid port';
+
+  @override
+  String get baota_sshTitle => 'SSH management';
+
+  @override
+  String get baota_sshSubtitle => 'Login methods, port and security scan';
+
+  @override
+  String get baota_sshPasswordLogin => 'Password login';
+
+  @override
+  String get baota_sshPubkeyLogin => 'Public key login';
+
+  @override
+  String get baota_sshRootLogin => 'Root login';
+
+  @override
+  String get baota_sshRootLoginYes => 'Allowed';
+
+  @override
+  String get baota_sshRootLoginNo => 'Disabled';
+
+  @override
+  String get baota_sshRootLoginForced => 'Key only';
+
+  @override
+  String get baota_sshScan => 'Security scan';
+
+  @override
+  String get baota_sshScanRun => 'Scan now';
+
+  @override
+  String get baota_sshScanRunning => 'Scanning...';
+
+  @override
+  String get baota_sshScanEmpty => 'No scan results';
+
+  @override
+  String get baota_sshScanPassed => 'Passed';
+
+  @override
+  String get baota_sshScanRisk => 'Risk found';
+
+  @override
+  String get baota_sshLoadFailed => 'Failed to load SSH settings';
+
+  @override
+  String get baota_envTitle => 'Environment';
+
+  @override
+  String get baota_envSubtitle => 'Nginx / MySQL / Redis / PHP';
+
+  @override
+  String get baota_envLoadFailed => 'Failed to load environment';
+
+  @override
+  String get baota_envEmpty => 'No installed software reported';
+
+  @override
+  String get baota_envRestart => 'Restart';
+
+  @override
+  String get baota_envStarted => 'Service started';
+
+  @override
+  String get baota_envStopped => 'Service stopped';
+
+  @override
+  String get baota_envRestarted => 'Service restarted';
+
+  @override
+  String get baota_monitorTitle => 'System monitor';
+
+  @override
+  String get baota_monitorSubtitle => 'Live CPU, memory, load and network';
+
+  @override
+  String get baota_monitorCpu => 'CPU';
+
+  @override
+  String get baota_monitorMemory => 'Memory';
+
+  @override
+  String get baota_monitorLoad => 'Load';
+
+  @override
+  String get baota_monitorDisk => 'Disk';
+
+  @override
+  String get baota_monitorNetwork => 'Network';
+
+  @override
+  String get baota_monitorUplink => 'Upload';
+
+  @override
+  String get baota_monitorDownlink => 'Download';
+
+  @override
+  String get baota_monitorTotal => 'Total';
+
+  @override
+  String baota_monitorUpdated(String time) {
+    return 'Updated at $time';
+  }
+
+  @override
+  String get baota_monitorLive => 'Live';
+
+  @override
+  String baota_monitorCores(int count) {
+    return '$count cores';
+  }
+
+  @override
+  String get baota_moreSecurityGroup => 'Security & monitoring';
+
+  @override
+  String get baota_moreFirewallSubtitle => 'Allowed ports, SSH and ping';
+
+  @override
+  String get baota_moreSshSubtitle => 'Login methods and security baseline';
+
+  @override
+  String get baota_moreEnvSubtitle =>
+      'View and control Nginx, MySQL, Redis, PHP';
+
+  @override
+  String get baota_moreMonitorSubtitle => 'Live CPU, memory, disk and network';
+
+  @override
+  String get baota_moreSystemGroup => 'System & environment';
+
+  @override
+  String get baota_siteSettingsTitle => 'Site settings';
+
+  @override
+  String get baota_siteSettingsSubtitle =>
+      'Default documents, run directory, limits, password access and PHP';
+
+  @override
+  String get baota_sitePhpVersion => 'PHP version';
+
+  @override
+  String baota_sitePhpCurrent(String version) {
+    return 'Current: $version';
+  }
+
+  @override
+  String get baota_sitePhpStatic => 'Static';
+
+  @override
+  String baota_sitePhpSwitchConfirm(String version) {
+    return 'Switch the site PHP version to $version?';
+  }
+
+  @override
+  String get baota_siteDefaultDocs => 'Default documents';
+
+  @override
+  String get baota_siteDefaultDocsHint => 'Tried in order, comma separated';
+
+  @override
+  String get baota_siteAddDocument => 'Add document';
+
+  @override
+  String get baota_siteDocumentName => 'Document name';
+
+  @override
+  String get baota_siteDocumentPlaceholder => 'e.g. index.html';
+
+  @override
+  String get baota_siteDocumentInvalid =>
+      'File names cannot contain commas or path separators';
+
+  @override
+  String get baota_siteSectionUnavailable => 'Failed to load, tap to retry';
+
+  @override
+  String get baota_siteRunDirectory => 'Run directory';
+
+  @override
+  String get baota_siteRunDirectoryHint => 'A subdirectory of the site root';
+
+  @override
+  String get baota_siteLimit => 'Traffic limits';
+
+  @override
+  String get baota_siteLimitPerServer => 'Server concurrency';
+
+  @override
+  String get baota_siteLimitPerIp => 'Per-IP concurrency';
+
+  @override
+  String get baota_siteLimitRate => 'Rate limit (KB/s)';
+
+  @override
+  String get baota_siteLimitDisable => 'Disable limits';
+
+  @override
+  String get baota_siteLimitInvalid =>
+      'Concurrency and rate must be positive integers';
+
+  @override
+  String get baota_sitePassword => 'Password access';
+
+  @override
+  String get baota_sitePasswordHint =>
+      'Baota requires a 3-8 character password and a username of at least 3 characters';
+
+  @override
+  String get baota_siteUsername => 'Username';
+
+  @override
+  String get baota_sitePasswordField => 'Password';
+
+  @override
+  String get baota_sitePasswordEnable => 'Enable password access';
+
+  @override
+  String get baota_sitePasswordDisable => 'Disable password access';
+
+  @override
+  String get baota_siteSettingsSaved => 'Site settings saved';
+
+  @override
+  String get baota_siteSettingsLoadFailed => 'Failed to load site settings';
+
+  @override
+  String get baota_siteSettingsNone => 'Disabled';
+
+  @override
+  String get baota_siteSettingsOn => 'Enabled';
+
+  @override
+  String get baota_filesCopy => 'Copy';
+
+  @override
+  String get baota_filesCopyTo => 'Copy to';
+
+  @override
+  String get baota_filesTargetPath => 'Target path';
+
+  @override
+  String get baota_filesCompress => 'Compress';
+
+  @override
+  String get baota_filesArchiveName => 'Archive name';
+
+  @override
+  String get baota_filesExtract => 'Extract';
+
+  @override
+  String get baota_filesExtractTo => 'Extract to';
+
+  @override
+  String get baota_filesPermissions => 'Permissions';
+
+  @override
+  String get baota_filesMode => 'Mode';
+
+  @override
+  String get baota_filesOwner => 'Owner';
+
+  @override
+  String get baota_filesCopied => 'Copied';
+
+  @override
+  String get baota_filesCompressed => 'Compression task started';
+
+  @override
+  String get baota_filesExtracted => 'Extraction task started';
+
+  @override
+  String get baota_filesPermissionSaved => 'Permissions updated';
 }

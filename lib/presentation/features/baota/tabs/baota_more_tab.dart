@@ -6,6 +6,10 @@ import '../../../../core/localization/l10n_x.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../common/components/frosted_scaffold.dart';
 import '../providers/baota_providers.dart';
+import '../screens/baota_environment_page.dart';
+import '../screens/baota_firewall_page.dart';
+import '../screens/baota_monitor_page.dart';
+import '../screens/baota_ssh_page.dart';
 import '../screens/baota_waf_page.dart';
 import '../tabs/baota_cron_tab.dart';
 import '../tabs/baota_databases_tab.dart';
@@ -53,20 +57,50 @@ class BaotaMoreTab extends ConsumerWidget {
             child: BaotaCronTab(serverId: serverId),
           ),
         ),
+        const SizedBox(height: 20),
+        _MoreGroupLabel(text: l10n.baota_moreSecurityGroup),
+        _MoreTile(
+          icon: TablerIcons.shield_check,
+          color: CupertinoColors.systemGreen,
+          title: l10n.baota_firewallTitle,
+          subtitle: l10n.baota_moreFirewallSubtitle,
+          onTap: () => _push(context, BaotaFirewallPage(serverId: serverId)),
+        ),
+        const SizedBox(height: 8),
+        _MoreTile(
+          icon: TablerIcons.terminal_2,
+          color: CupertinoColors.systemBlue,
+          title: l10n.baota_sshTitle,
+          subtitle: l10n.baota_moreSshSubtitle,
+          onTap: () => _push(context, BaotaSshPage(serverId: serverId)),
+        ),
         if (wafAvailable) ...[
           const SizedBox(height: 8),
           _MoreTile(
-            icon: TablerIcons.shield_check,
-            color: CupertinoColors.systemGreen,
+            icon: TablerIcons.shield_lock,
+            color: CupertinoColors.systemIndigo,
             title: l10n.baota_wafTitle,
             subtitle: l10n.baota_wafSubtitle,
-            onTap: () => Navigator.of(context).push(
-              CupertinoPageRoute<void>(
-                builder: (_) => BaotaWafPage(serverId: serverId),
-              ),
-            ),
+            onTap: () => _push(context, BaotaWafPage(serverId: serverId)),
           ),
         ],
+        const SizedBox(height: 20),
+        _MoreGroupLabel(text: l10n.baota_moreSystemGroup),
+        _MoreTile(
+          icon: TablerIcons.packages,
+          color: CupertinoColors.systemTeal,
+          title: l10n.baota_envTitle,
+          subtitle: l10n.baota_moreEnvSubtitle,
+          onTap: () => _push(context, BaotaEnvironmentPage(serverId: serverId)),
+        ),
+        const SizedBox(height: 8),
+        _MoreTile(
+          icon: TablerIcons.gauge,
+          color: CupertinoColors.systemPurple,
+          title: l10n.baota_monitorTitle,
+          subtitle: l10n.baota_moreMonitorSubtitle,
+          onTap: () => _push(context, BaotaMonitorPage(serverId: serverId)),
+        ),
         const SizedBox(height: 20),
         _MoreGroupLabel(text: l10n.baota_moreToolsGroup),
         _MoreTile(
@@ -74,14 +108,14 @@ class BaotaMoreTab extends ConsumerWidget {
           color: CupertinoColors.systemGreen,
           title: l10n.baota_moreTools,
           subtitle: l10n.baota_moreToolsSubtitle,
-          onTap: () => Navigator.of(context).push(
-            CupertinoPageRoute<void>(
-              builder: (_) => BaotaToolsPage(serverId: serverId),
-            ),
-          ),
+          onTap: () => _push(context, BaotaToolsPage(serverId: serverId)),
         ),
       ],
     );
+  }
+
+  void _push(BuildContext context, Widget page) {
+    Navigator.of(context).push(CupertinoPageRoute<void>(builder: (_) => page));
   }
 
   void _openFeature(

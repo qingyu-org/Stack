@@ -8,8 +8,8 @@ import '../../../common/components/floating_tab_bar.dart';
 import '../../../common/components/frosted_header.dart';
 import '../../../common/components/frosted_scaffold.dart';
 import '../../servers/providers/servers_provider.dart';
-import '../../websites/screens/create/website_create_static_page.dart';
-import '../providers/baota_providers.dart';
+import '../../../common/file/panel_files_controller.dart';
+import '../widgets/baota_detail_menus.dart';
 import '../tabs/baota_containers_tab.dart';
 import '../tabs/baota_files_tab.dart';
 import '../tabs/baota_more_tab.dart';
@@ -32,6 +32,13 @@ class BaotaServerDetailPage extends ConsumerStatefulWidget {
 class _BaotaServerDetailPageState extends ConsumerState<BaotaServerDetailPage> {
   int _selectedIndex = 0;
   final Set<int> _mountedTabs = {0};
+  final PanelFilesController _filesController = PanelFilesController();
+
+  @override
+  void dispose() {
+    _filesController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -104,6 +111,7 @@ class _BaotaServerDetailPageState extends ConsumerState<BaotaServerDetailPage> {
                         BaotaFilesTab(
                           serverId: widget.serverId,
                           isActive: _selectedIndex == 2,
+                          controller: _filesController,
                         )
                       else
                         const SizedBox.shrink(),
@@ -145,31 +153,19 @@ class _BaotaServerDetailPageState extends ConsumerState<BaotaServerDetailPage> {
               onBack: () => Navigator.of(context).maybePop(),
               rightAvoidance: 92,
               trailingBuilder: (isDark, isOverlapping) {
-                if (_selectedIndex > 1) return const SizedBox.shrink();
-                return CupertinoButton(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 6,
+                return switch (_selectedIndex) {
+                  1 => BaotaSitesOverlayMenu(
+                    serverId: widget.serverId,
+                    isDark: isDark,
+                    isOverlapping: isOverlapping,
                   ),
-                  minimumSize: Size.zero,
-                  onPressed: () async {
-                    await Navigator.of(context).push(
-                      CupertinoPageRoute<void>(
-                        builder: (_) =>
-                            WebsiteCreateStaticPage(serverId: widget.serverId),
-                      ),
-                    );
-                    if (!mounted) return;
-                    ref.invalidate(baotaSitesProvider(widget.serverId));
-                    ref.invalidate(baotaOverviewProvider(widget.serverId));
-                  },
-                  child: Icon(
-                    CupertinoIcons.add,
-                    size: 21,
-                    color: AppColors.label(context),
-                    semanticLabel: context.l10n.serverDetail_new,
+                  2 => BaotaFilesOverlayMenu(
+                    controller: _filesController,
+                    isDark: isDark,
+                    isOverlapping: isOverlapping,
                   ),
-                );
+                  _ => const SizedBox.shrink(),
+                };
               },
             ),
           ),

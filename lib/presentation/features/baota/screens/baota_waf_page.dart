@@ -49,8 +49,7 @@ class BaotaWafPage extends ConsumerWidget {
                     title: l10n.baota_wafUnavailable,
                     subtitle: '$error',
                     actionLabel: l10n.common_retry,
-                    onAction: () =>
-                        ref.invalidate(baotaWafProvider(serverId)),
+                    onAction: () => ref.invalidate(baotaWafProvider(serverId)),
                   ),
                 ),
               ),

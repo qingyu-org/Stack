@@ -18,10 +18,12 @@ class PanelFilePathBar extends StatelessWidget {
     required this.onRoot,
     required this.onSegment,
     required this.onRefresh,
-    required this.onNewFolder,
+    this.onNewFolder,
+    this.onCreate,
     this.upLabel = '',
     this.refreshLabel = '',
     this.newFolderLabel = '',
+    this.createLabel = '',
     this.uploadLabel = '',
     this.onUpload,
     this.trailing,
@@ -35,10 +37,16 @@ class PanelFilePathBar extends StatelessWidget {
   final VoidCallback onRoot;
   final ValueChanged<int> onSegment;
   final VoidCallback onRefresh;
-  final VoidCallback onNewFolder;
+
+  /// 仅新建目录；与 [onCreate] 二选一。
+  final VoidCallback? onNewFolder;
+
+  /// 新建菜单（文件/目录）；提供时替换单独的「新建目录」按钮。
+  final VoidCallback? onCreate;
   final String upLabel;
   final String refreshLabel;
   final String newFolderLabel;
+  final String createLabel;
   final String uploadLabel;
   final VoidCallback? onUpload;
   final Widget? trailing;
@@ -83,11 +91,18 @@ class PanelFilePathBar extends StatelessWidget {
               ),
             ),
           ),
-          _BarButton(
-            icon: TablerIcons.folder_plus,
-            onPressed: onNewFolder,
-            semanticLabel: newFolderLabel,
-          ),
+          if (onCreate != null)
+            _BarButton(
+              icon: TablerIcons.folder_plus,
+              onPressed: onCreate,
+              semanticLabel: createLabel.isEmpty ? newFolderLabel : createLabel,
+            )
+          else if (onNewFolder != null)
+            _BarButton(
+              icon: TablerIcons.folder_plus,
+              onPressed: onNewFolder,
+              semanticLabel: newFolderLabel,
+            ),
           _BarButton(
             icon: TablerIcons.cloud_upload,
             enabled: onUpload != null,

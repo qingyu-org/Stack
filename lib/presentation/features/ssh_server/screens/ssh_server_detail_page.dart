@@ -8,6 +8,8 @@ import '../../../common/components/floating_tab_bar.dart';
 import '../../../common/components/frosted_action_button.dart';
 import '../../../common/components/frosted_header.dart';
 import '../../../common/components/frosted_scaffold.dart';
+import '../../../common/file/panel_files_controller.dart';
+import '../../../common/file/panel_files_overlay_menu.dart';
 import '../../servers/providers/servers_provider.dart';
 import '../tabs/ssh_containers_tab.dart';
 import '../tabs/ssh_files_tab.dart';
@@ -32,6 +34,13 @@ class SshServerDetailPage extends ConsumerStatefulWidget {
 class _SshServerDetailPageState extends ConsumerState<SshServerDetailPage> {
   int _selectedIndex = 0;
   final Set<int> _mountedTabs = {0};
+  final PanelFilesController _filesController = PanelFilesController();
+
+  @override
+  void dispose() {
+    _filesController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -100,6 +109,7 @@ class _SshServerDetailPageState extends ConsumerState<SshServerDetailPage> {
                         SshFilesTab(
                           serverId: widget.serverId,
                           isActive: _selectedIndex == 1,
+                          controller: _filesController,
                         )
                       else
                         const SizedBox.shrink(),
@@ -145,16 +155,22 @@ class _SshServerDetailPageState extends ConsumerState<SshServerDetailPage> {
             child: FrostedHeader(
               title: title,
               onBack: () => Navigator.of(context).maybePop(),
-              trailingBuilder: _selectedIndex == 0
-                  ? (isDark, isOverlapping) => FrostedActionButton(
-                      text: '',
-                      icon: TablerIcons.tool,
-                      isDark: isDark,
-                      isOverlapping: isOverlapping,
-                      onTap: () =>
-                          showSshToolsSheet(context, serverId: widget.serverId),
-                    )
-                  : null,
+              trailingBuilder: switch (_selectedIndex) {
+                0 => (isDark, isOverlapping) => FrostedActionButton(
+                  text: '',
+                  icon: TablerIcons.tool,
+                  isDark: isDark,
+                  isOverlapping: isOverlapping,
+                  onTap: () =>
+                      showSshToolsSheet(context, serverId: widget.serverId),
+                ),
+                1 => (isDark, isOverlapping) => PanelFilesMenuTrailing(
+                  controller: _filesController,
+                  isDark: isDark,
+                  isOverlapping: isOverlapping,
+                ),
+                _ => null,
+              },
             ),
           ),
         ],

@@ -242,11 +242,13 @@ class _ServiceSection extends StatelessWidget {
       if (php is List)
         for (final item in php.whereType<Map>())
           _ServiceRow(
-            name: 'PHP ${item['version']}',
+            name: 'PHP ${_phpVersion(item['version'])}',
             version: '',
             running: item['status'] == true,
-            serviceName: 'php',
-            busy: busyService == 'php',
+            serviceName: _phpServiceName(item['version']),
+            busy:
+                _phpServiceName(item['version']).isNotEmpty &&
+                busyService == _phpServiceName(item['version']),
             onOperate: onOperate,
           ),
       if (mysql['setup'] == true)
@@ -302,6 +304,22 @@ class _ServiceSection extends StatelessWidget {
   static Map<String, dynamic> _map(Object? value) {
     return value is Map ? Map<String, dynamic>.from(value) : const {};
   }
+
+  /// 面板可能返回 74 或 7.4，界面统一显示 7.4。
+  static String _phpVersion(Object? value) {
+    final text = '${value ?? ''}'.trim();
+    if (RegExp(r'^\d{2}$').hasMatch(text)) {
+      return '${text[0]}.${text[1]}';
+    }
+    return text;
+  }
+
+  /// ServiceAdmin 的 PHP 服务名是 php-fpm-<版本号>；版本缺失时返回空串，
+  /// 该行只展示状态、不提供启停按钮。
+  static String _phpServiceName(Object? value) {
+    final digits = '${value ?? ''}'.replaceAll('.', '').trim();
+    return digits.isEmpty ? '' : 'php-fpm-$digits';
+  }
 }
 
 class _ServiceRow extends StatelessWidget {
@@ -350,7 +368,7 @@ class _ServiceRow extends StatelessWidget {
           ),
           if (busy)
             const CupertinoActivityIndicator(radius: 7)
-          else ...[
+          else if (serviceName.isNotEmpty) ...[
             _MiniButton(
               label: running ? '重启' : '启动',
               onTap: () =>

@@ -787,6 +787,10 @@
   },
   "ssh_files_overwriteAction": "覆盖",
   "ssh_files_newFolder": "新建文件夹",
+  "ssh_files_newFile": "新建文件",
+  "@ssh_files_newFile": {
+    "description": "SSH 文件管理新建文本文件。"
+  },
   "ssh_files_download": "下载 / 分享",
   "ssh_files_downloadHint": "保存到临时文件后分享",
   "ssh_files_edit": "编辑",
@@ -4092,11 +4096,17 @@
   "baota_moreDatabasesSubtitle": "管理 MySQL / MariaDB 数据库",
   "baota_moreCronSubtitle": "查看与启停计划任务",
   "baota_siteManage": "网站管理",
-  "@baota_siteManage": {"description": "宝塔站点操作菜单中的网站管理入口。"},
+  "@baota_siteManage": {
+    "description": "宝塔站点操作菜单中的网站管理入口。"
+  },
   "baota_siteManageSubtitle": "域名、HTTPS 与日志",
-  "@baota_siteManageSubtitle": {"description": "宝塔网站管理入口说明。"},
+  "@baota_siteManageSubtitle": {
+    "description": "宝塔网站管理入口说明。"
+  },
   "baota_siteFiles": "站点文件",
-  "@baota_siteFiles": {"description": "从宝塔站点直接打开站点目录。"},
+  "@baota_siteFiles": {
+    "description": "从宝塔站点直接打开站点目录。"
+  },
   "baota_wafTitle": "Nginx 防火墙",
   "@baota_wafTitle": {
     "description": "宝塔详情页 Nginx 防火墙入口标题。"
@@ -4111,10 +4121,11 @@
   },
   "baota_wafBlocks": "已拦截 {count} 次攻击",
   "@baota_wafBlocks": {
-    "description": "防火墙累计拦截次数。"
-  },
-  "@baota_wafBlocks": {
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "baota_wafRules": "拦截规则",
   "@baota_wafRules": {
@@ -4142,9 +4153,23 @@
   },
   "baota_moreToolsSubtitle": "服务状态、安全扫描与插件",
   "baota_filesLoadFailed": "加载目录失败",
-  "@baota_filesLoadFailed": {"description": "读取宝塔目录失败时的标题。"},
+  "@baota_filesLoadFailed": {
+    "description": "读取宝塔目录失败时的标题。"
+  },
   "baota_filesEmpty": "此目录为空",
   "baota_filesNewFolder": "新建文件夹",
+  "baota_filesNewFile": "新建文件",
+  "@baota_filesNewFile": {
+    "description": "宝塔文件管理新建文本文件。"
+  },
+  "baota_filesFileName": "文件名",
+  "@baota_filesFileName": {
+    "description": "新建文件时输入名称。"
+  },
+  "baota_filesFileCreated": "文件已创建",
+  "@baota_filesFileCreated": {
+    "description": "新建文件成功提示。"
+  },
   "baota_filesUpload": "上传",
   "baota_filesUploaded": "已上传",
   "baota_filesUploadFailed": "上传失败",
@@ -4170,6 +4195,30 @@
   "baota_filesParent": "上级目录",
   "baota_filesRefresh": "刷新",
   "baota_filesRoot": "根目录",
+  "baota_siteFilterAll": "全部",
+  "@baota_siteFilterAll": {
+    "description": "宝塔站点筛选：全部站点。"
+  },
+  "baota_siteFilterRunning": "运行中",
+  "@baota_siteFilterRunning": {
+    "description": "宝塔站点筛选：运行中的站点。"
+  },
+  "baota_siteFilterStopped": "已停止",
+  "@baota_siteFilterStopped": {
+    "description": "宝塔站点筛选：已停止的站点。"
+  },
+  "baota_siteOpen": "在浏览器中打开",
+  "@baota_siteOpen": {
+    "description": "宝塔站点菜单：用浏览器打开站点域名。"
+  },
+  "baota_siteOpenFailed": "无法打开浏览器",
+  "@baota_siteOpenFailed": {
+    "description": "宝塔站点打开域名失败提示。"
+  },
+  "baota_siteNoMatch": "没有符合条件的站点",
+  "@baota_siteNoMatch": {
+    "description": "宝塔站点筛选后为空。"
+  },
   "baota_overviewSystemTitle": "系统",
   "@baota_overviewSystemTitle": {
     "description": "宝塔概览的主机信息分组标题。"
@@ -4382,5 +4431,434 @@
   "baotaTools_cronjobs": "计划任务",
   "baotaTools_unsupported": "宝塔面板暂不支持",
   "servers_baotaApiKeyHint": "宝塔 API 密钥可在「面板设置 → API 接口」中创建；请同时开启 API 接口并把当前 IP 加入白名单。",
-  "baota_advancedTitle": "数据库、容器与计划任务"
+  "baota_advancedTitle": "数据库、容器与计划任务",
+  "baota_firewallTitle": "系统防火墙",
+  "@baota_firewallTitle": {
+    "description": "Firewall page title."
+  },
+  "baota_firewallSubtitle": "放行端口、SSH 与 Ping 开关",
+  "@baota_firewallSubtitle": {
+    "description": "Firewall page subtitle."
+  },
+  "baota_firewallEnabled": "系统防火墙",
+  "@baota_firewallEnabled": {
+    "description": "Firewall master switch."
+  },
+  "baota_firewallSsh": "SSH 服务",
+  "@baota_firewallSsh": {
+    "description": "SSH service switch."
+  },
+  "baota_firewallPing": "允许 Ping",
+  "@baota_firewallPing": {
+    "description": "ICMP ping switch."
+  },
+  "baota_firewallSshPort": "SSH 端口",
+  "@baota_firewallSshPort": {
+    "description": "SSH port row."
+  },
+  "baota_firewallRules": "放行端口",
+  "@baota_firewallRules": {
+    "description": "Firewall rules section."
+  },
+  "baota_firewallAddPort": "放行端口",
+  "@baota_firewallAddPort": {
+    "description": "Add port action."
+  },
+  "baota_firewallPort": "端口",
+  "@baota_firewallPort": {
+    "description": "Port field."
+  },
+  "baota_firewallPortPlaceholder": "例如 80 或 8000-9000",
+  "@baota_firewallPortPlaceholder": {
+    "description": "Port field placeholder."
+  },
+  "baota_firewallRemark": "备注",
+  "@baota_firewallRemark": {
+    "description": "Rule remark field."
+  },
+  "baota_firewallDeleteRule": "删除规则",
+  "@baota_firewallDeleteRule": {
+    "description": "Delete rule action."
+  },
+  "baota_firewallDeleteConfirm": "确定删除端口「{port}」？",
+  "@baota_firewallDeleteConfirm": {
+    "description": "Delete rule confirmation.",
+    "placeholders": {
+      "port": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_firewallEmpty": "暂无放行规则",
+  "@baota_firewallEmpty": {
+    "description": "Empty firewall rules."
+  },
+  "baota_firewallLoadFailed": "加载防火墙失败",
+  "@baota_firewallLoadFailed": {
+    "description": "Firewall load error."
+  },
+  "baota_firewallPortInvalid": "端口格式不正确",
+  "@baota_firewallPortInvalid": {
+    "description": "Invalid port validation."
+  },
+  "baota_sshTitle": "SSH 管理",
+  "@baota_sshTitle": {
+    "description": "SSH page title."
+  },
+  "baota_sshSubtitle": "登录方式、端口与安全检测",
+  "@baota_sshSubtitle": {
+    "description": "SSH page subtitle."
+  },
+  "baota_sshPasswordLogin": "密码登录",
+  "@baota_sshPasswordLogin": {
+    "description": "SSH password login."
+  },
+  "baota_sshPubkeyLogin": "公钥登录",
+  "@baota_sshPubkeyLogin": {
+    "description": "SSH public key login."
+  },
+  "baota_sshRootLogin": "Root 登录",
+  "@baota_sshRootLogin": {
+    "description": "SSH root login."
+  },
+  "baota_sshRootLoginYes": "允许",
+  "@baota_sshRootLoginYes": {
+    "description": "Root login allowed."
+  },
+  "baota_sshRootLoginNo": "禁止",
+  "@baota_sshRootLoginNo": {
+    "description": "Root login disabled."
+  },
+  "baota_sshRootLoginForced": "仅密钥",
+  "@baota_sshRootLoginForced": {
+    "description": "Root login with key only."
+  },
+  "baota_sshScan": "安全检测",
+  "@baota_sshScan": {
+    "description": "SSH security scan section."
+  },
+  "baota_sshScanRun": "立即检测",
+  "@baota_sshScanRun": {
+    "description": "Run SSH scan."
+  },
+  "baota_sshScanRunning": "检测中...",
+  "@baota_sshScanRunning": {
+    "description": "SSH scan in progress."
+  },
+  "baota_sshScanEmpty": "暂无检测结果",
+  "@baota_sshScanEmpty": {
+    "description": "Empty SSH scan."
+  },
+  "baota_sshScanPassed": "已通过",
+  "@baota_sshScanPassed": {
+    "description": "SSH scan item passed."
+  },
+  "baota_sshScanRisk": "存在风险",
+  "@baota_sshScanRisk": {
+    "description": "SSH scan item failed."
+  },
+  "baota_sshLoadFailed": "加载 SSH 配置失败",
+  "@baota_sshLoadFailed": {
+    "description": "SSH load error."
+  },
+  "baota_envTitle": "环境管理",
+  "@baota_envTitle": {
+    "description": "Environment page title."
+  },
+  "baota_envSubtitle": "Nginx / MySQL / Redis / PHP",
+  "@baota_envSubtitle": {
+    "description": "Environment page subtitle."
+  },
+  "baota_envLoadFailed": "加载环境信息失败",
+  "@baota_envLoadFailed": {
+    "description": "Environment load error."
+  },
+  "baota_envEmpty": "面板未返回已安装的软件",
+  "@baota_envEmpty": {
+    "description": "Empty environment."
+  },
+  "baota_envRestart": "重启",
+  "@baota_envRestart": {
+    "description": "Restart service action."
+  },
+  "baota_envStarted": "服务已启动",
+  "@baota_envStarted": {
+    "description": "Service started toast."
+  },
+  "baota_envStopped": "服务已停止",
+  "@baota_envStopped": {
+    "description": "Service stopped toast."
+  },
+  "baota_envRestarted": "服务已重启",
+  "@baota_envRestarted": {
+    "description": "Service restarted toast."
+  },
+  "baota_monitorTitle": "系统监控",
+  "@baota_monitorTitle": {
+    "description": "Monitor page title."
+  },
+  "baota_monitorSubtitle": "实时 CPU、内存、负载与网络",
+  "@baota_monitorSubtitle": {
+    "description": "Monitor page subtitle."
+  },
+  "baota_monitorCpu": "CPU",
+  "@baota_monitorCpu": {
+    "description": "Monitor CPU section."
+  },
+  "baota_monitorMemory": "内存",
+  "@baota_monitorMemory": {
+    "description": "Monitor memory section."
+  },
+  "baota_monitorLoad": "负载",
+  "@baota_monitorLoad": {
+    "description": "Monitor load section."
+  },
+  "baota_monitorDisk": "磁盘",
+  "@baota_monitorDisk": {
+    "description": "Monitor disk section."
+  },
+  "baota_monitorNetwork": "网络",
+  "@baota_monitorNetwork": {
+    "description": "Monitor network section."
+  },
+  "baota_monitorUplink": "上行",
+  "@baota_monitorUplink": {
+    "description": "Monitor upload label."
+  },
+  "baota_monitorDownlink": "下行",
+  "@baota_monitorDownlink": {
+    "description": "Monitor download label."
+  },
+  "baota_monitorTotal": "累计",
+  "@baota_monitorTotal": {
+    "description": "Monitor total traffic label."
+  },
+  "baota_monitorUpdated": "更新于 {time}",
+  "@baota_monitorUpdated": {
+    "description": "Monitor last update time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_monitorLive": "实时刷新",
+  "@baota_monitorLive": {
+    "description": "Monitor live refresh label."
+  },
+  "baota_monitorCores": "{count} 核",
+  "@baota_monitorCores": {
+    "description": "Monitor CPU core count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "baota_moreSecurityGroup": "安全与监控",
+  "@baota_moreSecurityGroup": {
+    "description": "Baota more tab security group."
+  },
+  "baota_moreFirewallSubtitle": "放行端口、SSH 与 Ping",
+  "@baota_moreFirewallSubtitle": {
+    "description": "Baota firewall tile subtitle."
+  },
+  "baota_moreSshSubtitle": "登录方式与安全基线检测",
+  "@baota_moreSshSubtitle": {
+    "description": "Baota SSH tile subtitle."
+  },
+  "baota_moreEnvSubtitle": "查看并启停 Nginx、MySQL、Redis、PHP",
+  "@baota_moreEnvSubtitle": {
+    "description": "Baota environment tile subtitle."
+  },
+  "baota_moreMonitorSubtitle": "实时 CPU、内存、磁盘与网络",
+  "@baota_moreMonitorSubtitle": {
+    "description": "Baota monitor tile subtitle."
+  },
+  "baota_moreSystemGroup": "系统与环境",
+  "@baota_moreSystemGroup": {
+    "description": "Baota more tab system group."
+  },
+  "baota_siteSettingsTitle": "站点设置",
+  "@baota_siteSettingsTitle": {
+    "description": "Site settings page title."
+  },
+  "baota_siteSettingsSubtitle": "默认文档、运行目录、限流、密码访问与 PHP",
+  "@baota_siteSettingsSubtitle": {
+    "description": "Site settings subtitle."
+  },
+  "baota_sitePhpVersion": "PHP 版本",
+  "@baota_sitePhpVersion": {
+    "description": "PHP version section."
+  },
+  "baota_sitePhpCurrent": "当前版本：{version}",
+  "@baota_sitePhpCurrent": {
+    "description": "Current PHP version.",
+    "placeholders": {"version": {"type": "String"}}
+  },
+  "baota_sitePhpStatic": "静态",
+  "@baota_sitePhpStatic": {
+    "description": "Static site PHP option."
+  },
+  "baota_sitePhpSwitchConfirm": "切换站点 PHP 版本到 {version}？",
+  "@baota_sitePhpSwitchConfirm": {
+    "description": "Confirm PHP version switch.",
+    "placeholders": {"version": {"type": "String"}}
+  },
+  "baota_siteDefaultDocs": "默认文档",
+  "@baota_siteDefaultDocs": {
+    "description": "Default documents section."
+  },
+  "baota_siteDefaultDocsHint": "按顺序尝试，逗号分隔",
+  "@baota_siteDefaultDocsHint": {
+    "description": "Default documents hint."
+  },
+  "baota_siteAddDocument": "添加文档",
+  "@baota_siteAddDocument": {
+    "description": "Add default document action."
+  },
+  "baota_siteDocumentName": "文档名称",
+  "@baota_siteDocumentName": {
+    "description": "Document name field."
+  },
+  "baota_siteDocumentPlaceholder": "例如 index.html",
+  "@baota_siteDocumentPlaceholder": {
+    "description": "Document name placeholder."
+  },
+  "baota_siteDocumentInvalid": "文件名不能包含逗号或路径分隔符",
+  "@baota_siteDocumentInvalid": {
+    "description": "Default document name validation."
+  },
+  "baota_siteSectionUnavailable": "加载失败，点击重试",
+  "@baota_siteSectionUnavailable": {
+    "description": "A settings section failed to load; tapping retries."
+  },
+  "baota_siteRunDirectory": "运行目录",
+  "@baota_siteRunDirectory": {
+    "description": "Run directory section."
+  },
+  "baota_siteRunDirectoryHint": "站点根目录下的子目录",
+  "@baota_siteRunDirectoryHint": {
+    "description": "Run directory hint."
+  },
+  "baota_siteLimit": "流量限制",
+  "@baota_siteLimit": {
+    "description": "Traffic limits section."
+  },
+  "baota_siteLimitPerServer": "站点并发",
+  "@baota_siteLimitPerServer": {
+    "description": "Server concurrency label."
+  },
+  "baota_siteLimitPerIp": "单 IP 并发",
+  "@baota_siteLimitPerIp": {
+    "description": "Per-IP concurrency label."
+  },
+  "baota_siteLimitRate": "限速 (KB/s)",
+  "@baota_siteLimitRate": {
+    "description": "Rate limit label."
+  },
+  "baota_siteLimitDisable": "关闭限制",
+  "@baota_siteLimitDisable": {
+    "description": "Disable traffic limits action."
+  },
+  "baota_siteLimitInvalid": "并发与限速必须是大于 0 的整数",
+  "@baota_siteLimitInvalid": {
+    "description": "Invalid traffic limit values."
+  },
+  "baota_sitePassword": "密码访问",
+  "@baota_sitePassword": {
+    "description": "Password access section."
+  },
+  "baota_sitePasswordHint": "宝塔密码限制 3-8 位，用户名至少 3 位",
+  "@baota_sitePasswordHint": {
+    "description": "Password access hint."
+  },
+  "baota_siteUsername": "用户名",
+  "@baota_siteUsername": {
+    "description": "Username field."
+  },
+  "baota_sitePasswordField": "密码",
+  "@baota_sitePasswordField": {
+    "description": "Password field."
+  },
+  "baota_sitePasswordEnable": "启用密码访问",
+  "@baota_sitePasswordEnable": {
+    "description": "Enable password access action."
+  },
+  "baota_sitePasswordDisable": "关闭密码访问",
+  "@baota_sitePasswordDisable": {
+    "description": "Disable password access action."
+  },
+  "baota_siteSettingsSaved": "站点设置已保存",
+  "@baota_siteSettingsSaved": {
+    "description": "Site settings saved toast."
+  },
+  "baota_siteSettingsLoadFailed": "加载站点设置失败",
+  "@baota_siteSettingsLoadFailed": {
+    "description": "Site settings load error."
+  },
+  "baota_siteSettingsNone": "未启用",
+  "@baota_siteSettingsNone": {
+    "description": "Disabled state."
+  },
+  "baota_siteSettingsOn": "已启用",
+  "@baota_siteSettingsOn": {
+    "description": "Enabled state."
+  },
+  "baota_filesCopy": "复制",
+  "@baota_filesCopy": {
+    "description": "Copy file action."
+  },
+  "baota_filesCopyTo": "复制到",
+  "@baota_filesCopyTo": {
+    "description": "Copy target dialog title."
+  },
+  "baota_filesTargetPath": "目标路径",
+  "@baota_filesTargetPath": {
+    "description": "Target path field."
+  },
+  "baota_filesCompress": "压缩",
+  "@baota_filesCompress": {
+    "description": "Compress action."
+  },
+  "baota_filesArchiveName": "压缩包名称",
+  "@baota_filesArchiveName": {
+    "description": "Archive name field."
+  },
+  "baota_filesExtract": "解压",
+  "@baota_filesExtract": {
+    "description": "Extract action."
+  },
+  "baota_filesExtractTo": "解压到",
+  "@baota_filesExtractTo": {
+    "description": "Extract target dialog title."
+  },
+  "baota_filesPermissions": "权限",
+  "@baota_filesPermissions": {
+    "description": "Permissions action."
+  },
+  "baota_filesMode": "权限位",
+  "@baota_filesMode": {
+    "description": "Permission mode field."
+  },
+  "baota_filesOwner": "属主",
+  "@baota_filesOwner": {
+    "description": "File owner field."
+  },
+  "baota_filesCopied": "已复制",
+  "@baota_filesCopied": {
+    "description": "Copy success toast."
+  },
+  "baota_filesCompressed": "压缩任务已开始",
+  "@baota_filesCompressed": {
+    "description": "Compress task started toast."
+  },
+  "baota_filesExtracted": "解压任务已开始",
+  "@baota_filesExtracted": {
+    "description": "Extract task started toast."
+  },
+  "baota_filesPermissionSaved": "权限已更新",
+  "@baota_filesPermissionSaved": {
+    "description": "Permissions saved toast."
+  }
 }

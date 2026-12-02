@@ -20,6 +20,7 @@ import '../../common/components/app_empty_state.dart';
 import '../../common/components/panel_file_path_bar.dart';
 import '../../common/components/skeleton_item.dart';
 import '../../common/file/panel_file_source.dart';
+import '../../common/file/panel_files_controller.dart';
 
 /// 宝塔与 SSH 共用的文件管理界面。
 ///
@@ -32,10 +33,14 @@ class PanelFilesView extends ConsumerStatefulWidget {
     this.isActive = true,
     this.rootLabel,
     this.labels = const PanelFilesLabels(),
+    this.controller,
   });
 
   final PanelFileSource source;
   final bool isActive;
+
+  /// 详情页右上角菜单通过这些操作控制文件视图。
+  final PanelFilesController? controller;
 
   /// 路径栏最左侧的根目录名称；为空时使用源路径的根。
   final String? rootLabel;
@@ -55,13 +60,16 @@ class PanelFilesLabels {
     this.rename = 'Rename',
     this.delete = 'Delete',
     this.newFolder = 'New folder',
+    this.newFile = 'New file',
     this.upload = 'Upload',
     this.refresh = 'Refresh',
     this.folderName = 'Folder name',
+    this.fileName = 'File name',
     this.renameTitle = 'Rename',
     this.namePlaceholder = 'Name',
     this.invalidName = 'Invalid name',
     this.folderCreated = 'Folder created',
+    this.fileCreated = 'File created',
     this.uploaded = 'Uploaded',
     this.uploadFailed = 'Upload failed',
     this.renamed = 'Renamed',
@@ -74,6 +82,20 @@ class PanelFilesLabels {
     this.operationFailed = 'Operation failed',
     this.parent = 'Parent directory',
     this.root = '/',
+    this.copy = 'Copy',
+    this.copyTo = 'Copy to',
+    this.targetPath = 'Target path',
+    this.compress = 'Compress',
+    this.archiveName = 'Archive name',
+    this.extract = 'Extract',
+    this.extractTo = 'Extract to',
+    this.permissions = 'Permissions',
+    this.mode = 'Mode',
+    this.owner = 'Owner',
+    this.copied = 'Copied',
+    this.compressed = 'Compression task started',
+    this.extracted = 'Extraction started',
+    this.permissionSaved = 'Permissions updated',
   });
 
   final String empty;
@@ -83,13 +105,16 @@ class PanelFilesLabels {
   final String rename;
   final String delete;
   final String newFolder;
+  final String newFile;
   final String upload;
   final String refresh;
   final String folderName;
+  final String fileName;
   final String renameTitle;
   final String namePlaceholder;
   final String invalidName;
   final String folderCreated;
+  final String fileCreated;
   final String uploaded;
   final String uploadFailed;
   final String renamed;
@@ -102,9 +127,24 @@ class PanelFilesLabels {
   final String operationFailed;
   final String parent;
   final String root;
+  final String copy;
+  final String copyTo;
+  final String targetPath;
+  final String compress;
+  final String archiveName;
+  final String extract;
+  final String extractTo;
+  final String permissions;
+  final String mode;
+  final String owner;
+  final String copied;
+  final String compressed;
+  final String extracted;
+  final String permissionSaved;
 }
 
-class _PanelFilesViewState extends ConsumerState<PanelFilesView> {
+class _PanelFilesViewState extends ConsumerState<PanelFilesView>
+    implements PanelFilesActions {
   late String _path = widget.source.initialPath;
   PanelFileListing? _listing;
   Object? _error;
@@ -118,8 +158,36 @@ class _PanelFilesViewState extends ConsumerState<PanelFilesView> {
   @override
   void initState() {
     super.initState();
+    widget.controller?.attach(this);
     _load(showLoading: true);
   }
+
+  @override
+  void didUpdateWidget(covariant PanelFilesView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.controller, widget.controller)) {
+      oldWidget.controller?.detach(this);
+      widget.controller?.attach(this);
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.controller?.detach(this);
+    super.dispose();
+  }
+
+  @override
+  Future<void> refresh() => _load(showLoading: true);
+
+  @override
+  Future<void> createFolder() => _createFolder();
+
+  @override
+  Future<void> createFile() => _createFile();
+
+  @override
+  Future<void> upload() => _upload();
 
   Future<void> _load({bool showLoading = false}) async {
     final token = ++_loadToken;
@@ -177,6 +245,23 @@ class _PanelFilesViewState extends ConsumerState<PanelFilesView> {
     }
   }
 
+  Future<void> _createFile() async {
+    final name = await _promptName(_labels.fileName);
+    if (name == null || !mounted) return;
+    if (!_isValidName(name)) {
+      showAppErrorToast(_labels.invalidName);
+      return;
+    }
+    try {
+      await widget.source.createFile(_join(_path, name));
+      if (!mounted) return;
+      showAppSuccessToast(_labels.fileCreated);
+      await _load(showLoading: true);
+    } catch (error) {
+      _showError(_labels.operationFailed, error);
+    }
+  }
+
   Future<void> _upload() async {
     if (_uploading) return;
     final files = await FilePicker.pickFiles();
@@ -217,23 +302,50 @@ class _PanelFilesViewState extends ConsumerState<PanelFilesView> {
       _navigate(entry.path);
       return;
     }
+    final editable = _isEditable(entry);
     final action = await showAppChoiceSheet<String>(
       context,
       title: entry.name,
       subtitle: entry.path,
       actions: [
-        if (!entry.isDirectory) ...[
+        if (editable)
           AppChoiceAction(
             label: _labels.edit,
             icon: TablerIcons.pencil,
             value: 'edit',
           ),
+        if (!entry.isDirectory)
           AppChoiceAction(
             label: _labels.download,
             icon: TablerIcons.download,
             value: 'download',
           ),
-        ],
+        if (widget.source.supportsFileCopy)
+          AppChoiceAction(
+            label: _labels.copy,
+            icon: TablerIcons.copy,
+            value: 'copy',
+          ),
+        if (widget.source.supportsArchive)
+          AppChoiceAction(
+            label: _labels.compress,
+            icon: TablerIcons.file_zip,
+            value: 'compress',
+          ),
+        if (widget.source.supportsArchive &&
+            !entry.isDirectory &&
+            _isArchive(entry.name))
+          AppChoiceAction(
+            label: _labels.extract,
+            icon: TablerIcons.file_export,
+            value: 'extract',
+          ),
+        if (widget.source.supportsPermissions)
+          AppChoiceAction(
+            label: _labels.permissions,
+            icon: TablerIcons.lock_check,
+            value: 'permissions',
+          ),
         AppChoiceAction(
           label: _labels.rename,
           icon: TablerIcons.edit,
@@ -253,6 +365,14 @@ class _PanelFilesViewState extends ConsumerState<PanelFilesView> {
         await _edit(entry);
       case 'download':
         await _download(entry);
+      case 'copy':
+        await _copy(entry);
+      case 'compress':
+        await _compress(entry);
+      case 'extract':
+        await _extract(entry);
+      case 'permissions':
+        await _permissions(entry);
       case 'rename':
         await _rename(entry);
       case 'delete':
@@ -280,11 +400,7 @@ class _PanelFilesViewState extends ConsumerState<PanelFilesView> {
         initialContent: body.text,
         language: extension,
         onSave: (updated) async {
-          await widget.source.save(
-            entry.path,
-            updated,
-            stMtime: body.stMtime,
-          );
+          await widget.source.save(entry.path, updated, stMtime: body.stMtime);
           saved = true;
           return true;
         },
@@ -333,6 +449,212 @@ class _PanelFilesViewState extends ConsumerState<PanelFilesView> {
       _showError(_labels.operationFailed, error);
     } finally {
       _setBusy(entry.path, false);
+    }
+  }
+
+  Future<void> _copy(PanelFileEntry entry) async {
+    final fallback = entry.isDirectory
+        ? '${entry.path}_copy'
+        : '${entry.path}.copy';
+    final target = await _promptPath(_labels.copyTo, initial: fallback);
+    if (target == null || target == entry.path || !mounted) return;
+    if (!_isValidTargetPath(target)) {
+      showAppErrorToast(_labels.invalidName);
+      return;
+    }
+    _setBusy(entry.path, true);
+    try {
+      await widget.source.copy(entry.path, target);
+      if (!mounted) return;
+      showAppSuccessToast(_labels.copied);
+      await _load(showLoading: true);
+    } catch (error) {
+      _showError(_labels.operationFailed, error);
+    } finally {
+      _setBusy(entry.path, false);
+    }
+  }
+
+  Future<void> _compress(PanelFileEntry entry) async {
+    final name = await _promptName(
+      _labels.archiveName,
+      initial: '${entry.name}.zip',
+    );
+    if (name == null || name.trim().isEmpty || !mounted) return;
+    final archiveName = name.trim().toLowerCase().endsWith('.zip')
+        ? name.trim()
+        : '${name.trim()}.zip';
+    if (!_isValidName(archiveName)) {
+      showAppErrorToast(_labels.invalidName);
+      return;
+    }
+    final parent = _parentPath(entry.path);
+    final archivePath = _join(parent, archiveName);
+    _setBusy(entry.path, true);
+    try {
+      await widget.source.compress(
+        dirPath: parent,
+        names: [entry.name],
+        archivePath: archivePath,
+      );
+      if (!mounted) return;
+      showAppSuccessToast(_labels.compressed);
+      await _load(showLoading: true);
+    } catch (error) {
+      _showError(_labels.operationFailed, error);
+    } finally {
+      _setBusy(entry.path, false);
+    }
+  }
+
+  Future<void> _extract(PanelFileEntry entry) async {
+    final target = await _promptPath(
+      _labels.extractTo,
+      initial: _parentPath(entry.path),
+    );
+    if (target == null || !mounted) return;
+    if (!_isValidTargetPath(target)) {
+      showAppErrorToast(_labels.invalidName);
+      return;
+    }
+    _setBusy(entry.path, true);
+    try {
+      await widget.source.extract(
+        archivePath: entry.path,
+        targetDir: target.trim(),
+      );
+      if (!mounted) return;
+      showAppSuccessToast(_labels.extracted);
+      await _load(showLoading: true);
+    } catch (error) {
+      _showError(_labels.operationFailed, error);
+    } finally {
+      _setBusy(entry.path, false);
+    }
+  }
+
+  Future<void> _permissions(PanelFileEntry entry) async {
+    final result = await _promptPermissions();
+    if (result == null || !mounted) return;
+    _setBusy(entry.path, true);
+    try {
+      await widget.source.setPermissions(
+        path: entry.path,
+        mode: result.mode,
+        owner: result.owner,
+      );
+      if (!mounted) return;
+      showAppSuccessToast(_labels.permissionSaved);
+      await _load(showLoading: true);
+    } catch (error) {
+      _showError(_labels.operationFailed, error);
+    } finally {
+      _setBusy(entry.path, false);
+    }
+  }
+
+  bool _isArchive(String name) {
+    final lower = name.toLowerCase();
+    return const [
+      '.zip',
+      '.tar',
+      '.gz',
+      '.tgz',
+      '.rar',
+      '.7z',
+    ].any(lower.endsWith);
+  }
+
+  bool _isValidTargetPath(String value) => isValidPanelTargetPath(
+    value,
+    absolute: widget.source.requiresAbsolutePaths,
+  );
+
+  Future<String?> _promptPath(String title, {required String initial}) async {
+    final controller = TextEditingController(text: initial);
+    try {
+      return await showCupertinoDialog<String>(
+        context: context,
+        builder: (dialogContext) => CupertinoAlertDialog(
+          title: Text(title),
+          content: Padding(
+            padding: const EdgeInsets.only(top: 12),
+            child: CupertinoTextField(
+              controller: controller,
+              autofocus: true,
+              placeholder: _labels.targetPath,
+              clearButtonMode: OverlayVisibilityMode.editing,
+              onSubmitted: (value) =>
+                  Navigator.of(dialogContext).pop(value.trim()),
+            ),
+          ),
+          actions: [
+            CupertinoDialogAction(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: Text(context.l10n.common_cancel),
+            ),
+            CupertinoDialogAction(
+              onPressed: () =>
+                  Navigator.of(dialogContext).pop(controller.text.trim()),
+              child: Text(context.l10n.common_confirm),
+            ),
+          ],
+        ),
+      );
+    } finally {
+      controller.dispose();
+    }
+  }
+
+  Future<({String mode, String owner})?> _promptPermissions() async {
+    final modeController = TextEditingController(text: '755');
+    final ownerController = TextEditingController(text: 'www');
+    try {
+      final confirmed = await showCupertinoDialog<bool>(
+        context: context,
+        builder: (dialogContext) => CupertinoAlertDialog(
+          title: Text(_labels.permissions),
+          content: Padding(
+            padding: const EdgeInsets.only(top: 12),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                CupertinoTextField(
+                  controller: modeController,
+                  autofocus: true,
+                  placeholder: _labels.mode,
+                ),
+                const SizedBox(height: 8),
+                CupertinoTextField(
+                  controller: ownerController,
+                  placeholder: _labels.owner,
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            CupertinoDialogAction(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: Text(context.l10n.common_cancel),
+            ),
+            CupertinoDialogAction(
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              child: Text(context.l10n.common_confirm),
+            ),
+          ],
+        ),
+      );
+      if (confirmed != true) return null;
+      final mode = modeController.text.trim();
+      final owner = ownerController.text.trim();
+      if (!RegExp(r'^[0-7]{3,4}$').hasMatch(mode) || owner.isEmpty) {
+        if (mounted) showAppErrorToast(_labels.operationFailed);
+        return null;
+      }
+      return (mode: mode, owner: owner);
+    } finally {
+      modeController.dispose();
+      ownerController.dispose();
     }
   }
 
@@ -397,6 +719,16 @@ class _PanelFilesViewState extends ConsumerState<PanelFilesView> {
     });
   }
 
+  /// 只有文本类文件才显示「编辑」，避免对二进制文件弹出必然失败的编辑器。
+  bool _isEditable(PanelFileEntry entry) {
+    if (entry.isDirectory) return false;
+    if (entry.name.startsWith('.')) return true;
+    final extension = entry.name.contains('.')
+        ? entry.name.split('.').last
+        : '';
+    return _textExtensions.contains(extension.toLowerCase());
+  }
+
   bool _isValidName(String name) {
     final value = name.trim();
     return value.isNotEmpty &&
@@ -406,7 +738,8 @@ class _PanelFilesViewState extends ConsumerState<PanelFilesView> {
         !value.contains(r'\');
   }
 
-  String _join(String parent, String name) => widget.source.joinPath(parent, name);
+  String _join(String parent, String name) =>
+      widget.source.joinPath(parent, name);
 
   String _parentPath(String path) => widget.source.parentPath(path);
 
@@ -470,10 +803,30 @@ class _PanelFilesViewState extends ConsumerState<PanelFilesView> {
             widget.source.absolutePath(segments.take(index + 1).toList()),
           ),
           onRefresh: () => _load(showLoading: true),
-          onNewFolder: _createFolder,
+          onCreate: () =>
+              showAppChoiceSheet<String>(
+                context,
+                title: _labels.newFolder,
+                actions: [
+                  AppChoiceAction(
+                    label: _labels.newFolder,
+                    icon: TablerIcons.folder_plus,
+                    value: 'folder',
+                  ),
+                  AppChoiceAction(
+                    label: _labels.newFile,
+                    icon: TablerIcons.file_plus,
+                    value: 'file',
+                  ),
+                ],
+              ).then((value) {
+                if (!mounted) return;
+                if (value == 'folder') _createFolder();
+                if (value == 'file') _createFile();
+              }),
+          createLabel: _labels.newFolder,
           onUpload: _uploading ? null : _upload,
           upLabel: _labels.parent,
-          newFolderLabel: _labels.newFolder,
           uploadLabel: _labels.upload,
           refreshLabel: _labels.refresh,
         ),
@@ -588,61 +941,65 @@ class _FileTile extends StatelessWidget {
           width: 0.5,
         ),
       ),
-      child: CupertinoButton(
-        padding: const EdgeInsets.fromLTRB(11, 9, 5, 9),
-        borderRadius: BorderRadius.circular(14),
-        onPressed: busy ? null : onTap,
-        child: Row(
-          children: [
-            Icon(
-              entry.isDirectory ? TablerIcons.folder : _iconFor(entry.name),
-              size: 19,
-              color: color,
-            ),
-            const SizedBox(width: 9),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    entry.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 13.5,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.label(context),
-                    ),
-                  ),
-                  if (subtitle.isNotEmpty) ...[
-                    const SizedBox(height: 1),
+      child: GestureDetector(
+        onLongPress: busy ? null : onActions,
+        behavior: HitTestBehavior.opaque,
+        child: CupertinoButton(
+          padding: const EdgeInsets.fromLTRB(11, 9, 5, 9),
+          borderRadius: BorderRadius.circular(14),
+          onPressed: busy ? null : onTap,
+          child: Row(
+            children: [
+              Icon(
+                entry.isDirectory ? TablerIcons.folder : _iconFor(entry.name),
+                size: 19,
+                color: color,
+              ),
+              const SizedBox(width: 9),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                     Text(
-                      subtitle,
+                      entry.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 10.5,
-                        color: AppColors.tertiaryLabel(context),
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.label(context),
                       ),
                     ),
+                    if (subtitle.isNotEmpty) ...[
+                      const SizedBox(height: 1),
+                      Text(
+                        subtitle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 10.5,
+                          color: AppColors.tertiaryLabel(context),
+                        ),
+                      ),
+                    ],
                   ],
-                ],
-              ),
-            ),
-            if (busy)
-              const CupertinoActivityIndicator(radius: 8)
-            else
-              CupertinoButton(
-                padding: const EdgeInsets.all(8),
-                minimumSize: Size.zero,
-                onPressed: onActions,
-                child: Icon(
-                  TablerIcons.dots_vertical,
-                  size: 16,
-                  color: AppColors.tertiaryLabel(context),
                 ),
               ),
-          ],
+              if (busy)
+                const CupertinoActivityIndicator(radius: 8)
+              else
+                CupertinoButton(
+                  padding: const EdgeInsets.all(8),
+                  minimumSize: Size.zero,
+                  onPressed: onActions,
+                  child: Icon(
+                    TablerIcons.dots_vertical,
+                    size: 16,
+                    color: AppColors.tertiaryLabel(context),
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -665,6 +1022,31 @@ class _FileTile extends StatelessWidget {
 }
 
 String _defaultDeleteConfirm(String name) => 'Delete "$name"?';
+
+/// 可在应用内打开的文本类扩展名；压缩包、图片等交给下载流程。
+const _textExtensions = {
+  'txt',
+  'md',
+  'log',
+  'conf',
+  'ini',
+  'sh',
+  'py',
+  'js',
+  'ts',
+  'json',
+  'yaml',
+  'yml',
+  'html',
+  'css',
+  'php',
+  'go',
+  'sql',
+  'env',
+  'xml',
+  'toml',
+  'lock',
+};
 
 class _StaleErrorBanner extends StatelessWidget {
   const _StaleErrorBanner({

@@ -82,6 +82,59 @@ class BaotaFileApi {
     }, true);
   }
 
+  /// 复制文件或目录到 [target]；目标存在时由面板决定是否覆盖。
+  Future<void> copy(String source, String target) async {
+    await _client.post(filesPath, {
+      'action': 'CopyFile',
+      'sfile': source,
+      'dfile': target,
+    }, true);
+  }
+
+  /// 把 [dirPath] 下的 [names] 压缩为 [archivePath]。
+  ///
+  /// 面板的 Zip 是异步任务，接口返回成功后文件会在后台生成。
+  Future<void> compress({
+    required String dirPath,
+    required List<String> names,
+    required String archivePath,
+    String format = 'zip',
+  }) async {
+    await _client.post(filesPath, {
+      'action': 'Zip',
+      'path': dirPath,
+      'sfile': names.join(','),
+      'dfile': archivePath,
+      'z_type': format,
+    }, true);
+  }
+
+  /// 解压 [archivePath] 到 [targetDir]。
+  Future<void> extract({
+    required String archivePath,
+    required String targetDir,
+  }) async {
+    await _client.post(filesPath, {
+      'action': 'UnZip',
+      'sfile': archivePath,
+      'dfile': targetDir,
+    }, true);
+  }
+
+  /// 修改文件权限与属主（递归）。
+  Future<void> setPermissions({
+    required String path,
+    required String mode,
+    required String owner,
+  }) async {
+    await _client.post(filesPath, {
+      'action': 'SetFileAccess',
+      'filename': path,
+      'access': mode,
+      'user': owner,
+    }, true);
+  }
+
   /// 下载 [remotePath] 到本地 [savePath]。
   Future<void> download(String remotePath, String savePath) {
     return _client.downloadSigned(

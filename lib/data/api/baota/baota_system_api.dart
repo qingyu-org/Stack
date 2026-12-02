@@ -58,6 +58,12 @@ class BaotaSystemApi {
     );
   }
 
+  /// 实时网络/负载明细，供系统监控页使用。
+  Future<Map<String, dynamic>> getNetworkDetail() async {
+    final data = await _getAction('GetNetWork');
+    return data is Map ? Map<String, dynamic>.from(data) : const {};
+  }
+
   Future<Object?> _getAction(String action) {
     return _client.postForm(systemPath, query: {'action': action});
   }

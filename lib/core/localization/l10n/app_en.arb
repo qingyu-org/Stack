@@ -2801,21 +2801,21 @@
   "@ssh_passwordPlaceholder": {
     "description": "SSH password field placeholder."
   },
-  "ssh_privateKey": "Private key",
+  "ssh_privateKey": "Private Key",
   "@ssh_privateKey": {
-    "description": "SSH private key field label."
+    "description": "SSH key private key label."
   },
   "ssh_privateKeyPlaceholder": "Paste a PEM private key",
   "@ssh_privateKeyPlaceholder": {
     "description": "SSH private key field placeholder."
   },
-  "ssh_passphrase": "Key passphrase",
+  "ssh_passphrase": "Passphrase",
   "@ssh_passphrase": {
-    "description": "SSH private key passphrase label."
+    "description": "SSH key passphrase label."
   },
-  "ssh_passphrasePlaceholder": "Optional; leave empty for unencrypted keys",
+  "ssh_passphrasePlaceholder": "Leave empty for no passphrase",
   "@ssh_passphrasePlaceholder": {
-    "description": "SSH private key passphrase placeholder."
+    "description": "SSH key passphrase field placeholder."
   },
   "ssh_authPassword": "Password",
   "@ssh_authPassword": {
@@ -3368,6 +3368,10 @@
     "description": "Confirm overwrite action."
   },
   "ssh_files_newFolder": "New folder",
+  "ssh_files_newFile": "New file",
+  "@ssh_files_newFile": {
+    "description": "Action to create a text file in the SSH file manager."
+  },
   "@ssh_files_newFolder": {
     "description": "Create folder action."
   },
@@ -4715,17 +4719,9 @@
   "@ssh_encryptionMode": {
     "description": "SSH key encryption mode label."
   },
-  "ssh_passphrase": "Passphrase",
-  "@ssh_passphrase": {
-    "description": "SSH key passphrase label."
-  },
   "ssh_publicKey": "Public Key",
   "@ssh_publicKey": {
     "description": "SSH key public key label."
-  },
-  "ssh_privateKey": "Private Key",
-  "@ssh_privateKey": {
-    "description": "SSH key private key label."
   },
   "ssh_unsynced": "Not Synced",
   "@ssh_unsynced": {
@@ -4750,10 +4746,6 @@
   "ssh_passphraseOptional": "Passphrase (Optional)",
   "@ssh_passphraseOptional": {
     "description": "SSH key optional passphrase field label."
-  },
-  "ssh_passphrasePlaceholder": "Leave empty for no passphrase",
-  "@ssh_passphrasePlaceholder": {
-    "description": "SSH key passphrase field placeholder."
   },
   "ssh_pastePublicKey": "Paste public key content",
   "@ssh_pastePublicKey": {
@@ -17486,15 +17478,21 @@
   "@panel_badgeLabel": {
     "description": "Panel product and edition badge.",
     "placeholders": {
-      "product": {"type": "String"},
-      "edition": {"type": "String"}
+      "product": {
+        "type": "String"
+      },
+      "edition": {
+        "type": "String"
+      }
     }
   },
   "dashboard_lastUpdated": "Updated {time}",
   "@dashboard_lastUpdated": {
     "description": "Dashboard header last update time.",
     "placeholders": {
-      "time": {"type": "String"}
+      "time": {
+        "type": "String"
+      }
     }
   },
   "dashboard_metricMemory": "Memory",
@@ -17513,21 +17511,27 @@
   "@dashboard_metricNetworkDown": {
     "description": "Network metric tile download rate.",
     "placeholders": {
-      "speed": {"type": "String"}
+      "speed": {
+        "type": "String"
+      }
     }
   },
   "dashboard_metricNetworkUp": "Up {speed}",
   "@dashboard_metricNetworkUp": {
     "description": "Network metric tile upload rate.",
     "placeholders": {
-      "speed": {"type": "String"}
+      "speed": {
+        "type": "String"
+      }
     }
   },
   "websites_loadWebsitesFailedForPanel": "Could not load {panel} websites",
   "@websites_loadWebsitesFailedForPanel": {
     "description": "Website list error title including the panel product.",
     "placeholders": {
-      "panel": {"type": "String"}
+      "panel": {
+        "type": "String"
+      }
     }
   },
   "websites_loadPanelHint": "Check that the panel API interface is enabled and this IP is whitelisted.",
@@ -17581,8 +17585,7 @@
   },
   "@baotaTools_unsupported": {
     "description": "Fallback text for unsupported Baota features."
-  }
-,
+  },
   "baota_tabOverview": "Overview",
   "@baota_tabOverview": {
     "description": "Baota detail tab label for the system overview."
@@ -17632,11 +17635,17 @@
     "description": "Subtitle of the cron jobs entry in the Baota More tab."
   },
   "baota_siteManage": "Manage site",
-  "@baota_siteManage": {"description": "Site management entry in the BT site action sheet."},
+  "@baota_siteManage": {
+    "description": "Site management entry in the BT site action sheet."
+  },
   "baota_siteManageSubtitle": "Domains, HTTPS and logs",
-  "@baota_siteManageSubtitle": {"description": "Subtitle of the BT site management entry."},
+  "@baota_siteManageSubtitle": {
+    "description": "Subtitle of the BT site management entry."
+  },
   "baota_siteFiles": "Site files",
-  "@baota_siteFiles": {"description": "Open the site directory from a BT site."},
+  "@baota_siteFiles": {
+    "description": "Open the site directory from a BT site."
+  },
   "baota_wafTitle": "Nginx Firewall",
   "@baota_wafTitle": {
     "description": "Title of the BT Panel Nginx firewall page."
@@ -17651,10 +17660,11 @@
   },
   "baota_wafBlocks": "{count} attacks blocked",
   "@baota_wafBlocks": {
-    "description": "Total number of blocked attacks."
-  },
-  "@baota_wafBlocks": {
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "baota_wafRules": "Blocked by rule",
   "@baota_wafRules": {
@@ -17685,12 +17695,26 @@
     "description": "Subtitle of the toolbox entry in the Baota More tab."
   },
   "baota_filesLoadFailed": "Failed to load directory",
-  "@baota_filesLoadFailed": {"description": "Title when loading a BT directory fails."},
+  "@baota_filesLoadFailed": {
+    "description": "Title when loading a BT directory fails."
+  },
   "baota_filesEmpty": "This folder is empty",
   "@baota_filesEmpty": {
     "description": "Empty state of a BaoTa directory."
   },
   "baota_filesNewFolder": "New Folder",
+  "baota_filesNewFile": "New File",
+  "@baota_filesNewFile": {
+    "description": "Action to create a text file in the BaoTa file manager."
+  },
+  "baota_filesFileName": "File name",
+  "@baota_filesFileName": {
+    "description": "Prompt for the name of a new file."
+  },
+  "baota_filesFileCreated": "File created",
+  "@baota_filesFileCreated": {
+    "description": "Toast after creating a file."
+  },
   "@baota_filesNewFolder": {
     "description": "Action to create a folder in BaoTa file manager."
   },
@@ -17796,6 +17820,30 @@
     "description": "Accessibility label for refreshing a directory."
   },
   "baota_filesRoot": "Root",
+  "baota_siteFilterAll": "All",
+  "@baota_siteFilterAll": {
+    "description": "BaoTa site filter: all sites."
+  },
+  "baota_siteFilterRunning": "Running",
+  "@baota_siteFilterRunning": {
+    "description": "BaoTa site filter: running sites."
+  },
+  "baota_siteFilterStopped": "Stopped",
+  "@baota_siteFilterStopped": {
+    "description": "BaoTa site filter: stopped sites."
+  },
+  "baota_siteOpen": "Open in browser",
+  "@baota_siteOpen": {
+    "description": "BaoTa site menu action that opens the site in a browser."
+  },
+  "baota_siteOpenFailed": "Could not open the browser",
+  "@baota_siteOpenFailed": {
+    "description": "Toast when opening a site fails."
+  },
+  "baota_siteNoMatch": "No sites match this filter",
+  "@baota_siteNoMatch": {
+    "description": "Empty state after filtering BaoTa sites."
+  },
   "@baota_filesRoot": {
     "description": "Label of the filesystem root in breadcrumbs."
   },
@@ -17984,5 +18032,434 @@
   "baota_advancedTitle": "Databases, containers & cron",
   "@baota_advancedTitle": {
     "description": "Baota advanced pages entry title."
+  },
+  "baota_firewallTitle": "System firewall",
+  "@baota_firewallTitle": {
+    "description": "Firewall page title."
+  },
+  "baota_firewallSubtitle": "Allowed ports, SSH and ping",
+  "@baota_firewallSubtitle": {
+    "description": "Firewall page subtitle."
+  },
+  "baota_firewallEnabled": "System firewall",
+  "@baota_firewallEnabled": {
+    "description": "Firewall master switch."
+  },
+  "baota_firewallSsh": "SSH service",
+  "@baota_firewallSsh": {
+    "description": "SSH service switch."
+  },
+  "baota_firewallPing": "Allow ping",
+  "@baota_firewallPing": {
+    "description": "ICMP ping switch."
+  },
+  "baota_firewallSshPort": "SSH port",
+  "@baota_firewallSshPort": {
+    "description": "SSH port row."
+  },
+  "baota_firewallRules": "Allowed ports",
+  "@baota_firewallRules": {
+    "description": "Firewall rules section."
+  },
+  "baota_firewallAddPort": "Allow port",
+  "@baota_firewallAddPort": {
+    "description": "Add port action."
+  },
+  "baota_firewallPort": "Port",
+  "@baota_firewallPort": {
+    "description": "Port field."
+  },
+  "baota_firewallPortPlaceholder": "e.g. 80 or 8000-9000",
+  "@baota_firewallPortPlaceholder": {
+    "description": "Port field placeholder."
+  },
+  "baota_firewallRemark": "Remark",
+  "@baota_firewallRemark": {
+    "description": "Rule remark field."
+  },
+  "baota_firewallDeleteRule": "Delete rule",
+  "@baota_firewallDeleteRule": {
+    "description": "Delete rule action."
+  },
+  "baota_firewallDeleteConfirm": "Delete port \"{port}\"?",
+  "@baota_firewallDeleteConfirm": {
+    "description": "Delete rule confirmation.",
+    "placeholders": {
+      "port": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_firewallEmpty": "No allowed ports",
+  "@baota_firewallEmpty": {
+    "description": "Empty firewall rules."
+  },
+  "baota_firewallLoadFailed": "Failed to load firewall",
+  "@baota_firewallLoadFailed": {
+    "description": "Firewall load error."
+  },
+  "baota_firewallPortInvalid": "Invalid port",
+  "@baota_firewallPortInvalid": {
+    "description": "Invalid port validation."
+  },
+  "baota_sshTitle": "SSH management",
+  "@baota_sshTitle": {
+    "description": "SSH page title."
+  },
+  "baota_sshSubtitle": "Login methods, port and security scan",
+  "@baota_sshSubtitle": {
+    "description": "SSH page subtitle."
+  },
+  "baota_sshPasswordLogin": "Password login",
+  "@baota_sshPasswordLogin": {
+    "description": "SSH password login."
+  },
+  "baota_sshPubkeyLogin": "Public key login",
+  "@baota_sshPubkeyLogin": {
+    "description": "SSH public key login."
+  },
+  "baota_sshRootLogin": "Root login",
+  "@baota_sshRootLogin": {
+    "description": "SSH root login."
+  },
+  "baota_sshRootLoginYes": "Allowed",
+  "@baota_sshRootLoginYes": {
+    "description": "Root login allowed."
+  },
+  "baota_sshRootLoginNo": "Disabled",
+  "@baota_sshRootLoginNo": {
+    "description": "Root login disabled."
+  },
+  "baota_sshRootLoginForced": "Key only",
+  "@baota_sshRootLoginForced": {
+    "description": "Root login with key only."
+  },
+  "baota_sshScan": "Security scan",
+  "@baota_sshScan": {
+    "description": "SSH security scan section."
+  },
+  "baota_sshScanRun": "Scan now",
+  "@baota_sshScanRun": {
+    "description": "Run SSH scan."
+  },
+  "baota_sshScanRunning": "Scanning...",
+  "@baota_sshScanRunning": {
+    "description": "SSH scan in progress."
+  },
+  "baota_sshScanEmpty": "No scan results",
+  "@baota_sshScanEmpty": {
+    "description": "Empty SSH scan."
+  },
+  "baota_sshScanPassed": "Passed",
+  "@baota_sshScanPassed": {
+    "description": "SSH scan item passed."
+  },
+  "baota_sshScanRisk": "Risk found",
+  "@baota_sshScanRisk": {
+    "description": "SSH scan item failed."
+  },
+  "baota_sshLoadFailed": "Failed to load SSH settings",
+  "@baota_sshLoadFailed": {
+    "description": "SSH load error."
+  },
+  "baota_envTitle": "Environment",
+  "@baota_envTitle": {
+    "description": "Environment page title."
+  },
+  "baota_envSubtitle": "Nginx / MySQL / Redis / PHP",
+  "@baota_envSubtitle": {
+    "description": "Environment page subtitle."
+  },
+  "baota_envLoadFailed": "Failed to load environment",
+  "@baota_envLoadFailed": {
+    "description": "Environment load error."
+  },
+  "baota_envEmpty": "No installed software reported",
+  "@baota_envEmpty": {
+    "description": "Empty environment."
+  },
+  "baota_envRestart": "Restart",
+  "@baota_envRestart": {
+    "description": "Restart service action."
+  },
+  "baota_envStarted": "Service started",
+  "@baota_envStarted": {
+    "description": "Service started toast."
+  },
+  "baota_envStopped": "Service stopped",
+  "@baota_envStopped": {
+    "description": "Service stopped toast."
+  },
+  "baota_envRestarted": "Service restarted",
+  "@baota_envRestarted": {
+    "description": "Service restarted toast."
+  },
+  "baota_monitorTitle": "System monitor",
+  "@baota_monitorTitle": {
+    "description": "Monitor page title."
+  },
+  "baota_monitorSubtitle": "Live CPU, memory, load and network",
+  "@baota_monitorSubtitle": {
+    "description": "Monitor page subtitle."
+  },
+  "baota_monitorCpu": "CPU",
+  "@baota_monitorCpu": {
+    "description": "Monitor CPU section."
+  },
+  "baota_monitorMemory": "Memory",
+  "@baota_monitorMemory": {
+    "description": "Monitor memory section."
+  },
+  "baota_monitorLoad": "Load",
+  "@baota_monitorLoad": {
+    "description": "Monitor load section."
+  },
+  "baota_monitorDisk": "Disk",
+  "@baota_monitorDisk": {
+    "description": "Monitor disk section."
+  },
+  "baota_monitorNetwork": "Network",
+  "@baota_monitorNetwork": {
+    "description": "Monitor network section."
+  },
+  "baota_monitorUplink": "Upload",
+  "@baota_monitorUplink": {
+    "description": "Monitor upload label."
+  },
+  "baota_monitorDownlink": "Download",
+  "@baota_monitorDownlink": {
+    "description": "Monitor download label."
+  },
+  "baota_monitorTotal": "Total",
+  "@baota_monitorTotal": {
+    "description": "Monitor total traffic label."
+  },
+  "baota_monitorUpdated": "Updated at {time}",
+  "@baota_monitorUpdated": {
+    "description": "Monitor last update time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_monitorLive": "Live",
+  "@baota_monitorLive": {
+    "description": "Monitor live refresh label."
+  },
+  "baota_monitorCores": "{count} cores",
+  "@baota_monitorCores": {
+    "description": "Monitor CPU core count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "baota_moreSecurityGroup": "Security & monitoring",
+  "@baota_moreSecurityGroup": {
+    "description": "Baota more tab security group."
+  },
+  "baota_moreFirewallSubtitle": "Allowed ports, SSH and ping",
+  "@baota_moreFirewallSubtitle": {
+    "description": "Baota firewall tile subtitle."
+  },
+  "baota_moreSshSubtitle": "Login methods and security baseline",
+  "@baota_moreSshSubtitle": {
+    "description": "Baota SSH tile subtitle."
+  },
+  "baota_moreEnvSubtitle": "View and control Nginx, MySQL, Redis, PHP",
+  "@baota_moreEnvSubtitle": {
+    "description": "Baota environment tile subtitle."
+  },
+  "baota_moreMonitorSubtitle": "Live CPU, memory, disk and network",
+  "@baota_moreMonitorSubtitle": {
+    "description": "Baota monitor tile subtitle."
+  },
+  "baota_moreSystemGroup": "System & environment",
+  "@baota_moreSystemGroup": {
+    "description": "Baota more tab system group."
+  },
+  "baota_siteSettingsTitle": "Site settings",
+  "@baota_siteSettingsTitle": {
+    "description": "Site settings page title."
+  },
+  "baota_siteSettingsSubtitle": "Default documents, run directory, limits, password access and PHP",
+  "@baota_siteSettingsSubtitle": {
+    "description": "Site settings subtitle."
+  },
+  "baota_sitePhpVersion": "PHP version",
+  "@baota_sitePhpVersion": {
+    "description": "PHP version section."
+  },
+  "baota_sitePhpCurrent": "Current: {version}",
+  "@baota_sitePhpCurrent": {
+    "description": "Current PHP version.",
+    "placeholders": {"version": {"type": "String"}}
+  },
+  "baota_sitePhpStatic": "Static",
+  "@baota_sitePhpStatic": {
+    "description": "Static site PHP option."
+  },
+  "baota_sitePhpSwitchConfirm": "Switch the site PHP version to {version}?",
+  "@baota_sitePhpSwitchConfirm": {
+    "description": "Confirm PHP version switch.",
+    "placeholders": {"version": {"type": "String"}}
+  },
+  "baota_siteDefaultDocs": "Default documents",
+  "@baota_siteDefaultDocs": {
+    "description": "Default documents section."
+  },
+  "baota_siteDefaultDocsHint": "Tried in order, comma separated",
+  "@baota_siteDefaultDocsHint": {
+    "description": "Default documents hint."
+  },
+  "baota_siteAddDocument": "Add document",
+  "@baota_siteAddDocument": {
+    "description": "Add default document action."
+  },
+  "baota_siteDocumentName": "Document name",
+  "@baota_siteDocumentName": {
+    "description": "Document name field."
+  },
+  "baota_siteDocumentPlaceholder": "e.g. index.html",
+  "@baota_siteDocumentPlaceholder": {
+    "description": "Document name placeholder."
+  },
+  "baota_siteDocumentInvalid": "File names cannot contain commas or path separators",
+  "@baota_siteDocumentInvalid": {
+    "description": "Default document name validation."
+  },
+  "baota_siteSectionUnavailable": "Failed to load, tap to retry",
+  "@baota_siteSectionUnavailable": {
+    "description": "A settings section failed to load; tapping retries."
+  },
+  "baota_siteRunDirectory": "Run directory",
+  "@baota_siteRunDirectory": {
+    "description": "Run directory section."
+  },
+  "baota_siteRunDirectoryHint": "A subdirectory of the site root",
+  "@baota_siteRunDirectoryHint": {
+    "description": "Run directory hint."
+  },
+  "baota_siteLimit": "Traffic limits",
+  "@baota_siteLimit": {
+    "description": "Traffic limits section."
+  },
+  "baota_siteLimitPerServer": "Server concurrency",
+  "@baota_siteLimitPerServer": {
+    "description": "Server concurrency label."
+  },
+  "baota_siteLimitPerIp": "Per-IP concurrency",
+  "@baota_siteLimitPerIp": {
+    "description": "Per-IP concurrency label."
+  },
+  "baota_siteLimitRate": "Rate limit (KB/s)",
+  "@baota_siteLimitRate": {
+    "description": "Rate limit label."
+  },
+  "baota_siteLimitDisable": "Disable limits",
+  "@baota_siteLimitDisable": {
+    "description": "Disable traffic limits action."
+  },
+  "baota_siteLimitInvalid": "Concurrency and rate must be positive integers",
+  "@baota_siteLimitInvalid": {
+    "description": "Invalid traffic limit values."
+  },
+  "baota_sitePassword": "Password access",
+  "@baota_sitePassword": {
+    "description": "Password access section."
+  },
+  "baota_sitePasswordHint": "Baota requires a 3-8 character password and a username of at least 3 characters",
+  "@baota_sitePasswordHint": {
+    "description": "Password access hint."
+  },
+  "baota_siteUsername": "Username",
+  "@baota_siteUsername": {
+    "description": "Username field."
+  },
+  "baota_sitePasswordField": "Password",
+  "@baota_sitePasswordField": {
+    "description": "Password field."
+  },
+  "baota_sitePasswordEnable": "Enable password access",
+  "@baota_sitePasswordEnable": {
+    "description": "Enable password access action."
+  },
+  "baota_sitePasswordDisable": "Disable password access",
+  "@baota_sitePasswordDisable": {
+    "description": "Disable password access action."
+  },
+  "baota_siteSettingsSaved": "Site settings saved",
+  "@baota_siteSettingsSaved": {
+    "description": "Site settings saved toast."
+  },
+  "baota_siteSettingsLoadFailed": "Failed to load site settings",
+  "@baota_siteSettingsLoadFailed": {
+    "description": "Site settings load error."
+  },
+  "baota_siteSettingsNone": "Disabled",
+  "@baota_siteSettingsNone": {
+    "description": "Disabled state."
+  },
+  "baota_siteSettingsOn": "Enabled",
+  "@baota_siteSettingsOn": {
+    "description": "Enabled state."
+  },
+  "baota_filesCopy": "Copy",
+  "@baota_filesCopy": {
+    "description": "Copy file action."
+  },
+  "baota_filesCopyTo": "Copy to",
+  "@baota_filesCopyTo": {
+    "description": "Copy target dialog title."
+  },
+  "baota_filesTargetPath": "Target path",
+  "@baota_filesTargetPath": {
+    "description": "Target path field."
+  },
+  "baota_filesCompress": "Compress",
+  "@baota_filesCompress": {
+    "description": "Compress action."
+  },
+  "baota_filesArchiveName": "Archive name",
+  "@baota_filesArchiveName": {
+    "description": "Archive name field."
+  },
+  "baota_filesExtract": "Extract",
+  "@baota_filesExtract": {
+    "description": "Extract action."
+  },
+  "baota_filesExtractTo": "Extract to",
+  "@baota_filesExtractTo": {
+    "description": "Extract target dialog title."
+  },
+  "baota_filesPermissions": "Permissions",
+  "@baota_filesPermissions": {
+    "description": "Permissions action."
+  },
+  "baota_filesMode": "Mode",
+  "@baota_filesMode": {
+    "description": "Permission mode field."
+  },
+  "baota_filesOwner": "Owner",
+  "@baota_filesOwner": {
+    "description": "File owner field."
+  },
+  "baota_filesCopied": "Copied",
+  "@baota_filesCopied": {
+    "description": "Copy success toast."
+  },
+  "baota_filesCompressed": "Compression task started",
+  "@baota_filesCompressed": {
+    "description": "Compress task started toast."
+  },
+  "baota_filesExtracted": "Extraction task started",
+  "@baota_filesExtracted": {
+    "description": "Extract task started toast."
+  },
+  "baota_filesPermissionSaved": "Permissions updated",
+  "@baota_filesPermissionSaved": {
+    "description": "Permissions saved toast."
   }
 }

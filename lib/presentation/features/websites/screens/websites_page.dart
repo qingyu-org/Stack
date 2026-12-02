@@ -6,6 +6,7 @@ import '../../../../core/localization/l10n_x.dart';
 import '../../../../core/router/sheet_dismiss_refresh_mixin.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../common/components/app_empty_state.dart';
+import '../../../common/components/panel_filter_chips.dart';
 import '../../../common/components/frosted_scaffold.dart';
 import '../../../common/components/frosted_refresh_control.dart';
 import '../../../../data/dto/website/website_dto.dart';
@@ -221,12 +222,27 @@ class _WebsitesPageState extends ConsumerState<WebsitesPage>
             return SliverMainAxisGroup(
               slivers: [
                 SliverToBoxAdapter(
-                  child: _WebsitesSummaryBand(
-                    total: state.websites.length,
-                    running: running,
-                    stopped: stopped,
-                    filter: _filter,
-                    onFilterChanged: (value) => setState(() => _filter = value),
+                  child: PanelFilterChips(
+                    options: [
+                      PanelFilterOption(
+                        label: context.l10n.websites_filterAll,
+                        count: state.websites.length,
+                        color: AppColors.label(context),
+                      ),
+                      PanelFilterOption(
+                        label: context.l10n.websites_filterRunning,
+                        count: running,
+                        color: CupertinoColors.systemGreen.resolveFrom(context),
+                      ),
+                      PanelFilterOption(
+                        label: context.l10n.websites_filterStopped,
+                        count: stopped,
+                        color: CupertinoColors.systemGrey.resolveFrom(context),
+                      ),
+                    ],
+                    selectedIndex: _filter.index,
+                    onChanged: (index) =>
+                        setState(() => _filter = _WebsiteFilter.values[index]),
                   ),
                 ),
                 if (filtered.isEmpty)
@@ -320,129 +336,5 @@ class _WebsitesPageState extends ConsumerState<WebsitesPage>
             .where((item) => item.status.toLowerCase() != 'running')
             .toList(growable: false),
     };
-  }
-}
-
-class _WebsitesSummaryBand extends StatelessWidget {
-  const _WebsitesSummaryBand({
-    required this.total,
-    required this.running,
-    required this.stopped,
-    required this.filter,
-    required this.onFilterChanged,
-  });
-
-  final int total;
-  final int running;
-  final int stopped;
-  final _WebsiteFilter filter;
-  final ValueChanged<_WebsiteFilter> onFilterChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
-      child: Row(
-        children: [
-          Expanded(
-            child: _FilterChip(
-              label: l10n.websites_filterAll,
-              count: total,
-              selected: filter == _WebsiteFilter.all,
-              color: AppColors.label(context),
-              onTap: () => onFilterChanged(_WebsiteFilter.all),
-            ),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: _FilterChip(
-              label: l10n.websites_filterRunning,
-              count: running,
-              selected: filter == _WebsiteFilter.running,
-              color: CupertinoColors.systemGreen.resolveFrom(context),
-              onTap: () => onFilterChanged(_WebsiteFilter.running),
-            ),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: _FilterChip(
-              label: l10n.websites_filterStopped,
-              count: stopped,
-              selected: filter == _WebsiteFilter.stopped,
-              color: CupertinoColors.systemGrey.resolveFrom(context),
-              onTap: () => onFilterChanged(_WebsiteFilter.stopped),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _FilterChip extends StatelessWidget {
-  const _FilterChip({
-    required this.label,
-    required this.count,
-    required this.selected,
-    required this.color,
-    required this.onTap,
-  });
-
-  final String label;
-  final int count;
-  final bool selected;
-  final Color color;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return CupertinoButton(
-      padding: EdgeInsets.zero,
-      minimumSize: Size.zero,
-      onPressed: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-        decoration: BoxDecoration(
-          color: selected
-              ? color.withValues(alpha: 0.13)
-              : AppColors.secondaryBackground(context).withValues(alpha: 0.52),
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(
-            color: selected
-                ? color.withValues(alpha: 0.28)
-                : AppColors.separator(context).withValues(alpha: 0.12),
-            width: 0.5,
-          ),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Flexible(
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: selected ? color : AppColors.secondaryLabel(context),
-                ),
-              ),
-            ),
-            const SizedBox(width: 5),
-            Text(
-              '$count',
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w800,
-                color: selected ? color : AppColors.tertiaryLabel(context),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
   }
 }

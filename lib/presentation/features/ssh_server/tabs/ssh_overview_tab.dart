@@ -13,9 +13,10 @@ import '../../../../data/services/ssh/ssh_metrics.dart';
 import '../../../../domain/entities/dashboard.dart';
 import '../../../../domain/entities/server.dart';
 import '../../../common/components/app_empty_state.dart';
-import '../../../common/components/skeleton_item.dart';
 
+import '../../dashboard/models/dashboard_view_state.dart';
 import '../../dashboard/models/speed_point.dart';
+import '../../dashboard/widgets/dashboard_content.dart';
 import '../../dashboard/utils/dashboard_display_helpers.dart';
 import '../../dashboard/widgets/disk_usage_list_card.dart';
 import '../../dashboard/widgets/host_details_card.dart';
@@ -52,6 +53,10 @@ class _SshOverviewTabState extends ConsumerState<SshOverviewTab>
   DateTime? _retryAt;
   Timer? _timer;
 
+  /// 骨架阶段 SpeedChartBinding 需要的时间源；用固定值避免额外动画。
+  final ValueNotifier<DateTime> _skeletonClock =
+      ValueNotifier<DateTime>(DateTime.now());
+
   @override
   void initState() {
     super.initState();
@@ -78,6 +83,7 @@ class _SshOverviewTabState extends ConsumerState<SshOverviewTab>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _timer?.cancel();
+    _skeletonClock.dispose();
     super.dispose();
   }
 
@@ -129,7 +135,22 @@ class _SshOverviewTabState extends ConsumerState<SshOverviewTab>
   Widget build(BuildContext context) {
     final data = _dashboard;
     if (data == null) {
-      if (_loading) return const _OverviewSkeleton();
+      // 加载中先画出与真实概览相同的壳子（头部卡、四宫格、趋势卡等），
+      // 避免首帧只剩一块灰色，与 1Panel / 宝塔的骨架保持一致。
+      if (_loading) {
+        return CustomScrollView(
+          physics: const NeverScrollableScrollPhysics(),
+          slivers: [
+            DashboardContent(
+              state: DashboardViewState.dummy(),
+              nowNotifier: _skeletonClock,
+              displayName: _server?.name,
+              server: _server,
+              loading: true,
+            ),
+          ],
+        );
+      }
       return ListView(
         physics: const AlwaysScrollableScrollPhysics(
           parent: BouncingScrollPhysics(),
@@ -213,27 +234,6 @@ class _SshOverviewTabState extends ConsumerState<SshOverviewTab>
             ],
           ),
         ),
-      ],
-    );
-  }
-}
-
-class _OverviewSkeleton extends StatelessWidget {
-  const _OverviewSkeleton();
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      physics: const NeverScrollableScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(10, 8, 10, 32),
-      children: const [
-        SkeletonItem(width: double.infinity, height: 170, borderRadius: 12),
-        SizedBox(height: 12),
-        SkeletonItem(width: double.infinity, height: 210, borderRadius: 12),
-        SizedBox(height: 12),
-        SkeletonItem(width: double.infinity, height: 130, borderRadius: 12),
-        SizedBox(height: 12),
-        SkeletonItem(width: double.infinity, height: 180, borderRadius: 12),
       ],
     );
   }

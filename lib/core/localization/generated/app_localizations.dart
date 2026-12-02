@@ -4550,6 +4550,12 @@ abstract class AppLocalizations {
   /// **'New folder'**
   String get ssh_files_newFolder;
 
+  /// Action to create a text file in the SSH file manager.
+  ///
+  /// In en, this message translates to:
+  /// **'New file'**
+  String get ssh_files_newFile;
+
   /// Download and share action.
   ///
   /// In en, this message translates to:
@@ -24067,6 +24073,24 @@ abstract class AppLocalizations {
   /// **'New Folder'**
   String get baota_filesNewFolder;
 
+  /// Action to create a text file in the BaoTa file manager.
+  ///
+  /// In en, this message translates to:
+  /// **'New File'**
+  String get baota_filesNewFile;
+
+  /// Prompt for the name of a new file.
+  ///
+  /// In en, this message translates to:
+  /// **'File name'**
+  String get baota_filesFileName;
+
+  /// Toast after creating a file.
+  ///
+  /// In en, this message translates to:
+  /// **'File created'**
+  String get baota_filesFileCreated;
+
   /// Action to upload a file in the BaoTa file manager.
   ///
   /// In en, this message translates to:
@@ -24216,6 +24240,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Root'**
   String get baota_filesRoot;
+
+  /// BaoTa site filter: all sites.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get baota_siteFilterAll;
+
+  /// BaoTa site filter: running sites.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get baota_siteFilterRunning;
+
+  /// BaoTa site filter: stopped sites.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped'**
+  String get baota_siteFilterStopped;
+
+  /// BaoTa site menu action that opens the site in a browser.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in browser'**
+  String get baota_siteOpen;
+
+  /// Toast when opening a site fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the browser'**
+  String get baota_siteOpenFailed;
+
+  /// Empty state after filtering BaoTa sites.
+  ///
+  /// In en, this message translates to:
+  /// **'No sites match this filter'**
+  String get baota_siteNoMatch;
 
   /// Baota overview section title for host information.
   ///
@@ -24480,6 +24540,624 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Databases, containers & cron'**
   String get baota_advancedTitle;
+
+  /// Firewall page title.
+  ///
+  /// In en, this message translates to:
+  /// **'System firewall'**
+  String get baota_firewallTitle;
+
+  /// Firewall page subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed ports, SSH and ping'**
+  String get baota_firewallSubtitle;
+
+  /// Firewall master switch.
+  ///
+  /// In en, this message translates to:
+  /// **'System firewall'**
+  String get baota_firewallEnabled;
+
+  /// SSH service switch.
+  ///
+  /// In en, this message translates to:
+  /// **'SSH service'**
+  String get baota_firewallSsh;
+
+  /// ICMP ping switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow ping'**
+  String get baota_firewallPing;
+
+  /// SSH port row.
+  ///
+  /// In en, this message translates to:
+  /// **'SSH port'**
+  String get baota_firewallSshPort;
+
+  /// Firewall rules section.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed ports'**
+  String get baota_firewallRules;
+
+  /// Add port action.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow port'**
+  String get baota_firewallAddPort;
+
+  /// Port field.
+  ///
+  /// In en, this message translates to:
+  /// **'Port'**
+  String get baota_firewallPort;
+
+  /// Port field placeholder.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 80 or 8000-9000'**
+  String get baota_firewallPortPlaceholder;
+
+  /// Rule remark field.
+  ///
+  /// In en, this message translates to:
+  /// **'Remark'**
+  String get baota_firewallRemark;
+
+  /// Delete rule action.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete rule'**
+  String get baota_firewallDeleteRule;
+
+  /// Delete rule confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete port \"{port}\"?'**
+  String baota_firewallDeleteConfirm(String port);
+
+  /// Empty firewall rules.
+  ///
+  /// In en, this message translates to:
+  /// **'No allowed ports'**
+  String get baota_firewallEmpty;
+
+  /// Firewall load error.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load firewall'**
+  String get baota_firewallLoadFailed;
+
+  /// Invalid port validation.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid port'**
+  String get baota_firewallPortInvalid;
+
+  /// SSH page title.
+  ///
+  /// In en, this message translates to:
+  /// **'SSH management'**
+  String get baota_sshTitle;
+
+  /// SSH page subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Login methods, port and security scan'**
+  String get baota_sshSubtitle;
+
+  /// SSH password login.
+  ///
+  /// In en, this message translates to:
+  /// **'Password login'**
+  String get baota_sshPasswordLogin;
+
+  /// SSH public key login.
+  ///
+  /// In en, this message translates to:
+  /// **'Public key login'**
+  String get baota_sshPubkeyLogin;
+
+  /// SSH root login.
+  ///
+  /// In en, this message translates to:
+  /// **'Root login'**
+  String get baota_sshRootLogin;
+
+  /// Root login allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed'**
+  String get baota_sshRootLoginYes;
+
+  /// Root login disabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Disabled'**
+  String get baota_sshRootLoginNo;
+
+  /// Root login with key only.
+  ///
+  /// In en, this message translates to:
+  /// **'Key only'**
+  String get baota_sshRootLoginForced;
+
+  /// SSH security scan section.
+  ///
+  /// In en, this message translates to:
+  /// **'Security scan'**
+  String get baota_sshScan;
+
+  /// Run SSH scan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan now'**
+  String get baota_sshScanRun;
+
+  /// SSH scan in progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning...'**
+  String get baota_sshScanRunning;
+
+  /// Empty SSH scan.
+  ///
+  /// In en, this message translates to:
+  /// **'No scan results'**
+  String get baota_sshScanEmpty;
+
+  /// SSH scan item passed.
+  ///
+  /// In en, this message translates to:
+  /// **'Passed'**
+  String get baota_sshScanPassed;
+
+  /// SSH scan item failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Risk found'**
+  String get baota_sshScanRisk;
+
+  /// SSH load error.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load SSH settings'**
+  String get baota_sshLoadFailed;
+
+  /// Environment page title.
+  ///
+  /// In en, this message translates to:
+  /// **'Environment'**
+  String get baota_envTitle;
+
+  /// Environment page subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nginx / MySQL / Redis / PHP'**
+  String get baota_envSubtitle;
+
+  /// Environment load error.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load environment'**
+  String get baota_envLoadFailed;
+
+  /// Empty environment.
+  ///
+  /// In en, this message translates to:
+  /// **'No installed software reported'**
+  String get baota_envEmpty;
+
+  /// Restart service action.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart'**
+  String get baota_envRestart;
+
+  /// Service started toast.
+  ///
+  /// In en, this message translates to:
+  /// **'Service started'**
+  String get baota_envStarted;
+
+  /// Service stopped toast.
+  ///
+  /// In en, this message translates to:
+  /// **'Service stopped'**
+  String get baota_envStopped;
+
+  /// Service restarted toast.
+  ///
+  /// In en, this message translates to:
+  /// **'Service restarted'**
+  String get baota_envRestarted;
+
+  /// Monitor page title.
+  ///
+  /// In en, this message translates to:
+  /// **'System monitor'**
+  String get baota_monitorTitle;
+
+  /// Monitor page subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live CPU, memory, load and network'**
+  String get baota_monitorSubtitle;
+
+  /// Monitor CPU section.
+  ///
+  /// In en, this message translates to:
+  /// **'CPU'**
+  String get baota_monitorCpu;
+
+  /// Monitor memory section.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory'**
+  String get baota_monitorMemory;
+
+  /// Monitor load section.
+  ///
+  /// In en, this message translates to:
+  /// **'Load'**
+  String get baota_monitorLoad;
+
+  /// Monitor disk section.
+  ///
+  /// In en, this message translates to:
+  /// **'Disk'**
+  String get baota_monitorDisk;
+
+  /// Monitor network section.
+  ///
+  /// In en, this message translates to:
+  /// **'Network'**
+  String get baota_monitorNetwork;
+
+  /// Monitor upload label.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload'**
+  String get baota_monitorUplink;
+
+  /// Monitor download label.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get baota_monitorDownlink;
+
+  /// Monitor total traffic label.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get baota_monitorTotal;
+
+  /// Monitor last update time.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated at {time}'**
+  String baota_monitorUpdated(String time);
+
+  /// Monitor live refresh label.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get baota_monitorLive;
+
+  /// Monitor CPU core count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} cores'**
+  String baota_monitorCores(int count);
+
+  /// Baota more tab security group.
+  ///
+  /// In en, this message translates to:
+  /// **'Security & monitoring'**
+  String get baota_moreSecurityGroup;
+
+  /// Baota firewall tile subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed ports, SSH and ping'**
+  String get baota_moreFirewallSubtitle;
+
+  /// Baota SSH tile subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Login methods and security baseline'**
+  String get baota_moreSshSubtitle;
+
+  /// Baota environment tile subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'View and control Nginx, MySQL, Redis, PHP'**
+  String get baota_moreEnvSubtitle;
+
+  /// Baota monitor tile subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live CPU, memory, disk and network'**
+  String get baota_moreMonitorSubtitle;
+
+  /// Baota more tab system group.
+  ///
+  /// In en, this message translates to:
+  /// **'System & environment'**
+  String get baota_moreSystemGroup;
+
+  /// Site settings page title.
+  ///
+  /// In en, this message translates to:
+  /// **'Site settings'**
+  String get baota_siteSettingsTitle;
+
+  /// Site settings subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Default documents, run directory, limits, password access and PHP'**
+  String get baota_siteSettingsSubtitle;
+
+  /// PHP version section.
+  ///
+  /// In en, this message translates to:
+  /// **'PHP version'**
+  String get baota_sitePhpVersion;
+
+  /// Current PHP version.
+  ///
+  /// In en, this message translates to:
+  /// **'Current: {version}'**
+  String baota_sitePhpCurrent(String version);
+
+  /// Static site PHP option.
+  ///
+  /// In en, this message translates to:
+  /// **'Static'**
+  String get baota_sitePhpStatic;
+
+  /// Confirm PHP version switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch the site PHP version to {version}?'**
+  String baota_sitePhpSwitchConfirm(String version);
+
+  /// Default documents section.
+  ///
+  /// In en, this message translates to:
+  /// **'Default documents'**
+  String get baota_siteDefaultDocs;
+
+  /// Default documents hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tried in order, comma separated'**
+  String get baota_siteDefaultDocsHint;
+
+  /// Add default document action.
+  ///
+  /// In en, this message translates to:
+  /// **'Add document'**
+  String get baota_siteAddDocument;
+
+  /// Document name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Document name'**
+  String get baota_siteDocumentName;
+
+  /// Document name placeholder.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. index.html'**
+  String get baota_siteDocumentPlaceholder;
+
+  /// Default document name validation.
+  ///
+  /// In en, this message translates to:
+  /// **'File names cannot contain commas or path separators'**
+  String get baota_siteDocumentInvalid;
+
+  /// A settings section failed to load; tapping retries.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load, tap to retry'**
+  String get baota_siteSectionUnavailable;
+
+  /// Run directory section.
+  ///
+  /// In en, this message translates to:
+  /// **'Run directory'**
+  String get baota_siteRunDirectory;
+
+  /// Run directory hint.
+  ///
+  /// In en, this message translates to:
+  /// **'A subdirectory of the site root'**
+  String get baota_siteRunDirectoryHint;
+
+  /// Traffic limits section.
+  ///
+  /// In en, this message translates to:
+  /// **'Traffic limits'**
+  String get baota_siteLimit;
+
+  /// Server concurrency label.
+  ///
+  /// In en, this message translates to:
+  /// **'Server concurrency'**
+  String get baota_siteLimitPerServer;
+
+  /// Per-IP concurrency label.
+  ///
+  /// In en, this message translates to:
+  /// **'Per-IP concurrency'**
+  String get baota_siteLimitPerIp;
+
+  /// Rate limit label.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate limit (KB/s)'**
+  String get baota_siteLimitRate;
+
+  /// Disable traffic limits action.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable limits'**
+  String get baota_siteLimitDisable;
+
+  /// Invalid traffic limit values.
+  ///
+  /// In en, this message translates to:
+  /// **'Concurrency and rate must be positive integers'**
+  String get baota_siteLimitInvalid;
+
+  /// Password access section.
+  ///
+  /// In en, this message translates to:
+  /// **'Password access'**
+  String get baota_sitePassword;
+
+  /// Password access hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Baota requires a 3-8 character password and a username of at least 3 characters'**
+  String get baota_sitePasswordHint;
+
+  /// Username field.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get baota_siteUsername;
+
+  /// Password field.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get baota_sitePasswordField;
+
+  /// Enable password access action.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable password access'**
+  String get baota_sitePasswordEnable;
+
+  /// Disable password access action.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable password access'**
+  String get baota_sitePasswordDisable;
+
+  /// Site settings saved toast.
+  ///
+  /// In en, this message translates to:
+  /// **'Site settings saved'**
+  String get baota_siteSettingsSaved;
+
+  /// Site settings load error.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load site settings'**
+  String get baota_siteSettingsLoadFailed;
+
+  /// Disabled state.
+  ///
+  /// In en, this message translates to:
+  /// **'Disabled'**
+  String get baota_siteSettingsNone;
+
+  /// Enabled state.
+  ///
+  /// In en, this message translates to:
+  /// **'Enabled'**
+  String get baota_siteSettingsOn;
+
+  /// Copy file action.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get baota_filesCopy;
+
+  /// Copy target dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy to'**
+  String get baota_filesCopyTo;
+
+  /// Target path field.
+  ///
+  /// In en, this message translates to:
+  /// **'Target path'**
+  String get baota_filesTargetPath;
+
+  /// Compress action.
+  ///
+  /// In en, this message translates to:
+  /// **'Compress'**
+  String get baota_filesCompress;
+
+  /// Archive name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive name'**
+  String get baota_filesArchiveName;
+
+  /// Extract action.
+  ///
+  /// In en, this message translates to:
+  /// **'Extract'**
+  String get baota_filesExtract;
+
+  /// Extract target dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Extract to'**
+  String get baota_filesExtractTo;
+
+  /// Permissions action.
+  ///
+  /// In en, this message translates to:
+  /// **'Permissions'**
+  String get baota_filesPermissions;
+
+  /// Permission mode field.
+  ///
+  /// In en, this message translates to:
+  /// **'Mode'**
+  String get baota_filesMode;
+
+  /// File owner field.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get baota_filesOwner;
+
+  /// Copy success toast.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get baota_filesCopied;
+
+  /// Compress task started toast.
+  ///
+  /// In en, this message translates to:
+  /// **'Compression task started'**
+  String get baota_filesCompressed;
+
+  /// Extract task started toast.
+  ///
+  /// In en, this message translates to:
+  /// **'Extraction task started'**
+  String get baota_filesExtracted;
+
+  /// Permissions saved toast.
+  ///
+  /// In en, this message translates to:
+  /// **'Permissions updated'**
+  String get baota_filesPermissionSaved;
 }
 
 class _AppLocalizationsDelegate

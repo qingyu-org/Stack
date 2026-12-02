@@ -1,12 +1,16 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/localization/l10n_x.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../data/dto/baota/baota_dto.dart';
 import '../../../common/app_toast.dart';
 import '../../../common/components/app_confirm_sheet.dart';
+import '../../../common/components/app_empty_state.dart';
+import '../../../common/components/panel_filter_chips.dart';
+import '../../../common/components/panel_list_skeleton.dart';
 import '../../../common/components/panel_site_card.dart';
 import '../../../common/components/status_pill.dart';
 import '../../../common/components/action_sheet_launcher.dart';
@@ -14,13 +18,16 @@ import '../../../common/components/action_sheet_scaffold.dart';
 import '../../../common/components/app_action_components.dart';
 import '../../../common/components/action_sheet_info_card.dart';
 import '../../../../data/dto/website/website_detail_dto.dart';
-import '../../files/screens/files_page.dart';
+import '../../../common/file/panel_file_source.dart';
+import '../../../common/file/panel_files_labels.dart';
+import '../../../common/file/panel_files_page.dart';
 import '../../server_detail/providers/active_server_provider.dart';
 import '../../websites/providers/website_detail_provider.dart';
 import '../../websites/widgets/website_domain_sheet.dart';
 import '../../websites/widgets/website_https_sheet.dart';
 import '../../websites/widgets/website_log_sheet.dart';
 import '../providers/baota_providers.dart';
+import '../screens/baota_site_settings_page.dart';
 import '../widgets/baota_state_views.dart';
 
 class BaotaSitesTab extends ConsumerStatefulWidget {
@@ -32,8 +39,21 @@ class BaotaSitesTab extends ConsumerStatefulWidget {
   ConsumerState<BaotaSitesTab> createState() => _BaotaSitesTabState();
 }
 
+enum _SiteFilter { all, running, stopped }
+
 class _BaotaSitesTabState extends ConsumerState<BaotaSitesTab> {
   final Set<String> _busy = {};
+  _SiteFilter _filter = _SiteFilter.all;
+
+  List<BaotaSite> _applyFilter(List<BaotaSite> sites) {
+    return switch (_filter) {
+      _SiteFilter.all => sites,
+      _SiteFilter.running =>
+        sites.where((site) => site.isRunning == true).toList(growable: false),
+      _SiteFilter.stopped =>
+        sites.where((site) => site.isRunning == false).toList(growable: false),
+    };
+  }
 
   Future<void> _refresh() async {
     ref.invalidate(baotaSitesProvider(widget.serverId));
@@ -98,6 +118,34 @@ class _BaotaSitesTabState extends ConsumerState<BaotaSitesTab> {
     }
   }
 
+  Future<void> _openUrl(BaotaSite site) async {
+    final uri = _siteUri(site.name);
+    if (uri == null) return;
+    final launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    if (!launched && mounted) {
+      showAppErrorToast(context.l10n.baota_siteOpenFailed);
+    }
+  }
+
+  /// 站点名通常是域名；只有看起来像域名/IP 时才允许打开浏览器。
+  static Uri? _siteUri(String name) {
+    final value = name.trim();
+    if (value.isEmpty) return null;
+    final uri = value.contains('://')
+        ? Uri.tryParse(value)
+        : Uri.tryParse('http://$value');
+    final host = uri?.host ?? '';
+    if (host.isEmpty) return null;
+    if (host == 'localhost' ||
+        host.contains('.') ||
+        _ipPattern.hasMatch(host)) {
+      return uri;
+    }
+    return null;
+  }
+
+  static final _ipPattern = RegExp(r'^\d{1,3}(\.\d{1,3}){3}$');
+
   void _showActions(BaotaSite site) {
     final l10n = context.l10n;
     showActionSheet<void>(
@@ -120,6 +168,16 @@ class _BaotaSitesTabState extends ConsumerState<BaotaSitesTab> {
                   onTap: () {
                     Navigator.of(sheetContext).pop();
                     _openSiteManagement(site);
+                  },
+                ),
+                AppActionRow(
+                  icon: TablerIcons.world,
+                  iconColor: CupertinoColors.systemIndigo,
+                  title: l10n.baota_siteOpen,
+                  subtitle: Text(site.name),
+                  onTap: () {
+                    Navigator.of(sheetContext).pop();
+                    _openUrl(site);
                   },
                 ),
                 AppActionRow(
@@ -168,22 +226,23 @@ class _BaotaSitesTabState extends ConsumerState<BaotaSitesTab> {
       context: context,
       builder: (_) => ProviderScope(
         overrides: [activeServerIdProvider.overrideWithValue(serverId)],
-        child: _BaotaSiteManagementSheet(websiteId: id),
+        child: _BaotaSiteManagementSheet(serverId: serverId, websiteId: id),
       ),
     );
   }
 
   void _openSiteFiles(BaotaSite site) {
     if (site.path.isEmpty) return;
-    Navigator.of(context).push(
-      CupertinoPageRoute<void>(
-        builder: (_) => ProviderScope(
-          overrides: [
-            activeServerIdProvider.overrideWithValue(widget.serverId),
-          ],
-          child: StandaloneFilesPage(initialPath: site.path),
-        ),
+    final l10n = context.l10n;
+    openPanelFilesPage(
+      context,
+      title: site.name,
+      source: BaotaPanelFileSource(
+        () => ref.read(baotaRepositoryProvider(widget.serverId).future),
+        initial: site.path,
       ),
+      labels: baotaFilesLabels(l10n),
+      rootLabel: l10n.baota_filesRoot,
     );
   }
 
@@ -192,7 +251,7 @@ class _BaotaSitesTabState extends ConsumerState<BaotaSitesTab> {
     final l10n = context.l10n;
     final sites = ref.watch(baotaSitesProvider(widget.serverId));
     return sites.when(
-      loading: () => const BaotaLoadingView(),
+      loading: () => const PanelFilteredListSkeleton(),
       error: (error, _) => BaotaErrorView(
         error: error,
         onRetry: () => ref.invalidate(baotaSitesProvider(widget.serverId)),
@@ -205,28 +264,67 @@ class _BaotaSitesTabState extends ConsumerState<BaotaSitesTab> {
             onRefresh: _refresh,
           );
         }
+        final running = items.where((site) => site.isRunning == true).length;
+        final stopped = items.where((site) => site.isRunning == false).length;
+        final filtered = _applyFilter(items);
         return CustomScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
             CupertinoSliverRefreshControl(onRefresh: _refresh),
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(10, 8, 10, 32),
-              sliver: SliverList.list(
-                children: [
-                  for (final site in items)
-                    _SiteCard(
-                      site: site,
-                      busy: _busy.contains(
-                        site.id.isNotEmpty ? site.id : site.name,
-                      ),
-                      onToggle: site.isRunning == null
-                          ? null
-                          : () => _toggle(site, site.isRunning!),
-                      onMenu: () => _showActions(site),
-                    ),
+            SliverToBoxAdapter(
+              child: PanelFilterChips(
+                options: [
+                  PanelFilterOption(
+                    label: l10n.websites_filterAll,
+                    count: items.length,
+                    color: AppColors.label(context),
+                  ),
+                  PanelFilterOption(
+                    label: l10n.websites_filterRunning,
+                    count: running,
+                    color: CupertinoColors.systemGreen.resolveFrom(context),
+                  ),
+                  PanelFilterOption(
+                    label: l10n.websites_filterStopped,
+                    count: stopped,
+                    color: CupertinoColors.systemGrey.resolveFrom(context),
+                  ),
                 ],
+                selectedIndex: _filter.index,
+                onChanged: (index) =>
+                    setState(() => _filter = _SiteFilter.values[index]),
               ),
             ),
+            if (filtered.isEmpty)
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: AppEmptyState(
+                  icon: TablerIcons.world_www,
+                  title: l10n.baota_siteNoMatch,
+                  subtitle: l10n.websites_tryAnotherKeyword,
+                ),
+              )
+            else
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(10, 4, 10, 32),
+                sliver: SliverList.list(
+                  children: [
+                    for (final site in filtered)
+                      _SiteCard(
+                        site: site,
+                        busy: _busy.contains(
+                          site.id.isNotEmpty ? site.id : site.name,
+                        ),
+                        onToggle: site.isRunning == null
+                            ? null
+                            : () => _toggle(site, site.isRunning!),
+                        onMenu: () => _showActions(site),
+                        onOpenUrl: () => _openUrl(site),
+                        onOpenFiles: () => _openSiteFiles(site),
+                      ),
+                  ],
+                ),
+              ),
           ],
         );
       },
@@ -240,6 +338,8 @@ class _SiteCard extends StatelessWidget {
     required this.busy,
     required this.onToggle,
     required this.onMenu,
+    required this.onOpenUrl,
+    required this.onOpenFiles,
   });
 
   final BaotaSite site;
@@ -248,6 +348,8 @@ class _SiteCard extends StatelessWidget {
   /// `null` 表示面板未返回可识别的运行状态，此时禁用启停。
   final VoidCallback? onToggle;
   final VoidCallback onMenu;
+  final VoidCallback onOpenUrl;
+  final VoidCallback onOpenFiles;
 
   @override
   Widget build(BuildContext context) {
@@ -266,6 +368,9 @@ class _SiteCard extends StatelessWidget {
         : l10n.baota_statusStopped;
 
     return PanelSiteCard(
+      onTap: busy ? null : onMenu,
+      onNameTap: busy ? null : onOpenUrl,
+      onSubtitleTap: site.path.isEmpty || busy ? null : onOpenFiles,
       name: site.name,
       subtitle: site.path,
       statusLabel: statusText,
@@ -339,8 +444,12 @@ class _SiteCard extends StatelessWidget {
 /// 复用 1Panel 的网站管理面板：宝塔站点同样映射为 [WebsiteDto]，
 /// 域名、HTTPS、日志等能力由仓库按面板类型实现。
 class _BaotaSiteManagementSheet extends ConsumerWidget {
-  const _BaotaSiteManagementSheet({required this.websiteId});
+  const _BaotaSiteManagementSheet({
+    required this.serverId,
+    required this.websiteId,
+  });
 
+  final int serverId;
   final int websiteId;
 
   @override
@@ -372,14 +481,19 @@ class _BaotaSiteManagementSheet extends ConsumerWidget {
           ),
         ),
       ),
-      data: (detail) => _BaotaSiteManagementBody(detail: detail),
+      data: (detail) =>
+          _BaotaSiteManagementBody(serverId: serverId, detail: detail),
     );
   }
 }
 
 class _BaotaSiteManagementBody extends StatelessWidget {
-  const _BaotaSiteManagementBody({required this.detail});
+  const _BaotaSiteManagementBody({
+    required this.serverId,
+    required this.detail,
+  });
 
+  final int serverId;
   final WebsiteDetailDto detail;
 
   @override
@@ -443,6 +557,33 @@ class _BaotaSiteManagementBody extends StatelessWidget {
               ),
             ],
           ),
+          const SizedBox(height: 22),
+          AppSectionHeader(
+            title: l10n.baota_siteSettingsTitle,
+            icon: TablerIcons.settings_cog,
+          ),
+          AppActionGroup(
+            children: [
+              AppActionRow(
+                icon: TablerIcons.adjustments_horizontal,
+                iconColor: CupertinoColors.systemPurple,
+                title: l10n.baota_siteSettingsTitle,
+                subtitle: Text(l10n.baota_siteSettingsSubtitle),
+                onTap: () {
+                  Navigator.of(context).pop();
+                  Navigator.of(context).push(
+                    CupertinoPageRoute<void>(
+                      builder: (_) => BaotaSiteSettingsPage(
+                        serverId: serverId,
+                        websiteId: website.id,
+                        siteName: website.primaryDomain,
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ],
+          ),
         ],
       ),
     );
@@ -461,9 +602,9 @@ class _SiteInfoCard extends StatelessWidget {
         width: 52,
         height: 52,
         decoration: BoxDecoration(
-          color: CupertinoColors.systemGreen.resolveFrom(context).withValues(
-            alpha: 0.12,
-          ),
+          color: CupertinoColors.systemGreen
+              .resolveFrom(context)
+              .withValues(alpha: 0.12),
           borderRadius: BorderRadius.circular(15),
         ),
         child: Icon(
