@@ -68,8 +68,8 @@ class PanelFilesLabels {
     this.saved = 'Saved',
     this.openFailed = 'Failed to open file',
     this.tooLarge = 'File is too large to edit',
-    this.deleteTitle = 'Delete',
-    this.deleteConfirm = 'Delete this item?',
+    this.deleteTitleFor = 'Delete',
+    this.deleteConfirmFor = _defaultDeleteConfirm,
     this.operationFailed = 'Operation failed',
     this.parent = 'Parent directory',
     this.root = '/',
@@ -96,8 +96,8 @@ class PanelFilesLabels {
   final String saved;
   final String openFailed;
   final String tooLarge;
-  final String deleteTitle;
-  final String deleteConfirm;
+  final String deleteTitleFor;
+  final String Function(String name) deleteConfirmFor;
   final String operationFailed;
   final String parent;
   final String root;
@@ -363,8 +363,8 @@ class _PanelFilesViewState extends ConsumerState<PanelFilesView> {
   Future<void> _delete(PanelFileEntry entry) async {
     final confirmed = await showAppConfirmSheet(
       context,
-      title: _labels.deleteTitle,
-      content: _labels.deleteConfirm,
+      title: _labels.deleteTitleFor,
+      content: _labels.deleteConfirmFor(entry.name),
       icon: TablerIcons.trash,
       confirmText: _labels.delete,
       destructive: true,
@@ -656,3 +656,5 @@ class _FileTile extends StatelessWidget {
     };
   }
 }
+
+String _defaultDeleteConfirm(String name) => 'Delete "$name"?';
