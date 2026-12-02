@@ -572,9 +572,15 @@ class _SimpleStatRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // 四列指标在窄屏上仍要放得下：均分宽度并允许文字省略，
+    // 避免 Row + spaceBetween 在长数值时横向溢出。
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [for (final item in items) _SimpleStatItem(data: item)],
+      children: [
+        for (var i = 0; i < items.length; i++) ...[
+          if (i > 0) const SizedBox(width: 6),
+          Expanded(child: _SimpleStatItem(data: items[i])),
+        ],
+      ],
     );
   }
 }
