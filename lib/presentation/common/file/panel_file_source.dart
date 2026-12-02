@@ -11,6 +11,27 @@ import '../../../domain/repositories/baota_repository.dart';
 abstract class PanelFileSource {
   String get initialPath;
 
+  /// 可在线编辑的最大字节数；不同传输方式上限不同。
+  int get maxEditBytes;
+
+  /// 路径栏根节点名称。
+  String get rootLabel;
+
+  /// 根路径（SSH 的 home 是相对路径 `.`，宝塔是 `/`）。
+  String get rootPath;
+
+  /// 父目录；SSH 的相对路径不能简单按 `/` 截断。
+  String parentPath(String path);
+
+  /// 在当前目录下拼接子项名称。
+  String joinPath(String parent, String name);
+
+  /// 路径面包屑分段。
+  List<String> segments(String path);
+
+  /// 由面包屑分段构造可导航的路径。
+  String absolutePath(List<String> segments);
+
   Future<PanelFileListing> list(String path);
 
   Future<PanelFileContent> read(String path);
@@ -44,6 +65,7 @@ class PanelFileEntry {
     required this.name,
     required this.path,
     required this.isDirectory,
+    this.isSymlink = false,
     this.size = 0,
     this.modifiedAt,
   });
@@ -51,6 +73,9 @@ class PanelFileEntry {
   final String name;
   final String path;
   final bool isDirectory;
+
+  /// 符号链接按链接本身处理，删除时不能对目录链接执行 rmdir。
+  final bool isSymlink;
   final int size;
   final DateTime? modifiedAt;
 }
@@ -74,6 +99,40 @@ class BaotaPanelFileSource implements PanelFileSource {
 
   @override
   final String initialPath;
+
+  @override
+  int get maxEditBytes => 3 * 1024 * 1024;
+
+  @override
+  String get rootLabel => '/';
+
+  @override
+  String get rootPath => '/';
+
+  @override
+  String parentPath(String path) {
+    if (path.isEmpty || path == '/') return '/';
+    final normalized = path.replaceAll(RegExp(r'/+$'), '');
+    final index = normalized.lastIndexOf('/');
+    if (index <= 0) return '/';
+    return normalized.substring(0, index);
+  }
+
+  @override
+  String joinPath(String parent, String name) {
+    if (parent.isEmpty || parent == '/') return '/$name';
+    return '${parent.replaceAll(RegExp(r'/+$'), '')}/$name';
+  }
+
+  @override
+  List<String> segments(String path) => path
+      .split('/')
+      .where((segment) => segment.isNotEmpty)
+      .toList(growable: false);
+
+  @override
+  String absolutePath(List<String> segments) =>
+      segments.isEmpty ? '/' : '/${segments.join('/')}';
 
   @override
   Future<PanelFileListing> list(String path) async {
@@ -147,6 +206,42 @@ class SshPanelFileSource implements PanelFileSource {
   @override
   final String initialPath;
 
+  @override
+  int get maxEditBytes => SshFileService.maxEditBytes;
+
+  @override
+  String get rootLabel => '.';
+
+  @override
+  String get rootPath => '.';
+
+  // SFTP 初始目录是用户 home，用相对路径 `.` 表示；此时列表项路径
+  // 也是相对的（如 `foo`）。不能用绝对路径规则截断，否则 `foo` 的父目录
+  // 会被误判为根 `/`，重命名会把文件搬到文件系统根目录。
+  @override
+  String parentPath(String path) {
+    if (path.isEmpty || path == '.' || path == '/') return '.';
+    final normalized = path.replaceAll(RegExp(r'/+$'), '');
+    final index = normalized.lastIndexOf('/');
+    if (index < 0) return '.';
+    if (index == 0) return '/';
+    return normalized.substring(0, index);
+  }
+
+  @override
+  String joinPath(String parent, String name) {
+    if (parent.isEmpty || parent == '.') return name;
+    if (parent == '/') return '/$name';
+    return '${parent.replaceAll(RegExp(r'/+$'), '')}/$name';
+  }
+
+  @override
+  List<String> segments(String path) => sshPathSegments(path);
+
+  @override
+  String absolutePath(List<String> segments) =>
+      segments.isEmpty ? '.' : segments.join('/');
+
   final SshFileService _service = SshFileService();
 
   @override
@@ -160,6 +255,7 @@ class SshPanelFileSource implements PanelFileSource {
             name: file.name,
             path: file.path,
             isDirectory: file.isDirectory,
+            isSymlink: file.isSymlink,
             size: file.size,
             modifiedAt: file.modifiedAt,
           ),

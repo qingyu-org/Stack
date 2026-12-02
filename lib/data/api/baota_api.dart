@@ -73,12 +73,13 @@ class BaotaApi {
     String method, [
     Map<String, Object?> params = const {},
   ]) {
-    return _client.post(pluginRoute, {
-      'action': 'a',
-      'name': plugin,
-      's': method,
-      ...params,
-    });
+    // name/s 放 query 更贴近面板实际请求；表单体仅保留业务参数。
+    return _client.post(
+      pluginRoute,
+      {'action': 'a', ...params},
+      false,
+      {'name': plugin, 's': method},
+    );
   }
 
   Future<Map<String, dynamic>> getSecurityScan() =>

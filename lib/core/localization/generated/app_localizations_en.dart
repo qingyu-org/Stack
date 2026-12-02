@@ -13177,6 +13177,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get baota_moreToolsSubtitle => 'Services, security scan and plugins';
 
   @override
+  String get baota_filesLoadFailed => 'Failed to load directory';
+
+  @override
   String get baota_filesEmpty => 'This folder is empty';
 
   @override

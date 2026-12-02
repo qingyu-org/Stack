@@ -28,6 +28,7 @@ class SshFilesTab extends ConsumerWidget {
       rootLabel: l10n.ssh_files_home,
       labels: PanelFilesLabels(
         empty: l10n.ssh_files_empty,
+        loadFailed: l10n.ssh_files_loadFailed,
         edit: l10n.ssh_files_edit,
         download: l10n.ssh_files_download,
         rename: l10n.ssh_files_rename,

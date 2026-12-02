@@ -28,6 +28,7 @@ class BaotaFilesTab extends ConsumerWidget {
       rootLabel: l10n.baota_filesRoot,
       labels: PanelFilesLabels(
         empty: l10n.baota_filesEmpty,
+        loadFailed: l10n.baota_filesLoadFailed,
         edit: l10n.baota_filesEdit,
         download: l10n.baota_filesDownload,
         rename: l10n.baota_filesRename,

@@ -17684,6 +17684,8 @@
   "@baota_moreToolsSubtitle": {
     "description": "Subtitle of the toolbox entry in the Baota More tab."
   },
+  "baota_filesLoadFailed": "Failed to load directory",
+  "@baota_filesLoadFailed": {"description": "Title when loading a BT directory fails."},
   "baota_filesEmpty": "This folder is empty",
   "@baota_filesEmpty": {
     "description": "Empty state of a BaoTa directory."

@@ -16,6 +16,7 @@ import '../../../common/components/action_sheet_info_card.dart';
 import '../../../common/components/action_sheet_launcher.dart';
 import '../../../common/components/action_sheet_scaffold.dart';
 import '../../../common/components/app_action_components.dart';
+import '../../../common/components/app_choice_sheet.dart';
 import '../../../common/components/app_empty_state.dart';
 import '../../../common/components/skeleton_item.dart';
 import '../../../common/components/thin_divider.dart';
@@ -147,32 +148,26 @@ class _SshProcessesTabState extends ConsumerState<SshProcessesTab>
 
   Future<void> _showSortMenu() async {
     final l10n = context.l10n;
-    final selected = await showCupertinoModalPopup<_ProcessSort>(
-      context: context,
-      builder: (sheetContext) => CupertinoActionSheet(
-        title: Text(l10n.ssh_processes_sortTitle),
-        actions: [
-          _sortAction(
-            sheetContext,
-            _ProcessSort.cpu,
-            l10n.ssh_processes_sortCpu,
-          ),
-          _sortAction(
-            sheetContext,
-            _ProcessSort.memory,
-            l10n.ssh_processes_sortMemory,
-          ),
-          _sortAction(
-            sheetContext,
-            _ProcessSort.pid,
-            l10n.ssh_processes_sortPid,
-          ),
-        ],
-        cancelButton: CupertinoActionSheetAction(
-          onPressed: () => Navigator.of(sheetContext).pop(),
-          child: Text(l10n.common_cancel),
+    final selected = await showAppChoiceSheet<_ProcessSort>(
+      context,
+      title: l10n.ssh_processes_sortTitle,
+      actions: [
+        AppChoiceAction(
+          label: l10n.ssh_processes_sortCpu,
+          icon: TablerIcons.cpu,
+          value: _ProcessSort.cpu,
         ),
-      ),
+        AppChoiceAction(
+          label: l10n.ssh_processes_sortMemory,
+          icon: TablerIcons.device_sd_card,
+          value: _ProcessSort.memory,
+        ),
+        AppChoiceAction(
+          label: l10n.ssh_processes_sortPid,
+          icon: TablerIcons.hash,
+          value: _ProcessSort.pid,
+        ),
+      ],
     );
     if (selected == null) return;
     setState(() {
@@ -183,32 +178,6 @@ class _SshProcessesTabState extends ConsumerState<SshProcessesTab>
         _descending = true;
       }
     });
-  }
-
-  CupertinoActionSheetAction _sortAction(
-    BuildContext sheetContext,
-    _ProcessSort sort,
-    String label,
-  ) {
-    return CupertinoActionSheetAction(
-      onPressed: () => Navigator.of(sheetContext).pop(sort),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(label),
-          if (_sort == sort) ...[
-            const SizedBox(width: 6),
-            Icon(
-              _descending
-                  ? TablerIcons.sort_descending
-                  : TablerIcons.sort_ascending,
-              size: 14,
-              color: CupertinoColors.activeBlue.resolveFrom(sheetContext),
-            ),
-          ],
-        ],
-      ),
-    );
   }
 
   Future<void> _openProcess(SshProcessInfo process) async {

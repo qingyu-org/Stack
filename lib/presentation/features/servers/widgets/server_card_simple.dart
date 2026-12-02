@@ -592,6 +592,7 @@ class _SimpleStatItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // 四列等分时单列宽度有限，文字必须可收缩并省略，否则会横向溢出。
     return Row(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -601,14 +602,16 @@ class _SimpleStatItem extends StatelessWidget {
         if (data.loading)
           const SkeletonItem.text(width: 24, height: 11)
         else
-          Text(
-            '${data.label} ${data.value ?? '--'}',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
-              color: _SimpleCardColors.countText(context),
+          Flexible(
+            child: Text(
+              '${data.label} ${data.value ?? '--'}',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: _SimpleCardColors.countText(context),
+              ),
             ),
           ),
       ],

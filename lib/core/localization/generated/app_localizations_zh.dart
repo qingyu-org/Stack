@@ -12659,6 +12659,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get baota_moreToolsSubtitle => '服务状态、安全扫描与插件';
 
   @override
+  String get baota_filesLoadFailed => '加载目录失败';
+
+  @override
   String get baota_filesEmpty => '此目录为空';
 
   @override

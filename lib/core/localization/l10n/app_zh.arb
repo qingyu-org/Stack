@@ -4141,6 +4141,8 @@
     "description": "宝塔更多页防火墙入口的说明。"
   },
   "baota_moreToolsSubtitle": "服务状态、安全扫描与插件",
+  "baota_filesLoadFailed": "加载目录失败",
+  "@baota_filesLoadFailed": {"description": "读取宝塔目录失败时的标题。"},
   "baota_filesEmpty": "此目录为空",
   "baota_filesNewFolder": "新建文件夹",
   "baota_filesUpload": "上传",

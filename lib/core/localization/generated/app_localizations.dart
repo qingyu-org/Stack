@@ -24049,6 +24049,12 @@ abstract class AppLocalizations {
   /// **'Services, security scan and plugins'**
   String get baota_moreToolsSubtitle;
 
+  /// Title when loading a BT directory fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load directory'**
+  String get baota_filesLoadFailed;
+
   /// Empty state of a BaoTa directory.
   ///
   /// In en, this message translates to:

@@ -10,6 +10,38 @@ class _FakeFileSource implements PanelFileSource {
   String get initialPath => '/www/wwwroot';
 
   @override
+  int get maxEditBytes => 3 * 1024 * 1024;
+
+  @override
+  String get rootLabel => '/';
+
+  @override
+  String get rootPath => '/';
+
+  @override
+  String parentPath(String path) {
+    if (path.isEmpty || path == '/') return '/';
+    final index = path.replaceAll(RegExp(r'/+$'), '').lastIndexOf('/');
+    return index <= 0 ? '/' : path.substring(0, index);
+  }
+
+  @override
+  String joinPath(String parent, String name) {
+    if (parent.isEmpty || parent == '/') return '/$name';
+    return '${parent.replaceAll(RegExp(r'/+$'), '')}/$name';
+  }
+
+  @override
+  List<String> segments(String path) => path
+      .split('/')
+      .where((segment) => segment.isNotEmpty)
+      .toList(growable: false);
+
+  @override
+  String absolutePath(List<String> segments) =>
+      segments.isEmpty ? '/' : '/${segments.join('/')}';
+
+  @override
   Future<PanelFileListing> list(String path) async => const PanelFileListing(
     path: '/www/wwwroot',
     entries: [

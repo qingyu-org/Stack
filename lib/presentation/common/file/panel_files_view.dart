@@ -15,6 +15,7 @@ import '../../../core/utils/formatter.dart';
 import '../../common/app_toast.dart';
 import '../../common/components/app_code_editor.dart';
 import '../../common/components/app_confirm_sheet.dart';
+import '../../common/components/app_choice_sheet.dart';
 import '../../common/components/app_empty_state.dart';
 import '../../common/components/panel_file_path_bar.dart';
 import '../../common/components/skeleton_item.dart';
@@ -104,8 +105,6 @@ class PanelFilesLabels {
 }
 
 class _PanelFilesViewState extends ConsumerState<PanelFilesView> {
-  static const _maxEditBytes = 3 * 1024 * 1024;
-
   late String _path = widget.source.initialPath;
   PanelFileListing? _listing;
   Object? _error;
@@ -218,38 +217,35 @@ class _PanelFilesViewState extends ConsumerState<PanelFilesView> {
       _navigate(entry.path);
       return;
     }
-    final l10n = context.l10n;
-    final action = await showCupertinoModalPopup<String>(
-      context: context,
-      builder: (sheetContext) => CupertinoActionSheet(
-        title: Text(entry.name, maxLines: 2, overflow: TextOverflow.ellipsis),
-        message: Text(entry.path, maxLines: 2, overflow: TextOverflow.ellipsis),
-        actions: [
-          if (!entry.isDirectory) ...[
-            CupertinoActionSheetAction(
-              onPressed: () => Navigator.of(sheetContext).pop('edit'),
-              child: Text(_labels.edit),
-            ),
-            CupertinoActionSheetAction(
-              onPressed: () => Navigator.of(sheetContext).pop('download'),
-              child: Text(_labels.download),
-            ),
-          ],
-          CupertinoActionSheetAction(
-            onPressed: () => Navigator.of(sheetContext).pop('rename'),
-            child: Text(_labels.rename),
+    final action = await showAppChoiceSheet<String>(
+      context,
+      title: entry.name,
+      subtitle: entry.path,
+      actions: [
+        if (!entry.isDirectory) ...[
+          AppChoiceAction(
+            label: _labels.edit,
+            icon: TablerIcons.pencil,
+            value: 'edit',
           ),
-          CupertinoActionSheetAction(
-            isDestructiveAction: true,
-            onPressed: () => Navigator.of(sheetContext).pop('delete'),
-            child: Text(_labels.delete),
+          AppChoiceAction(
+            label: _labels.download,
+            icon: TablerIcons.download,
+            value: 'download',
           ),
         ],
-        cancelButton: CupertinoActionSheetAction(
-          onPressed: () => Navigator.of(sheetContext).pop(),
-          child: Text(l10n.common_cancel),
+        AppChoiceAction(
+          label: _labels.rename,
+          icon: TablerIcons.edit,
+          value: 'rename',
         ),
-      ),
+        AppChoiceAction(
+          label: _labels.delete,
+          icon: TablerIcons.trash,
+          value: 'delete',
+          destructive: true,
+        ),
+      ],
     );
     if (!mounted || action == null) return;
     switch (action) {
@@ -265,7 +261,7 @@ class _PanelFilesViewState extends ConsumerState<PanelFilesView> {
   }
 
   Future<void> _edit(PanelFileEntry entry) async {
-    if (entry.size > _maxEditBytes) {
+    if (entry.size > widget.source.maxEditBytes) {
       showAppErrorToast(_labels.tooLarge);
       return;
     }
@@ -349,7 +345,10 @@ class _PanelFilesViewState extends ConsumerState<PanelFilesView> {
     }
     _setBusy(entry.path, true);
     try {
-      await widget.source.rename(entry.path, _join(_parentPath(entry.path), name));
+      await widget.source.rename(
+        entry.path,
+        widget.source.joinPath(widget.source.parentPath(entry.path), name),
+      );
       if (!mounted) return;
       showAppSuccessToast(_labels.renamed);
       await _load(showLoading: true);
@@ -374,7 +373,8 @@ class _PanelFilesViewState extends ConsumerState<PanelFilesView> {
     try {
       await widget.source.delete(
         entry.path,
-        isDirectory: entry.isDirectory,
+        // 指向目录的符号链接要按链接删除，rmdir 会失败。
+        isDirectory: entry.isDirectory && !entry.isSymlink,
       );
       if (!mounted) return;
       showAppSuccessToast(_labels.deleted);
@@ -406,23 +406,11 @@ class _PanelFilesViewState extends ConsumerState<PanelFilesView> {
         !value.contains(r'\');
   }
 
-  String _join(String parent, String name) {
-    if (parent.isEmpty || parent == '/') return '/$name';
-    return '${parent.replaceAll(RegExp(r'/+$'), '')}/$name';
-  }
+  String _join(String parent, String name) => widget.source.joinPath(parent, name);
 
-  String _parentPath(String path) {
-    if (path.isEmpty || path == '/' || path == '.') return '/';
-    final normalized = path.replaceAll(RegExp(r'/+$'), '');
-    final index = normalized.lastIndexOf('/');
-    if (index <= 0) return '/';
-    return normalized.substring(0, index);
-  }
+  String _parentPath(String path) => widget.source.parentPath(path);
 
-  List<String> _segmentsOf(String path) => path
-      .split('/')
-      .where((segment) => segment.isNotEmpty)
-      .toList(growable: false);
+  List<String> _segmentsOf(String path) => widget.source.segments(path);
 
   Future<String?> _promptName(String title, {String initial = ''}) async {
     final controller = TextEditingController(text: initial);
@@ -473,13 +461,14 @@ class _PanelFilesViewState extends ConsumerState<PanelFilesView> {
     return Column(
       children: [
         PanelFilePathBar(
-          rootLabel: widget.rootLabel ?? _labels.root,
+          rootLabel: widget.rootLabel ?? widget.source.rootLabel,
           segments: segments,
-          canGoUp: displayPath != '/',
+          canGoUp: displayPath != widget.source.rootPath,
           onUp: _goUp,
-          onRoot: () => _navigate('/'),
-          onSegment: (index) =>
-              _navigate('/${segments.take(index + 1).join('/')}'),
+          onRoot: () => _navigate(widget.source.rootPath),
+          onSegment: (index) => _navigate(
+            widget.source.absolutePath(segments.take(index + 1).toList()),
+          ),
           onRefresh: () => _load(showLoading: true),
           onNewFolder: _createFolder,
           onUpload: _uploading ? null : _upload,
@@ -518,6 +507,20 @@ class _PanelFilesViewState extends ConsumerState<PanelFilesView> {
       );
     }
     final entries = listing?.entries ?? const <PanelFileEntry>[];
+    if (_error != null) {
+      // 保留旧列表时也要提示刷新失败，避免用户以为看到的是最新数据。
+      return Column(
+        children: [
+          _StaleErrorBanner(
+            message: _labels.loadFailed,
+            detail: '$_error',
+            retryLabel: context.l10n.common_retry,
+            onRetry: () => _load(showLoading: true),
+          ),
+          Expanded(child: _buildList(context, entries)),
+        ],
+      );
+    }
     if (entries.isEmpty) {
       return AppEmptyState(
         icon: TablerIcons.folder,
@@ -526,6 +529,10 @@ class _PanelFilesViewState extends ConsumerState<PanelFilesView> {
         onAction: () => _load(showLoading: true),
       );
     }
+    return _buildList(context, entries);
+  }
+
+  Widget _buildList(BuildContext context, List<PanelFileEntry> entries) {
     return CustomScrollView(
       physics: const AlwaysScrollableScrollPhysics(),
       slivers: [
@@ -658,3 +665,57 @@ class _FileTile extends StatelessWidget {
 }
 
 String _defaultDeleteConfirm(String name) => 'Delete "$name"?';
+
+class _StaleErrorBanner extends StatelessWidget {
+  const _StaleErrorBanner({
+    required this.message,
+    required this.detail,
+    required this.retryLabel,
+    required this.onRetry,
+  });
+
+  final String message;
+  final String detail;
+  final String retryLabel;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = CupertinoColors.systemOrange.resolveFrom(context);
+    return Container(
+      margin: const EdgeInsets.fromLTRB(10, 8, 10, 0),
+      padding: const EdgeInsets.fromLTRB(10, 8, 4, 8),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Row(
+        children: [
+          Icon(TablerIcons.alert_triangle, size: 14, color: color),
+          const SizedBox(width: 7),
+          Expanded(
+            child: Text(
+              '$message · $detail',
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 11, color: color),
+            ),
+          ),
+          CupertinoButton(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            minimumSize: Size.zero,
+            onPressed: onRetry,
+            child: Text(
+              retryLabel,
+              style: TextStyle(
+                fontSize: 11.5,
+                fontWeight: FontWeight.w600,
+                color: color,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
