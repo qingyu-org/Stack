@@ -236,7 +236,11 @@ class SshPanelFileSource implements PanelFileSource {
   }
 
   @override
-  List<String> segments(String path) => sshPathSegments(path);
+  List<String> segments(String path) {
+    // `.` 是用户 home 的占位符，不应显示成面包屑的一段。
+    if (path.isEmpty || path == '.') return const [];
+    return sshPathSegments(path);
+  }
 
   @override
   String absolutePath(List<String> segments) =>
