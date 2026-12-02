@@ -1,21 +1,13 @@
-import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import '../../../data/services/ssh/ssh_connection.dart';
-import '../../../data/services/ssh/ssh_connection_manager.dart';
 import '../../../data/services/ssh/ssh_files.dart';
-import '../../features/baota/providers/baota_providers.dart';
+import '../../../domain/repositories/baota_repository.dart';
 
-/// 仅依赖读取接口，[Ref] 与 [WidgetRef] 都能满足。
-typedef PanelFileRef = dynamic;
-
-/// 宝塔与 SSH 共用的文件浏览/编辑/上传界面。
+/// 宝塔与 SSH 共用的文件数据源。
 ///
-/// 两个面板的文件 API 完全不同（宝塔走 `/files`，SSH 走 SFTP），这里把
-/// 数据访问抽象成 [PanelFileSource]，界面只写一次，保证圆角、路径栏、
-/// 空状态和操作菜单一致。
+/// 两个面板的文件 API 完全不同（宝塔走 `/files`，SSH 走 SFTP），界面只依赖
+/// 这个接口，保证圆角、路径栏、空状态和操作菜单只实现一次。
 abstract class PanelFileSource {
   String get initialPath;
 
@@ -70,22 +62,22 @@ class PanelFileContent {
   final int? stMtime;
 }
 
+/// 宝塔文件数据源。
+///
+/// 仓库通过回调获取而不是持有 `Ref`：页面重建后旧的异步任务也不会继续
+/// 使用已经失效的引用。
 class BaotaPanelFileSource implements PanelFileSource {
-  BaotaPanelFileSource(this._ref, this._serverId, {String initial = '/www/wwwroot'})
+  BaotaPanelFileSource(this._repository, {String initial = '/www/wwwroot'})
     : initialPath = initial;
 
-  final PanelFileRef _ref;
-  final int _serverId;
+  final Future<BaotaRepository> Function() _repository;
 
   @override
   final String initialPath;
 
-  Future<dynamic> get _repo =>
-      _ref.read(baotaRepositoryProvider(_serverId).future);
-
   @override
   Future<PanelFileListing> list(String path) async {
-    final list = await (await _repo).listFiles(path);
+    final list = await (await _repository()).listFiles(path);
     return PanelFileListing(
       path: list.path,
       entries: [
@@ -103,28 +95,28 @@ class BaotaPanelFileSource implements PanelFileSource {
 
   @override
   Future<PanelFileContent> read(String path) async {
-    final body = await (await _repo).readFile(path);
-    return PanelFileContent(text: body.content, stMtime: body.stMtime);
+    final body = await (await _repository()).readFile(path);
+    return PanelFileContent(text: body.data, stMtime: body.stMtime);
   }
 
   @override
   Future<void> save(String path, String content, {int? stMtime}) async {
-    await (await _repo).saveFile(path, content, stMtime: stMtime);
+    await (await _repository()).saveFile(path, content, stMtime: stMtime);
   }
 
   @override
   Future<void> createDirectory(String path) async {
-    await (await _repo).createDirectory(path);
+    await (await _repository()).createDirectory(path);
   }
 
   @override
   Future<void> delete(String path, {required bool isDirectory}) async {
-    await (await _repo).deleteFile(path, isDirectory: isDirectory);
+    await (await _repository()).deleteFile(path, isDirectory: isDirectory);
   }
 
   @override
   Future<void> rename(String source, String target) async {
-    await (await _repo).renameFile(source, target);
+    await (await _repository()).renameFile(source, target);
   }
 
   @override
@@ -133,7 +125,7 @@ class BaotaPanelFileSource implements PanelFileSource {
     required String fileName,
     required List<int> bytes,
   }) async {
-    await (await _repo).uploadFile(
+    await (await _repository()).uploadFile(
       dirPath: dirPath,
       fileName: fileName,
       bytes: bytes,
@@ -142,27 +134,24 @@ class BaotaPanelFileSource implements PanelFileSource {
 
   @override
   Future<void> download(String remotePath, String savePath) async {
-    await (await _repo).downloadFile(remotePath, savePath);
+    await (await _repository()).downloadFile(remotePath, savePath);
   }
 }
 
+/// SSH 文件数据源（SFTP）。
 class SshPanelFileSource implements PanelFileSource {
-  SshPanelFileSource(this._ref, this._serverId, {this.initialPath = '.'});
+  SshPanelFileSource(this._connection, {this.initialPath = '.'});
 
-  final PanelFileRef _ref;
-  final int _serverId;
+  final Future<SshConnection> Function() _connection;
 
   @override
   final String initialPath;
 
   final SshFileService _service = SshFileService();
 
-  Future<SshConnection> get _connection async =>
-      _ref.read(sshConnectionManagerProvider).get(_serverId);
-
   @override
   Future<PanelFileListing> list(String path) async {
-    final files = await _service.list(await _connection, path);
+    final files = await _service.list(await _connection(), path);
     return PanelFileListing(
       path: path,
       entries: [
@@ -180,24 +169,24 @@ class SshPanelFileSource implements PanelFileSource {
 
   @override
   Future<PanelFileContent> read(String path) async {
-    final bytes = await _service.readBytes(await _connection, path);
+    final bytes = await _service.readBytes(await _connection(), path);
     return PanelFileContent(text: utf8.decode(bytes, allowMalformed: true));
   }
 
   @override
   Future<void> save(String path, String content, {int? stMtime}) async {
-    await _service.writeBytes(await _connection, path, utf8.encode(content));
+    await _service.writeBytes(await _connection(), path, utf8.encode(content));
   }
 
   @override
   Future<void> createDirectory(String path) async {
-    await _service.createDirectory(await _connection, path);
+    await _service.createDirectory(await _connection(), path);
   }
 
   @override
   Future<void> delete(String path, {required bool isDirectory}) async {
     await _service.delete(
-      await _connection,
+      await _connection(),
       SshRemoteFile(
         name: path.split('/').last,
         path: path,
@@ -212,7 +201,7 @@ class SshPanelFileSource implements PanelFileSource {
 
   @override
   Future<void> rename(String source, String target) async {
-    await _service.rename(await _connection, source, target);
+    await _service.rename(await _connection(), source, target);
   }
 
   @override
@@ -224,11 +213,11 @@ class SshPanelFileSource implements PanelFileSource {
     final target = dirPath.endsWith('/')
         ? '$dirPath$fileName'
         : '$dirPath/$fileName';
-    await _service.uploadBytes(await _connection, bytes, target);
+    await _service.uploadBytes(await _connection(), bytes, target);
   }
 
   @override
   Future<void> download(String remotePath, String savePath) async {
-    await _service.downloadTo(await _connection, remotePath, savePath);
+    await _service.downloadTo(await _connection(), remotePath, savePath);
   }
 }

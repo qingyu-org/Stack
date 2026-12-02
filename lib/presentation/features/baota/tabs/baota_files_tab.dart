@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/localization/l10n_x.dart';
 import '../../../common/file/panel_file_source.dart';
 import '../../../common/file/panel_files_view.dart';
+import '../providers/baota_providers.dart';
 
 /// 宝塔文件管理：共享文件视图 + 宝塔文件 API。
 class BaotaFilesTab extends ConsumerWidget {
@@ -21,7 +22,9 @@ class BaotaFilesTab extends ConsumerWidget {
     final l10n = context.l10n;
     return PanelFilesView(
       isActive: isActive,
-      source: BaotaPanelFileSource(ref, serverId),
+      source: BaotaPanelFileSource(
+        () => ref.read(baotaRepositoryProvider(serverId).future),
+      ),
       rootLabel: l10n.baota_filesRoot,
       labels: PanelFilesLabels(
         empty: l10n.baota_filesEmpty,

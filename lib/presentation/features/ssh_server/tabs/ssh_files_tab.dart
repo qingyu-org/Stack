@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/localization/l10n_x.dart';
 import '../../../common/file/panel_file_source.dart';
 import '../../../common/file/panel_files_view.dart';
+import '../../../../data/services/ssh/ssh_connection_manager.dart';
 
 /// SSH 文件管理：共享文件视图 + SFTP 数据源。
 class SshFilesTab extends ConsumerWidget {
@@ -21,7 +22,9 @@ class SshFilesTab extends ConsumerWidget {
     final l10n = context.l10n;
     return PanelFilesView(
       isActive: isActive,
-      source: SshPanelFileSource(ref, serverId),
+      source: SshPanelFileSource(
+        () => ref.read(sshConnectionManagerProvider).get(serverId),
+      ),
       rootLabel: l10n.ssh_files_home,
       labels: PanelFilesLabels(
         empty: l10n.ssh_files_empty,
