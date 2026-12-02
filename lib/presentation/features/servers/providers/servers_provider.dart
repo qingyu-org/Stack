@@ -58,6 +58,7 @@ class ServersNotifier extends _$ServersNotifier {
   /// 旧版本把企业版记录成基础版，单靠用户重新编辑服务器不会自动纠正。
   /// 这里用一次性的本地标记做迁移；探测全部失败时不写标记，下次启动重试。
   static bool _baotaEditionMigrationRunning = false;
+  static bool _baotaEditionMigrationAttempted = false;
 
   Future<void> _refreshBaotaEditionsOnce(
     StorageService storage,
@@ -67,6 +68,8 @@ class ServersNotifier extends _$ServersNotifier {
     const markerKey = 'baotaEditionProbeVersion';
     const markerValue = '2';
     if (storage.getString(markerKey) == markerValue) return;
+    if (_baotaEditionMigrationAttempted) return;
+    _baotaEditionMigrationAttempted = true;
     if (_baotaEditionMigrationRunning) return;
     _baotaEditionMigrationRunning = true;
     var disposed = false;
