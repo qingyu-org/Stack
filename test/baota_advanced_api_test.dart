@@ -84,6 +84,18 @@ void main() {
               ],
             }),
           );
+        case 'GetMysqlUser':
+          request.response.write(
+            jsonEncode([
+              {
+                'user': 'app_user',
+                'list': [
+                  {'host': '%', 'password': '有'},
+                  {'host': 'localhost', 'password': '无'},
+                ],
+              },
+            ]),
+          );
         case 'GetLogs':
           request.response.write(jsonEncode({'status': true, 'msg': 'log ok'}));
         default:
@@ -193,6 +205,36 @@ void main() {
     expect(requests[2].body['sid'], '0');
   });
 
+  test('mysql user list, add and delete use documented fields', () async {
+    final api = BaotaDatabaseApi(client);
+
+    final users = await api.listMysqlUsers();
+    expect(users.single.name, 'app_user');
+    expect(users.single.hosts.map((host) => host.host), ['%', 'localhost']);
+    expect(users.single.hosts.first.hasPassword, isTrue);
+    expect(users.single.hosts.last.hasPassword, isFalse);
+
+    await api.addMysqlUser(
+      username: 'report',
+      password: '{{SECRET_jl2hd7pf}}',
+      host: 'localhost',
+    );
+    await api.deleteMysqlUser(username: 'report', host: 'localhost');
+
+    expect(requests[0].action, 'GetMysqlUser');
+    expect(requests[0].body['sid'], '0');
+
+    expect(requests[1].action, 'AddMysqlUser');
+    expect(requests[1].body['username'], 'report');
+    expect(requests[1].body['db_user'], 'report');
+    expect(requests[1].body['address'], 'localhost');
+    expect(requests[1].body['host'], 'localhost');
+
+    expect(requests[2].action, 'DelMysqlUser');
+    expect(requests[2].body['username'], 'report');
+    expect(requests[2].body['host'], 'localhost');
+  });
+
   test('cron create, edit, delete and logs use documented fields', () async {
     final api = BaotaCronApi(client);
 
@@ -213,6 +255,7 @@ void main() {
       command: 'echo bye',
     );
     await api.deleteCronJob('10');
+    await api.clearCronLogs('10');
     final logs = await api.getCronLogs('10');
 
     expect(requests[0].action, 'AddCrontab');
@@ -227,7 +270,9 @@ void main() {
     expect(requests[1].body['type'], 'hour');
 
     expect(requests[2].action, 'DelCrontab');
-    expect(requests[3].action, 'GetLogs');
+    expect(requests[3].action, 'DelLogs');
+    expect(requests[3].body['id'], '10');
+    expect(requests[4].action, 'GetLogs');
     expect(logs, 'log ok');
   });
 

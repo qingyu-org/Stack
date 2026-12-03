@@ -4934,4 +4934,20 @@
   "baota_recycleClear": "清空回收站",
   "baota_recycleCleared": "回收站已清空",
   "baota_recycleClearConfirm": "确定永久删除回收站中的所有条目吗？"
+,
+  "baota_mysqlUsers": "MySQL 用户",
+  "baota_mysqlUserAdd": "新建 MySQL 用户",
+  "baota_mysqlUserHint": "创建账号并设置允许登录的主机",
+  "baota_mysqlUsername": "用户名",
+  "baota_mysqlHost": "主机",
+  "baota_mysqlHostHint": "通常为 % 或 localhost",
+  "baota_mysqlPassword": "密码",
+  "baota_mysqlUserInvalid": "用户名 1-16 位；密码至少 8 位",
+  "baota_mysqlUserCreated": "MySQL 用户已创建",
+  "baota_mysqlUserDeleted": "MySQL 用户已删除",
+  "baota_mysqlUserEmpty": "暂无 MySQL 用户",
+  "baota_mysqlUserDeleteConfirm": "确定删除主机 {host} 上的 MySQL 用户 {name} 吗？",
+  "baota_cronClearLog": "清除日志",
+  "baota_cronClearLogConfirm": "确定删除该任务的运行日志吗？",
+  "baota_cronLogCleared": "日志已清除"
 }

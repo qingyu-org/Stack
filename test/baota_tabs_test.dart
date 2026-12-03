@@ -169,6 +169,15 @@ Future<void> _drainToast(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+/// Swipes a site card left to reveal the start/stop and delete actions.
+Future<void> _openSiteActions(WidgetTester tester, String key) async {
+  await tester.drag(
+    find.byKey(ValueKey('baota-site-swipe-' + key)),
+    const Offset(-90, 0),
+  );
+  await tester.pumpAndSettle();
+}
+
 void main() {
   testWidgets('database list empty state shows the create entry', (
     tester,
@@ -259,7 +268,8 @@ void main() {
     await tester.pumpAndSettle();
     final listCallsBefore = repo.siteListCalls;
 
-    await tester.tap(find.text('Stop'));
+    await _openSiteActions(tester, '1');
+    await tester.tap(find.byKey(const ValueKey('baota-site-toggle-1')));
     await tester.pumpAndSettle();
 
     expect(repo.siteCalls, 1);
@@ -332,17 +342,9 @@ void main() {
     expect(find.text('Start'), findsNothing);
     expect(find.text('Stop'), findsNothing);
 
-    final toggle = tester.widget<CupertinoButton>(
-      find.byKey(const ValueKey('baota-site-toggle-1')),
-    );
-    expect(toggle.onPressed, isNull);
-
-    await tester.tap(
-      find.byKey(const ValueKey('baota-site-toggle-1')),
-      warnIfMissed: false,
-    );
-    await tester.pump();
-
+    await _openSiteActions(tester, '1');
+    expect(find.byKey(const ValueKey('baota-site-toggle-1')), findsNothing);
+    expect(find.byKey(const ValueKey('baota-site-delete-1')), findsOneWidget);
     expect(repo.siteCalls, 0);
   });
 
@@ -405,9 +407,8 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byKey(const ValueKey('baota-site-menu-1')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Delete'));
+      await _openSiteActions(tester, '1');
+      await tester.tap(find.byKey(const ValueKey('baota-site-delete-1')));
       await tester.pumpAndSettle();
 
       expect(find.text('Delete website'), findsOneWidget);
@@ -434,15 +435,17 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Stop'));
+    await _openSiteActions(tester, '1');
+    await tester.tap(find.byKey(const ValueKey('baota-site-toggle-1')));
     await tester.pumpAndSettle();
 
     expect(repo.siteCalls, 0);
     expect(find.text('Operation failed'), findsOneWidget);
     expect(find.textContaining('operation rejected'), findsOneWidget);
-    // The card returns to its normal state so the action can be retried.
-    expect(find.text('Stop'), findsOneWidget);
+    // The toast sits above the list; let it leave before swiping again.
     await _drainToast(tester);
+    await _openSiteActions(tester, '1');
+    expect(find.byKey(const ValueKey('baota-site-toggle-1')), findsOneWidget);
   });
 
   testWidgets('a stopped site offers Start and sends running=true', (
@@ -457,6 +460,7 @@ void main() {
     await tester.pumpAndSettle();
     final listCallsBefore = repo.siteListCalls;
 
+    await _openSiteActions(tester, '1');
     expect(find.text('Start'), findsOneWidget);
     expect(find.text('Stop'), findsNothing);
 
@@ -484,17 +488,9 @@ void main() {
     expect(find.text('Unknown'), findsWidgets);
     expect(find.text('Start'), findsNothing);
     expect(find.text('Stop'), findsNothing);
-    final toggle = tester.widget<CupertinoButton>(
-      find.byKey(const ValueKey('baota-site-toggle-1')),
-    );
-    expect(toggle.onPressed, isNull);
 
-    await tester.tap(
-      find.byKey(const ValueKey('baota-site-toggle-1')),
-      warnIfMissed: false,
-    );
-    await tester.pump();
-
+    await _openSiteActions(tester, '1');
+    expect(find.byKey(const ValueKey('baota-site-toggle-1')), findsNothing);
     expect(repo.siteCalls, 0);
   });
 

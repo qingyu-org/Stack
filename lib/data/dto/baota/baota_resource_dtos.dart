@@ -271,3 +271,44 @@ bool? _parseContainerRunning(String state, String status) {
   }
   return null;
 }
+
+/// 宝塔 MySQL 用户及其可登录主机。
+class BaotaMysqlUser {
+  const BaotaMysqlUser({required this.name, this.hosts = const []});
+
+  final String name;
+  final List<BaotaMysqlHost> hosts;
+
+  factory BaotaMysqlUser.fromJson(Map<String, dynamic> json) {
+    final rawHosts = json['list'];
+    return BaotaMysqlUser(
+      name: baotaFirstString(json, ['user', 'username']),
+      hosts: rawHosts is List
+          ? [
+              for (final item in rawHosts)
+                if (item is Map)
+                  BaotaMysqlHost.fromJson(Map<String, dynamic>.from(item)),
+            ]
+          : const [],
+    );
+  }
+
+  static List<BaotaMysqlUser> listFromJson(Object? value) => [
+    for (final item in baotaObjectList(value)) BaotaMysqlUser.fromJson(item),
+  ];
+}
+
+class BaotaMysqlHost {
+  const BaotaMysqlHost({required this.host, this.hasPassword = false});
+
+  final String host;
+  final bool hasPassword;
+
+  factory BaotaMysqlHost.fromJson(Map<String, dynamic> json) {
+    final password = baotaString(json['password']);
+    return BaotaMysqlHost(
+      host: baotaFirstString(json, ['host']),
+      hasPassword: password == '有' || password == 'yes' || password == 'true',
+    );
+  }
+}

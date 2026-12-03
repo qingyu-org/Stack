@@ -13463,4 +13463,51 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get baota_recycleClearConfirm => '确定永久删除回收站中的所有条目吗？';
+
+  @override
+  String get baota_mysqlUsers => 'MySQL 用户';
+
+  @override
+  String get baota_mysqlUserAdd => '新建 MySQL 用户';
+
+  @override
+  String get baota_mysqlUserHint => '创建账号并设置允许登录的主机';
+
+  @override
+  String get baota_mysqlUsername => '用户名';
+
+  @override
+  String get baota_mysqlHost => '主机';
+
+  @override
+  String get baota_mysqlHostHint => '通常为 % 或 localhost';
+
+  @override
+  String get baota_mysqlPassword => '密码';
+
+  @override
+  String get baota_mysqlUserInvalid => '用户名 1-16 位；密码至少 8 位';
+
+  @override
+  String get baota_mysqlUserCreated => 'MySQL 用户已创建';
+
+  @override
+  String get baota_mysqlUserDeleted => 'MySQL 用户已删除';
+
+  @override
+  String get baota_mysqlUserEmpty => '暂无 MySQL 用户';
+
+  @override
+  String baota_mysqlUserDeleteConfirm(String name, String host) {
+    return '确定删除主机 $host 上的 MySQL 用户 $name 吗？';
+  }
+
+  @override
+  String get baota_cronClearLog => '清除日志';
+
+  @override
+  String get baota_cronClearLogConfirm => '确定删除该任务的运行日志吗？';
+
+  @override
+  String get baota_cronLogCleared => '日志已清除';
 }

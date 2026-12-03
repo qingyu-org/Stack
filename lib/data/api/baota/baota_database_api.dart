@@ -92,4 +92,43 @@ class BaotaDatabaseApi {
       'sid': 0,
     }, true);
   }
+
+  /// 读取 MySQL 用户及授权主机。
+  Future<List<BaotaMysqlUser>> listMysqlUsers() async {
+    final data = await _client.post(databasePath, {
+      'action': 'GetMysqlUser',
+      'sid': 0,
+    }, true);
+    return BaotaMysqlUser.listFromJson(data);
+  }
+
+  /// 新增 MySQL 用户；[host] 通常为 `%` 或 `localhost`。
+  Future<void> addMysqlUser({
+    required String username,
+    required String password,
+    String host = '%',
+  }) async {
+    await _client.post(databasePath, {
+      'action': 'AddMysqlUser',
+      'sid': 0,
+      'username': username,
+      'password': password,
+      'address': host,
+      'db_user': username,
+      'host': host,
+    }, true);
+  }
+
+  /// 删除某个主机上的 MySQL 用户。
+  Future<void> deleteMysqlUser({
+    required String username,
+    required String host,
+  }) async {
+    await _client.post(databasePath, {
+      'action': 'DelMysqlUser',
+      'sid': 0,
+      'username': username,
+      'host': host,
+    }, true);
+  }
 }

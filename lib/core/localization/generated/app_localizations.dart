@@ -25596,6 +25596,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Permanently delete all items in the recycle bin?'**
   String get baota_recycleClearConfirm;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'MySQL users'**
+  String get baota_mysqlUsers;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'New MySQL user'**
+  String get baota_mysqlUserAdd;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account and allowed host'**
+  String get baota_mysqlUserHint;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get baota_mysqlUsername;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Host'**
+  String get baota_mysqlHost;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Usually % or localhost'**
+  String get baota_mysqlHostHint;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get baota_mysqlPassword;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Username 1-16 characters; password at least 8 characters'**
+  String get baota_mysqlUserInvalid;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'MySQL user created'**
+  String get baota_mysqlUserCreated;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'MySQL user deleted'**
+  String get baota_mysqlUserDeleted;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'No MySQL users'**
+  String get baota_mysqlUserEmpty;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete MySQL user {name} on {host}?'**
+  String baota_mysqlUserDeleteConfirm(String name, String host);
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear log'**
+  String get baota_cronClearLog;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the run log of this task?'**
+  String get baota_cronClearLogConfirm;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Log cleared'**
+  String get baota_cronLogCleared;
 }
 
 class _AppLocalizationsDelegate

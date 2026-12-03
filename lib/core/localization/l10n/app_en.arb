@@ -18754,4 +18754,66 @@
   "@baota_recycleClearConfirm": {
     "description": "BaoTa UI text."
   }
+,
+  "baota_mysqlUsers": "MySQL users",
+  "@baota_mysqlUsers": {
+    "description": "BaoTa UI text."
+  },
+  "baota_mysqlUserAdd": "New MySQL user",
+  "@baota_mysqlUserAdd": {
+    "description": "BaoTa UI text."
+  },
+  "baota_mysqlUserHint": "Create an account and allowed host",
+  "@baota_mysqlUserHint": {
+    "description": "BaoTa UI text."
+  },
+  "baota_mysqlUsername": "Username",
+  "@baota_mysqlUsername": {
+    "description": "BaoTa UI text."
+  },
+  "baota_mysqlHost": "Host",
+  "@baota_mysqlHost": {
+    "description": "BaoTa UI text."
+  },
+  "baota_mysqlHostHint": "Usually % or localhost",
+  "@baota_mysqlHostHint": {
+    "description": "BaoTa UI text."
+  },
+  "baota_mysqlPassword": "Password",
+  "@baota_mysqlPassword": {
+    "description": "BaoTa UI text."
+  },
+  "baota_mysqlUserInvalid": "Username 1-16 characters; password at least 8 characters",
+  "@baota_mysqlUserInvalid": {
+    "description": "BaoTa UI text."
+  },
+  "baota_mysqlUserCreated": "MySQL user created",
+  "@baota_mysqlUserCreated": {
+    "description": "BaoTa UI text."
+  },
+  "baota_mysqlUserDeleted": "MySQL user deleted",
+  "@baota_mysqlUserDeleted": {
+    "description": "BaoTa UI text."
+  },
+  "baota_mysqlUserEmpty": "No MySQL users",
+  "@baota_mysqlUserEmpty": {
+    "description": "BaoTa UI text."
+  },
+  "baota_mysqlUserDeleteConfirm": "Delete MySQL user {name} on {host}?",
+  "@baota_mysqlUserDeleteConfirm": {
+    "description": "BaoTa UI text.",
+    "placeholders": {"name": {"type": "String"}, "host": {"type": "String"}}
+  },
+  "baota_cronClearLog": "Clear log",
+  "@baota_cronClearLog": {
+    "description": "BaoTa UI text."
+  },
+  "baota_cronClearLogConfirm": "Delete the run log of this task?",
+  "@baota_cronClearLogConfirm": {
+    "description": "BaoTa UI text."
+  },
+  "baota_cronLogCleared": "Log cleared",
+  "@baota_cronLogCleared": {
+    "description": "BaoTa UI text."
+  }
 }

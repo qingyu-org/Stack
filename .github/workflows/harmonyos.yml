@@ -1,0 +1,137 @@
+name: HarmonyOS HAP (experimental)
+
+# 鸿蒙原生包目前仍是探索阶段：Flutter 官方不支持 OHOS，需要 OpenHarmony SIG
+# 维护的 Flutter 分支 + HarmonyOS Command Line Tools。这个工作流只在手动触发，
+# 不参与 release，构建失败也不会影响 Android 发布。
+on:
+  workflow_dispatch:
+    inputs:
+      flutter_ref:
+        description: 'OpenHarmony Flutter branch'
+        required: false
+        default: 'oh-3.44.9-release'
+      build_mode:
+        description: 'HAP build mode'
+        required: false
+        default: 'debug'
+        type: choice
+        options:
+          - debug
+          - release
+
+permissions:
+  contents: read
+
+jobs:
+  build-hap:
+    name: Build unsigned HAP
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      FLUTTER_OHOS_HOME: /opt/flutter-ohos
+      FLUTTER_OHOS_REPO: https://gitcode.com/CPF-Flutter/flutter_flutter.git
+      FLUTTER_OHOS_REPO_FALLBACK: https://gitee.com/openharmony-sig/flutter_flutter.git
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            openjdk-21-jdk unzip libgl1-mesa-dev
+          echo "JAVA_HOME=$(dirname "$(dirname "$(readlink -f "$(which java)")")")" >> "$GITHUB_ENV"
+
+      - name: Set up HarmonyOS command line tools
+        uses: ErBWs/setup-ohos@v2
+        with:
+          version: 26.0.0.821
+          cache: true
+
+      - name: Expose HarmonyOS SDK paths
+        run: |
+          # setup-ohos exports HOS_SDK_HOME / OHOS_NDK_HOME. Flutter OHOS also
+          # reads DEVECO_SDK_HOME, and hvigor/ohpm live one level above the SDK.
+          echo "DEVECO_SDK_HOME=$HOS_SDK_HOME" >> "$GITHUB_ENV"
+          echo "COMMANDLINE_TOOL_DIR=$(dirname "$HOS_SDK_HOME")" >> "$GITHUB_ENV"
+          echo "$(dirname "$HOS_SDK_HOME")/bin" >> "$GITHUB_PATH"
+          echo "$(dirname "$HOS_SDK_HOME")/tool/node/bin" >> "$GITHUB_PATH"
+
+      - name: Clone OpenHarmony Flutter SDK
+        env:
+          FLUTTER_REF: ${{ inputs.flutter_ref }}
+        run: |
+          set -euo pipefail
+          # The ref is free-form dispatch input; never interpolate it into the
+          # script body, and reject anything that is not a plain branch name.
+          case "$FLUTTER_REF" in
+            ''|-*|*[!A-Za-z0-9._/-]*)
+              echo "Invalid flutter_ref: $FLUTTER_REF" >&2
+              exit 1
+              ;;
+          esac
+          clone() {
+            rm -rf "$FLUTTER_OHOS_HOME"
+            git clone --depth 1 --branch="$FLUTTER_REF" "$1" "$FLUTTER_OHOS_HOME"
+          }
+          clone "$FLUTTER_OHOS_REPO" || clone "$FLUTTER_OHOS_REPO_FALLBACK"
+          # Flutter derives its version from tags; shallow clones have none.
+          git -C "$FLUTTER_OHOS_HOME" fetch --depth 1 --tags origin || true
+          echo "$FLUTTER_OHOS_HOME/bin" >> "$GITHUB_PATH"
+          echo "FLUTTER_ROOT=$FLUTTER_OHOS_HOME" >> "$GITHUB_ENV"
+
+      - name: Flutter doctor
+        run: |
+          flutter --version
+          flutter config --no-analytics
+          flutter doctor -v
+
+      - name: Add OHOS platform files
+        run: |
+          # The app has no ohos/ directory yet; the OHOS fork generates the
+          # hvigor project, entry module and signing config template.
+          flutter create --platforms ohos --org com.qingyu.stack .
+          flutter pub get
+
+      - name: Build HAP with Flutter
+        continue-on-error: true
+        env:
+          BUILD_MODE: ${{ inputs.build_mode }}
+        run: |
+          case "$BUILD_MODE" in
+            debug|release) ;;
+            *) echo "Invalid build_mode: $BUILD_MODE" >&2; exit 1 ;;
+          esac
+          flutter build hap \
+            "--$BUILD_MODE" \
+            --target-platform ohos-arm64
+
+      - name: Package HAP with hvigor
+        continue-on-error: true
+        working-directory: ohos
+        env:
+          BUILD_MODE: ${{ inputs.build_mode }}
+        run: |
+          case "$BUILD_MODE" in
+            debug|release) ;;
+            *) echo "Invalid build_mode: $BUILD_MODE" >&2; exit 1 ;;
+          esac
+          hvigorw assembleHap \
+            --mode module \
+            -p product=default \
+            -p "buildMode=$BUILD_MODE" \
+            --no-daemon
+
+      - name: Upload HAP and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: harmonyos-${{ inputs.build_mode }}-hap
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            ohos/entry/build/**/outputs/**/*.hap
+            ohos/entry/build/**/outputs/**/*.app
+            ohos/**/build/**/*.log
+            ohos/**/build/**/*.txt

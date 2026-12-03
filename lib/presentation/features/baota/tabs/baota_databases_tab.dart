@@ -15,6 +15,7 @@ import '../../../common/components/app_choice_sheet.dart';
 import '../../../common/components/app_confirm_sheet.dart';
 import '../../../common/components/panel_form_sheet.dart';
 import '../providers/baota_providers.dart';
+import '../screens/baota_mysql_users_page.dart';
 import '../widgets/baota_state_views.dart';
 
 class BaotaDatabasesTab extends ConsumerStatefulWidget {
@@ -128,6 +129,14 @@ class _BaotaDatabasesTabState extends ConsumerState<BaotaDatabasesTab> {
     } finally {
       if (mounted) setState(() => _busy.remove(key));
     }
+  }
+
+  void _openMysqlUsers() {
+    Navigator.of(context).push(
+      CupertinoPageRoute<void>(
+        builder: (_) => BaotaMysqlUsersPage(serverId: widget.serverId),
+      ),
+    );
   }
 
   Future<void> _openCreate() async {
@@ -251,7 +260,24 @@ class _BaotaDatabasesTabState extends ConsumerState<BaotaDatabasesTab> {
               padding: const EdgeInsets.fromLTRB(10, 8, 10, 32),
               sliver: SliverList.list(
                 children: [
-                  _AddTile(label: l10n.baota_databaseAdd, onTap: _openCreate),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _AddTile(
+                          label: l10n.baota_databaseAdd,
+                          onTap: _openCreate,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: _NavTile(
+                          label: l10n.baota_mysqlUsers,
+                          icon: TablerIcons.users,
+                          onTap: _openMysqlUsers,
+                        ),
+                      ),
+                    ],
+                  ),
                   const SizedBox(height: 10),
                   if (items.isEmpty)
                     _InlineEmpty(
@@ -298,6 +324,46 @@ class _AddTile extends StatelessWidget {
           const Icon(TablerIcons.plus, size: 15),
           const SizedBox(width: 5),
           Text(label, style: const TextStyle(fontSize: 13)),
+        ],
+      ),
+    );
+  }
+}
+
+/// 与新建按钮并排的次级入口（例如 MySQL 用户管理）。
+class _NavTile extends StatelessWidget {
+  const _NavTile({
+    required this.label,
+    required this.icon,
+    required this.onTap,
+  });
+
+  final String label;
+  final IconData icon;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = CupertinoColors.systemIndigo.resolveFrom(context);
+    return CupertinoButton(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 11),
+      minimumSize: Size.zero,
+      color: color.withValues(alpha: 0.1),
+      borderRadius: BorderRadius.circular(14),
+      onPressed: onTap,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(icon, size: 15, color: color),
+          const SizedBox(width: 5),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 13, color: color),
+            ),
+          ),
         ],
       ),
     );

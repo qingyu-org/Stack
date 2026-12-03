@@ -116,6 +116,42 @@ class _BaotaCronTabState extends ConsumerState<BaotaCronTab> {
         isAdaptive: true,
         isFloating: true,
         maxHeightFactor: 0.84,
+        trailing: logs.isEmpty
+            ? null
+            : CupertinoButton(
+                padding: EdgeInsets.zero,
+                minimumSize: Size.zero,
+                onPressed: () async {
+                  final confirmed = await showAppConfirmSheet(
+                    sheetContext,
+                    title: l10n.baota_cronClearLog,
+                    content: l10n.baota_cronClearLogConfirm,
+                    icon: TablerIcons.eraser,
+                    confirmText: l10n.baota_cronClearLog,
+                    destructive: true,
+                  );
+                  if (!confirmed || !mounted || !sheetContext.mounted) return;
+                  try {
+                    await (await _api()).clearCronLogs(job.id);
+                    if (!mounted || !sheetContext.mounted) return;
+                    Navigator.of(sheetContext).pop();
+                    showAppSuccessToast(l10n.baota_cronLogCleared);
+                  } catch (error) {
+                    if (!mounted) return;
+                    showAppErrorToast(
+                      l10n.baota_operationFailed,
+                      description: '$error',
+                    );
+                  }
+                },
+                child: Text(
+                  l10n.baota_cronClearLog,
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: CupertinoColors.systemRed.resolveFrom(sheetContext),
+                  ),
+                ),
+              ),
         child: Text(
           logs.isEmpty ? l10n.baota_cronLogsEmpty : logs,
           style: TextStyle(

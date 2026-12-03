@@ -9,6 +9,7 @@ class SwipeAction {
     required this.color,
     required this.onTap,
     this.foregroundColor = CupertinoColors.white,
+    this.key,
   });
 
   final String label;
@@ -16,6 +17,7 @@ class SwipeAction {
   final Color color;
   final Color foregroundColor;
   final VoidCallback onTap;
+  final Key? key;
 }
 
 /// 列表行左滑显示一列圆形操作按钮。
@@ -136,7 +138,7 @@ class _SwipeActionCellState extends State<SwipeActionCell>
                         final perSlot = available.isFinite
                             ? (available - gap * (count - 1)) / count
                             : 56.0;
-                        final showLabel = perSlot >= 46;
+                        final showLabel = perSlot >= 42;
                         final size = showLabel
                             ? (perSlot - 14).clamp(24.0, 40.0)
                             : (perSlot - 2).clamp(0.0, 40.0);
@@ -147,6 +149,7 @@ class _SwipeActionCellState extends State<SwipeActionCell>
                             for (var i = 0; i < count; i++) ...[
                               if (i > 0) SizedBox(height: gap),
                               _SwipeActionButton(
+                                key: widget.actions[i].key,
                                 action: widget.actions[i],
                                 size: size,
                                 showLabel: showLabel,
@@ -201,6 +204,7 @@ class _SwipeActionCellState extends State<SwipeActionCell>
 
 class _SwipeActionButton extends StatelessWidget {
   const _SwipeActionButton({
+    super.key,
     required this.action,
     required this.onTap,
     required this.size,

@@ -74,6 +74,11 @@ class BaotaCronApi {
     await _client.post(cronPath, {'action': 'DelCrontab', 'id': id}, true);
   }
 
+  /// 清除任务日志。
+  Future<void> clearCronLogs(String id) async {
+    await _client.post(cronPath, {'action': 'DelLogs', 'id': id}, true);
+  }
+
   /// 读取任务日志；面板以 `msg` 返回文本。
   Future<String> getCronLogs(String id) async {
     final data = await _client.post(cronPath, {'action': 'GetLogs', 'id': id});

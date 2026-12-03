@@ -13,6 +13,7 @@ import '../../../common/components/panel_filter_chips.dart';
 import '../../../common/components/panel_list_skeleton.dart';
 import '../../../common/components/panel_site_card.dart';
 import '../../../common/components/status_pill.dart';
+import '../../../common/components/swipe_action_cell.dart';
 import '../../../common/components/action_sheet_launcher.dart';
 import '../../../common/components/action_sheet_scaffold.dart';
 import '../../../common/components/app_action_components.dart';
@@ -64,6 +65,8 @@ class _BaotaSitesTabState extends ConsumerState<BaotaSitesTab> {
     if (site.isRunning == null) return;
     final l10n = context.l10n;
     final key = site.id.isNotEmpty ? site.id : site.name;
+    // Swipe actions stay tappable while the card is busy; ignore repeats.
+    if (_busy.contains(key)) return;
     setState(() => _busy.add(key));
     try {
       final repo = await ref.read(
@@ -84,6 +87,8 @@ class _BaotaSitesTabState extends ConsumerState<BaotaSitesTab> {
   }
 
   Future<void> _confirmDelete(BaotaSite site) async {
+    final key = site.id.isNotEmpty ? site.id : site.name;
+    if (_busy.contains(key)) return;
     final l10n = context.l10n;
     final confirmed = await showAppConfirmSheet(
       context,
@@ -100,6 +105,7 @@ class _BaotaSitesTabState extends ConsumerState<BaotaSitesTab> {
   Future<void> _delete(BaotaSite site) async {
     final l10n = context.l10n;
     final key = site.id.isNotEmpty ? site.id : site.name;
+    if (_busy.contains(key)) return;
     setState(() => _busy.add(key));
     try {
       final repo = await ref.read(
@@ -318,6 +324,7 @@ class _BaotaSitesTabState extends ConsumerState<BaotaSitesTab> {
                         onToggle: site.isRunning == null
                             ? null
                             : () => _toggle(site, site.isRunning!),
+                        onDelete: () => _confirmDelete(site),
                         onMenu: () => _showActions(site),
                         onOpenUrl: () => _openUrl(site),
                         onOpenFiles: () => _openSiteFiles(site),
@@ -337,6 +344,7 @@ class _SiteCard extends StatelessWidget {
     required this.site,
     required this.busy,
     required this.onToggle,
+    required this.onDelete,
     required this.onMenu,
     required this.onOpenUrl,
     required this.onOpenFiles,
@@ -345,8 +353,9 @@ class _SiteCard extends StatelessWidget {
   final BaotaSite site;
   final bool busy;
 
-  /// `null` 表示面板未返回可识别的运行状态，此时禁用启停。
+  /// `null` 表示面板未返回可识别的运行状态，此时不提供启停操作。
   final VoidCallback? onToggle;
+  final VoidCallback onDelete;
   final VoidCallback onMenu;
   final VoidCallback onOpenUrl;
   final VoidCallback onOpenFiles;
@@ -360,6 +369,7 @@ class _SiteCard extends StatelessWidget {
         : running == false
         ? AppColors.secondaryLabel(context)
         : AppColors.tertiaryLabel(context);
+    final key = site.id.isNotEmpty ? site.id : site.name;
 
     final statusText = running == null
         ? l10n.common_unknown
@@ -367,75 +377,45 @@ class _SiteCard extends StatelessWidget {
         ? l10n.baota_statusRunning
         : l10n.baota_statusStopped;
 
-    return PanelSiteCard(
-      onTap: busy ? null : onMenu,
-      onNameTap: busy ? null : onOpenUrl,
-      onSubtitleTap: site.path.isEmpty || busy ? null : onOpenFiles,
-      name: site.name,
-      subtitle: site.path,
-      statusLabel: statusText,
-      active: running,
-      statusColor: color,
-      tags: [
-        if (site.type.isNotEmpty) site.type.toUpperCase(),
-        if (site.domainCount > 0) l10n.websites_domainCount(site.domainCount),
-        if (site.sslEndTime.isNotEmpty) 'SSL',
-      ],
-      remark: site.remark,
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (busy)
-            const CupertinoActivityIndicator(radius: 8)
-          else
-            CupertinoButton(
-              key: ValueKey(
-                'baota-site-toggle-${site.id.isNotEmpty ? site.id : site.name}',
-              ),
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              minimumSize: Size.zero,
-              color: running == true
-                  ? CupertinoColors.systemRed
-                        .resolveFrom(context)
-                        .withValues(alpha: 0.12)
-                  : CupertinoColors.activeBlue
-                        .resolveFrom(context)
-                        .withValues(alpha: 0.12),
-              disabledColor: CupertinoColors.systemGrey.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(9),
-              onPressed: onToggle,
-              child: Text(
-                running == null
-                    ? l10n.common_unknown
-                    : running
-                    ? l10n.baota_stop
-                    : l10n.baota_start,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: running == true
-                      ? CupertinoColors.systemRed.resolveFrom(context)
-                      : running == false
-                      ? CupertinoColors.activeBlue.resolveFrom(context)
-                      : AppColors.secondaryLabel(context),
-                ),
-              ),
-            ),
-          const SizedBox(width: 2),
-          CupertinoButton(
-            key: ValueKey(
-              'baota-site-menu-${site.id.isNotEmpty ? site.id : site.name}',
-            ),
-            padding: const EdgeInsets.all(6),
-            minimumSize: Size.zero,
-            onPressed: busy ? null : onMenu,
-            child: Icon(
-              TablerIcons.dots_vertical,
-              size: 16,
-              color: AppColors.tertiaryLabel(context),
-            ),
+    return SwipeActionCell(
+      key: ValueKey('baota-site-swipe-$key'),
+      actions: [
+        if (onToggle != null)
+          SwipeAction(
+            key: ValueKey('baota-site-toggle-$key'),
+            label: running == true ? l10n.baota_stop : l10n.baota_start,
+            icon: running == true
+                ? CupertinoIcons.stop_fill
+                : CupertinoIcons.play_fill,
+            color: running == true
+                ? CupertinoColors.systemOrange
+                : CupertinoColors.systemGreen,
+            onTap: onToggle!,
           ),
+        SwipeAction(
+          key: ValueKey('baota-site-delete-$key'),
+          label: l10n.common_delete,
+          icon: CupertinoIcons.delete,
+          color: CupertinoColors.systemRed,
+          onTap: onDelete,
+        ),
+      ],
+      child: PanelSiteCard(
+        onTap: busy ? null : onMenu,
+        onNameTap: busy ? null : onOpenUrl,
+        onSubtitleTap: site.path.isEmpty || busy ? null : onOpenFiles,
+        name: site.name,
+        subtitle: site.path,
+        statusLabel: statusText,
+        active: running,
+        statusColor: color,
+        tags: [
+          if (site.type.isNotEmpty) site.type.toUpperCase(),
+          if (site.domainCount > 0) l10n.websites_domainCount(site.domainCount),
+          if (site.sslEndTime.isNotEmpty) 'SSL',
         ],
+        remark: site.remark,
+        trailing: busy ? const CupertinoActivityIndicator(radius: 8) : null,
       ),
     );
   }

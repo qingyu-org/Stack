@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/network/baota_client.dart';
 import '../../../../core/network/baota_client_provider.dart';
 import '../../../../core/storage/storage_service.dart';
+import '../../../../data/api/baota/baota_database_api.dart';
 import '../../../../data/api/baota/baota_file_api.dart';
 import '../../../../data/api/baota/baota_firewall_api.dart';
 import '../../../../data/api/baota/baota_ssh_security_api.dart';
@@ -229,4 +230,11 @@ final baotaRecycleBinProvider = FutureProvider.autoDispose
     .family<BaotaRecycleBin, int>((ref, serverId) async {
       final client = await ref.watch(baotaClientProvider(serverId).future);
       return BaotaFileApi(client).getRecycleBin();
+    });
+
+/// MySQL 用户列表。
+final baotaMysqlUsersProvider = FutureProvider.autoDispose
+    .family<List<BaotaMysqlUser>, int>((ref, serverId) async {
+      final client = await ref.watch(baotaClientProvider(serverId).future);
+      return BaotaDatabaseApi(client).listMysqlUsers();
     });

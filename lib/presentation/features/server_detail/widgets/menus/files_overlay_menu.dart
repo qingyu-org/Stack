@@ -5,6 +5,7 @@ import 'package:file_picker/file_picker.dart';
 
 import '../../../../../core/localization/l10n_x.dart';
 import '../../../../common/components/frosted_overlay_menu.dart';
+import '../../../../common/file/panel_files_overlay_menu.dart';
 import '../../../../common/components/terminal/app_terminal.dart';
 import '../../../files/models/files_view_state.dart';
 import '../../../files/providers/files_provider.dart';
@@ -37,61 +38,29 @@ class FilesOverlayMenu extends ConsumerWidget {
     final showHidden = filesState?.showHidden ?? true;
     final isSelectionMode = filesState?.isSelectionMode ?? false;
 
-    return FrostedOverlayMenuButton(
-      label: l10n.serverDetail_menu,
+    return PanelFilesOverlayMenu(
       isDark: isDark,
       isOverlapping: isOverlapping,
-      items: [
-        // 1. 新建
-        FrostedMenuItem(
-          text: l10n.serverDetail_new,
-          icon: TablerIcons.plus,
-          action: () {},
-          children: [
-            FrostedMenuItem(
-              text: l10n.files_createFileTitle,
-              icon: TablerIcons.file_plus,
-              action: () {
-                final path =
-                    ref
-                        .read(filesControllerProvider)
-                        .valueOrNull
-                        ?.currentPath ??
-                    '/';
-                FileCreateSheet.show(
-                  context,
-                  type: FileCreateType.file,
-                  currentPath: path,
-                );
-              },
-            ),
-            FrostedMenuItem(
-              text: l10n.files_createDirectoryTitle,
-              icon: TablerIcons.folder_plus,
-              action: () {
-                final path =
-                    ref
-                        .read(filesControllerProvider)
-                        .valueOrNull
-                        ?.currentPath ??
-                    '/';
-                FileCreateSheet.show(
-                  context,
-                  type: FileCreateType.directory,
-                  currentPath: path,
-                );
-              },
-            ),
-          ],
-        ),
-
-        // 2. 刷新
-        FrostedMenuItem(
-          text: l10n.common_refresh,
-          icon: TablerIcons.refresh,
-          action: () => ref.read(filesControllerProvider.notifier).refresh(),
-        ),
-
+      onCreateFile: () {
+        final path =
+            ref.read(filesControllerProvider).valueOrNull?.currentPath ?? '/';
+        FileCreateSheet.show(
+          context,
+          type: FileCreateType.file,
+          currentPath: path,
+        );
+      },
+      onCreateFolder: () {
+        final path =
+            ref.read(filesControllerProvider).valueOrNull?.currentPath ?? '/';
+        FileCreateSheet.show(
+          context,
+          type: FileCreateType.directory,
+          currentPath: path,
+        );
+      },
+      onRefresh: () => ref.read(filesControllerProvider.notifier).refresh(),
+      extraItems: [
         // 3. 多选
         FrostedMenuItem(
           text: isSelectionMode

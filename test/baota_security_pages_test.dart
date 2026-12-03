@@ -12,6 +12,7 @@ import 'package:mono_dash/presentation/features/baota/providers/baota_providers.
 import 'package:mono_dash/presentation/features/baota/screens/baota_environment_page.dart';
 import 'package:mono_dash/presentation/features/baota/screens/baota_firewall_page.dart';
 import 'package:mono_dash/presentation/features/baota/screens/baota_monitor_page.dart';
+import 'package:mono_dash/presentation/features/baota/screens/baota_mysql_users_page.dart';
 import 'package:mono_dash/presentation/features/baota/screens/baota_recycle_bin_page.dart';
 import 'package:mono_dash/presentation/features/baota/screens/baota_site_settings_page.dart';
 import 'package:mono_dash/presentation/features/baota/screens/baota_ssh_page.dart';
@@ -90,6 +91,29 @@ void main() {
     expect(find.text('Disabled'), findsOneWidget);
     expect(find.text('SSH port'), findsOneWidget);
     expect(find.text('Risk found'), findsOneWidget);
+  });
+
+  testWidgets('mysql users page expands every granted host', (tester) async {
+    const users = [
+      BaotaMysqlUser(
+        name: 'app_user',
+        hosts: [
+          BaotaMysqlHost(host: '%', hasPassword: true),
+          BaotaMysqlHost(host: 'localhost'),
+        ],
+      ),
+    ];
+    await tester.pumpWidget(
+      _host(const BaotaMysqlUsersPage(serverId: 1), [
+        baotaMysqlUsersProvider.overrideWith((ref, id) async => users),
+      ]),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('app_user'), findsNWidgets(2));
+    expect(find.text('Host: %'), findsOneWidget);
+    expect(find.text('Host: localhost'), findsOneWidget);
+    expect(find.text('New MySQL user'), findsWidgets);
   });
 
   testWidgets('environment page lists installed services', (tester) async {

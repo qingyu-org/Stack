@@ -14004,4 +14004,52 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get baota_recycleClearConfirm =>
       'Permanently delete all items in the recycle bin?';
+
+  @override
+  String get baota_mysqlUsers => 'MySQL users';
+
+  @override
+  String get baota_mysqlUserAdd => 'New MySQL user';
+
+  @override
+  String get baota_mysqlUserHint => 'Create an account and allowed host';
+
+  @override
+  String get baota_mysqlUsername => 'Username';
+
+  @override
+  String get baota_mysqlHost => 'Host';
+
+  @override
+  String get baota_mysqlHostHint => 'Usually % or localhost';
+
+  @override
+  String get baota_mysqlPassword => 'Password';
+
+  @override
+  String get baota_mysqlUserInvalid =>
+      'Username 1-16 characters; password at least 8 characters';
+
+  @override
+  String get baota_mysqlUserCreated => 'MySQL user created';
+
+  @override
+  String get baota_mysqlUserDeleted => 'MySQL user deleted';
+
+  @override
+  String get baota_mysqlUserEmpty => 'No MySQL users';
+
+  @override
+  String baota_mysqlUserDeleteConfirm(String name, String host) {
+    return 'Delete MySQL user $name on $host?';
+  }
+
+  @override
+  String get baota_cronClearLog => 'Clear log';
+
+  @override
+  String get baota_cronClearLogConfirm => 'Delete the run log of this task?';
+
+  @override
+  String get baota_cronLogCleared => 'Log cleared';
 }
