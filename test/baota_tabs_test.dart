@@ -170,7 +170,9 @@ Future<void> _drainToast(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('database list empty state offers a refresh', (tester) async {
+  testWidgets('database list empty state shows the create entry', (
+    tester,
+  ) async {
     final repo = _TabRepository();
     await tester.pumpWidget(
       _host(
@@ -184,10 +186,10 @@ void main() {
     await tester.pump();
 
     expect(find.text('No databases found'), findsOneWidget);
-    expect(find.text('Refresh'), findsOneWidget);
+    expect(find.text('New database'), findsOneWidget);
   });
 
-  testWidgets('cron list empty state is shown', (tester) async {
+  testWidgets('cron list empty state shows the create entry', (tester) async {
     await tester.pumpWidget(
       _host(
         const BaotaCronTab(serverId: 2),
@@ -200,7 +202,7 @@ void main() {
     await tester.pump();
 
     expect(find.text('No cron jobs found'), findsOneWidget);
-    expect(find.text('Refresh'), findsOneWidget);
+    expect(find.text('New scheduled task'), findsOneWidget);
   });
 
   testWidgets('docker list empty state is shown', (tester) async {

@@ -109,6 +109,10 @@ class BaotaCronJob {
     this.status = '',
     this.period = '',
     this.remark = '',
+    this.where1 = '',
+    this.shellType = '',
+    this.command = '',
+    this.note = '',
   });
 
   final String id;
@@ -117,6 +121,14 @@ class BaotaCronJob {
   final String status;
   final String period;
   final String remark;
+
+  /// 周期值：`minute-n` / `day-n` 为间隔数，其他类型由面板自行解释。
+  final String where1;
+
+  /// 任务类型，常见为 `toShell` / `toUrl`。
+  final String shellType;
+  final String command;
+  final String note;
 
   /// 三态启用状态：未知时返回 `null`，界面不得据此切换任务。
   bool? get isEnabled => _parseCronEnabled(status);
@@ -136,6 +148,10 @@ class BaotaCronJob {
       status: baotaFirstString(json, ['status', 'state']),
       period: period.isNotEmpty ? period : where1,
       remark: baotaFirstString(json, ['ps', 'remark', 'description']),
+      where1: where1,
+      shellType: baotaFirstString(json, ['sType']),
+      command: baotaFirstString(json, ['sBody', 'urladdress']),
+      note: baotaFirstString(json, ['sName']),
     );
   }
 

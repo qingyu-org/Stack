@@ -157,4 +157,37 @@ class BaotaFileApi {
       bytes: bytes,
     );
   }
+
+  /// 读取回收站列表及开关状态。
+  Future<BaotaRecycleBin> getRecycleBin({int page = 1}) async {
+    final data = await _client.post(filesPath, {
+      'action': 'Get_Recycle_bin',
+      'p': page,
+    });
+    if (data is! Map) {
+      throw const ApiFormatException('宝塔回收站返回格式异常');
+    }
+    return BaotaRecycleBin.fromJson(Map<String, dynamic>.from(data));
+  }
+
+  /// 从回收站恢复条目到原路径。
+  Future<void> restoreRecycleItem(String rname) async {
+    await _client.post(filesPath, {
+      'action': 'Re_Recycle_bin',
+      'path': rname,
+    }, true);
+  }
+
+  /// 切换面板文件回收站开关。
+  ///
+  /// 实测面板的 `Recycle_bin` 为切换语义（开启时调用会关闭，关闭时调用会
+  /// 开启），因此界面必须基于当前状态调用，不能把它当作幂等的“开启”。
+  Future<void> toggleRecycleBin() async {
+    await _client.post(filesPath, {'action': 'Recycle_bin'}, true);
+  }
+
+  /// 清空回收站（面板动作名为 `Close_Recycle_bin`，但实际语义是清空）。
+  Future<void> clearRecycleBin() async {
+    await _client.post(filesPath, {'action': 'Close_Recycle_bin'}, true);
+  }
 }

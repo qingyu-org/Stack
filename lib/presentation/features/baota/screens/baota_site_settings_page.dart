@@ -14,6 +14,7 @@ import '../../../common/components/frosted_scaffold.dart';
 import '../../../common/components/panel_list_card.dart';
 import '../../../common/components/panel_list_skeleton.dart';
 import '../providers/baota_providers.dart';
+import '../widgets/baota_site_advanced_sections.dart';
 
 /// 宝塔站点高级设置：PHP 版本、默认文档、运行目录、限流与密码访问。
 ///
@@ -459,6 +460,16 @@ class _SettingsBodyState extends ConsumerState<_SettingsBody> {
               ],
             ],
           ),
+        ),
+        const SizedBox(height: 16),
+        BaotaSiteRedirectSection(
+          serverId: widget.serverId,
+          siteName: widget.siteName,
+        ),
+        const SizedBox(height: 16),
+        BaotaSiteProxySection(
+          serverId: widget.serverId,
+          siteName: widget.siteName,
         ),
       ],
     );

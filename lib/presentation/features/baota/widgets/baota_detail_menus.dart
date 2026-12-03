@@ -8,6 +8,7 @@ import '../../../common/file/panel_files_controller.dart';
 import '../../../common/file/panel_files_overlay_menu.dart';
 import '../../websites/screens/create/website_create_static_page.dart';
 import '../providers/baota_providers.dart';
+import '../screens/baota_recycle_bin_page.dart';
 
 /// 宝塔站点页右上角的全局菜单。
 ///
@@ -70,21 +71,35 @@ class BaotaSitesOverlayMenu extends ConsumerWidget {
 class BaotaFilesOverlayMenu extends StatelessWidget {
   const BaotaFilesOverlayMenu({
     super.key,
+    required this.serverId,
     required this.controller,
     required this.isDark,
     required this.isOverlapping,
   });
 
+  final int serverId;
   final PanelFilesController? controller;
   final bool isDark;
   final bool isOverlapping;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return PanelFilesMenuTrailing(
       controller: controller,
       isDark: isDark,
       isOverlapping: isOverlapping,
+      extraItems: [
+        FrostedMenuItem(
+          text: l10n.baota_recycleBin,
+          icon: TablerIcons.recycle,
+          action: () => Navigator.of(context).push(
+            CupertinoPageRoute<void>(
+              builder: (_) => BaotaRecycleBinPage(serverId: serverId),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

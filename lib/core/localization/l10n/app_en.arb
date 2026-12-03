@@ -18461,5 +18461,297 @@
   "baota_filesPermissionSaved": "Permissions updated",
   "@baota_filesPermissionSaved": {
     "description": "Permissions saved toast."
+  },
+  "baota_redirectTitle": "Redirects",
+  "baota_redirectHint": "Send a path or domain to a new address",
+  "baota_redirectAdd": "New redirect",
+  "baota_redirectEdit": "Edit redirect",
+  "baota_redirectName": "Rule name",
+  "baota_redirectTarget": "Target URL",
+  "baota_redirectPath": "Source path",
+  "baota_redirectPermanent": "301 permanent",
+  "baota_redirectKeepPath": "Keep path",
+  "baota_redirectEmpty": "No redirect rules",
+  "baota_redirectInvalid": "Name must be 3-15 characters; target must start with http(s)://; path must start with /",
+  "baota_redirectDeleteConfirm": "Delete redirect rule {name}?",
+  "baota_proxyTitle": "Reverse proxy",
+  "baota_proxyHint": "Forward a path to a backend service",
+  "baota_proxyAdd": "New proxy",
+  "baota_proxyEdit": "Edit proxy",
+  "baota_proxyName": "Proxy name",
+  "baota_proxyPath": "Proxy path",
+  "baota_proxyTarget": "Backend URL",
+  "baota_proxyEmpty": "No reverse proxies",
+  "baota_proxyBadge": "proxy",
+  "baota_proxyInvalid": "Name must be 3-40 characters; path must start with /; backend must start with http(s)://",
+  "baota_proxyDeleteConfirm": "Delete reverse proxy {name}?",
+  "@baota_redirectDeleteConfirm": {
+    "placeholders": {"name": {"type": "String"}}
+  },
+  "@baota_proxyDeleteConfirm": {
+    "placeholders": {"name": {"type": "String"}}
+  },
+  "baota_databaseAdd": "New database",
+  "baota_databaseAddHint": "Create a MySQL database and access user",
+  "baota_databaseName": "Database name",
+  "baota_databaseUserHint": "Same as database name when empty",
+  "baota_databasePassword": "Password",
+  "baota_databaseRemark": "Note",
+  "baota_databaseGeneratePassword": "Generate password",
+  "baota_databaseInvalid": "Name must be 2-64 letters, digits, . _ -; username up to 16 characters; password at least 8 characters",
+  "baota_databaseCreated": "Database created",
+  "baota_databaseDeleted": "Database deleted",
+  "baota_databaseBackupNow": "Back up now",
+  "baota_databaseBackupStarted": "Backup started",
+  "baota_databaseDeleteConfirm": "Delete database {name}?",
+  "baota_cronAdd": "New scheduled task",
+  "baota_cronEdit": "Edit scheduled task",
+  "baota_cronFormHint": "Run a shell command or request a URL on a schedule",
+  "baota_cronName": "Task name",
+  "baota_cronInterval": "Interval",
+  "baota_cronIntervalHint": "Interval, minute (0-59), hour (0-23), weekday (1-7) or date (1-31)",
+  "baota_cronCommand": "Command / URL",
+  "baota_cronCommandHint": "e.g. echo hello or https://example.com/hook",
+  "baota_cronNote": "Note",
+  "baota_cronCycle": "Cycle",
+  "baota_cronCycleMinute": "Every N minutes",
+  "baota_cronCycleHour": "Hourly",
+  "baota_cronCycleDay": "Daily",
+  "baota_cronCycleDayN": "Every N days",
+  "baota_cronCycleWeek": "Weekly",
+  "baota_cronCycleMonth": "Monthly",
+  "baota_cronKind": "Task type",
+  "baota_cronInvalid": "Enter a task name and command; the value must fit the selected cycle",
+  "baota_cronCreated": "Scheduled task created",
+  "baota_cronUpdated": "Scheduled task updated",
+  "baota_cronDeleted": "Scheduled task deleted",
+  "baota_cronLogs": "Execution log",
+  "baota_cronLogsEmpty": "No log entries yet",
+  "baota_cronDeleteConfirm": "Delete scheduled task {name}?",
+  "@baota_databaseDeleteConfirm": {
+    "placeholders": {"name": {"type": "String"}}
+  },
+  "@baota_cronDeleteConfirm": {
+    "placeholders": {"name": {"type": "String"}}
+  },
+  "baota_recycleBin": "Recycle bin",
+  "baota_recycleEnable": "Enable recycle bin",
+  "baota_recycleDisable": "Disable recycle bin",
+  "baota_recycleEnabled": "Recycle bin is on",
+  "baota_recycleDisabled": "Recycle bin is off",
+  "baota_recycleEmpty": "Recycle bin is empty",
+  "baota_recycleRestore": "Restore",
+  "baota_recycleRestored": "Restored to the original path",
+  "baota_recycleRestoreConfirm": "Restore {name} to its original path?",
+  "@baota_recycleRestoreConfirm": {
+    "placeholders": {"name": {"type": "String"}}
+  },
+  "@baota_redirectTitle": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_redirectHint": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_redirectAdd": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_redirectEdit": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_redirectName": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_redirectTarget": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_redirectPath": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_redirectPermanent": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_redirectKeepPath": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_redirectEmpty": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_redirectInvalid": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_proxyTitle": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_proxyHint": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_proxyAdd": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_proxyEdit": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_proxyName": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_proxyPath": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_proxyTarget": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_proxyEmpty": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_proxyBadge": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_proxyInvalid": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_databaseAdd": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_databaseAddHint": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_databaseName": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_databaseUserHint": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_databasePassword": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_databaseRemark": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_databaseGeneratePassword": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_databaseInvalid": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_databaseCreated": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_databaseDeleted": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_databaseBackupNow": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_databaseBackupStarted": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_cronAdd": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_cronEdit": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_cronFormHint": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_cronName": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_cronInterval": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_cronIntervalHint": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_cronCommand": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_cronCommandHint": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_cronNote": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_cronCycle": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_cronCycleMinute": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_cronCycleHour": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_cronCycleDay": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_cronCycleDayN": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_cronCycleWeek": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_cronCycleMonth": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_cronKind": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_cronInvalid": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_cronCreated": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_cronUpdated": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_cronDeleted": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_cronLogs": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_cronLogsEmpty": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_recycleBin": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_recycleEnable": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_recycleDisable": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_recycleEnabled": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_recycleDisabled": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_recycleEmpty": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_recycleRestore": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_recycleRestored": {
+    "description": "BaoTa UI text."
+  },
+  "baota_cronEditUnsupported": "This task type must be edited in the panel",
+  "@baota_cronEditUnsupported": {
+    "description": "BaoTa UI text."
+  },
+  "baota_recycleClear": "Clear recycle bin",
+  "baota_recycleCleared": "Recycle bin cleared",
+  "baota_recycleClearConfirm": "Permanently delete all items in the recycle bin?",
+  "@baota_recycleClear": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_recycleCleared": {
+    "description": "BaoTa UI text."
+  },
+  "@baota_recycleClearConfirm": {
+    "description": "BaoTa UI text."
   }
 }

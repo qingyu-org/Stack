@@ -47,4 +47,49 @@ class BaotaDatabaseApi {
     );
     return BaotaDatabase.listFromJson(data);
   }
+
+  /// 新建数据库。`sid=0` 表示本地 MySQL；用户名为空时与库名一致。
+  Future<void> createDatabase({
+    required String name,
+    required String username,
+    required String password,
+    String access = '%',
+    String charset = 'utf8mb4',
+    String remark = '',
+  }) async {
+    await _client.post(databasePath, {
+      'action': 'AddDatabase',
+      'sid': 0,
+      'name': name,
+      'db_user': username,
+      'password': password,
+      'address': access,
+      'codeing': charset,
+      if (remark.trim().isNotEmpty) 'ps': remark.trim(),
+    }, true);
+  }
+
+  /// 删除数据库；[id] 是面板 `databases` 表中的行 ID。
+  Future<void> deleteDatabase({
+    required String id,
+    required String name,
+    required String username,
+  }) async {
+    await _client.post(databasePath, {
+      'action': 'DeleteDatabase',
+      'id': id,
+      'sid': 0,
+      'name': name,
+      'db_user': username,
+    }, true);
+  }
+
+  /// 立即备份数据库。
+  Future<void> backupDatabase(String id) async {
+    await _client.post(databasePath, {
+      'action': 'ToBackup',
+      'id': id,
+      'sid': 0,
+    }, true);
+  }
 }

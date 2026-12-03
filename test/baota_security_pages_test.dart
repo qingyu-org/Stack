@@ -3,13 +3,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mono_dash/core/localization/generated/app_localizations.dart';
 import 'package:mono_dash/core/performance/performance_mode.dart';
+import 'package:mono_dash/data/dto/baota/baota_dto.dart';
 import 'package:mono_dash/data/dto/baota/baota_overview_dto.dart';
 import 'package:mono_dash/data/dto/baota/baota_security_dtos.dart';
+import 'package:mono_dash/data/dto/baota/baota_site_advanced_dtos.dart';
 import 'package:mono_dash/data/dto/baota/baota_site_settings_dto.dart';
 import 'package:mono_dash/presentation/features/baota/providers/baota_providers.dart';
 import 'package:mono_dash/presentation/features/baota/screens/baota_environment_page.dart';
 import 'package:mono_dash/presentation/features/baota/screens/baota_firewall_page.dart';
 import 'package:mono_dash/presentation/features/baota/screens/baota_monitor_page.dart';
+import 'package:mono_dash/presentation/features/baota/screens/baota_recycle_bin_page.dart';
 import 'package:mono_dash/presentation/features/baota/screens/baota_site_settings_page.dart';
 import 'package:mono_dash/presentation/features/baota/screens/baota_ssh_page.dart';
 
@@ -135,7 +138,30 @@ void main() {
           websiteId: 7,
           siteName: 'example.com',
         ),
-        [baotaSiteSettingsProvider.overrideWith((ref, key) async => settings)],
+        [
+          baotaSiteSettingsProvider.overrideWith((ref, key) async => settings),
+          baotaSiteRedirectsProvider.overrideWith(
+            (ref, key) async => const [
+              BaotaRedirectRule(
+                siteName: 'example.com',
+                name: 'old',
+                targetUrl: 'https://new.example.com',
+                path: '/old',
+                permanent: true,
+              ),
+            ],
+          ),
+          baotaSiteProxiesProvider.overrideWith(
+            (ref, key) async => const [
+              BaotaProxyRule(
+                siteName: 'example.com',
+                name: 'api',
+                path: '/api',
+                targetUrl: 'http://127.0.0.1:7001',
+              ),
+            ],
+          ),
+        ],
       ),
     );
     await tester.pumpAndSettle();
@@ -150,6 +176,9 @@ void main() {
     expect(find.text('100'), findsOneWidget);
     expect(find.text('Password access'), findsOneWidget);
     expect(find.text('Enabled'), findsOneWidget);
+    expect(find.text('old'), findsOneWidget);
+    expect(find.text('301'), findsOneWidget);
+    expect(find.text('api'), findsOneWidget);
   });
 
   testWidgets('site settings page marks sections that failed to load', (
@@ -178,7 +207,11 @@ void main() {
           websiteId: 7,
           siteName: 'example.com',
         ),
-        [baotaSiteSettingsProvider.overrideWith((ref, key) async => settings)],
+        [
+          baotaSiteSettingsProvider.overrideWith((ref, key) async => settings),
+          baotaSiteRedirectsProvider.overrideWith((ref, key) async => const []),
+          baotaSiteProxiesProvider.overrideWith((ref, key) async => const []),
+        ],
       ),
     );
     await tester.pumpAndSettle();
@@ -187,6 +220,32 @@ void main() {
     expect(find.text('Default documents'), findsOneWidget);
     expect(find.text('Password access'), findsOneWidget);
     expect(find.byType(CupertinoSwitch), findsNothing);
+  });
+
+  testWidgets('recycle bin page lists deleted items and state', (tester) async {
+    const bin = BaotaRecycleBin(
+      enabled: true,
+      items: [
+        BaotaRecycleItem(
+          rname: '_bt_tmp_1',
+          originalPath: '/www/a.txt',
+          name: 'a.txt',
+          isDirectory: false,
+          size: 2048,
+        ),
+      ],
+    );
+    await tester.pumpWidget(
+      _host(const BaotaRecycleBinPage(serverId: 1), [
+        baotaRecycleBinProvider.overrideWith((ref, id) async => bin),
+      ]),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Recycle bin is on'), findsOneWidget);
+    expect(find.text('a.txt'), findsOneWidget);
+    expect(find.text('/www/a.txt'), findsOneWidget);
+    expect(find.byType(CupertinoSwitch), findsOneWidget);
   });
 
   testWidgets('monitor page renders live resource cards', (tester) async {

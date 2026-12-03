@@ -25158,6 +25158,444 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Permissions updated'**
   String get baota_filesPermissionSaved;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Redirects'**
+  String get baota_redirectTitle;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a path or domain to a new address'**
+  String get baota_redirectHint;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'New redirect'**
+  String get baota_redirectAdd;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit redirect'**
+  String get baota_redirectEdit;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule name'**
+  String get baota_redirectName;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Target URL'**
+  String get baota_redirectTarget;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Source path'**
+  String get baota_redirectPath;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'301 permanent'**
+  String get baota_redirectPermanent;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep path'**
+  String get baota_redirectKeepPath;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'No redirect rules'**
+  String get baota_redirectEmpty;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Name must be 3-15 characters; target must start with http(s)://; path must start with /'**
+  String get baota_redirectInvalid;
+
+  /// No description provided for @baota_redirectDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete redirect rule {name}?'**
+  String baota_redirectDeleteConfirm(String name);
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse proxy'**
+  String get baota_proxyTitle;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Forward a path to a backend service'**
+  String get baota_proxyHint;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'New proxy'**
+  String get baota_proxyAdd;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit proxy'**
+  String get baota_proxyEdit;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Proxy name'**
+  String get baota_proxyName;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Proxy path'**
+  String get baota_proxyPath;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Backend URL'**
+  String get baota_proxyTarget;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'No reverse proxies'**
+  String get baota_proxyEmpty;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'proxy'**
+  String get baota_proxyBadge;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Name must be 3-40 characters; path must start with /; backend must start with http(s)://'**
+  String get baota_proxyInvalid;
+
+  /// No description provided for @baota_proxyDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete reverse proxy {name}?'**
+  String baota_proxyDeleteConfirm(String name);
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'New database'**
+  String get baota_databaseAdd;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a MySQL database and access user'**
+  String get baota_databaseAddHint;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Database name'**
+  String get baota_databaseName;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as database name when empty'**
+  String get baota_databaseUserHint;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get baota_databasePassword;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get baota_databaseRemark;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate password'**
+  String get baota_databaseGeneratePassword;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Name must be 2-64 letters, digits, . _ -; username up to 16 characters; password at least 8 characters'**
+  String get baota_databaseInvalid;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Database created'**
+  String get baota_databaseCreated;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Database deleted'**
+  String get baota_databaseDeleted;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now'**
+  String get baota_databaseBackupNow;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup started'**
+  String get baota_databaseBackupStarted;
+
+  /// No description provided for @baota_databaseDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete database {name}?'**
+  String baota_databaseDeleteConfirm(String name);
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'New scheduled task'**
+  String get baota_cronAdd;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit scheduled task'**
+  String get baota_cronEdit;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Run a shell command or request a URL on a schedule'**
+  String get baota_cronFormHint;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Task name'**
+  String get baota_cronName;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Interval'**
+  String get baota_cronInterval;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Interval, minute (0-59), hour (0-23), weekday (1-7) or date (1-31)'**
+  String get baota_cronIntervalHint;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Command / URL'**
+  String get baota_cronCommand;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. echo hello or https://example.com/hook'**
+  String get baota_cronCommandHint;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get baota_cronNote;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle'**
+  String get baota_cronCycle;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Every N minutes'**
+  String get baota_cronCycleMinute;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly'**
+  String get baota_cronCycleHour;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get baota_cronCycleDay;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Every N days'**
+  String get baota_cronCycleDayN;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get baota_cronCycleWeek;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get baota_cronCycleMonth;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Task type'**
+  String get baota_cronKind;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a task name and command; the value must fit the selected cycle'**
+  String get baota_cronInvalid;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled task created'**
+  String get baota_cronCreated;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled task updated'**
+  String get baota_cronUpdated;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled task deleted'**
+  String get baota_cronDeleted;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Execution log'**
+  String get baota_cronLogs;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'No log entries yet'**
+  String get baota_cronLogsEmpty;
+
+  /// No description provided for @baota_cronDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete scheduled task {name}?'**
+  String baota_cronDeleteConfirm(String name);
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Recycle bin'**
+  String get baota_recycleBin;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable recycle bin'**
+  String get baota_recycleEnable;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable recycle bin'**
+  String get baota_recycleDisable;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Recycle bin is on'**
+  String get baota_recycleEnabled;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Recycle bin is off'**
+  String get baota_recycleDisabled;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Recycle bin is empty'**
+  String get baota_recycleEmpty;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get baota_recycleRestore;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored to the original path'**
+  String get baota_recycleRestored;
+
+  /// No description provided for @baota_recycleRestoreConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore {name} to its original path?'**
+  String baota_recycleRestoreConfirm(String name);
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'This task type must be edited in the panel'**
+  String get baota_cronEditUnsupported;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear recycle bin'**
+  String get baota_recycleClear;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Recycle bin cleared'**
+  String get baota_recycleCleared;
+
+  /// BaoTa UI text.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently delete all items in the recycle bin?'**
+  String get baota_recycleClearConfirm;
 }
 
 class _AppLocalizationsDelegate

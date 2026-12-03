@@ -1,3 +1,5 @@
+import 'baota_parsing.dart';
+
 /// 宝塔文件管理 DTO。
 ///
 /// `/files?action=GetDir` 返回的目录项不是 JSON 对象，而是分号分隔的字符串：
@@ -115,6 +117,62 @@ class BaotaFileBody {
       onlyRead: json['only_read'] == true || json['only_read'] == 1,
       stMtime: int.tryParse(json['st_mtime']?.toString() ?? ''),
       message: json['msg']?.toString() ?? '',
+    );
+  }
+}
+
+/// 宝塔文件回收站中的一项。
+class BaotaRecycleItem {
+  const BaotaRecycleItem({
+    required this.rname,
+    required this.originalPath,
+    required this.name,
+    required this.isDirectory,
+    this.size = 0,
+    this.deletedAt,
+  });
+
+  /// 面板回收站内部名称，恢复时作为 `path` 提交。
+  final String rname;
+  final String originalPath;
+  final String name;
+  final bool isDirectory;
+  final int size;
+  final DateTime? deletedAt;
+
+  factory BaotaRecycleItem.fromJson(Map<String, dynamic> json) {
+    final time = int.tryParse('${json['time'] ?? ''}') ?? 0;
+    return BaotaRecycleItem(
+      rname: '${json['rname'] ?? ''}',
+      originalPath: '${json['dname'] ?? ''}',
+      name: '${json['name'] ?? ''}',
+      isDirectory: json['is_dir'] == true || json['is_dir'] == 1,
+      size: int.tryParse('${json['size'] ?? ''}') ?? 0,
+      deletedAt: time > 0
+          ? DateTime.fromMillisecondsSinceEpoch(time * 1000)
+          : null,
+    );
+  }
+
+  static List<BaotaRecycleItem> listFromJson(Object? value) => [
+    for (final item in baotaObjectList(value)) BaotaRecycleItem.fromJson(item),
+  ];
+}
+
+/// 回收站快照：开关状态与当前条目。
+class BaotaRecycleBin {
+  const BaotaRecycleBin({required this.items, this.enabled});
+
+  final List<BaotaRecycleItem> items;
+
+  /// `null` 表示面板没有返回开关状态。
+  final bool? enabled;
+
+  factory BaotaRecycleBin.fromJson(Map<String, dynamic> json) {
+    final status = json['status'];
+    return BaotaRecycleBin(
+      items: BaotaRecycleItem.listFromJson(json),
+      enabled: status is bool ? status : null,
     );
   }
 }

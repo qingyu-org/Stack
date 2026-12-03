@@ -3,11 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/network/baota_client.dart';
 import '../../../../core/network/baota_client_provider.dart';
 import '../../../../core/storage/storage_service.dart';
+import '../../../../data/api/baota/baota_file_api.dart';
 import '../../../../data/api/baota/baota_firewall_api.dart';
 import '../../../../data/api/baota/baota_ssh_security_api.dart';
 import '../../../../data/api/baota/baota_system_api.dart';
 import '../../../../data/api/baota_api.dart';
 import '../../../../data/dto/baota/baota_security_dtos.dart';
+import '../../../../data/dto/baota/baota_site_advanced_dtos.dart';
 import '../../../../data/dto/baota/baota_site_settings_dto.dart';
 import '../../../../data/dto/baota/baota_dto.dart';
 import '../../../../data/repositories_impl/baota_repository_impl.dart';
@@ -200,4 +202,31 @@ final baotaSiteSettingsProvider = FutureProvider.autoDispose
         limitLoaded: results[4] != null,
         passwordLoaded: results[5] != null,
       );
+    });
+
+/// 站点重定向规则。
+final baotaSiteRedirectsProvider = FutureProvider.autoDispose
+    .family<List<BaotaRedirectRule>, ({int serverId, String siteName})>((
+      ref,
+      key,
+    ) async {
+      final client = await ref.watch(baotaClientProvider(key.serverId).future);
+      return BaotaApi(client).getSiteRedirects(key.siteName);
+    });
+
+/// 站点反向代理规则。
+final baotaSiteProxiesProvider = FutureProvider.autoDispose
+    .family<List<BaotaProxyRule>, ({int serverId, String siteName})>((
+      ref,
+      key,
+    ) async {
+      final client = await ref.watch(baotaClientProvider(key.serverId).future);
+      return BaotaApi(client).getSiteProxies(key.siteName);
+    });
+
+/// 文件回收站（宝塔）。
+final baotaRecycleBinProvider = FutureProvider.autoDispose
+    .family<BaotaRecycleBin, int>((ref, serverId) async {
+      final client = await ref.watch(baotaClientProvider(serverId).future);
+      return BaotaFileApi(client).getRecycleBin();
     });

@@ -13230,4 +13230,237 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get baota_filesPermissionSaved => '权限已更新';
+
+  @override
+  String get baota_redirectTitle => '重定向';
+
+  @override
+  String get baota_redirectHint => '把路径或域名跳转到新地址';
+
+  @override
+  String get baota_redirectAdd => '新建重定向';
+
+  @override
+  String get baota_redirectEdit => '编辑重定向';
+
+  @override
+  String get baota_redirectName => '规则名称';
+
+  @override
+  String get baota_redirectTarget => '目标地址';
+
+  @override
+  String get baota_redirectPath => '源路径';
+
+  @override
+  String get baota_redirectPermanent => '301 永久重定向';
+
+  @override
+  String get baota_redirectKeepPath => '保留路径';
+
+  @override
+  String get baota_redirectEmpty => '暂无重定向规则';
+
+  @override
+  String get baota_redirectInvalid =>
+      '名称需 3-15 个字符；目标地址需以 http(s):// 开头；路径需以 / 开头';
+
+  @override
+  String baota_redirectDeleteConfirm(String name) {
+    return '确定删除重定向规则 $name 吗？';
+  }
+
+  @override
+  String get baota_proxyTitle => '反向代理';
+
+  @override
+  String get baota_proxyHint => '把路径转发到后端服务';
+
+  @override
+  String get baota_proxyAdd => '新建反向代理';
+
+  @override
+  String get baota_proxyEdit => '编辑反向代理';
+
+  @override
+  String get baota_proxyName => '代理名称';
+
+  @override
+  String get baota_proxyPath => '代理路径';
+
+  @override
+  String get baota_proxyTarget => '后端地址';
+
+  @override
+  String get baota_proxyEmpty => '暂无反向代理';
+
+  @override
+  String get baota_proxyBadge => '代理';
+
+  @override
+  String get baota_proxyInvalid =>
+      '名称需 3-40 个字符；路径需以 / 开头；后端地址需以 http(s):// 开头';
+
+  @override
+  String baota_proxyDeleteConfirm(String name) {
+    return '确定删除反向代理 $name 吗？';
+  }
+
+  @override
+  String get baota_databaseAdd => '新建数据库';
+
+  @override
+  String get baota_databaseAddHint => '创建 MySQL 数据库及访问用户';
+
+  @override
+  String get baota_databaseName => '数据库名';
+
+  @override
+  String get baota_databaseUserHint => '留空则与库名一致';
+
+  @override
+  String get baota_databasePassword => '密码';
+
+  @override
+  String get baota_databaseRemark => '备注';
+
+  @override
+  String get baota_databaseGeneratePassword => '生成密码';
+
+  @override
+  String get baota_databaseInvalid =>
+      '数据库名需为 2-64 个字母、数字或 . _ -；用户名不超过 16 位；密码至少 8 位';
+
+  @override
+  String get baota_databaseCreated => '数据库已创建';
+
+  @override
+  String get baota_databaseDeleted => '数据库已删除';
+
+  @override
+  String get baota_databaseBackupNow => '立即备份';
+
+  @override
+  String get baota_databaseBackupStarted => '备份任务已开始';
+
+  @override
+  String baota_databaseDeleteConfirm(String name) {
+    return '确定删除数据库 $name 吗？';
+  }
+
+  @override
+  String get baota_cronAdd => '新建计划任务';
+
+  @override
+  String get baota_cronEdit => '编辑计划任务';
+
+  @override
+  String get baota_cronFormHint => '按周期执行 Shell 命令或请求 URL';
+
+  @override
+  String get baota_cronName => '任务名称';
+
+  @override
+  String get baota_cronInterval => '间隔值';
+
+  @override
+  String get baota_cronIntervalHint => '间隔、分钟(0-59)、小时(0-23)、星期(1-7) 或日期(1-31)';
+
+  @override
+  String get baota_cronCommand => '命令 / URL';
+
+  @override
+  String get baota_cronCommandHint =>
+      '例如 echo hello 或 https://example.com/hook';
+
+  @override
+  String get baota_cronNote => '备注';
+
+  @override
+  String get baota_cronCycle => '执行周期';
+
+  @override
+  String get baota_cronCycleMinute => '每 N 分钟';
+
+  @override
+  String get baota_cronCycleHour => '每小时';
+
+  @override
+  String get baota_cronCycleDay => '每天';
+
+  @override
+  String get baota_cronCycleDayN => '每 N 天';
+
+  @override
+  String get baota_cronCycleWeek => '每周';
+
+  @override
+  String get baota_cronCycleMonth => '每月';
+
+  @override
+  String get baota_cronKind => '任务类型';
+
+  @override
+  String get baota_cronInvalid => '请填写任务名称和命令，并填写符合当前周期的时间值';
+
+  @override
+  String get baota_cronCreated => '计划任务已创建';
+
+  @override
+  String get baota_cronUpdated => '计划任务已更新';
+
+  @override
+  String get baota_cronDeleted => '计划任务已删除';
+
+  @override
+  String get baota_cronLogs => '执行日志';
+
+  @override
+  String get baota_cronLogsEmpty => '暂无日志';
+
+  @override
+  String baota_cronDeleteConfirm(String name) {
+    return '确定删除计划任务 $name 吗？';
+  }
+
+  @override
+  String get baota_recycleBin => '回收站';
+
+  @override
+  String get baota_recycleEnable => '开启回收站';
+
+  @override
+  String get baota_recycleDisable => '关闭回收站';
+
+  @override
+  String get baota_recycleEnabled => '回收站已开启';
+
+  @override
+  String get baota_recycleDisabled => '回收站已关闭';
+
+  @override
+  String get baota_recycleEmpty => '回收站为空';
+
+  @override
+  String get baota_recycleRestore => '恢复';
+
+  @override
+  String get baota_recycleRestored => '已恢复到原路径';
+
+  @override
+  String baota_recycleRestoreConfirm(String name) {
+    return '确定将 $name 恢复到原路径吗？';
+  }
+
+  @override
+  String get baota_cronEditUnsupported => '该任务类型需在面板中编辑';
+
+  @override
+  String get baota_recycleClear => '清空回收站';
+
+  @override
+  String get baota_recycleCleared => '回收站已清空';
+
+  @override
+  String get baota_recycleClearConfirm => '确定永久删除回收站中的所有条目吗？';
 }

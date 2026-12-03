@@ -13766,4 +13766,242 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get baota_filesPermissionSaved => 'Permissions updated';
+
+  @override
+  String get baota_redirectTitle => 'Redirects';
+
+  @override
+  String get baota_redirectHint => 'Send a path or domain to a new address';
+
+  @override
+  String get baota_redirectAdd => 'New redirect';
+
+  @override
+  String get baota_redirectEdit => 'Edit redirect';
+
+  @override
+  String get baota_redirectName => 'Rule name';
+
+  @override
+  String get baota_redirectTarget => 'Target URL';
+
+  @override
+  String get baota_redirectPath => 'Source path';
+
+  @override
+  String get baota_redirectPermanent => '301 permanent';
+
+  @override
+  String get baota_redirectKeepPath => 'Keep path';
+
+  @override
+  String get baota_redirectEmpty => 'No redirect rules';
+
+  @override
+  String get baota_redirectInvalid =>
+      'Name must be 3-15 characters; target must start with http(s)://; path must start with /';
+
+  @override
+  String baota_redirectDeleteConfirm(String name) {
+    return 'Delete redirect rule $name?';
+  }
+
+  @override
+  String get baota_proxyTitle => 'Reverse proxy';
+
+  @override
+  String get baota_proxyHint => 'Forward a path to a backend service';
+
+  @override
+  String get baota_proxyAdd => 'New proxy';
+
+  @override
+  String get baota_proxyEdit => 'Edit proxy';
+
+  @override
+  String get baota_proxyName => 'Proxy name';
+
+  @override
+  String get baota_proxyPath => 'Proxy path';
+
+  @override
+  String get baota_proxyTarget => 'Backend URL';
+
+  @override
+  String get baota_proxyEmpty => 'No reverse proxies';
+
+  @override
+  String get baota_proxyBadge => 'proxy';
+
+  @override
+  String get baota_proxyInvalid =>
+      'Name must be 3-40 characters; path must start with /; backend must start with http(s)://';
+
+  @override
+  String baota_proxyDeleteConfirm(String name) {
+    return 'Delete reverse proxy $name?';
+  }
+
+  @override
+  String get baota_databaseAdd => 'New database';
+
+  @override
+  String get baota_databaseAddHint => 'Create a MySQL database and access user';
+
+  @override
+  String get baota_databaseName => 'Database name';
+
+  @override
+  String get baota_databaseUserHint => 'Same as database name when empty';
+
+  @override
+  String get baota_databasePassword => 'Password';
+
+  @override
+  String get baota_databaseRemark => 'Note';
+
+  @override
+  String get baota_databaseGeneratePassword => 'Generate password';
+
+  @override
+  String get baota_databaseInvalid =>
+      'Name must be 2-64 letters, digits, . _ -; username up to 16 characters; password at least 8 characters';
+
+  @override
+  String get baota_databaseCreated => 'Database created';
+
+  @override
+  String get baota_databaseDeleted => 'Database deleted';
+
+  @override
+  String get baota_databaseBackupNow => 'Back up now';
+
+  @override
+  String get baota_databaseBackupStarted => 'Backup started';
+
+  @override
+  String baota_databaseDeleteConfirm(String name) {
+    return 'Delete database $name?';
+  }
+
+  @override
+  String get baota_cronAdd => 'New scheduled task';
+
+  @override
+  String get baota_cronEdit => 'Edit scheduled task';
+
+  @override
+  String get baota_cronFormHint =>
+      'Run a shell command or request a URL on a schedule';
+
+  @override
+  String get baota_cronName => 'Task name';
+
+  @override
+  String get baota_cronInterval => 'Interval';
+
+  @override
+  String get baota_cronIntervalHint =>
+      'Interval, minute (0-59), hour (0-23), weekday (1-7) or date (1-31)';
+
+  @override
+  String get baota_cronCommand => 'Command / URL';
+
+  @override
+  String get baota_cronCommandHint =>
+      'e.g. echo hello or https://example.com/hook';
+
+  @override
+  String get baota_cronNote => 'Note';
+
+  @override
+  String get baota_cronCycle => 'Cycle';
+
+  @override
+  String get baota_cronCycleMinute => 'Every N minutes';
+
+  @override
+  String get baota_cronCycleHour => 'Hourly';
+
+  @override
+  String get baota_cronCycleDay => 'Daily';
+
+  @override
+  String get baota_cronCycleDayN => 'Every N days';
+
+  @override
+  String get baota_cronCycleWeek => 'Weekly';
+
+  @override
+  String get baota_cronCycleMonth => 'Monthly';
+
+  @override
+  String get baota_cronKind => 'Task type';
+
+  @override
+  String get baota_cronInvalid =>
+      'Enter a task name and command; the value must fit the selected cycle';
+
+  @override
+  String get baota_cronCreated => 'Scheduled task created';
+
+  @override
+  String get baota_cronUpdated => 'Scheduled task updated';
+
+  @override
+  String get baota_cronDeleted => 'Scheduled task deleted';
+
+  @override
+  String get baota_cronLogs => 'Execution log';
+
+  @override
+  String get baota_cronLogsEmpty => 'No log entries yet';
+
+  @override
+  String baota_cronDeleteConfirm(String name) {
+    return 'Delete scheduled task $name?';
+  }
+
+  @override
+  String get baota_recycleBin => 'Recycle bin';
+
+  @override
+  String get baota_recycleEnable => 'Enable recycle bin';
+
+  @override
+  String get baota_recycleDisable => 'Disable recycle bin';
+
+  @override
+  String get baota_recycleEnabled => 'Recycle bin is on';
+
+  @override
+  String get baota_recycleDisabled => 'Recycle bin is off';
+
+  @override
+  String get baota_recycleEmpty => 'Recycle bin is empty';
+
+  @override
+  String get baota_recycleRestore => 'Restore';
+
+  @override
+  String get baota_recycleRestored => 'Restored to the original path';
+
+  @override
+  String baota_recycleRestoreConfirm(String name) {
+    return 'Restore $name to its original path?';
+  }
+
+  @override
+  String get baota_cronEditUnsupported =>
+      'This task type must be edited in the panel';
+
+  @override
+  String get baota_recycleClear => 'Clear recycle bin';
+
+  @override
+  String get baota_recycleCleared => 'Recycle bin cleared';
+
+  @override
+  String get baota_recycleClearConfirm =>
+      'Permanently delete all items in the recycle bin?';
 }

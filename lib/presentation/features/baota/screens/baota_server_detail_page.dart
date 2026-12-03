@@ -160,6 +160,7 @@ class _BaotaServerDetailPageState extends ConsumerState<BaotaServerDetailPage> {
                     isOverlapping: isOverlapping,
                   ),
                   2 => BaotaFilesOverlayMenu(
+                    serverId: widget.serverId,
                     controller: _filesController,
                     isDark: isDark,
                     isOverlapping: isOverlapping,

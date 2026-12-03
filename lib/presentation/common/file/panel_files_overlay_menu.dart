@@ -16,11 +16,15 @@ class PanelFilesOverlayMenu extends StatelessWidget {
     required this.controller,
     required this.isDark,
     required this.isOverlapping,
+    this.extraItems = const [],
   });
 
   final PanelFilesController controller;
   final bool isDark;
   final bool isOverlapping;
+
+  /// 面板特有的额外菜单项（例如宝塔的回收站）。
+  final List<FrostedMenuItem> extraItems;
 
   @override
   Widget build(BuildContext context) {
@@ -57,6 +61,7 @@ class PanelFilesOverlayMenu extends StatelessWidget {
           icon: TablerIcons.cloud_upload,
           action: controller.upload,
         ),
+        ...extraItems,
       ],
     );
   }
@@ -69,11 +74,13 @@ class PanelFilesMenuTrailing extends StatelessWidget {
     required this.controller,
     required this.isDark,
     required this.isOverlapping,
+    this.extraItems = const [],
   });
 
   final PanelFilesController? controller;
   final bool isDark;
   final bool isOverlapping;
+  final List<FrostedMenuItem> extraItems;
 
   @override
   Widget build(BuildContext context) {
@@ -95,6 +102,7 @@ class PanelFilesMenuTrailing extends StatelessWidget {
           controller: value,
           isDark: isDark,
           isOverlapping: isOverlapping,
+          extraItems: extraItems,
         );
       },
     );

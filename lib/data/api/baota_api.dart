@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import '../../core/network/baota_client.dart';
 import '../../core/network/network_exceptions.dart';
+import '../dto/baota/baota_site_advanced_dtos.dart';
 
 /// 宝塔面板接口封装。
 ///
@@ -345,6 +346,141 @@ class BaotaApi {
       'action': 'CloseHasPwd',
       'id': id,
       'siteName': siteName,
+    }, true);
+  }
+
+  /// 站点重定向列表。
+  Future<List<BaotaRedirectRule>> getSiteRedirects(String siteName) async {
+    final data = await _client.post(siteRoute, {
+      'action': 'GetRedirectList',
+      'sitename': siteName,
+    });
+    return BaotaRedirectRule.listFromJson(data);
+  }
+
+  /// 新建站点重定向。面板要求规则名 3-15 个字符。
+  Future<dynamic> createSiteRedirect({
+    required String siteName,
+    required String name,
+    required String targetUrl,
+    String path = '/',
+    List<String>? domains,
+    bool permanent = false,
+    bool keepPath = false,
+    String mode = 'path',
+  }) {
+    return _client.post(siteRoute, {
+      'action': 'CreateRedirect',
+      'sitename': siteName,
+      'redirectname': name,
+      'tourl': targetUrl,
+      'redirectdomain': jsonEncode(domains ?? [siteName]),
+      'redirectpath': path,
+      'redirecttype': mode,
+      'type': permanent ? '1' : '0',
+      'domainorpath': mode,
+      'holdpath': keepPath ? '1' : '0',
+    }, true);
+  }
+
+  /// 修改站点重定向；规则由 [name] 定位。
+  Future<dynamic> updateSiteRedirect({
+    required String siteName,
+    required String name,
+    required String targetUrl,
+    String path = '/',
+    List<String>? domains,
+    bool permanent = false,
+    bool keepPath = false,
+    String mode = 'path',
+  }) {
+    return _client.post(siteRoute, {
+      'action': 'ModifyRedirect',
+      'sitename': siteName,
+      'redirectname': name,
+      'tourl': targetUrl,
+      'redirectdomain': jsonEncode(domains ?? [siteName]),
+      'redirectpath': path,
+      'redirecttype': mode,
+      'type': permanent ? '1' : '0',
+      'domainorpath': mode,
+      'holdpath': keepPath ? '1' : '0',
+    }, true);
+  }
+
+  Future<dynamic> deleteSiteRedirect({
+    required String siteName,
+    required String name,
+  }) {
+    return _client.post(siteRoute, {
+      'action': 'DeleteRedirect',
+      'sitename': siteName,
+      'redirectname': name,
+    }, true);
+  }
+
+  /// 站点反向代理列表。
+  Future<List<BaotaProxyRule>> getSiteProxies(String siteName) async {
+    final data = await _client.post(siteRoute, {
+      'action': 'GetProxyList',
+      'sitename': siteName,
+    });
+    return BaotaProxyRule.listFromJson(data);
+  }
+
+  /// 新建站点反向代理。
+  Future<dynamic> createSiteProxy({
+    required String siteName,
+    required String name,
+    required String path,
+    required String targetUrl,
+  }) {
+    return _client.post(siteRoute, {
+      'action': 'CreateProxy',
+      'sitename': siteName,
+      'proxyname': name,
+      'proxydir': path,
+      'proxysite': targetUrl,
+      'type': '1',
+      'cache': '0',
+      'cachetime': '0',
+      'todomain': siteName,
+      'subfilter': '[]',
+      'advanced': '0',
+    }, true);
+  }
+
+  /// 删除站点反向代理；面板实际动作名为 `RemoveProxy`。
+  Future<dynamic> deleteSiteProxy({
+    required String siteName,
+    required String name,
+  }) {
+    return _client.post(siteRoute, {
+      'action': 'RemoveProxy',
+      'sitename': siteName,
+      'proxyname': name,
+    }, true);
+  }
+
+  /// 修改站点反向代理的路径/后端地址。
+  Future<dynamic> updateSiteProxy({
+    required String siteName,
+    required String name,
+    required String path,
+    required String targetUrl,
+  }) {
+    return _client.post(siteRoute, {
+      'action': 'ModifyProxy',
+      'sitename': siteName,
+      'proxyname': name,
+      'proxydir': path,
+      'proxysite': targetUrl,
+      'type': '1',
+      'cache': '0',
+      'cachetime': '0',
+      'todomain': siteName,
+      'subfilter': '[]',
+      'advanced': '0',
     }, true);
   }
 
