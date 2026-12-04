@@ -53,7 +53,8 @@ Flutter 官方尚未支持鸿蒙。当前可行路线是使用 OpenHarmony SIG �
 **只在模拟器上跑**：不需要签名，工作流产出的 unsigned HAP 可以直接安装。
 **真机 / 上架**：需要华为开发者账号，在 AGC 完成：
 
-1. 创建鸿蒙应用，`bundleName` 与 `ohos/entry/src/main/module.json5` 一致；
+1. 创建鸿蒙应用，`bundleName` 必须与 HAP 一致：当前为
+   `com.qingyu.stack.mono_dash`（来自 `ohos/entry/src/main/module.json5`）；
 2. 生成 `.p12` 和 `.csr`，在 AGC 申请调试或发布证书 `.cer`；
 3. 申请 Debug/Release Profile `.p7b`（Debug 要先把设备 UDID 加进去）；
 4. 把 `.p12`、`.cer`、`.p7b` 分别 base64 后写入 Actions Secrets。
@@ -83,6 +84,18 @@ base64 -w0 harmony.p12 > harmony.p12.b64
 # Windows PowerShell
 [Convert]::ToBase64String([IO.File]::ReadAllBytes("harmony.p12")) | Set-Clipboard
 ```
+
+## 安装到模拟器
+
+模拟器不要求签名，可以直接安装 unsigned HAP（假设 `hdc` 已连接）：
+
+```bash
+hdc file send entry-default-unsigned.hap /data/local/tmp/entry-default-unsigned.hap
+hdc shell bm install -p /data/local/tmp/entry-default-unsigned.hap
+hdc shell aa start -a EntryAbility -b com.qingyu.stack.mono_dash -m entry
+```
+
+真机安装必须使用 AGC 签名后的 `entry-default-signed.hap`，且设备 UDID 在 Profile 中。
 
 ## 已知限制
 
