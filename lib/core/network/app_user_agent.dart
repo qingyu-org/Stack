@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:package_info_plus/package_info_plus.dart';
 
+import '../platform/app_platform.dart';
+
 class AppUserAgent {
   AppUserAgent._();
 
@@ -46,6 +48,7 @@ class AppUserAgent {
   }
 
   static String _platformLabel() {
+    if (AppPlatform.isOhos) return 'HarmonyOS';
     if (Platform.isAndroid) return 'Android';
     if (Platform.isIOS) return 'iOS';
     if (Platform.isMacOS) return 'macOS';

@@ -71,6 +71,15 @@ dependencies:
   liquid_glass_widgets: 0.21.4
   dartssh2: ^4.1.0
 
+  # OpenHarmony platform implementations. These packages only register on
+  # OHOS; Android/iOS keep using the upstream implementations.
+  shared_preferences_ohos: ^2.2.0
+  path_provider_ohos: ^2.2.1
+  url_launcher_ohos: ^6.3.0
+  local_auth_ohos: ^1.0.0
+  package_info_plus_harmonyos: ^10.2.2
+  share_plus_ohos: ^1.0.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

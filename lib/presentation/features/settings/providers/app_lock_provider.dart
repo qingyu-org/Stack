@@ -7,6 +7,8 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../../core/storage/storage_service.dart';
+
 final appLockControllerProvider =
     AsyncNotifierProvider<AppLockController, AppLockSettings>(
       AppLockController.new,
@@ -57,7 +59,7 @@ class AppLockController extends AsyncNotifier<AppLockSettings> {
   static const _passwordHashKey = 'app_lock_password_hash';
   static const _passwordSaltKey = 'app_lock_password_salt';
 
-  final FlutterSecureStorage _secureStorage = const FlutterSecureStorage();
+  StorageService get _storage => ref.read(storageServiceProvider);
   final LocalAuthentication _localAuth = LocalAuthentication();
   final Random _random = Random.secure();
 
@@ -77,10 +79,10 @@ class AppLockController extends AsyncNotifier<AppLockSettings> {
     }
 
     final salt = _makeSalt();
-    await _secureStorage.write(key: _passwordSaltKey, value: salt);
-    await _secureStorage.write(
-      key: _passwordHashKey,
-      value: _hashPassword(normalized, salt),
+    await _storage.setSecureString(_passwordSaltKey, salt);
+    await _storage.setSecureString(
+      _passwordHashKey,
+      _hashPassword(normalized, salt),
     );
 
     final prefs = await SharedPreferences.getInstance();
@@ -110,10 +112,10 @@ class AppLockController extends AsyncNotifier<AppLockSettings> {
     }
 
     final salt = _makeSalt();
-    await _secureStorage.write(key: _passwordSaltKey, value: salt);
-    await _secureStorage.write(
-      key: _passwordHashKey,
-      value: _hashPassword(normalized, salt),
+    await _storage.setSecureString(_passwordSaltKey, salt);
+    await _storage.setSecureString(
+      _passwordHashKey,
+      _hashPassword(normalized, salt),
     );
     state = AsyncValue.data(await _load());
   }
@@ -122,8 +124,8 @@ class AppLockController extends AsyncNotifier<AppLockSettings> {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_enabledKey);
     await prefs.remove(_biometricEnabledKey);
-    await _secureStorage.delete(key: _passwordHashKey);
-    await _secureStorage.delete(key: _passwordSaltKey);
+    await _storage.removeSecureString(_passwordHashKey);
+    await _storage.removeSecureString(_passwordSaltKey);
     state = AsyncValue.data(await _load());
   }
 
@@ -144,8 +146,8 @@ class AppLockController extends AsyncNotifier<AppLockSettings> {
   }
 
   Future<bool> verifyPassword(String password) async {
-    final hash = await _secureStorage.read(key: _passwordHashKey);
-    final salt = await _secureStorage.read(key: _passwordSaltKey);
+    final hash = await _storage.getSecureString(_passwordHashKey);
+    final salt = await _storage.getSecureString(_passwordSaltKey);
     if (hash == null || salt == null) return false;
     return _hashPassword(password.trim(), salt) == hash;
   }
@@ -172,8 +174,8 @@ class AppLockController extends AsyncNotifier<AppLockSettings> {
   Future<AppLockSettings> _load() async {
     final prefs = await SharedPreferences.getInstance();
     final hasPassword =
-        await _secureStorage.read(key: _passwordHashKey) != null &&
-        await _secureStorage.read(key: _passwordSaltKey) != null;
+        await _storage.getSecureString(_passwordHashKey) != null &&
+        await _storage.getSecureString(_passwordSaltKey) != null;
     final biometrics = await _availableBiometrics();
     final biometricAvailable = biometrics.isNotEmpty;
     final enabled = (prefs.getBool(_enabledKey) ?? false) && hasPassword;

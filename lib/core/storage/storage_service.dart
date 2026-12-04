@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:path_provider/path_provider.dart';
@@ -10,6 +12,7 @@ import 'package:uuid/uuid.dart';
 import '../../domain/entities/panel_node.dart';
 import '../../domain/entities/server.dart';
 import '../../domain/entities/ssh_credentials.dart';
+import '../platform/app_platform.dart';
 
 import 'icloud_key_value_bridge.dart';
 import 'webdav_sync_client.dart';
@@ -35,6 +38,8 @@ class StorageService {
   late final File _serversFile;
   final ICloudKeyValueBridge _iCloudKeyValueBridge;
   final FlutterSecureStorage _secureStorage = const FlutterSecureStorage();
+  bool _secureStorageUnavailable = false;
+  static const _secureFallbackPrefix = '__ohos_secure_fallback__';
   final StreamController<void> _serversChangedController =
       StreamController<void>.broadcast();
   final StreamController<void> _syncStatusController =
@@ -71,7 +76,14 @@ class StorageService {
 
   Future<void> init() async {
     _prefs = await SharedPreferences.getInstance();
-    final dir = await getApplicationDocumentsDirectory();
+    Directory dir;
+    try {
+      dir = await getApplicationDocumentsDirectory();
+    } catch (error) {
+      if (!AppPlatform.isOhos) rethrow;
+      debugPrint('Documents directory unavailable: $error');
+      dir = Directory.systemTemp;
+    }
     _serversFile = File('${dir.path}/$_serversFileName');
     await _migrateLegacyAllowInsecureConnections();
     await _normalizeStoredServers();
@@ -128,16 +140,72 @@ class StorageService {
 
   // --- Secure State (Keychain / Keystore) ---
 
-  Future<String?> getSecureString(String key) async {
-    return _secureStorage.read(key: key);
+  Future<String?> getSecureString(String key) => _secureRead(key: key);
+
+  Future<void> setSecureString(String key, String value) =>
+      _secureWrite(key: key, value: value);
+
+  Future<void> removeSecureString(String key) => _secureDelete(key: key);
+
+  /// OHOS may not ship a secure-storage plugin. Keep the app usable by falling
+  /// back to SharedPreferences there; Android/iOS still surface real errors.
+  Future<String?> _secureRead({required String key}) async {
+    if (!_secureStorageUnavailable) {
+      try {
+        return await _secureStorage.read(key: key);
+      } on MissingPluginException {
+        _markSecureStorageUnavailable();
+      } on PlatformException catch (error) {
+        if (!AppPlatform.isOhos) rethrow;
+        debugPrint('Secure storage unavailable: ${error.code}');
+        _markSecureStorageUnavailable();
+      }
+    }
+    return _prefs.getString('$_secureFallbackPrefix$key');
   }
 
-  Future<void> setSecureString(String key, String value) async {
-    await _secureStorage.write(key: key, value: value);
+  Future<void> _secureWrite({
+    required String key,
+    required String value,
+  }) async {
+    if (!_secureStorageUnavailable) {
+      try {
+        await _secureStorage.write(key: key, value: value);
+        return;
+      } on MissingPluginException {
+        _markSecureStorageUnavailable();
+      } on PlatformException catch (error) {
+        if (!AppPlatform.isOhos) rethrow;
+        debugPrint('Secure storage unavailable: ${error.code}');
+        _markSecureStorageUnavailable();
+      }
+    }
+    await _prefs.setString('$_secureFallbackPrefix$key', value);
   }
 
-  Future<void> removeSecureString(String key) async {
-    await _secureStorage.delete(key: key);
+  Future<void> _secureDelete({required String key}) async {
+    if (!_secureStorageUnavailable) {
+      try {
+        await _secureStorage.delete(key: key);
+        return;
+      } on MissingPluginException {
+        _markSecureStorageUnavailable();
+      } on PlatformException catch (error) {
+        if (!AppPlatform.isOhos) rethrow;
+        debugPrint('Secure storage unavailable: ${error.code}');
+        _markSecureStorageUnavailable();
+      }
+    }
+    await _prefs.remove('$_secureFallbackPrefix$key');
+  }
+
+  void _markSecureStorageUnavailable() {
+    if (_secureStorageUnavailable) return;
+    _secureStorageUnavailable = true;
+    debugPrint(
+      'Secure storage plugin unavailable; using SharedPreferences fallback. '
+      'API keys are not encrypted on this platform.',
+    );
   }
 
   // --- Servers (JSON) ---
@@ -300,7 +368,7 @@ class StorageService {
       url: url,
       path: path ?? WebDavSyncClient.defaultPath,
       username: _prefs.getString(_webDavSyncUsernameKey) ?? '',
-      password: await _secureStorage.read(key: _webDavSyncPasswordKey) ?? '',
+      password: await _secureRead(key: _webDavSyncPasswordKey) ?? '',
       syncApiKeys: _prefs.getBool(_webDavSyncApiKeysKey) ?? false,
     );
   }
@@ -318,9 +386,9 @@ class StorageService {
     await _prefs.setString(_webDavSyncUsernameKey, username.trim());
     await _prefs.setBool(_webDavSyncApiKeysKey, syncApiKeys);
     if (password.isEmpty) {
-      await _secureStorage.delete(key: _webDavSyncPasswordKey);
+      await _secureDelete(key: _webDavSyncPasswordKey);
     } else {
-      await _secureStorage.write(key: _webDavSyncPasswordKey, value: password);
+      await _secureWrite(key: _webDavSyncPasswordKey, value: password);
     }
     _syncStatusController.add(null);
 
@@ -598,31 +666,31 @@ class StorageService {
   String _apiKeyKey(int id) => 'api_key_$id';
 
   Future<void> saveApiKey(int id, String apiKey) async {
-    await _secureStorage.write(key: _apiKeyKey(id), value: apiKey);
+    await _secureWrite(key: _apiKeyKey(id), value: apiKey);
     await _pushServerSyncSnapshot();
   }
 
-  Future<String?> getApiKey(int id) => _secureStorage.read(key: _apiKeyKey(id));
+  Future<String?> getApiKey(int id) => _secureRead(key: _apiKeyKey(id));
 
   // --- SSH credentials (local secure storage only) ---
 
   String _sshCredentialsKey(int id) => 'ssh_credentials_$id';
 
   Future<SshCredentials?> getSshCredentials(int id) async {
-    final raw = await _secureStorage.read(key: _sshCredentialsKey(id));
+    final raw = await _secureRead(key: _sshCredentialsKey(id));
     if (raw == null || raw.isEmpty) return null;
     return SshCredentials.fromJsonString(raw);
   }
 
   Future<void> saveSshCredentials(int id, SshCredentials credentials) async {
-    await _secureStorage.write(
+    await _secureWrite(
       key: _sshCredentialsKey(id),
       value: credentials.toJsonString(),
     );
   }
 
   Future<void> deleteSshCredentials(int id) async {
-    await _secureStorage.delete(key: _sshCredentialsKey(id));
+    await _secureDelete(key: _sshCredentialsKey(id));
   }
 
   Future<void> deleteApiKey(int id, {bool sync = true}) async {
@@ -634,14 +702,14 @@ class StorageService {
       }
       return;
     }
-    await _secureStorage.delete(key: _apiKeyKey(id));
+    await _secureDelete(key: _apiKeyKey(id));
     if (sync) {
       await _pushServerSyncSnapshot();
     }
   }
 
   Future<void> _deleteApiKeyForServer(Server server) async {
-    await _secureStorage.delete(key: _apiKeyKey(server.id));
+    await _secureDelete(key: _apiKeyKey(server.id));
   }
 
   bool _ensureServerSyncMetadata(Server server) {
@@ -808,7 +876,7 @@ class StorageService {
       final server = serversBySyncId[entry.key];
       final apiKey = entry.value;
       if (server == null || apiKey.isEmpty) continue;
-      await _secureStorage.write(key: _apiKeyKey(server.id), value: apiKey);
+      await _secureWrite(key: _apiKeyKey(server.id), value: apiKey);
     }
   }
 
