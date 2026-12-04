@@ -189,16 +189,44 @@ class BaotaDockerContainer {
     final rawPorts = json['ports'] ?? json['port'];
     return BaotaDockerContainer(
       id: baotaFirstString(json, ['id', 'container_id', 'containerId']),
-      name: baotaFirstString(json, ['name', 'container_name']),
+      name: baotaFirstString(json, [
+        'name',
+        'container_name',
+        'containerName',
+      ]).replaceFirst('/', ''),
       image: baotaFirstString(json, ['image', 'image_name']),
       state: baotaFirstString(json, ['state', 'status']),
       status: baotaFirstString(json, ['status', 'state']),
-      ports: rawPorts is List
-          ? [for (final port in rawPorts) baotaString(port)]
-          : rawPorts is String && rawPorts.isNotEmpty
-          ? [rawPorts]
-          : const [],
+      ports: _dockerPortLabels(rawPorts),
     );
+  }
+
+  /// 把 `{"80/tcp": [{"HostIp": "0.0.0.0", "HostPort": "8080"}]}`
+  /// 或旧版的字符串/数组统一成 `8080 → 80/tcp` 形式的短标签。
+  static List<String> _dockerPortLabels(Object? raw) {
+    if (raw is Map) {
+      final labels = <String>[];
+      for (final entry in raw.entries) {
+        final container = entry.key.toString();
+        final binding = entry.value;
+        if (binding is List && binding.isNotEmpty) {
+          for (final item in binding) {
+            if (item is Map) {
+              final host = baotaString(item['HostPort']);
+              if (host.isNotEmpty) labels.add('$host → $container');
+            }
+          }
+        } else if (binding is String && binding.isNotEmpty) {
+          labels.add('$binding → $container');
+        }
+      }
+      return labels;
+    }
+    if (raw is List) {
+      return [for (final port in raw) baotaString(port)];
+    }
+    if (raw is String && raw.isNotEmpty) return [raw];
+    return const [];
   }
 
   static List<BaotaDockerContainer> listFromJson(Object? value) => [

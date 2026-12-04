@@ -105,6 +105,47 @@ class _FakeBaotaRepository implements BaotaRepository {
 
   @override
   Future<BaotaWafOverview?> getWafOverview() async => null;
+
+  @override
+  Future<BaotaWafConfig> getWafConfig() async => const BaotaWafConfig(
+    enabled: false,
+    logEnabled: false,
+    rules: [],
+    raw: {},
+  );
+
+  @override
+  Future<BaotaWafLogPage> listWafLogs({
+    int page = 1,
+    int limit = 20,
+    String keyword = '',
+    String startTime = '',
+    String endTime = '',
+  }) async =>
+      const BaotaWafLogPage(logs: [], total: 0, page: 1, hasMore: false);
+
+  @override
+  Future<void> setWafEnabled(bool enabled) async {}
+
+  @override
+  Future<void> setWafLogEnabled(bool enabled) async {}
+
+  @override
+  Future<void> setWafRuleEnabled(String key, bool enabled) async {}
+
+  @override
+  Future<void> setWafRuleStatus(String key, int statusCode) async {}
+
+  @override
+  Future<BaotaDockerContainerConfig> getDockerContainerConfig(
+    String id,
+  ) async => BaotaDockerContainerConfig(id: id);
+
+  @override
+  Future<void> createDockerContainer(BaotaDockerContainerConfig config) async {}
+
+  @override
+  Future<void> updateDockerContainer(BaotaDockerContainerConfig config) async {}
 }
 
 void main() {

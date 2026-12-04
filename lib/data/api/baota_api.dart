@@ -56,6 +56,15 @@ class BaotaApi {
   Future<Map<String, dynamic>> getConfig() =>
       _map('/config', {'action': 'get_config'});
 
+  /// 直接调用面板的 `.json` 模型路由（例如 WAF 的
+  /// `/btwaf/attack_report_log.json`）。这类路由不走 `/plugin` 分发。
+  Future<dynamic> postRoute(
+    String route, [
+    Map<String, Object?> params = const {},
+  ]) {
+    return _client.post(route, params);
+  }
+
   Future<Map<String, dynamic>> getConcifInfo() =>
       _map(systemRoute, {'action': 'GetConcifInfo'});
 

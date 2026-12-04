@@ -199,6 +199,7 @@ void main() {
       ),
     );
 
-    expect(find.text('宝塔面板 · 专业版'), findsOneWidget);
+    expect(find.text('宝塔面板'), findsOneWidget);
+    expect(find.text('专业版'), findsOneWidget);
   });
 }

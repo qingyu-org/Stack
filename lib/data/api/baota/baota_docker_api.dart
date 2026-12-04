@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import '../../../core/network/baota_client.dart';
+import '../../../core/network/network_exceptions.dart';
 import '../../dto/baota/baota_dto.dart';
 
 /// 宝塔 Docker 容器接口。
@@ -45,5 +48,41 @@ class BaotaDockerApi {
       '$legacyDockerPath/$operation/stype',
       fields: {'id': identifier, 'name': container.name},
     );
+  }
+
+  /// 读取容器 inspect，用于“设置容器”表单预填。
+  Future<BaotaDockerContainerConfig> getContainerConfig(String id) async {
+    final data = await _client.getSigned(
+      '$dockerPath/get_container_info',
+      query: {'id': id},
+    );
+    if (data is Map) {
+      final map = Map<String, dynamic>.from(data);
+      final msg = map['msg'];
+      if (msg is Map) {
+        return BaotaDockerContainerConfig.fromInspect(
+          Map<String, dynamic>.from(msg),
+        );
+      }
+      return BaotaDockerContainerConfig.fromInspect(map);
+    }
+    throw const ApiFormatException('宝塔容器详情返回格式异常');
+  }
+
+  /// 新建容器。`data` 是面板前端使用的 JSON 字符串。
+  Future<void> createContainer(BaotaDockerContainerConfig config) async {
+    await _client.post('$dockerPath/run', {
+      'data': jsonEncode(config.toCreatePayload()),
+    }, true);
+  }
+
+  /// 编辑容器。宝塔会先创建同名临时容器验证配置，再替换旧容器。
+  Future<void> updateContainer(BaotaDockerContainerConfig config) async {
+    if (config.id.isEmpty) {
+      throw const ApiFormatException('容器 ID 为空，无法保存设置');
+    }
+    await _client.post('$dockerPath/upgrade_container', {
+      'data': jsonEncode(config.toUpdatePayload()),
+    }, true);
   }
 }

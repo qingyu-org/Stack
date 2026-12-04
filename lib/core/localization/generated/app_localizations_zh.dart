@@ -13510,4 +13510,316 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get baota_cronLogCleared => '日志已清除';
+
+  @override
+  String get baota_dockerAddTitle => '添加容器';
+
+  @override
+  String get baota_dockerEditTitle => '设置容器';
+
+  @override
+  String get baota_dockerAddSubtitle => '从镜像创建容器，端口、挂载和环境变量都可配置。';
+
+  @override
+  String get baota_dockerEditSubtitle => '修改后宝塔会重建容器；未挂载的容器内数据会丢失。';
+
+  @override
+  String get baota_dockerBasicSection => '基本信息';
+
+  @override
+  String get baota_dockerRuntimeSection => '运行配置';
+
+  @override
+  String get baota_dockerStorageSection => '存储与环境';
+
+  @override
+  String get baota_dockerName => '容器名称';
+
+  @override
+  String get baota_dockerNameHint => '例如 nginx-web';
+
+  @override
+  String get baota_dockerImage => '镜像';
+
+  @override
+  String get baota_dockerImageHint => '例如 nginx:latest';
+
+  @override
+  String get baota_dockerPorts => '端口映射';
+
+  @override
+  String get baota_dockerPortsHint => '每行一个，例如 8080:80 或 53:53/udp';
+
+  @override
+  String get baota_dockerNetwork => '网络';
+
+  @override
+  String get baota_dockerIp => '固定 IP';
+
+  @override
+  String get baota_dockerIpHint => '可留空';
+
+  @override
+  String get baota_dockerCommand => '启动命令';
+
+  @override
+  String get baota_dockerCommandHint => '可留空，使用镜像默认命令';
+
+  @override
+  String get baota_dockerRestartPolicy => '重启策略';
+
+  @override
+  String get baota_dockerRestartNo => '不重启';
+
+  @override
+  String get baota_dockerRestartAlways => '总是';
+
+  @override
+  String get baota_dockerRestartUnless => '非正常';
+
+  @override
+  String get baota_dockerRestartOnFailure => '失败重试';
+
+  @override
+  String get baota_dockerAdvanced => '更多设置';
+
+  @override
+  String get baota_dockerVolumes => '目录映射';
+
+  @override
+  String get baota_dockerVolumesHint => '每行一个，例如 /data:/app/data:rw';
+
+  @override
+  String get baota_dockerEnvironment => '环境变量';
+
+  @override
+  String get baota_dockerEnvironmentHint => '每行一个 KEY=VALUE';
+
+  @override
+  String get baota_dockerMemory => '内存限制';
+
+  @override
+  String get baota_dockerCpu => 'CPU 限制';
+
+  @override
+  String get baota_dockerCpuHint => '核心数，例如 0.5';
+
+  @override
+  String get baota_dockerPublishAll => '暴露所有端口';
+
+  @override
+  String get baota_dockerAutoRemove => '退出后自动删除';
+
+  @override
+  String get baota_dockerPrivileged => '特权模式';
+
+  @override
+  String get baota_dockerTty => '分配伪终端';
+
+  @override
+  String get baota_dockerStdin => '保持标准输入';
+
+  @override
+  String get baota_dockerRemark => '备注';
+
+  @override
+  String get baota_dockerRemarkHint => '可选';
+
+  @override
+  String get baota_dockerSettings => '设置';
+
+  @override
+  String get baota_dockerCreateSuccess => '容器已创建';
+
+  @override
+  String get baota_dockerUpdateSuccess => '容器设置已更新';
+
+  @override
+  String get baota_dockerUpdateConfirmTitle => '重建容器？';
+
+  @override
+  String get baota_dockerUpdateConfirmBody =>
+      '宝塔会停止并重建该容器。已挂载的目录会保留，容器内部未挂载的数据会丢失。';
+
+  @override
+  String get baota_dockerComposeNotice => '该容器由 Docker Compose 创建，请到编排项目里修改配置。';
+
+  @override
+  String get baota_dockerPortBindIpNotice =>
+      '该容器的端口绑定了特定 IP（如 127.0.0.1）。面板编辑接口无法保留绑定地址，为避免服务意外暴露到所有网卡，请先在官方面板解除 IP 绑定后再编辑。';
+
+  @override
+  String get baota_dockerNameRequired => '请填写容器名称';
+
+  @override
+  String get baota_dockerImageRequired => '请填写镜像名称';
+
+  @override
+  String get baota_dockerCpuInvalid => 'CPU 限制必须是非负数字';
+
+  @override
+  String baota_containersCount(int count) {
+    return '共 $count 个容器';
+  }
+
+  @override
+  String get baota_wafAllLogs => '全部拦截记录';
+
+  @override
+  String get baota_wafSearchHint => '搜索 IP、URL 或规则';
+
+  @override
+  String get baota_wafLoadMore => '加载更多';
+
+  @override
+  String baota_wafAllLoaded(int count) {
+    return '已加载全部 $count 条';
+  }
+
+  @override
+  String baota_wafLogCount(int count) {
+    return '共 $count 条拦截记录';
+  }
+
+  @override
+  String get baota_wafNoSearchResults => '没有匹配的拦截记录';
+
+  @override
+  String get baota_wafMatchedValue => '命中内容';
+
+  @override
+  String get baota_wafBlockade => '处置方式';
+
+  @override
+  String get baota_wafSettingsTitle => '防护设置';
+
+  @override
+  String get baota_wafSettingsSaved => '设置已保存';
+
+  @override
+  String get baota_wafGlobalSwitch => '防火墙总开关';
+
+  @override
+  String get baota_wafLogSwitch => '拦截日志';
+
+  @override
+  String get baota_wafLogSwitchHint => '记录每次拦截的请求详情';
+
+  @override
+  String get baota_wafRuleGroup => '规则开关';
+
+  @override
+  String get baota_wafRuleGroupHint => '关闭规则会立即降低对应攻击面的防护，请谨慎操作。';
+
+  @override
+  String get baota_wafStatusCode => '响应状态码';
+
+  @override
+  String get baota_wafRuleScan => '扫描器防护';
+
+  @override
+  String get baota_wafRuleCc => 'CC 攻击';
+
+  @override
+  String get baota_wafRuleUserAgent => '恶意 User-Agent';
+
+  @override
+  String get baota_wafRuleGet => 'GET 参数';
+
+  @override
+  String get baota_wafRulePost => 'POST 数据';
+
+  @override
+  String get baota_wafRuleCookie => 'Cookie';
+
+  @override
+  String get baota_wafRuleOther => '其他请求';
+
+  @override
+  String get baota_wafRuleDropAbroad => '禁止境外访问';
+
+  @override
+  String get baota_wafRuleDropChina => '禁止境内访问';
+
+  @override
+  String get baota_wafRuleSql => 'SQL 注入';
+
+  @override
+  String get baota_wafRuleXss => 'XSS 攻击';
+
+  @override
+  String get baota_wafRuleRce => '命令执行';
+
+  @override
+  String get baota_wafRuleUpload => '文件上传';
+
+  @override
+  String get baota_wafRuleOtherRule => '其他防护';
+
+  @override
+  String get baota_monitorCpuBreakdown => 'CPU 时间构成';
+
+  @override
+  String get baota_monitorCpuUser => '用户';
+
+  @override
+  String get baota_monitorCpuSystem => '系统';
+
+  @override
+  String get baota_monitorCpuIoWait => 'IO 等待';
+
+  @override
+  String get baota_monitorCpuIdle => '空闲';
+
+  @override
+  String get baota_monitorMemoryBreakdown => '内存构成';
+
+  @override
+  String get baota_monitorMemoryBuffers => '缓冲';
+
+  @override
+  String get baota_monitorMemoryCached => '缓存';
+
+  @override
+  String get baota_monitorMemoryAvailable => '可用';
+
+  @override
+  String get baota_monitorDiskIo => '磁盘 IO';
+
+  @override
+  String get baota_monitorDiskRead => '读';
+
+  @override
+  String get baota_monitorDiskWrite => '写';
+
+  @override
+  String get baota_monitorInterfaces => '网络接口';
+
+  @override
+  String get baota_monitorSystemInfo => '系统信息';
+
+  @override
+  String get baota_monitorPanelVersion => '面板';
+
+  @override
+  String get baota_monitorUptime => '运行';
+
+  @override
+  String get baota_monitorSites => '网站';
+
+  @override
+  String get baota_monitorDatabases => '数据库';
+
+  @override
+  String get baota_monitorDockerRunning => 'Docker';
+
+  @override
+  String baota_monitorLoadLimit(int count) {
+    return '上限 $count';
+  }
+
+  @override
+  String baota_monitorLoadSafe(String value) {
+    return '安全线 $value';
+  }
 }

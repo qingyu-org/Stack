@@ -14052,4 +14052,321 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get baota_cronLogCleared => 'Log cleared';
+
+  @override
+  String get baota_dockerAddTitle => 'Add container';
+
+  @override
+  String get baota_dockerEditTitle => 'Container settings';
+
+  @override
+  String get baota_dockerAddSubtitle =>
+      'Create a container from an image and configure ports, mounts and environment.';
+
+  @override
+  String get baota_dockerEditSubtitle =>
+      'BT Panel recreates the container after saving; unmounted data is lost.';
+
+  @override
+  String get baota_dockerBasicSection => 'Basics';
+
+  @override
+  String get baota_dockerRuntimeSection => 'Runtime';
+
+  @override
+  String get baota_dockerStorageSection => 'Storage & environment';
+
+  @override
+  String get baota_dockerName => 'Container name';
+
+  @override
+  String get baota_dockerNameHint => 'e.g. nginx-web';
+
+  @override
+  String get baota_dockerImage => 'Image';
+
+  @override
+  String get baota_dockerImageHint => 'e.g. nginx:latest';
+
+  @override
+  String get baota_dockerPorts => 'Port mappings';
+
+  @override
+  String get baota_dockerPortsHint => 'One per line, e.g. 8080:80 or 53:53/udp';
+
+  @override
+  String get baota_dockerNetwork => 'Network';
+
+  @override
+  String get baota_dockerIp => 'Static IP';
+
+  @override
+  String get baota_dockerIpHint => 'Optional';
+
+  @override
+  String get baota_dockerCommand => 'Command';
+
+  @override
+  String get baota_dockerCommandHint => 'Optional; uses the image default';
+
+  @override
+  String get baota_dockerRestartPolicy => 'Restart policy';
+
+  @override
+  String get baota_dockerRestartNo => 'No';
+
+  @override
+  String get baota_dockerRestartAlways => 'Always';
+
+  @override
+  String get baota_dockerRestartUnless => 'Unless stopped';
+
+  @override
+  String get baota_dockerRestartOnFailure => 'On failure';
+
+  @override
+  String get baota_dockerAdvanced => 'More settings';
+
+  @override
+  String get baota_dockerVolumes => 'Volume mappings';
+
+  @override
+  String get baota_dockerVolumesHint => 'One per line, e.g. /data:/app/data:rw';
+
+  @override
+  String get baota_dockerEnvironment => 'Environment';
+
+  @override
+  String get baota_dockerEnvironmentHint => 'One KEY=VALUE per line';
+
+  @override
+  String get baota_dockerMemory => 'Memory limit';
+
+  @override
+  String get baota_dockerCpu => 'CPU limit';
+
+  @override
+  String get baota_dockerCpuHint => 'Cores, e.g. 0.5';
+
+  @override
+  String get baota_dockerPublishAll => 'Publish all ports';
+
+  @override
+  String get baota_dockerAutoRemove => 'Remove when stopped';
+
+  @override
+  String get baota_dockerPrivileged => 'Privileged mode';
+
+  @override
+  String get baota_dockerTty => 'Allocate TTY';
+
+  @override
+  String get baota_dockerStdin => 'Keep stdin open';
+
+  @override
+  String get baota_dockerRemark => 'Note';
+
+  @override
+  String get baota_dockerRemarkHint => 'Optional';
+
+  @override
+  String get baota_dockerSettings => 'Settings';
+
+  @override
+  String get baota_dockerCreateSuccess => 'Container created';
+
+  @override
+  String get baota_dockerUpdateSuccess => 'Container settings updated';
+
+  @override
+  String get baota_dockerUpdateConfirmTitle => 'Recreate container?';
+
+  @override
+  String get baota_dockerUpdateConfirmBody =>
+      'BT Panel will stop and recreate this container. Mounted directories are kept; unmounted data inside the container is lost.';
+
+  @override
+  String get baota_dockerComposeNotice =>
+      'This container belongs to a Docker Compose project. Edit it in the Compose project instead.';
+
+  @override
+  String get baota_dockerPortBindIpNotice =>
+      'This container binds a port to a specific IP (for example 127.0.0.1). The panel edit API cannot preserve that binding, so editing here could expose the service on every interface. Remove the IP binding from the official panel before editing.';
+
+  @override
+  String get baota_dockerNameRequired => 'Enter a container name';
+
+  @override
+  String get baota_dockerImageRequired => 'Enter an image name';
+
+  @override
+  String get baota_dockerCpuInvalid =>
+      'CPU limit must be a non-negative number';
+
+  @override
+  String baota_containersCount(int count) {
+    return '$count containers';
+  }
+
+  @override
+  String get baota_wafAllLogs => 'All blocked requests';
+
+  @override
+  String get baota_wafSearchHint => 'Search IP, URL or rule';
+
+  @override
+  String get baota_wafLoadMore => 'Load more';
+
+  @override
+  String baota_wafAllLoaded(int count) {
+    return 'All $count records loaded';
+  }
+
+  @override
+  String baota_wafLogCount(int count) {
+    return '$count blocked requests';
+  }
+
+  @override
+  String get baota_wafNoSearchResults => 'No matching blocked requests';
+
+  @override
+  String get baota_wafMatchedValue => 'Matched value';
+
+  @override
+  String get baota_wafBlockade => 'Action';
+
+  @override
+  String get baota_wafSettingsTitle => 'Protection settings';
+
+  @override
+  String get baota_wafSettingsSaved => 'Settings saved';
+
+  @override
+  String get baota_wafGlobalSwitch => 'Firewall';
+
+  @override
+  String get baota_wafLogSwitch => 'Block log';
+
+  @override
+  String get baota_wafLogSwitchHint => 'Record request details for each block';
+
+  @override
+  String get baota_wafRuleGroup => 'Rule switches';
+
+  @override
+  String get baota_wafRuleGroupHint =>
+      'Disabling a rule lowers protection for that attack surface. Proceed carefully.';
+
+  @override
+  String get baota_wafStatusCode => 'Response status code';
+
+  @override
+  String get baota_wafRuleScan => 'Scanner protection';
+
+  @override
+  String get baota_wafRuleCc => 'CC attacks';
+
+  @override
+  String get baota_wafRuleUserAgent => 'Bad User-Agent';
+
+  @override
+  String get baota_wafRuleGet => 'GET parameters';
+
+  @override
+  String get baota_wafRulePost => 'POST data';
+
+  @override
+  String get baota_wafRuleCookie => 'Cookie';
+
+  @override
+  String get baota_wafRuleOther => 'Other requests';
+
+  @override
+  String get baota_wafRuleDropAbroad => 'Block overseas';
+
+  @override
+  String get baota_wafRuleDropChina => 'Block domestic';
+
+  @override
+  String get baota_wafRuleSql => 'SQL injection';
+
+  @override
+  String get baota_wafRuleXss => 'XSS attacks';
+
+  @override
+  String get baota_wafRuleRce => 'Command execution';
+
+  @override
+  String get baota_wafRuleUpload => 'File uploads';
+
+  @override
+  String get baota_wafRuleOtherRule => 'Other protection';
+
+  @override
+  String get baota_monitorCpuBreakdown => 'CPU time';
+
+  @override
+  String get baota_monitorCpuUser => 'User';
+
+  @override
+  String get baota_monitorCpuSystem => 'System';
+
+  @override
+  String get baota_monitorCpuIoWait => 'IO wait';
+
+  @override
+  String get baota_monitorCpuIdle => 'Idle';
+
+  @override
+  String get baota_monitorMemoryBreakdown => 'Memory composition';
+
+  @override
+  String get baota_monitorMemoryBuffers => 'Buffers';
+
+  @override
+  String get baota_monitorMemoryCached => 'Cached';
+
+  @override
+  String get baota_monitorMemoryAvailable => 'Available';
+
+  @override
+  String get baota_monitorDiskIo => 'Disk IO';
+
+  @override
+  String get baota_monitorDiskRead => 'Read';
+
+  @override
+  String get baota_monitorDiskWrite => 'Write';
+
+  @override
+  String get baota_monitorInterfaces => 'Network interfaces';
+
+  @override
+  String get baota_monitorSystemInfo => 'System info';
+
+  @override
+  String get baota_monitorPanelVersion => 'Panel';
+
+  @override
+  String get baota_monitorUptime => 'Uptime';
+
+  @override
+  String get baota_monitorSites => 'Sites';
+
+  @override
+  String get baota_monitorDatabases => 'Databases';
+
+  @override
+  String get baota_monitorDockerRunning => 'Docker';
+
+  @override
+  String baota_monitorLoadLimit(int count) {
+    return 'Limit $count';
+  }
+
+  @override
+  String baota_monitorLoadSafe(String value) {
+    return 'Safe $value';
+  }
 }

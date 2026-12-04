@@ -20,7 +20,16 @@ class BaotaOverview {
     this.load1,
     this.load5,
     this.load15,
+    this.loadMax,
+    this.loadLimit,
+    this.loadSafe,
     this.disks = const [],
+    this.diskIo = const [],
+    this.networkInterfaces = const [],
+    this.cpuTimes,
+    this.memoryBuffersMb,
+    this.memoryCachedMb,
+    this.dockerRunning,
     this.networkUpKb,
     this.networkDownKb,
     this.upTotalBytes,
@@ -43,7 +52,25 @@ class BaotaOverview {
   final double? load1;
   final double? load5;
   final double? load15;
+  final int? loadMax;
+  final int? loadLimit;
+  final double? loadSafe;
   final List<BaotaDisk> disks;
+
+  /// 每个块设备的累计读写字节/次数（`GetNetWork.iostat`）。
+  final List<BaotaDiskIo> diskIo;
+
+  /// 每块网卡的实时速率和累计流量。
+  final List<BaotaNetworkInterface> networkInterfaces;
+
+  /// CPU 时间占比（user/system/iowait/idle）。
+  final BaotaCpuTimes? cpuTimes;
+
+  final int? memoryBuffersMb;
+  final int? memoryCachedMb;
+
+  /// 当前运行的 Docker 容器数量。
+  final bool? dockerRunning;
 
   /// 实时上行/下行速率（KB/s）。
   final double? networkUpKb;
@@ -84,7 +111,16 @@ class BaotaOverview {
       load1: load1,
       load5: load5,
       load15: load15,
+      loadMax: loadMax,
+      loadLimit: loadLimit,
+      loadSafe: loadSafe,
       disks: disks,
+      diskIo: diskIo,
+      networkInterfaces: networkInterfaces,
+      cpuTimes: cpuTimes,
+      memoryBuffersMb: memoryBuffersMb,
+      memoryCachedMb: memoryCachedMb,
+      dockerRunning: dockerRunning,
       networkUpKb: networkUpKb,
       networkDownKb: networkDownKb,
       upTotalBytes: upTotalBytes,
@@ -152,11 +188,16 @@ class BaotaOverview {
         systemJson['load'] ??
         systemJson['loadAverage'];
     double? load1, load5, load15;
+    int? loadMax, loadLimit;
+    double? loadSafe;
     if (load is Map) {
       final map = Map<String, dynamic>.from(load);
       load1 = baotaFirstDouble(map, ['one', '1']);
       load5 = baotaFirstDouble(map, ['five', '5']);
       load15 = baotaFirstDouble(map, ['fifteen', '15']);
+      loadMax = baotaInt(map['max']);
+      loadLimit = baotaInt(map['limit']);
+      loadSafe = baotaDouble(map['safe']);
     } else if (load is List && load.length >= 3) {
       load1 = baotaDouble(load[0]);
       load5 = baotaDouble(load[1]);
@@ -172,6 +213,9 @@ class BaotaOverview {
 
     final diskSource = diskJson != null ? diskJson : network['disk'];
     final disks = BaotaDisk.listFromJson(diskSource);
+
+    final memoryBuffers = baotaFirstInt(memSource, ['memBuffers', 'buffers']);
+    final memoryCached = baotaFirstInt(memSource, ['memCached', 'cached']);
 
     return BaotaOverview(
       system: system,
@@ -189,7 +233,16 @@ class BaotaOverview {
       load1: load1,
       load5: load5,
       load15: load15,
+      loadMax: loadMax,
+      loadLimit: loadLimit,
+      loadSafe: loadSafe,
       disks: disks,
+      diskIo: BaotaDiskIo.listFromJson(network['iostat']),
+      networkInterfaces: BaotaNetworkInterface.listFromJson(network['network']),
+      cpuTimes: BaotaCpuTimes.fromJson(network['cpu_times']),
+      memoryBuffersMb: memoryBuffers,
+      memoryCachedMb: memoryCached,
+      dockerRunning: baotaBool(network['docker_run']),
       networkUpKb: baotaDouble(network['up']),
       networkDownKb: baotaDouble(network['down']),
       upTotalBytes: baotaInt(network['upTotal'] ?? systemJson['upTotal']),
@@ -207,6 +260,115 @@ class BaotaOverview {
       if (value.trim().isNotEmpty) return value.trim();
     }
     return '';
+  }
+}
+
+/// CPU 时间占比，面板返回的是百分比（0-100）。
+class BaotaCpuTimes {
+  const BaotaCpuTimes({this.user, this.system, this.iowait, this.idle});
+
+  final double? user;
+  final double? system;
+  final double? iowait;
+  final double? idle;
+
+  static BaotaCpuTimes? fromJson(Object? value) {
+    if (value is! Map) return null;
+    final map = Map<String, dynamic>.from(value);
+    final times = BaotaCpuTimes(
+      user: baotaDouble(map['user']),
+      system: baotaDouble(map['system']),
+      iowait: baotaDouble(map['iowait']),
+      idle: baotaDouble(map['idle']),
+    );
+    return times.user == null &&
+            times.system == null &&
+            times.iowait == null &&
+            times.idle == null
+        ? null
+        : times;
+  }
+}
+
+/// 块设备的累计 IO 计数；界面用两次采样差值计算实时速率。
+class BaotaDiskIo {
+  const BaotaDiskIo({
+    required this.name,
+    this.readBytes = 0,
+    this.writeBytes = 0,
+    this.readCount = 0,
+    this.writeCount = 0,
+  });
+
+  final String name;
+  final int readBytes;
+  final int writeBytes;
+  final int readCount;
+  final int writeCount;
+
+  static List<BaotaDiskIo> listFromJson(Object? value) {
+    if (value is! Map) return const [];
+    final result = <BaotaDiskIo>[];
+    for (final entry in value.entries) {
+      final name = entry.key.toString();
+      final raw = entry.value;
+      if (name.toLowerCase() == 'all' || raw is! Map) continue;
+      final map = Map<String, dynamic>.from(raw);
+      result.add(
+        BaotaDiskIo(
+          name: name,
+          readBytes: baotaInt(map['read_bytes']) ?? 0,
+          writeBytes: baotaInt(map['write_bytes']) ?? 0,
+          readCount: baotaInt(map['read_count']) ?? 0,
+          writeCount: baotaInt(map['write_count']) ?? 0,
+        ),
+      );
+    }
+    result.sort((a, b) => a.name.compareTo(b.name));
+    return result;
+  }
+}
+
+/// 单块网卡的实时速率与累计流量。
+class BaotaNetworkInterface {
+  const BaotaNetworkInterface({
+    required this.name,
+    this.upKb,
+    this.downKb,
+    this.upTotalBytes,
+    this.downTotalBytes,
+    this.upPackets,
+    this.downPackets,
+  });
+
+  final String name;
+  final double? upKb;
+  final double? downKb;
+  final int? upTotalBytes;
+  final int? downTotalBytes;
+  final int? upPackets;
+  final int? downPackets;
+
+  static List<BaotaNetworkInterface> listFromJson(Object? value) {
+    if (value is! Map) return const [];
+    final result = <BaotaNetworkInterface>[];
+    for (final entry in value.entries) {
+      final raw = entry.value;
+      if (raw is! Map) continue;
+      final map = Map<String, dynamic>.from(raw);
+      result.add(
+        BaotaNetworkInterface(
+          name: entry.key.toString(),
+          upKb: baotaDouble(map['up']),
+          downKb: baotaDouble(map['down']),
+          upTotalBytes: baotaInt(map['upTotal']),
+          downTotalBytes: baotaInt(map['downTotal']),
+          upPackets: baotaInt(map['upPackets']),
+          downPackets: baotaInt(map['downPackets']),
+        ),
+      );
+    }
+    return result;
   }
 }
 

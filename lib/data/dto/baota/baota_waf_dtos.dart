@@ -30,10 +30,8 @@ class BaotaWafOverview {
     required Map<String, dynamic> logs,
   }) {
     final rawLogs = logs['msg'];
-    final logMap = rawLogs is Map
-        ? Map<String, dynamic>.from(rawLogs)
-        : const <String, dynamic>{};
-    final rows = logMap['data'];
+    final logMap = rawLogs is Map ? Map<String, dynamic>.from(rawLogs) : logs;
+    final rows = logMap['data'] ?? logMap['list'];
     return BaotaWafOverview(
       enabled: baotaBool(config['open']) ?? false,
       logEnabled: baotaBool(config['log']) ?? false,
@@ -83,6 +81,11 @@ class BaotaWafLog {
     required this.uri,
     required this.rule,
     required this.blockade,
+    this.serverName = '',
+    this.userAgent = '',
+    this.incomingValue = '',
+    this.risk = '',
+    this.statusCode,
   });
 
   final String time;
@@ -92,6 +95,11 @@ class BaotaWafLog {
   final String uri;
   final String rule;
   final String blockade;
+  final String serverName;
+  final String userAgent;
+  final String incomingValue;
+  final String risk;
+  final int? statusCode;
 
   factory BaotaWafLog.fromJson(Map<String, dynamic> json) {
     return BaotaWafLog(
@@ -102,6 +110,134 @@ class BaotaWafLog {
       uri: baotaFirstString(json, ['uri']),
       rule: baotaFirstString(json, ['filter_rule', 'value_risk']),
       blockade: baotaFirstString(json, ['blockade']),
+      serverName: baotaFirstString(json, ['server_name', 'siteName']),
+      userAgent: baotaFirstString(json, ['user_agent']),
+      incomingValue: baotaFirstString(json, ['incoming_value']),
+      risk: baotaFirstString(json, ['value_risk']),
+      statusCode: baotaInt(json['status']),
+    );
+  }
+}
+
+/// 一页 WAF 拦截记录。
+class BaotaWafLogPage {
+  const BaotaWafLogPage({
+    required this.logs,
+    required this.total,
+    required this.page,
+    required this.hasMore,
+  });
+
+  final List<BaotaWafLog> logs;
+  final int total;
+  final int page;
+  final bool hasMore;
+
+  factory BaotaWafLogPage.fromJson(
+    Map<String, dynamic> json, {
+    int page = 1,
+    int limit = 20,
+  }) {
+    final payload = json['msg'] is Map
+        ? Map<String, dynamic>.from(json['msg'] as Map)
+        : json;
+    final rawRows = payload['data'] ?? payload['list'];
+    final rows = [
+      if (rawRows is List)
+        for (final item in rawRows)
+          if (item is Map)
+            BaotaWafLog.fromJson(Map<String, dynamic>.from(item)),
+    ];
+    final parsedTotal =
+        baotaInt(payload['total']) ??
+        baotaInt(payload['count']) ??
+        _parseTotal(payload['page']);
+    final total = parsedTotal ?? ((page - 1) * limit + rows.length);
+    return BaotaWafLogPage(
+      logs: rows,
+      total: total,
+      page: page,
+      hasMore: parsedTotal == null
+          ? rows.length >= limit
+          : parsedTotal > page * limit,
+    );
+  }
+
+  static int? _parseTotal(Object? pageHtml) {
+    final text = pageHtml?.toString() ?? '';
+    if (text.isEmpty) return null;
+    final count = RegExp(r'Pcount[^0-9]*(\d+)').firstMatch(text);
+    if (count != null) return int.tryParse(count.group(1)!);
+    final chinese = RegExp(r'(\d+)\s*条').firstMatch(text);
+    return chinese == null ? null : int.tryParse(chinese.group(1)!);
+  }
+}
+
+/// WAF 设置页使用的规则配置。
+class BaotaWafConfig {
+  const BaotaWafConfig({
+    required this.enabled,
+    required this.logEnabled,
+    required this.rules,
+    required this.raw,
+  });
+
+  final bool enabled;
+  final bool logEnabled;
+  final List<BaotaWafRuleSetting> rules;
+  final Map<String, dynamic> raw;
+
+  factory BaotaWafConfig.fromJson(Map<String, dynamic> json) {
+    const keys = [
+      'scan',
+      'cc',
+      'user-agent',
+      'get',
+      'post',
+      'cookie',
+      'drop_abroad',
+      'drop_china',
+      'sql_injection',
+      'xss_injection',
+      'rce_injection',
+      'file_upload',
+      'other_rule',
+    ];
+    return BaotaWafConfig(
+      enabled: baotaBool(json['open']) ?? false,
+      logEnabled: baotaBool(json['log']) ?? false,
+      rules: [
+        for (final key in keys)
+          if (json[key] is Map)
+            BaotaWafRuleSetting.fromJson(
+              key,
+              Map<String, dynamic>.from(json[key] as Map),
+            ),
+      ],
+      raw: Map<String, dynamic>.from(json),
+    );
+  }
+}
+
+class BaotaWafRuleSetting {
+  const BaotaWafRuleSetting({
+    required this.key,
+    required this.description,
+    required this.enabled,
+    required this.statusCode,
+  });
+
+  final String key;
+  final String description;
+  final bool enabled;
+  final int? statusCode;
+
+  factory BaotaWafRuleSetting.fromJson(String key, Map<String, dynamic> json) {
+    return BaotaWafRuleSetting(
+      key: key,
+      description: baotaString(json['ps']),
+      enabled: baotaBool(json['open']) ?? false,
+      statusCode: baotaInt(json['status']),
     );
   }
 }

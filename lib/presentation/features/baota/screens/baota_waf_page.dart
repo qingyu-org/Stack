@@ -6,11 +6,14 @@ import '../../../../core/localization/l10n_x.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../data/dto/baota/baota_waf_dtos.dart';
 import '../../../common/components/app_empty_state.dart';
+import '../../../common/components/frosted_overlay_menu.dart';
 import '../../../common/components/frosted_scaffold.dart';
 import '../../../common/components/panel_list_card.dart';
 import '../../../common/components/skeleton_item.dart';
 import '../../../common/components/status_pill.dart';
 import '../providers/baota_providers.dart';
+import 'baota_waf_logs_page.dart';
+import 'baota_waf_settings_page.dart';
 
 /// 宝塔 Nginx 防火墙（企业版/专业版常见）只读概览。
 ///
@@ -27,6 +30,36 @@ class BaotaWafPage extends ConsumerWidget {
     final async = ref.watch(baotaWafProvider(serverId));
     return FrostedScaffold(
       title: l10n.baota_wafTitle,
+      trailingBuilder: (isDark, isOverlapping) => FrostedOverlayMenuButton(
+        label: l10n.serverDetail_menu,
+        isDark: isDark,
+        isOverlapping: isOverlapping,
+        items: [
+          FrostedMenuItem(
+            text: l10n.common_refresh,
+            icon: TablerIcons.refresh,
+            action: () => ref.invalidate(baotaWafProvider(serverId)),
+          ),
+          FrostedMenuItem(
+            text: l10n.baota_wafSettingsTitle,
+            icon: TablerIcons.settings,
+            action: () => Navigator.of(context).push(
+              CupertinoPageRoute<void>(
+                builder: (_) => BaotaWafSettingsPage(serverId: serverId),
+              ),
+            ),
+          ),
+          FrostedMenuItem(
+            text: l10n.baota_wafAllLogs,
+            icon: TablerIcons.list,
+            action: () => Navigator.of(context).push(
+              CupertinoPageRoute<void>(
+                builder: (_) => BaotaWafLogsPage(serverId: serverId),
+              ),
+            ),
+          ),
+        ],
+      ),
       body: CustomScrollView(
         physics: const AlwaysScrollableScrollPhysics(
           parent: BouncingScrollPhysics(),
@@ -46,7 +79,7 @@ class BaotaWafPage extends ConsumerWidget {
                   padding: const EdgeInsets.only(top: 48),
                   child: AppEmptyState(
                     icon: TablerIcons.alert_triangle,
-                    title: l10n.baota_wafUnavailable,
+                    title: l10n.baota_loadFailed,
                     subtitle: '$error',
                     actionLabel: l10n.common_retry,
                     onAction: () => ref.invalidate(baotaWafProvider(serverId)),
@@ -72,7 +105,14 @@ class BaotaWafPage extends ConsumerWidget {
                     const SizedBox(height: 10),
                     _RuleCard(waf: waf),
                     const SizedBox(height: 10),
-                    _LogCard(waf: waf),
+                    _LogCard(
+                      waf: waf,
+                      onViewAll: () => Navigator.of(context).push(
+                        CupertinoPageRoute<void>(
+                          builder: (_) => BaotaWafLogsPage(serverId: serverId),
+                        ),
+                      ),
+                    ),
                   ],
                 );
               },
@@ -231,9 +271,10 @@ class _RuleChip extends StatelessWidget {
 }
 
 class _LogCard extends StatelessWidget {
-  const _LogCard({required this.waf});
+  const _LogCard({required this.waf, required this.onViewAll});
 
   final BaotaWafOverview waf;
+  final VoidCallback onViewAll;
 
   @override
   Widget build(BuildContext context) {
@@ -255,15 +296,29 @@ class _LogCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            l10n.baota_wafRecentLogs,
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w700,
-              color: AppColors.label(context),
-            ),
+          Row(
+            children: [
+              Text(
+                l10n.baota_wafRecentLogs,
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.label(context),
+                ),
+              ),
+              const Spacer(),
+              CupertinoButton(
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                minimumSize: Size.zero,
+                onPressed: onViewAll,
+                child: Text(
+                  l10n.baota_wafAllLogs,
+                  style: const TextStyle(fontSize: 11.5),
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 6),
           for (final log in waf.logs) _LogRow(log: log),
         ],
       ),

@@ -25686,6 +25686,606 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Log cleared'**
   String get baota_cronLogCleared;
+
+  /// baota_dockerAddTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Add container'**
+  String get baota_dockerAddTitle;
+
+  /// baota_dockerEditTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Container settings'**
+  String get baota_dockerEditTitle;
+
+  /// baota_dockerAddSubtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Create a container from an image and configure ports, mounts and environment.'**
+  String get baota_dockerAddSubtitle;
+
+  /// baota_dockerEditSubtitle
+  ///
+  /// In en, this message translates to:
+  /// **'BT Panel recreates the container after saving; unmounted data is lost.'**
+  String get baota_dockerEditSubtitle;
+
+  /// baota_dockerBasicSection
+  ///
+  /// In en, this message translates to:
+  /// **'Basics'**
+  String get baota_dockerBasicSection;
+
+  /// baota_dockerRuntimeSection
+  ///
+  /// In en, this message translates to:
+  /// **'Runtime'**
+  String get baota_dockerRuntimeSection;
+
+  /// baota_dockerStorageSection
+  ///
+  /// In en, this message translates to:
+  /// **'Storage & environment'**
+  String get baota_dockerStorageSection;
+
+  /// baota_dockerName
+  ///
+  /// In en, this message translates to:
+  /// **'Container name'**
+  String get baota_dockerName;
+
+  /// baota_dockerNameHint
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. nginx-web'**
+  String get baota_dockerNameHint;
+
+  /// baota_dockerImage
+  ///
+  /// In en, this message translates to:
+  /// **'Image'**
+  String get baota_dockerImage;
+
+  /// baota_dockerImageHint
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. nginx:latest'**
+  String get baota_dockerImageHint;
+
+  /// baota_dockerPorts
+  ///
+  /// In en, this message translates to:
+  /// **'Port mappings'**
+  String get baota_dockerPorts;
+
+  /// baota_dockerPortsHint
+  ///
+  /// In en, this message translates to:
+  /// **'One per line, e.g. 8080:80 or 53:53/udp'**
+  String get baota_dockerPortsHint;
+
+  /// baota_dockerNetwork
+  ///
+  /// In en, this message translates to:
+  /// **'Network'**
+  String get baota_dockerNetwork;
+
+  /// baota_dockerIp
+  ///
+  /// In en, this message translates to:
+  /// **'Static IP'**
+  String get baota_dockerIp;
+
+  /// baota_dockerIpHint
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get baota_dockerIpHint;
+
+  /// baota_dockerCommand
+  ///
+  /// In en, this message translates to:
+  /// **'Command'**
+  String get baota_dockerCommand;
+
+  /// baota_dockerCommandHint
+  ///
+  /// In en, this message translates to:
+  /// **'Optional; uses the image default'**
+  String get baota_dockerCommandHint;
+
+  /// baota_dockerRestartPolicy
+  ///
+  /// In en, this message translates to:
+  /// **'Restart policy'**
+  String get baota_dockerRestartPolicy;
+
+  /// baota_dockerRestartNo
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get baota_dockerRestartNo;
+
+  /// baota_dockerRestartAlways
+  ///
+  /// In en, this message translates to:
+  /// **'Always'**
+  String get baota_dockerRestartAlways;
+
+  /// baota_dockerRestartUnless
+  ///
+  /// In en, this message translates to:
+  /// **'Unless stopped'**
+  String get baota_dockerRestartUnless;
+
+  /// baota_dockerRestartOnFailure
+  ///
+  /// In en, this message translates to:
+  /// **'On failure'**
+  String get baota_dockerRestartOnFailure;
+
+  /// baota_dockerAdvanced
+  ///
+  /// In en, this message translates to:
+  /// **'More settings'**
+  String get baota_dockerAdvanced;
+
+  /// baota_dockerVolumes
+  ///
+  /// In en, this message translates to:
+  /// **'Volume mappings'**
+  String get baota_dockerVolumes;
+
+  /// baota_dockerVolumesHint
+  ///
+  /// In en, this message translates to:
+  /// **'One per line, e.g. /data:/app/data:rw'**
+  String get baota_dockerVolumesHint;
+
+  /// baota_dockerEnvironment
+  ///
+  /// In en, this message translates to:
+  /// **'Environment'**
+  String get baota_dockerEnvironment;
+
+  /// baota_dockerEnvironmentHint
+  ///
+  /// In en, this message translates to:
+  /// **'One KEY=VALUE per line'**
+  String get baota_dockerEnvironmentHint;
+
+  /// baota_dockerMemory
+  ///
+  /// In en, this message translates to:
+  /// **'Memory limit'**
+  String get baota_dockerMemory;
+
+  /// baota_dockerCpu
+  ///
+  /// In en, this message translates to:
+  /// **'CPU limit'**
+  String get baota_dockerCpu;
+
+  /// baota_dockerCpuHint
+  ///
+  /// In en, this message translates to:
+  /// **'Cores, e.g. 0.5'**
+  String get baota_dockerCpuHint;
+
+  /// baota_dockerPublishAll
+  ///
+  /// In en, this message translates to:
+  /// **'Publish all ports'**
+  String get baota_dockerPublishAll;
+
+  /// baota_dockerAutoRemove
+  ///
+  /// In en, this message translates to:
+  /// **'Remove when stopped'**
+  String get baota_dockerAutoRemove;
+
+  /// baota_dockerPrivileged
+  ///
+  /// In en, this message translates to:
+  /// **'Privileged mode'**
+  String get baota_dockerPrivileged;
+
+  /// baota_dockerTty
+  ///
+  /// In en, this message translates to:
+  /// **'Allocate TTY'**
+  String get baota_dockerTty;
+
+  /// baota_dockerStdin
+  ///
+  /// In en, this message translates to:
+  /// **'Keep stdin open'**
+  String get baota_dockerStdin;
+
+  /// baota_dockerRemark
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get baota_dockerRemark;
+
+  /// baota_dockerRemarkHint
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get baota_dockerRemarkHint;
+
+  /// baota_dockerSettings
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get baota_dockerSettings;
+
+  /// baota_dockerCreateSuccess
+  ///
+  /// In en, this message translates to:
+  /// **'Container created'**
+  String get baota_dockerCreateSuccess;
+
+  /// baota_dockerUpdateSuccess
+  ///
+  /// In en, this message translates to:
+  /// **'Container settings updated'**
+  String get baota_dockerUpdateSuccess;
+
+  /// baota_dockerUpdateConfirmTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Recreate container?'**
+  String get baota_dockerUpdateConfirmTitle;
+
+  /// baota_dockerUpdateConfirmBody
+  ///
+  /// In en, this message translates to:
+  /// **'BT Panel will stop and recreate this container. Mounted directories are kept; unmounted data inside the container is lost.'**
+  String get baota_dockerUpdateConfirmBody;
+
+  /// baota_dockerComposeNotice
+  ///
+  /// In en, this message translates to:
+  /// **'This container belongs to a Docker Compose project. Edit it in the Compose project instead.'**
+  String get baota_dockerComposeNotice;
+
+  /// baota_dockerPortBindIpNotice
+  ///
+  /// In en, this message translates to:
+  /// **'This container binds a port to a specific IP (for example 127.0.0.1). The panel edit API cannot preserve that binding, so editing here could expose the service on every interface. Remove the IP binding from the official panel before editing.'**
+  String get baota_dockerPortBindIpNotice;
+
+  /// baota_dockerNameRequired
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a container name'**
+  String get baota_dockerNameRequired;
+
+  /// baota_dockerImageRequired
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an image name'**
+  String get baota_dockerImageRequired;
+
+  /// baota_dockerCpuInvalid
+  ///
+  /// In en, this message translates to:
+  /// **'CPU limit must be a non-negative number'**
+  String get baota_dockerCpuInvalid;
+
+  /// No description provided for @baota_containersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} containers'**
+  String baota_containersCount(int count);
+
+  /// baota_wafAllLogs
+  ///
+  /// In en, this message translates to:
+  /// **'All blocked requests'**
+  String get baota_wafAllLogs;
+
+  /// baota_wafSearchHint
+  ///
+  /// In en, this message translates to:
+  /// **'Search IP, URL or rule'**
+  String get baota_wafSearchHint;
+
+  /// baota_wafLoadMore
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get baota_wafLoadMore;
+
+  /// No description provided for @baota_wafAllLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'All {count} records loaded'**
+  String baota_wafAllLoaded(int count);
+
+  /// No description provided for @baota_wafLogCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} blocked requests'**
+  String baota_wafLogCount(int count);
+
+  /// baota_wafNoSearchResults
+  ///
+  /// In en, this message translates to:
+  /// **'No matching blocked requests'**
+  String get baota_wafNoSearchResults;
+
+  /// baota_wafMatchedValue
+  ///
+  /// In en, this message translates to:
+  /// **'Matched value'**
+  String get baota_wafMatchedValue;
+
+  /// baota_wafBlockade
+  ///
+  /// In en, this message translates to:
+  /// **'Action'**
+  String get baota_wafBlockade;
+
+  /// baota_wafSettingsTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Protection settings'**
+  String get baota_wafSettingsTitle;
+
+  /// baota_wafSettingsSaved
+  ///
+  /// In en, this message translates to:
+  /// **'Settings saved'**
+  String get baota_wafSettingsSaved;
+
+  /// baota_wafGlobalSwitch
+  ///
+  /// In en, this message translates to:
+  /// **'Firewall'**
+  String get baota_wafGlobalSwitch;
+
+  /// baota_wafLogSwitch
+  ///
+  /// In en, this message translates to:
+  /// **'Block log'**
+  String get baota_wafLogSwitch;
+
+  /// baota_wafLogSwitchHint
+  ///
+  /// In en, this message translates to:
+  /// **'Record request details for each block'**
+  String get baota_wafLogSwitchHint;
+
+  /// baota_wafRuleGroup
+  ///
+  /// In en, this message translates to:
+  /// **'Rule switches'**
+  String get baota_wafRuleGroup;
+
+  /// baota_wafRuleGroupHint
+  ///
+  /// In en, this message translates to:
+  /// **'Disabling a rule lowers protection for that attack surface. Proceed carefully.'**
+  String get baota_wafRuleGroupHint;
+
+  /// baota_wafStatusCode
+  ///
+  /// In en, this message translates to:
+  /// **'Response status code'**
+  String get baota_wafStatusCode;
+
+  /// baota_wafRuleScan
+  ///
+  /// In en, this message translates to:
+  /// **'Scanner protection'**
+  String get baota_wafRuleScan;
+
+  /// baota_wafRuleCc
+  ///
+  /// In en, this message translates to:
+  /// **'CC attacks'**
+  String get baota_wafRuleCc;
+
+  /// baota_wafRuleUserAgent
+  ///
+  /// In en, this message translates to:
+  /// **'Bad User-Agent'**
+  String get baota_wafRuleUserAgent;
+
+  /// baota_wafRuleGet
+  ///
+  /// In en, this message translates to:
+  /// **'GET parameters'**
+  String get baota_wafRuleGet;
+
+  /// baota_wafRulePost
+  ///
+  /// In en, this message translates to:
+  /// **'POST data'**
+  String get baota_wafRulePost;
+
+  /// baota_wafRuleCookie
+  ///
+  /// In en, this message translates to:
+  /// **'Cookie'**
+  String get baota_wafRuleCookie;
+
+  /// baota_wafRuleOther
+  ///
+  /// In en, this message translates to:
+  /// **'Other requests'**
+  String get baota_wafRuleOther;
+
+  /// baota_wafRuleDropAbroad
+  ///
+  /// In en, this message translates to:
+  /// **'Block overseas'**
+  String get baota_wafRuleDropAbroad;
+
+  /// baota_wafRuleDropChina
+  ///
+  /// In en, this message translates to:
+  /// **'Block domestic'**
+  String get baota_wafRuleDropChina;
+
+  /// baota_wafRuleSql
+  ///
+  /// In en, this message translates to:
+  /// **'SQL injection'**
+  String get baota_wafRuleSql;
+
+  /// baota_wafRuleXss
+  ///
+  /// In en, this message translates to:
+  /// **'XSS attacks'**
+  String get baota_wafRuleXss;
+
+  /// baota_wafRuleRce
+  ///
+  /// In en, this message translates to:
+  /// **'Command execution'**
+  String get baota_wafRuleRce;
+
+  /// baota_wafRuleUpload
+  ///
+  /// In en, this message translates to:
+  /// **'File uploads'**
+  String get baota_wafRuleUpload;
+
+  /// baota_wafRuleOtherRule
+  ///
+  /// In en, this message translates to:
+  /// **'Other protection'**
+  String get baota_wafRuleOtherRule;
+
+  /// baota_monitorCpuBreakdown
+  ///
+  /// In en, this message translates to:
+  /// **'CPU time'**
+  String get baota_monitorCpuBreakdown;
+
+  /// baota_monitorCpuUser
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get baota_monitorCpuUser;
+
+  /// baota_monitorCpuSystem
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get baota_monitorCpuSystem;
+
+  /// baota_monitorCpuIoWait
+  ///
+  /// In en, this message translates to:
+  /// **'IO wait'**
+  String get baota_monitorCpuIoWait;
+
+  /// baota_monitorCpuIdle
+  ///
+  /// In en, this message translates to:
+  /// **'Idle'**
+  String get baota_monitorCpuIdle;
+
+  /// baota_monitorMemoryBreakdown
+  ///
+  /// In en, this message translates to:
+  /// **'Memory composition'**
+  String get baota_monitorMemoryBreakdown;
+
+  /// baota_monitorMemoryBuffers
+  ///
+  /// In en, this message translates to:
+  /// **'Buffers'**
+  String get baota_monitorMemoryBuffers;
+
+  /// baota_monitorMemoryCached
+  ///
+  /// In en, this message translates to:
+  /// **'Cached'**
+  String get baota_monitorMemoryCached;
+
+  /// baota_monitorMemoryAvailable
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get baota_monitorMemoryAvailable;
+
+  /// baota_monitorDiskIo
+  ///
+  /// In en, this message translates to:
+  /// **'Disk IO'**
+  String get baota_monitorDiskIo;
+
+  /// baota_monitorDiskRead
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get baota_monitorDiskRead;
+
+  /// baota_monitorDiskWrite
+  ///
+  /// In en, this message translates to:
+  /// **'Write'**
+  String get baota_monitorDiskWrite;
+
+  /// baota_monitorInterfaces
+  ///
+  /// In en, this message translates to:
+  /// **'Network interfaces'**
+  String get baota_monitorInterfaces;
+
+  /// baota_monitorSystemInfo
+  ///
+  /// In en, this message translates to:
+  /// **'System info'**
+  String get baota_monitorSystemInfo;
+
+  /// baota_monitorPanelVersion
+  ///
+  /// In en, this message translates to:
+  /// **'Panel'**
+  String get baota_monitorPanelVersion;
+
+  /// baota_monitorUptime
+  ///
+  /// In en, this message translates to:
+  /// **'Uptime'**
+  String get baota_monitorUptime;
+
+  /// baota_monitorSites
+  ///
+  /// In en, this message translates to:
+  /// **'Sites'**
+  String get baota_monitorSites;
+
+  /// baota_monitorDatabases
+  ///
+  /// In en, this message translates to:
+  /// **'Databases'**
+  String get baota_monitorDatabases;
+
+  /// baota_monitorDockerRunning
+  ///
+  /// In en, this message translates to:
+  /// **'Docker'**
+  String get baota_monitorDockerRunning;
+
+  /// No description provided for @baota_monitorLoadLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit {count}'**
+  String baota_monitorLoadLimit(int count);
+
+  /// No description provided for @baota_monitorLoadSafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe {value}'**
+  String baota_monitorLoadSafe(String value);
 }
 
 class _AppLocalizationsDelegate

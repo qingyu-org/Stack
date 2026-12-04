@@ -1,26 +1,36 @@
 import 'dart:convert';
 
+import '../../../core/network/baota_client.dart';
 import '../../../core/network/network_exceptions.dart';
 import '../../dto/baota/baota_waf_dtos.dart';
 import '../baota_api.dart';
 
-/// 宝塔 Nginx 防火墙（`btwaf`）只读接口。
+/// 宝塔 Nginx 防火墙（`btwaf`）接口。
 ///
 /// 只有安装了防火墙插件并启用时才有数据。基础版/未安装时插件分发会返回
 /// “找不到方法/插件不存在”等业务失败，这里统一转成 [BaotaWafUnavailable]；
 /// 网络、鉴权、服务器错误仍向上抛出，避免把面板故障误判为“没有插件”。
+///
+/// 拦截记录优先走新版 `.json` 模型路由（支持分页/搜索），旧插件没有该
+/// 路由时再回退到 `get_safe_logs_sql`。
 class BaotaWafApi {
   const BaotaWafApi(this._api);
 
   final BaotaApi _api;
 
   static const pluginName = 'btwaf';
+  static const _attackLogRoute = '/btwaf/attack_report_log.json';
 
   Future<BaotaWafOverview?> getOverview() async {
     try {
       final config = await _map('get_config');
       final total = await _map('get_total');
-      final logs = await _map('get_safe_logs_sql', {'p': 1, 'limit': 5});
+      Map<String, dynamic> logs = const {};
+      try {
+        logs = await _logsRaw(page: 1, limit: 5);
+      } catch (_) {
+        // 日志读取失败不应该让整个概览变成错误页。
+      }
       return BaotaWafOverview.fromJson(
         config: config,
         total: total,
@@ -39,6 +49,95 @@ class BaotaWafApi {
     } on BaotaWafUnavailable {
       return false;
     }
+  }
+
+  Future<BaotaWafConfig> getConfig() async {
+    return BaotaWafConfig.fromJson(await _map('get_config'));
+  }
+
+  Future<BaotaWafLogPage> getLogs({
+    int page = 1,
+    int limit = 20,
+    String keyword = '',
+    String startTime = '',
+    String endTime = '',
+  }) async {
+    final data = await _logsRaw(
+      page: page,
+      limit: limit,
+      keyword: keyword,
+      startTime: startTime,
+      endTime: endTime,
+    );
+    return BaotaWafLogPage.fromJson(data, page: page, limit: limit);
+  }
+
+  /// 开关是“切换”语义，所以先读一次当前配置，只有目标状态不同才调用，
+  /// 避免网络重试或重复点击把开关又切回去。
+  Future<void> setEnabled(bool enabled) async {
+    final config = await getConfig();
+    if (config.enabled == enabled) return;
+    await _map('set_open');
+  }
+
+  Future<void> setLogEnabled(bool enabled) async {
+    final config = await getConfig();
+    if (config.logEnabled == enabled) return;
+    await _map('set_obj_open', {'obj': 'log'});
+  }
+
+  Future<void> setRuleEnabled(String key, bool enabled) async {
+    final config = await getConfig();
+    final current = config.rules
+        .where((rule) => rule.key == key)
+        .map((rule) => rule.enabled)
+        .firstOrNull;
+    if (current == null || current == enabled) return;
+    await _map('set_obj_open', {'obj': key});
+  }
+
+  Future<void> setRuleStatus(String key, int statusCode) async {
+    final config = await getConfig();
+    final current = config.rules
+        .where((rule) => rule.key == key)
+        .map((rule) => rule.statusCode)
+        .firstOrNull;
+    if (current == statusCode) return;
+    await _map('set_obj_status', {'obj': key, 'statusCode': statusCode});
+  }
+
+  Future<Map<String, dynamic>> _logsRaw({
+    required int page,
+    required int limit,
+    String keyword = '',
+    String startTime = '',
+    String endTime = '',
+  }) async {
+    final params = <String, Object?>{
+      'p': page,
+      'limit': limit,
+      if (keyword.trim().isNotEmpty) 'keyword': keyword.trim(),
+      if (startTime.isNotEmpty) 'start_time': startTime,
+      if (endTime.isNotEmpty) 'end_time': endTime,
+    };
+    try {
+      return await _modelMap(_attackLogRoute, params);
+    } on BaotaWafUnavailable {
+      // 旧版插件没有 `.json` 模型路由，继续尝试插件方法。
+    } on BaotaException catch (error) {
+      final fallback =
+          error.kind == BaotaFailureKind.unsupported ||
+          (error.kind == BaotaFailureKind.business &&
+              _isRouteMissingMessage(error.rawMessage ?? error.message));
+      if (!fallback) rethrow;
+    } on ApiBusinessException catch (error) {
+      // 只有“方法/路由不存在”才回退；真实的业务错误直接抛出，避免被
+      // 旧接口的成功响应掩盖。
+      if (!_isRouteMissingMessage(error.message)) rethrow;
+    } on ApiFormatException {
+      // 部分版本该路由返回 HTML/空内容，回退到插件方法。
+    }
+    return _map('get_safe_logs_sql', params);
   }
 
   Future<Map<String, dynamic>> _map(
@@ -61,6 +160,17 @@ class BaotaWafApi {
     throw ApiFormatException('宝塔防火墙接口 $method 返回格式异常');
   }
 
+  Future<Map<String, dynamic>> _modelMap(
+    String route,
+    Map<String, Object?> params,
+  ) async {
+    final data = await _api.postRoute(route, params);
+    if (data is Map) {
+      return _validated(route, Map<String, dynamic>.from(data));
+    }
+    throw ApiFormatException('宝塔防火墙接口 $route 返回格式异常');
+  }
+
   /// 插件不存在/方法不存在会返回 `{"status": false, "msg": "..."}`；
   /// 那是“插件不可用”，不是数据。其余含 `status` 字段的响应（如 WAF 配置里
   /// 的状态码）是正常数据，保持原样。
@@ -78,6 +188,17 @@ class BaotaWafApi {
     );
   }
 
+  static bool _isRouteMissingMessage(String message) {
+    final text = message.toLowerCase();
+    return text.contains('找不到') ||
+        text.contains('不存在') ||
+        text.contains('不支持') ||
+        text.contains('not found') ||
+        text.contains('unsupported') ||
+        text.contains('no such') ||
+        text.contains('404');
+  }
+
   static bool _isUnavailableMessage(String message) {
     final text = message.toLowerCase();
     return text.contains('找不到') ||
@@ -87,6 +208,10 @@ class BaotaWafApi {
         text.contains('not install') ||
         text.contains('no such');
   }
+}
+
+extension<T> on Iterable<T> {
+  T? get firstOrNull => isEmpty ? null : first;
 }
 
 /// 插件未安装或方法不支持的信号，仅用于把 WAF 入口标记为不可用。

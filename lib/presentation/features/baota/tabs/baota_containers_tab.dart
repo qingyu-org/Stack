@@ -6,8 +6,10 @@ import '../../../../core/localization/l10n_x.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../data/dto/baota/baota_dto.dart';
 import '../../../common/app_toast.dart';
+import '../../../common/components/app_empty_state.dart';
 import '../../../common/components/panel_container_card.dart';
 import '../providers/baota_providers.dart';
+import '../widgets/baota_docker_form_sheet.dart';
 import '../widgets/baota_state_views.dart';
 
 class BaotaContainersTab extends ConsumerStatefulWidget {
@@ -50,6 +52,42 @@ class _BaotaContainersTabState extends ConsumerState<BaotaContainersTab> {
     }
   }
 
+  Future<void> _addContainer() async {
+    final created = await BaotaDockerContainerFormSheet.show(
+      context,
+      serverId: widget.serverId,
+    );
+    if (created == true && mounted) {
+      ref.invalidate(baotaDockerContainersProvider(widget.serverId));
+    }
+  }
+
+  Future<void> _openSettings(BaotaDockerContainer container) async {
+    final l10n = context.l10n;
+    final key = container.id.isNotEmpty ? container.id : container.name;
+    setState(() => _busy.add(key));
+    try {
+      final repo = await ref.read(
+        baotaRepositoryProvider(widget.serverId).future,
+      );
+      final config = await repo.getDockerContainerConfig(key);
+      if (!mounted) return;
+      final updated = await BaotaDockerContainerFormSheet.show(
+        context,
+        serverId: widget.serverId,
+        initial: config,
+      );
+      if (updated == true && mounted) {
+        ref.invalidate(baotaDockerContainersProvider(widget.serverId));
+      }
+    } catch (error) {
+      if (!mounted) return;
+      showAppErrorToast(l10n.baota_operationFailed, description: '$error');
+    } finally {
+      if (mounted) setState(() => _busy.remove(key));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -64,32 +102,97 @@ class _BaotaContainersTabState extends ConsumerState<BaotaContainersTab> {
             ref.invalidate(baotaDockerContainersProvider(widget.serverId)),
       ),
       data: (items) {
-        if (items.isEmpty) {
-          return BaotaEmptyView(
-            icon: TablerIcons.brand_docker,
-            title: l10n.baota_containersEmpty,
-            onRefresh: _refresh,
-          );
-        }
         return CustomScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
             CupertinoSliverRefreshControl(onRefresh: _refresh),
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(10, 8, 10, 32),
-              sliver: SliverList.list(
-                children: [
-                  for (final container in items)
-                    _ContainerCard(
-                      container: container,
-                      busy: _busy.contains(
-                        container.id.isNotEmpty ? container.id : container.name,
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(10, 8, 10, 2),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        l10n.baota_containersCount(items.length),
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.secondaryLabel(context),
+                        ),
                       ),
-                      onOperate: (operation) => _operate(container, operation),
                     ),
-                ],
+                    CupertinoButton(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 11,
+                        vertical: 6,
+                      ),
+                      minimumSize: Size.zero,
+                      color: CupertinoColors.activeBlue
+                          .resolveFrom(context)
+                          .withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(9),
+                      onPressed: _addContainer,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            TablerIcons.plus,
+                            size: 14,
+                            color: CupertinoColors.activeBlue.resolveFrom(
+                              context,
+                            ),
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            l10n.baota_dockerAddTitle,
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: CupertinoColors.activeBlue.resolveFrom(
+                                context,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
+            if (items.isEmpty)
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 48),
+                  child: AppEmptyState(
+                    icon: TablerIcons.brand_docker,
+                    title: l10n.baota_containersEmpty,
+                    actionLabel: l10n.common_refresh,
+                    onAction: _refresh,
+                  ),
+                ),
+              )
+            else
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(10, 6, 10, 32),
+                sliver: SliverList.list(
+                  children: [
+                    for (final container in items)
+                      _ContainerCard(
+                        container: container,
+                        busy: _busy.contains(
+                          container.id.isNotEmpty
+                              ? container.id
+                              : container.name,
+                        ),
+                        onOperate: (operation) =>
+                            _operate(container, operation),
+                        onSettings: () => _openSettings(container),
+                      ),
+                  ],
+                ),
+              ),
           ],
         );
       },
@@ -102,11 +205,13 @@ class _ContainerCard extends StatelessWidget {
     required this.container,
     required this.busy,
     required this.onOperate,
+    required this.onSettings,
   });
 
   final BaotaDockerContainer container;
   final bool busy;
   final ValueChanged<String> onOperate;
+  final VoidCallback onSettings;
 
   @override
   Widget build(BuildContext context) {
@@ -154,9 +259,7 @@ class _ContainerCard extends StatelessWidget {
           else
             _MiniAction(
               key: const ValueKey('baota-container-toggle'),
-              icon: running
-                  ? TablerIcons.player_stop
-                  : TablerIcons.player_play,
+              icon: running ? TablerIcons.player_stop : TablerIcons.player_play,
               color: running
                   ? CupertinoColors.systemRed.resolveFrom(context)
                   : CupertinoColors.systemGreen.resolveFrom(context),
@@ -170,6 +273,14 @@ class _ContainerCard extends StatelessWidget {
             color: CupertinoColors.activeBlue.resolveFrom(context),
             label: l10n.containers_restart,
             onTap: () => onOperate('restart'),
+          ),
+          const SizedBox(width: 8),
+          _MiniAction(
+            key: const ValueKey('baota-container-settings'),
+            icon: TablerIcons.settings,
+            color: CupertinoColors.systemIndigo.resolveFrom(context),
+            label: l10n.baota_dockerSettings,
+            onTap: onSettings,
           ),
         ],
       ),

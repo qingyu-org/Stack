@@ -132,6 +132,62 @@ void main() {
     });
   });
 
+  test('parses monitor detail from GetNetWork', () {
+    final overview = BaotaOverview.fromResponses(
+      {'system': 'Debian 12'},
+      networkJson: {
+        'cpu_times': {'user': 3.2, 'system': 1.1, 'iowait': 0.2, 'idle': 95.5},
+        'mem': {
+          'memTotal': 1806,
+          'memRealUsed': 646,
+          'memBuffers': 85,
+          'memCached': 901,
+          'memAvailable': 975,
+        },
+        'load': {
+          'one': 0.5,
+          'five': 0.4,
+          'fifteen': 0.3,
+          'max': 4,
+          'limit': 4,
+          'safe': 3.0,
+        },
+        'iostat': {
+          'ALL': {'read_bytes': 999, 'write_bytes': 999},
+          'vda': {
+            'read_bytes': 2048,
+            'write_bytes': 4096,
+            'read_count': 2,
+            'write_count': 3,
+          },
+        },
+        'network': {
+          'eth0': {
+            'up': 6.15,
+            'down': 2.72,
+            'upTotal': 283420128,
+            'downTotal': 1546629703,
+            'upPackets': 1370110,
+            'downPackets': 2100691,
+          },
+        },
+        'docker_run': 2,
+      },
+    );
+
+    expect(overview.cpuTimes?.user, 3.2);
+    expect(overview.cpuTimes?.iowait, 0.2);
+    expect(overview.memoryBuffersMb, 85);
+    expect(overview.memoryCachedMb, 901);
+    expect(overview.loadLimit, 4);
+    expect(overview.loadSafe, 3.0);
+    expect(overview.diskIo.single.name, 'vda');
+    expect(overview.diskIo.single.readBytes, 2048);
+    expect(overview.networkInterfaces.single.name, 'eth0');
+    expect(overview.networkInterfaces.single.upKb, 6.15);
+    expect(overview.dockerRunning, isTrue);
+  });
+
   group('Baota resource parsing', () {
     test('parses site status and tolerates missing fields', () {
       final sites = BaotaSite.listFromJson({

@@ -63,7 +63,7 @@ class NodeServerCard extends ConsumerWidget {
         loading: snapshot.isLoading && dashboard == null,
         titleOverride: node.displayName,
         subtitleOverride: subtitle,
-        titleBadge: node.isPro ? const NodeEditionBadge.pro() : null,
+        titleBadge: NodeEditionBadge(isPro: node.isPro),
         showCountLinks: showCountLinks,
       ),
       ServerCardStyle.terminal => TerminalServerCard(
@@ -75,7 +75,7 @@ class NodeServerCard extends ConsumerWidget {
         loading: snapshot.isLoading && dashboard == null,
         titleOverride: node.displayName,
         subtitleOverride: subtitle,
-        titleBadge: node.isPro ? const NodeEditionBadge.pro() : null,
+        titleBadge: NodeEditionBadge(isPro: node.isPro),
       ),
       ServerCardStyle.compact => CompactServerCard(
         server: server,
@@ -86,7 +86,7 @@ class NodeServerCard extends ConsumerWidget {
         loading: snapshot.isLoading && dashboard == null,
         titleOverride: node.displayName,
         subtitleOverride: subtitle,
-        titleBadge: node.isPro ? const NodeEditionBadge.pro() : null,
+        titleBadge: NodeEditionBadge(isPro: node.isPro),
       ),
       ServerCardStyle.metrics => MetricsServerCard(
         server: server,
@@ -97,7 +97,7 @@ class NodeServerCard extends ConsumerWidget {
         loading: snapshot.isLoading && dashboard == null,
         titleOverride: node.displayName,
         subtitleOverride: subtitle,
-        titleBadge: node.isPro ? const NodeEditionBadge.pro() : null,
+        titleBadge: NodeEditionBadge(isPro: node.isPro),
       ),
     };
 
@@ -124,6 +124,8 @@ class NodeServerCard extends ConsumerWidget {
 
 /// 节点版本标签：专业版 / 社区版。
 class NodeEditionBadge extends StatelessWidget {
+  const NodeEditionBadge({super.key, required bool isPro}) : _isPro = isPro;
+
   const NodeEditionBadge.pro({super.key}) : _isPro = true;
 
   const NodeEditionBadge.community({super.key}) : _isPro = false;

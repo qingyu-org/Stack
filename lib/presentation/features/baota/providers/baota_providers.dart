@@ -113,6 +113,13 @@ final baotaWafProvider = FutureProvider.autoDispose
       return repo.getWafOverview();
     });
 
+/// Nginx 防火墙设置（全局/日志/规则开关）。
+final baotaWafConfigProvider = FutureProvider.autoDispose
+    .family<BaotaWafConfig, int>((ref, serverId) async {
+      final repo = await ref.watch(baotaRepositoryProvider(serverId).future);
+      return repo.getWafConfig();
+    });
+
 /// WAF 入口是否展示：只在已安装并启用插件时出现。
 final baotaWafAvailableProvider = FutureProvider.autoDispose.family<bool, int>((
   ref,

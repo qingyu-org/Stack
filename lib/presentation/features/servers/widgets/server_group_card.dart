@@ -49,7 +49,6 @@ class ServerGroupCard extends ConsumerWidget {
         .valueOrNull;
     final nodes = nodesAsync.valueOrNull ?? server.nodes;
     final onlineCount = nodes.where((node) => node.isOnline).length;
-    final hasProNode = nodes.any((node) => node.isPro);
 
     return Builder(
       builder: (cardContext) => Container(
@@ -120,10 +119,6 @@ class ServerGroupCard extends ConsumerWidget {
                                   ),
                                 ),
                               ),
-                              if (hasProNode) ...[
-                                const SizedBox(width: 6),
-                                const NodeEditionBadge.pro(),
-                              ],
                               const SizedBox(width: 6),
                               PanelBadge(
                                 panelType: server.panelType,

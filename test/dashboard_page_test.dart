@@ -194,7 +194,8 @@ void main() {
     expect(find.text('磁盘'), findsOneWidget);
     expect(find.text('网络'), findsOneWidget);
     expect(find.text('42%'), findsWidgets);
-    expect(find.text('宝塔面板 · 专业版'), findsOneWidget);
+    expect(find.text('宝塔面板'), findsOneWidget);
+    expect(find.text('专业版'), findsOneWidget);
     expect(find.textContaining('更新于'), findsWidgets);
     expect(find.text('加载概览失败'), findsNothing);
 

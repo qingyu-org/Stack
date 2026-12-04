@@ -42,6 +42,22 @@ void main() {
       expect(overview.logs.single.rule, '目录保护');
     });
 
+    test('reads records from the model route top-level payload', () {
+      final overview = BaotaWafOverview.fromJson(
+        config: const {'open': true},
+        total: const {},
+        logs: const {
+          'total': 1,
+          'data': [
+            {'ip': '203.0.113.9', 'uri': '/wp-login.php'},
+          ],
+        },
+      );
+
+      expect(overview.logs, hasLength(1));
+      expect(overview.logs.single.ip, '203.0.113.9');
+    });
+
     test('tolerates missing fields', () {
       final overview = BaotaWafOverview.fromJson(
         config: const {},
@@ -52,6 +68,75 @@ void main() {
       expect(overview.totalBlocks, 0);
       expect(overview.rules, isEmpty);
       expect(overview.logs, isEmpty);
+    });
+  });
+
+  group('BaotaWafLogPage', () {
+    test('parses paginated attack records and total from page html', () {
+      final page = BaotaWafLogPage.fromJson(
+        {
+          'status': true,
+          'msg': {
+            'page': "<span class='Pcount'>共 27 条</span>",
+            'data': [
+              {
+                'time_localtime': '2026-12-04 12:39:02',
+                'server_name': 'demo.example.com',
+                'ip': '66.132.186.203',
+                'ip_country': '美国',
+                'type': 'GET',
+                'uri': '/.env',
+                'filter_rule': '恶意扫描',
+                'user_agent': 'CensysInspect',
+                'incoming_value': '/.env',
+                'blockade': 'scan',
+              },
+            ],
+          },
+        },
+        page: 1,
+        limit: 20,
+      );
+
+      expect(page.total, 27);
+      expect(page.hasMore, isTrue);
+      expect(page.logs.single.serverName, 'demo.example.com');
+      expect(page.logs.single.userAgent, 'CensysInspect');
+      expect(page.logs.single.blockade, 'scan');
+    });
+
+    test('uses rows when total is absent', () {
+      final page = BaotaWafLogPage.fromJson(
+        {
+          'data': [
+            for (var i = 0; i < 20; i++) {'uri': '/$i'},
+          ],
+        },
+        page: 1,
+        limit: 20,
+      );
+
+      expect(page.total, 20);
+      expect(page.hasMore, isTrue);
+    });
+  });
+
+  group('BaotaWafConfig', () {
+    test('reads global switches and rule status codes', () {
+      final config = BaotaWafConfig.fromJson(const {
+        'open': true,
+        'log': 1,
+        'cc': {'open': true, 'status': 444, 'ps': 'CC 防御'},
+        'scan': {'open': true, 'status': 444, 'ps': '扫描器'},
+        'scan_conf': {'open': true, 'cycle': 60, 'limit': 120},
+        'get': {'open': false, 'status': 403, 'ps': 'GET 防护'},
+      });
+
+      expect(config.enabled, isTrue);
+      expect(config.logEnabled, isTrue);
+      expect(config.rules.map((rule) => rule.key), ['scan', 'cc', 'get']);
+      expect(config.rules.first.statusCode, 444);
+      expect(config.rules.last.enabled, isFalse);
     });
   });
 }

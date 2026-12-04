@@ -2,7 +2,6 @@ import 'dart:ui';
 import 'dart:math' as math;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:flutter/services.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import '../../../../core/localization/l10n_x.dart';
 import '../../../../core/performance/performance_mode.dart';
@@ -90,40 +89,41 @@ class _FrostedOverlayMenuButtonState extends State<FrostedOverlayMenuButton>
     final renderBox = context.findRenderObject() as RenderBox;
     final size = renderBox.size;
     final offset = renderBox.localToGlobal(Offset.zero);
-    final screenWidth = MediaQuery.of(context).size.width;
+    final screenSize = MediaQuery.of(context).size;
+    final screenWidth = screenSize.width;
 
     showOverlayMenu(
       contentBuilder: (ctx) {
         // 在浮层内读取，开关变化时浮层也能即时更新。
         final reduceEffects = PerformanceModeScope.of(ctx);
-        const mainMenuWidth = 220.0;
-        const submenuWidth = 174.0;
-        const gap = 8.0;
-        const rowHeight = 43.0;
+        final menuWidth = math.min(232.0, screenWidth - 24);
         final menuTop = offset.dy + size.height + 12;
-        final menuRight = screenWidth - offset.dx - size.width;
-        final mainLeft = screenWidth - menuRight - mainMenuWidth;
-        final activeSubmenuIndex = _activeSubmenuIndex;
-        final submenuItem = activeSubmenuIndex == null
-            ? null
-            : widget.items[activeSubmenuIndex];
-        final showSubmenu = submenuItem?.hasSubmenu ?? false;
-        final submenuLeft = mainLeft >= submenuWidth + gap
-            ? mainLeft - submenuWidth - gap
-            : mainLeft + mainMenuWidth + gap;
-        final clampedSubmenuLeft = submenuLeft.clamp(
+        final menuRight = (screenWidth - offset.dx - size.width).clamp(
           8.0,
-          screenWidth - submenuWidth - 8,
+          screenWidth - menuWidth - 8,
+        );
+        // 下方空间不足且上方更宽裕时向上展开，避免按钮靠近底部或键盘
+        // 弹出时菜单被挤出屏幕。面板内部仍可滚动。
+        final spaceBelow = screenSize.height - menuTop - 12;
+        final spaceAbove = offset.dy - 12;
+        final openAbove = spaceBelow < 200 && spaceAbove > spaceBelow;
+        final available = openAbove ? spaceAbove : spaceBelow;
+        final maxMenuHeight = math.max(
+          120.0,
+          math.min(available, screenSize.height * 0.72),
         );
 
         return [
           Positioned(
-            top: menuTop,
+            top: openAbove ? null : menuTop,
+            bottom: openAbove ? screenSize.height - offset.dy + 12 : null,
             right: menuRight,
             child: FadeTransition(
               opacity: _animationController,
               child: ScaleTransition(
-                alignment: Alignment.topRight,
+                alignment: openAbove
+                    ? Alignment.bottomRight
+                    : Alignment.topRight,
                 scale: Tween<double>(begin: 0.8, end: 1.0).animate(
                   CurvedAnimation(
                     parent: _animationController,
@@ -133,36 +133,13 @@ class _FrostedOverlayMenuButtonState extends State<FrostedOverlayMenuButton>
                 ),
                 child: _buildMenuPanel(
                   widget.items,
+                  width: menuWidth,
+                  maxHeight: maxMenuHeight,
                   reduceEffects: reduceEffects,
                 ),
               ),
             ),
           ),
-          if (showSubmenu)
-            Positioned(
-              top:
-                  menuTop + (activeSubmenuIndex! * rowHeight).clamp(0.0, 220.0),
-              left: clampedSubmenuLeft,
-              child: FadeTransition(
-                opacity: _animationController,
-                child: ScaleTransition(
-                  alignment: Alignment.topRight,
-                  scale: Tween<double>(begin: 0.92, end: 1.0).animate(
-                    CurvedAnimation(
-                      parent: _animationController,
-                      curve: Curves.easeOutCubic,
-                      reverseCurve: Curves.easeIn,
-                    ),
-                  ),
-                  child: _buildMenuPanel(
-                    submenuItem!.children,
-                    width: submenuWidth,
-                    isSubmenu: true,
-                    reduceEffects: reduceEffects,
-                  ),
-                ),
-              ),
-            ),
         ];
       },
       onOverlayBuilt: () {
@@ -190,8 +167,8 @@ class _FrostedOverlayMenuButtonState extends State<FrostedOverlayMenuButton>
 
   Widget _buildMenuPanel(
     List<FrostedMenuItem> items, {
-    double width = 220,
-    bool isSubmenu = false,
+    double width = 232,
+    double maxHeight = 420,
     bool reduceEffects = false,
   }) {
     final panelColor = reduceEffects
@@ -206,37 +183,55 @@ class _FrostedOverlayMenuButtonState extends State<FrostedOverlayMenuButton>
                 )
               : CupertinoColors.systemBackground.color.withValues(alpha: 0.75));
 
-    final panel = Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        for (int i = 0; i < items.length; i++) ...[
-          _FrostedMenuItemWidget(
-            item: items[i],
-            isDark: widget.isDark,
-            isSubmenuActive: !isSubmenu && _activeSubmenuIndex == i,
-            onTap: () {
-              if (!isSubmenu && items[i].hasSubmenu) {
-                setState(() => _activeSubmenuIndex = i);
-                rebuildOverlay();
-                return;
-              }
-              _closeMenu();
-              items[i].action();
-            },
-          ),
-          if (i < items.length - 1)
-            Container(
-              height: 0.5,
-              color: widget.isDark
-                  ? CupertinoColors.white.withValues(alpha: 0.1)
-                  : CupertinoColors.black.withValues(alpha: 0.08),
+    final panel = SingleChildScrollView(
+      physics: const BouncingScrollPhysics(),
+      padding: EdgeInsets.zero,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (int i = 0; i < items.length; i++) ...[
+            _FrostedMenuItemWidget(
+              item: items[i],
+              isDark: widget.isDark,
+              expanded: _activeSubmenuIndex == i,
+              onTap: () {
+                if (items[i].hasSubmenu) {
+                  setState(() {
+                    _activeSubmenuIndex = _activeSubmenuIndex == i ? null : i;
+                  });
+                  rebuildOverlay();
+                  return;
+                }
+                _closeMenu();
+                items[i].action();
+              },
             ),
+            if (items[i].hasSubmenu)
+              _InlineSubmenu(
+                key: ValueKey('frosted-submenu-$i'),
+                item: items[i],
+                isDark: widget.isDark,
+                expanded: _activeSubmenuIndex == i,
+                onSelected: (child) {
+                  _closeMenu();
+                  child.action();
+                },
+              ),
+            if (i < items.length - 1)
+              Container(
+                height: 0.5,
+                color: widget.isDark
+                    ? CupertinoColors.white.withValues(alpha: 0.1)
+                    : CupertinoColors.black.withValues(alpha: 0.08),
+              ),
+          ],
         ],
-      ],
+      ),
     );
 
     return Container(
       width: width,
+      constraints: BoxConstraints(maxHeight: maxHeight),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
         color: panelColor,
@@ -393,17 +388,93 @@ class _FrostedOverlayMenuButtonState extends State<FrostedOverlayMenuButton>
   }
 }
 
+/// 一层菜单内的折叠子菜单。
+///
+/// 子项不再另开浮层，而是在父项下方平滑展开；缩进和一条短引导线让层级
+/// 清楚，但视觉上仍然属于同一个面板。高度由外层面板的滚动区域接管。
+class _InlineSubmenu extends StatelessWidget {
+  const _InlineSubmenu({
+    super.key,
+    required this.item,
+    required this.isDark,
+    required this.expanded,
+    required this.onSelected,
+  });
+
+  final FrostedMenuItem item;
+  final bool isDark;
+  final bool expanded;
+  final ValueChanged<FrostedMenuItem> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final tint = isDark
+        ? CupertinoColors.white.withValues(alpha: 0.035)
+        : CupertinoColors.black.withValues(alpha: 0.025);
+    final line = isDark
+        ? CupertinoColors.white.withValues(alpha: 0.16)
+        : CupertinoColors.black.withValues(alpha: 0.1);
+
+    return AnimatedSize(
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeOutCubic,
+      alignment: Alignment.topCenter,
+      clipBehavior: Clip.hardEdge,
+      child: !expanded
+          ? const SizedBox(width: double.infinity)
+          : Padding(
+              padding: const EdgeInsets.fromLTRB(12, 0, 8, 6),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: tint,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                    color: line.withValues(alpha: 0.45),
+                    width: 0.5,
+                  ),
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var i = 0; i < item.children.length; i++) ...[
+                      _FrostedMenuItemWidget(
+                        item: item.children[i],
+                        isDark: isDark,
+                        isSubmenu: true,
+                        onTap: () => onSelected(item.children[i]),
+                      ),
+                      if (i < item.children.length - 1)
+                        Padding(
+                          padding: const EdgeInsets.only(left: 34),
+                          child: Container(
+                            height: 0.5,
+                            color: isDark
+                                ? CupertinoColors.white.withValues(alpha: 0.08)
+                                : CupertinoColors.black.withValues(alpha: 0.06),
+                          ),
+                        ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+    );
+  }
+}
+
 /// 菜单项组件（带按压状态和触感反馈）
 class _FrostedMenuItemWidget extends StatefulWidget {
   final FrostedMenuItem item;
   final bool isDark;
-  final bool isSubmenuActive;
+  final bool expanded;
+  final bool isSubmenu;
   final VoidCallback onTap;
 
   const _FrostedMenuItemWidget({
     required this.item,
     required this.isDark,
-    this.isSubmenuActive = false,
+    this.expanded = false,
+    this.isSubmenu = false,
     required this.onTap,
   });
 
@@ -422,6 +493,7 @@ class _FrostedMenuItemWidgetState extends State<_FrostedMenuItemWidget> {
     final textColor = widget.item.isDestructive
         ? CupertinoColors.destructiveRed
         : defaultColor;
+    final isSubmenu = widget.isSubmenu;
 
     return GestureDetector(
       onTapDown: (_) => setState(() => _isPressed = true),
@@ -439,30 +511,33 @@ class _FrostedMenuItemWidgetState extends State<_FrostedMenuItemWidget> {
             ? (widget.isDark
                   ? CupertinoColors.white.withValues(alpha: 0.1)
                   : CupertinoColors.black.withValues(alpha: 0.1))
-            : widget.isSubmenuActive
+            : widget.expanded
             ? (widget.isDark
                   ? CupertinoColors.white.withValues(alpha: 0.08)
                   : CupertinoColors.black.withValues(alpha: 0.06))
             : const Color(0x00000000),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+        padding: EdgeInsets.symmetric(
+          horizontal: isSubmenu ? 10 : 14,
+          vertical: isSubmenu ? 9 : 11,
+        ),
         child: Row(
           children: [
             widget.item.iconWidget ??
                 Icon(
                   widget.item.icon,
-                  size: 18,
+                  size: isSubmenu ? 16 : 18,
                   color: widget.item.isDestructive
                       ? CupertinoColors.destructiveRed
                       : widget.item.iconColor,
                 ),
-            const SizedBox(width: 12),
+            SizedBox(width: isSubmenu ? 9 : 12),
             Expanded(
               child: Text(
                 widget.item.text,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 15,
+                  fontSize: isSubmenu ? 14 : 15,
                   fontWeight: widget.item.isDestructive
                       ? FontWeight.w500
                       : FontWeight.w400,
@@ -472,10 +547,17 @@ class _FrostedMenuItemWidgetState extends State<_FrostedMenuItemWidget> {
             ),
             if (widget.item.hasSubmenu) ...[
               const SizedBox(width: 8),
-              Icon(
-                CupertinoIcons.chevron_right,
-                size: 13,
-                color: AppColors.tertiaryLabel(context).withValues(alpha: 0.5),
+              AnimatedRotation(
+                turns: widget.expanded ? 0.25 : 0,
+                duration: const Duration(milliseconds: 200),
+                curve: Curves.easeOutCubic,
+                child: Icon(
+                  CupertinoIcons.chevron_right,
+                  size: 13,
+                  color: AppColors.tertiaryLabel(
+                    context,
+                  ).withValues(alpha: 0.5),
+                ),
               ),
             ],
           ],

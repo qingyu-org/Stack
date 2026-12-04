@@ -114,60 +114,69 @@ class _SwipeActionCellState extends State<SwipeActionCell>
         final isOpen = _animation.value > 0.02;
         return Stack(
           children: [
-            Positioned.fill(
-              child: IgnorePointer(
-                ignoring: !isOpen,
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  child: SizedBox(
-                    width: widget.actionWidth,
-                    child: LayoutBuilder(
-                      builder: (context, constraints) {
-                        final count = widget.actions.length;
-                        final available = constraints.maxHeight;
-                        // 间距同时受卡片高度约束，动作数量很多时也不会把
-                        // 整列撑出卡片。
-                        final idealGap = available >= 140 ? 10.0 : 8.0;
-                        final gapLimit = count > 1
-                            ? available / (count * 4)
-                            : 0.0;
-                        final gap = available >= 40
-                            ? (idealGap < gapLimit ? idealGap : gapLimit)
-                            : 0.0;
-                        // 卡片高度不足时自动缩小按钮，避免竖向排布溢出。
-                        final perSlot = available.isFinite
-                            ? (available - gap * (count - 1)) / count
-                            : 56.0;
-                        final showLabel = perSlot >= 42;
-                        final size = showLabel
-                            ? (perSlot - 14).clamp(24.0, 40.0)
-                            : (perSlot - 2).clamp(0.0, 40.0);
+            // 只在卡片真正滑开后绘制操作按钮。卡片本身是半透明的，如果
+            // 按钮整列放在卡片背后，静止时就会透出“已滑开”的假象；这里
+            // 用与位移等宽的裁剪区域，让按钮随着卡片左移逐段露出来。
+            if (offset > 0.2)
+              Positioned(
+                top: 0,
+                right: 0,
+                bottom: 0,
+                width: offset,
+                child: ClipRect(
+                  child: OverflowBox(
+                    alignment: Alignment.centerRight,
+                    minWidth: widget.actionWidth,
+                    maxWidth: widget.actionWidth,
+                    child: SizedBox(
+                      width: widget.actionWidth,
+                      child: LayoutBuilder(
+                        builder: (context, constraints) {
+                          final count = widget.actions.length;
+                          final available = constraints.maxHeight;
+                          // 间距同时受卡片高度约束，动作数量很多时也不会把
+                          // 整列撑出卡片。
+                          final idealGap = available >= 140 ? 10.0 : 8.0;
+                          final gapLimit = count > 1
+                              ? available / (count * 4)
+                              : 0.0;
+                          final gap = available >= 40
+                              ? (idealGap < gapLimit ? idealGap : gapLimit)
+                              : 0.0;
+                          // 卡片高度不足时自动缩小按钮，避免竖向排布溢出。
+                          final perSlot = available.isFinite
+                              ? (available - gap * (count - 1)) / count
+                              : 56.0;
+                          final showLabel = perSlot >= 42;
+                          final size = showLabel
+                              ? (perSlot - 14).clamp(24.0, 40.0)
+                              : (perSlot - 2).clamp(0.0, 40.0);
 
-                        return Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            for (var i = 0; i < count; i++) ...[
-                              if (i > 0) SizedBox(height: gap),
-                              _SwipeActionButton(
-                                key: widget.actions[i].key,
-                                action: widget.actions[i],
-                                size: size,
-                                showLabel: showLabel,
-                                onTap: () {
-                                  AppHaptics.lightImpact();
-                                  _close();
-                                  widget.actions[i].onTap();
-                                },
-                              ),
+                          return Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              for (var i = 0; i < count; i++) ...[
+                                if (i > 0) SizedBox(height: gap),
+                                _SwipeActionButton(
+                                  key: widget.actions[i].key,
+                                  action: widget.actions[i],
+                                  size: size,
+                                  showLabel: showLabel,
+                                  onTap: () {
+                                    AppHaptics.lightImpact();
+                                    _close();
+                                    widget.actions[i].onTap();
+                                  },
+                                ),
+                              ],
                             ],
-                          ],
-                        );
-                      },
+                          );
+                        },
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
             Transform.translate(
               key: const ValueKey('swipe-action-content'),
               offset: Offset(-offset, 0),

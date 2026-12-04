@@ -41,6 +41,10 @@ void main() {
       ),
     );
 
+    // 静止时操作按钮不绘制，半透明卡片不会透出按钮。
+    expect(find.text('Start'), findsNothing);
+    expect(find.text('Delete'), findsNothing);
+
     await tester.drag(find.text('card'), const Offset(-160, 0));
     await tester.pumpAndSettle();
 

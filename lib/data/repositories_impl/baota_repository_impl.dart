@@ -72,6 +72,18 @@ class BaotaRepositoryImpl implements BaotaRepository {
   ) => _dockerApi.operate(container, operation);
 
   @override
+  Future<BaotaDockerContainerConfig> getDockerContainerConfig(String id) =>
+      _dockerApi.getContainerConfig(id);
+
+  @override
+  Future<void> createDockerContainer(BaotaDockerContainerConfig config) =>
+      _dockerApi.createContainer(config);
+
+  @override
+  Future<void> updateDockerContainer(BaotaDockerContainerConfig config) =>
+      _dockerApi.updateContainer(config);
+
+  @override
   Future<BaotaFileList> listFiles(String path) => _fileApi.listDir(path);
 
   @override
@@ -133,4 +145,36 @@ class BaotaRepositoryImpl implements BaotaRepository {
 
   @override
   Future<BaotaWafOverview?> getWafOverview() => _wafApi.getOverview();
+
+  @override
+  Future<BaotaWafConfig> getWafConfig() => _wafApi.getConfig();
+
+  @override
+  Future<BaotaWafLogPage> listWafLogs({
+    int page = 1,
+    int limit = 20,
+    String keyword = '',
+    String startTime = '',
+    String endTime = '',
+  }) => _wafApi.getLogs(
+    page: page,
+    limit: limit,
+    keyword: keyword,
+    startTime: startTime,
+    endTime: endTime,
+  );
+
+  @override
+  Future<void> setWafEnabled(bool enabled) => _wafApi.setEnabled(enabled);
+
+  @override
+  Future<void> setWafLogEnabled(bool enabled) => _wafApi.setLogEnabled(enabled);
+
+  @override
+  Future<void> setWafRuleEnabled(String key, bool enabled) =>
+      _wafApi.setRuleEnabled(key, enabled);
+
+  @override
+  Future<void> setWafRuleStatus(String key, int statusCode) =>
+      _wafApi.setRuleStatus(key, statusCode);
 }
