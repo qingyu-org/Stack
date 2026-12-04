@@ -82,14 +82,18 @@ def update_string_file(path: Path, values: dict[str, str]) -> None:
 
 def ensure_localized_strings(root: Path) -> None:
     """Create/update zh_CN resources next to every base string table."""
-    for base in root.rglob("resources/base/element/string.json"):
-        localized_dir = base.parent.parent.parent / "zh_CN" / "element"
-        localized = localized_dir / "string.json"
-        localized_dir.mkdir(parents=True, exist_ok=True)
-        if not localized.exists():
-            shutil.copyfile(base, localized)
-        update_string_file(base, STRING_VALUES)
-        update_string_file(localized, STRING_VALUES_ZH)
+    for resources in (
+        root / "AppScope/resources",
+        root / "entry/src/main/resources",
+    ):
+        for base in resources.glob("base/element/string.json"):
+            localized_dir = base.parent.parent.parent / "zh_CN" / "element"
+            localized = localized_dir / "string.json"
+            localized_dir.mkdir(parents=True, exist_ok=True)
+            if not localized.exists():
+                shutil.copyfile(base, localized)
+            update_string_file(base, STRING_VALUES)
+            update_string_file(localized, STRING_VALUES_ZH)
 
 
 def copy_icon(source: Path, target: Path) -> None:
@@ -123,7 +127,8 @@ def main() -> int:
         print(f"OHOS project not found: {root}")
         return 1
 
-    app_files = list(root.rglob("app.json5"))
+    app_files = [root / "AppScope/app.json5"]
+    app_files = [path for path in app_files if path.is_file()]
     for path in app_files:
         source = path.read_text(encoding="utf-8")
         source = replace_json_string(source, "bundleName", args.bundle)
@@ -138,7 +143,8 @@ def main() -> int:
         path.write_text(source, encoding="utf-8")
         print(f"brand app: {path}")
 
-    for path in root.rglob("module.json5"):
+    module_files = [root / "entry/src/main/module.json5"]
+    for path in [path for path in module_files if path.is_file()]:
         source = path.read_text(encoding="utf-8")
         source = replace_json_string(source, "label", "$string:EntryAbility_label")
         source = replace_json_string(source, "icon", "$media:icon")
@@ -146,16 +152,30 @@ def main() -> int:
         path.write_text(source, encoding="utf-8")
         print(f"brand module: {path}")
 
-    for string_file in root.rglob("element/string.json"):
-        if "zh_CN" not in string_file.parts:
-            update_string_file(string_file, STRING_VALUES)
+    resource_roots = (
+        root / "AppScope/resources",
+        root / "entry/src/main/resources",
+    )
+    for resources in resource_roots:
+        if not resources.is_dir():
+            continue
+        for string_file in resources.glob("*/element/string.json"):
+            if "zh_CN" not in string_file.parts:
+                update_string_file(string_file, STRING_VALUES)
     ensure_localized_strings(root)
 
     # Ensure the two resource media roots exist even if a template variant
     # omitted one; app.json5/module.json5 now reference these names.
     app_media = root / "AppScope/resources/base/media"
     entry_media = root / "entry/src/main/resources/base/media"
-    for media in dict.fromkeys((app_media, entry_media, *root.rglob("media"))):
+    # Only touch the app's own resource folders. `oh_modules` may contain
+    # package media directories after `flutter pub get`; traversing those would
+    # overwrite dependency icons and slow the build down.
+    media_dirs = [
+        *((root / "AppScope/resources").glob("*/media")),
+        *((root / "entry/src/main/resources").glob("*/media")),
+    ]
+    for media in dict.fromkeys((app_media, entry_media, *media_dirs)):
         if not media.is_dir():
             media.mkdir(parents=True, exist_ok=True)
         for name in ("app_icon.png", "icon.png"):
