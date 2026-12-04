@@ -3,8 +3,10 @@
 > 状态：实验性。鸿蒙包不参与正式发布，也不会影响 Android / iOS / Windows 的构建。
 >
 > 已验证：工作流可以产出 **unsigned HAP**（debug，约 218 MB，包含 arm64-v8a 与
-> x86_64 引擎和 `kernel_blob.bin`）。配置 AppGallery 签名 Secrets 后，同一工作流会
-> 额外产出 `entry-default-signed.hap`。尚未在真机/模拟器安装运行。
+> x86_64 引擎和 `kernel_blob.bin`）。核心插件（偏好设置、目录、安全存储、文件选择、
+> URL、分享、应用信息、生物识别）已接入 OHOS 实现并通过编译。配置 AppGallery 签名
+> Secrets 后，同一工作流会额外产出 `entry-default-signed.hap`。尚未在真机/模拟器
+> 安装运行。
 
 Flutter 官方尚未支持鸿蒙。当前可行路线是使用 OpenHarmony SIG 维护的 Flutter 分支，
 配合 HarmonyOS Command Line Tools（hvigor / ohpm / SDK）构建 HAP。
@@ -24,8 +26,29 @@ Flutter 官方尚未支持鸿蒙。当前可行路线是使用 OpenHarmony SIG �
 - 克隆 OpenHarmony Flutter SDK，并为浅克隆补一个本地版本 tag；
 - 为 `modal_bottom_sheet`、`xterm` 补 `TargetPlatform.ohos` 分支（仅构建期）；
 - 用 `flutter create --platforms ohos` 生成 `ohos/` 工程；
+- 用 OHOS 专用 fork 覆盖 `file_picker`、`flutter_secure_storage`（仅构建期）；
+- 写入 `INTERNET` 与 `ACCESS_BIOMETRIC` 权限；
 - 执行 `flutter build hap`，再由 `hvigorw assembleHap` 打包；
 - 上传 HAP 与构建日志，并校验 HAP 确实存在。
+
+## 功能打通状态
+
+| 能力 | OHOS 实现 |
+| --- | --- |
+| 面板网络请求 / WebSocket | `dio`、`web_socket_channel`（纯 Dart）+ `INTERNET` 权限 |
+| 本地设置 / 列表状态 | `shared_preferences_ohos` |
+| 应用文档目录 / 缓存目录 | `path_provider_ohos` |
+| API Key / SSH 凭据 | `flutter_secure_storage` OHOS fork；插件不可用时回退到 SharedPreferences |
+| 文件选择 / 上传 / 证书导入 | `file_picker` OHOS fork |
+| 打开外部链接 | `url_launcher_ohos` |
+| 系统分享 | `share_plus_ohos` |
+| 应用版本 / User-Agent | `package_info_plus_harmonyos` |
+| 生物识别 / 应用锁 | `local_auth_ohos` + `ACCESS_BIOMETRIC` |
+| 应用内 WebView | OHOS 无实现，MySQL 管理页改为打开系统浏览器 |
+| 动态 App 图标 | 仅 iOS 启用，OHOS 不调用 |
+
+这些实现目前只完成了编译验证；网络、文件、安全存储、生物识别等需要在模拟器或真机上
+实际点一遍，才算真正打通。
 
 ## 版本配套
 
@@ -114,22 +137,23 @@ hdc shell aa start -a EntryAbility -b com.qingyu.stack.mono_dash -m entry
   `entry-default-unsigned.hap`。配置 AGC 签名 Secrets 后，工作流用
   `hap-sign-tool.jar` 生成 `entry-default-signed.hap`；模拟器安装不需要签名，
   真机安装需要 Profile 中包含设备 UDID。
-- **插件**：只有声明了 `ohos` 实现的插件才会被注册。当前依赖中的
-  `flutter_inappwebview`、`flutter_secure_storage`、`file_picker`、`share_plus`、
-  `local_auth`、`package_info_plus`、`dynamic_app_icon_flutter_plus` 等需要逐一核对
-  OHOS 支持；缺失实现的插件会在运行时报 `MissingPluginException`。构建成功不代表
-  这些能力可用。
+- **插件**：核心插件已接入 OHOS 实现，但 `flutter_inappwebview` 仍没有 OHOS 版本，
+  MySQL 管理页在 OHOS 上改为打开系统浏览器；`dynamic_app_icon_flutter_plus` 仅 iOS
+  使用。若其他插件在运行时抛出 `MissingPluginException`，会走代码里的降级路径。
+- **安全存储**：OHOS 使用 `flutter_secure_storage` fork；如果插件注册失败，
+  `StorageService` 会回退到 SharedPreferences，并在调试日志中明确提示（API Key 此时
+  不是加密存储）。
 - **第三方 Dart 包**：`modal_bottom_sheet` 与 `xterm` 的 `TargetPlatform` switch 缺少
   OHOS 分支，工作流在 pub cache 中临时打补丁；长期方案是使用带 OHOS 适配的分支或
   等待上游支持。
 - **工程目录**：`ohos/` 目前由 CI 现场生成，仓库里没有提交。若要长期维护鸿蒙工程
   （图标、权限、签名配置），应在本机用 OHOS Flutter SDK 生成后提交。
-- **未验证**：尚未在鸿蒙模拟器或真机上安装运行；网络、文件、WebView、安全存储等
-  核心能力都还没有在 OHOS 上验证。
+- **未验证**：尚未在鸿蒙模拟器或真机上安装运行；网络、文件、安全存储、生物识别等
+  核心能力都还没有在 OHOS 上实际验证。
 
 ## 后续建议
 
-1. 为缺失 OHOS 实现的插件寻找社区适配版本或替换方案。
-2. 配置签名 Secrets，在真机上验证网络、文件、WebView、安全存储等核心能力。
+1. 在模拟器上安装 unsigned HAP，先确认能启动、能添加面板、能请求数据。
+2. 配置签名 Secrets，在真机上验证文件选择、安全存储、生物识别和 SSH 终端。
 3. 把 `ohos/` 工程与权限、图标配置纳入仓库。
 4. 稳定后再考虑把鸿蒙 HAP 纳入正式发布流程。
