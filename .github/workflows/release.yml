@@ -380,6 +380,16 @@ jobs:
             echo "::warning title=HarmonyOS HAP missing::Publishing Android artifacts only. Check the HarmonyOS job logs."
           fi
 
+      - name: Filter release assets
+        run: |
+          # CI artifacts also carry HAP build logs and diagnostic txt files;
+          # publish only installable packages.
+          mkdir -p release-assets
+          find artifacts -type f \
+            \( -name '*.apk' -o -name '*.aab' -o -name '*.hap' \) \
+            -exec cp {} release-assets/ \;
+          ls -lh release-assets
+
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
@@ -390,5 +400,5 @@ jobs:
           # pre-release and never become the latest stable release.
           prerelease: ${{ contains(env.RELEASE_TAG, '-') }}
           make_latest: ${{ contains(env.RELEASE_TAG, '-') && 'false' || 'true' }}
-          files: artifacts/**/*
+          files: release-assets/*
           fail_on_unmatched_files: true
