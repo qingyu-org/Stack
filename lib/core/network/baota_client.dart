@@ -351,6 +351,9 @@ class BaotaClient {
       case DioExceptionType.badResponse:
       case DioExceptionType.unknown:
         break;
+      default:
+        // Newer Dio releases may add enum values; map them like unknown.
+        break;
     }
 
     if (status == 401 || status == 403) {
@@ -418,6 +421,9 @@ class BaotaClient {
         return const BaotaException(BaotaFailureKind.network, '请求已取消');
       case DioExceptionType.badResponse:
       case DioExceptionType.unknown:
+        break;
+      default:
+        // Newer Dio releases may add enum values; map them like unknown.
         break;
     }
 

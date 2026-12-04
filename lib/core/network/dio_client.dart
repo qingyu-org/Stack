@@ -245,6 +245,9 @@ class DioClient {
       case DioExceptionType.badResponse:
       case DioExceptionType.unknown:
         break;
+      default:
+        // Newer Dio releases may add enum values; map them like unknown.
+        break;
     }
 
     if (status == 401) {

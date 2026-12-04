@@ -102,6 +102,29 @@ jobs:
           flutter create --platforms ohos --org com.qingyu.stack .
           flutter pub get
 
+      - name: Patch OHOS enum gaps in dependencies
+        run: |
+          set -euo pipefail
+          # modal_bottom_sheet and xterm switch over TargetPlatform without an
+          # OHOS case, which the OHOS fork makes a compile error. Patch the
+          # pub cache for this build only; upstream needs real OHOS support.
+          cache="${PUB_CACHE:-$HOME/.pub-cache}/hosted/pub.dev"
+          patch_switch() {
+            local marker="$1"
+            shift
+            for file in "$@"; do
+              [ -f "$file" ] || continue
+              grep -q 'TargetPlatform.ohos' "$file" && continue
+              sed -i "s|${marker}|case TargetPlatform.ohos:\n    ${marker}|" "$file"
+              echo "patched $file"
+            done
+          }
+          patch_switch 'case TargetPlatform.iOS:' \
+            "$cache"/modal_bottom_sheet-*/lib/src/bottom_sheet.dart \
+            "$cache"/modal_bottom_sheet-*/lib/src/bottom_sheet_route.dart
+          patch_switch 'case TargetPlatform.android:' \
+            "$cache"/xterm-*/lib/src/ui/shortcut/shortcuts.dart
+
       - name: Build HAP with Flutter
         continue-on-error: true
         env:
