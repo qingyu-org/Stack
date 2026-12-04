@@ -12,4 +12,4 @@ dependency_overrides:
     git:
       url: https://atomgit.com/oh-flutter/flutter_secure_storage.git
       path: flutter_secure_storage
-      ref: 11.2.0-ohos.1
+      ref: d3667ff4f3c8f259093a20dee88b50fff247626d
