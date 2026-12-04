@@ -270,6 +270,19 @@ jobs:
           fi
           ls -lh "$hap"
           echo "HAP: $hap"
+          meta=$(unzip -p "$hap" module.json)
+          grep -q "\"versionCode\":${HAP_VERSION_CODE}" <<<"$meta" || {
+            echo "HAP versionCode does not match $HAP_VERSION_CODE" >&2
+            exit 1
+          }
+          grep -q "\"bundleName\":\"${BUNDLE_NAME}\"" <<<"$meta" || {
+            echo "HAP bundleName does not match $BUNDLE_NAME" >&2
+            exit 1
+          }
+          unzip -p "$hap" resources.index | strings | grep -q 'FeatherStack' || {
+            echo "HAP does not contain the FeatherStack label" >&2
+            exit 1
+          }
 
       - name: Check signing secrets
         id: signing
