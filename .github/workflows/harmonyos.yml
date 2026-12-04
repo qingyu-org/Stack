@@ -41,7 +41,12 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             openjdk-21-jdk unzip libgl1-mesa-dev
-          echo "JAVA_HOME=$(dirname "$(dirname "$(readlink -f "$(which java)")")")" >> "$GITHUB_ENV"
+          # The runner ships a newer JDK; HarmonyOS CLI 26 expects JDK 21.
+          if [ -d /usr/lib/jvm/java-21-openjdk-amd64 ]; then
+            echo "JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64" >> "$GITHUB_ENV"
+          else
+            echo "JAVA_HOME=$(dirname "$(dirname "$(readlink -f "$(which java)")")")" >> "$GITHUB_ENV"
+          fi
 
       - name: Set up HarmonyOS command line tools
         uses: ErBWs/setup-ohos@v2
@@ -76,8 +81,11 @@ jobs:
             git clone --depth 1 --branch="$FLUTTER_REF" "$1" "$FLUTTER_OHOS_HOME"
           }
           clone "$FLUTTER_OHOS_REPO" || clone "$FLUTTER_OHOS_REPO_FALLBACK"
-          # Flutter derives its version from tags; shallow clones have none.
-          git -C "$FLUTTER_OHOS_HOME" fetch --depth 1 --tags origin || true
+          # A shallow clone has no tags, so Flutter reports 0.0.0-unknown and
+          # pub rejects every Flutter SDK constraint. Tag HEAD locally.
+          git -C "$FLUTTER_OHOS_HOME" tag -f 3.44.9 >/dev/null
+          rm -f "$FLUTTER_OHOS_HOME/bin/cache/flutter.version.json"
+          echo "FLUTTER_GIT_URL=$FLUTTER_OHOS_REPO" >> "$GITHUB_ENV"
           echo "$FLUTTER_OHOS_HOME/bin" >> "$GITHUB_PATH"
           echo "FLUTTER_ROOT=$FLUTTER_OHOS_HOME" >> "$GITHUB_ENV"
 
