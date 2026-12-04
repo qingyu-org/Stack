@@ -233,9 +233,14 @@ jobs:
             debug|release) ;;
             *) echo "Invalid build_mode: $BUILD_MODE" >&2; exit 1 ;;
           esac
-          flutter build hap \
-            "--$BUILD_MODE" \
-            --target-platform ohos-arm64
+          # The OHOS fork does not reliably honor --build-number and rewrites
+          # app.json5 from pubspec.yaml. Temporarily give pubspec the
+          # HarmonyOS-only versionCode so the generated HAP upgrades over the
+          # template's default 1000000. Restore the file even on failure.
+          cp pubspec.yaml "$RUNNER_TEMP/pubspec.yaml.hap-backup"
+          trap 'mv "$RUNNER_TEMP/pubspec.yaml.hap-backup" pubspec.yaml' EXIT
+          sed -i "s/^version: .*/version: ${VERSION_NAME}+${HAP_VERSION_CODE}/" pubspec.yaml
+          flutter build hap "--$BUILD_MODE" --target-platform ohos-arm64
 
       - name: Package HAP with hvigor
         continue-on-error: true
