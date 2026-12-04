@@ -104,6 +104,35 @@ jobs:
           cp scripts/harmonyos/pubspec_overrides.yaml pubspec_overrides.yaml
           flutter pub get
 
+      - name: Add OHOS permissions
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const file = 'ohos/entry/src/main/module.json5';
+          let source = fs.readFileSync(file, 'utf8');
+          const permissions = [
+            'ohos.permission.INTERNET',
+            'ohos.permission.ACCESS_BIOMETRIC',
+          ];
+          const block = '"requestPermissions": [\n' +
+            permissions
+              .map((name) => `          { "name": "${name}" }`)
+              .join(',\n') +
+            '\n        ]';
+          if (/"requestPermissions"\s*:\s*\[[\s\S]*?\]/.test(source)) {
+            source = source.replace(
+              /"requestPermissions"\s*:\s*\[[\s\S]*?\]/,
+              block,
+            );
+          } else {
+            source = source.replace(
+              /("module"\s*:\s*\{)/,
+              `$1\n      ${block},`,
+            );
+          }
+          fs.writeFileSync(file, source);
+          NODE
+
       - name: Patch OHOS enum gaps in dependencies
         run: |
           set -euo pipefail
