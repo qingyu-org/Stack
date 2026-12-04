@@ -166,3 +166,15 @@ jobs:
             ohos/entry/build/**/outputs/**/*.app
             ohos/**/build/**/*.log
             ohos/**/build/**/*.txt
+
+      - name: Verify unsigned HAP
+        run: |
+          # hvigor exits non-zero when no signing config is present, but it
+          # still emits entry-default-unsigned.hap. Make that the success signal.
+          hap=$(find ohos/entry/build -name '*.hap' -print -quit)
+          if [ -z "$hap" ]; then
+            echo "No HAP was produced" >&2
+            exit 1
+          fi
+          ls -lh "$hap"
+          echo "Unsigned HAP: $hap"
