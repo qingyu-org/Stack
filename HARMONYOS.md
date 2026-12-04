@@ -31,7 +31,8 @@ Flutter 官方尚未支持鸿蒙。当前可行路线是使用 OpenHarmony SIG �
 - 为 `modal_bottom_sheet`、`xterm` 补 `TargetPlatform.ohos` 分支（仅构建期）；
 - 用 `flutter create --platforms ohos` 生成 `ohos/` 工程；
 - 用 `scripts/harmonyos/brand_ohos.py` 写入 FeatherStack / 羽栈名称、品牌图标、
-  `cc.boring_lab.monodash` bundleName 与 pubspec 版本；
+  `cc.boring_lab.monodash` bundleName 与 pubspec 版本；HAP 的 `versionCode`
+  使用 `1000000 + pubspec build number`，保证覆盖安装时递增；
 - 用 OHOS 专用 fork 覆盖 `file_picker`、`flutter_secure_storage`（仅构建期）；
 - 写入 `INTERNET` 与 `ACCESS_BIOMETRIC` 权限；
 - 执行 `flutter build hap`，再由 `hvigorw assembleHap` 打包；

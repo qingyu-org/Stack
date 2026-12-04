@@ -145,9 +145,14 @@ jobs:
               exit 1
               ;;
           esac
+          # The generated OHOS template starts at versionCode 1000000. Keep a
+          # stable HarmonyOS-only base so HAP upgrades stay monotonic even when
+          # the Android build number is small.
+          HAP_VERSION_CODE=$((1000000 + VERSION_CODE))
           echo "VERSION_NAME=$VERSION_NAME" >> "$GITHUB_ENV"
           echo "VERSION_CODE=$VERSION_CODE" >> "$GITHUB_ENV"
-          echo "HarmonyOS version $VERSION_NAME ($VERSION_CODE)"
+          echo "HAP_VERSION_CODE=$HAP_VERSION_CODE" >> "$GITHUB_ENV"
+          echo "HarmonyOS version $VERSION_NAME ($HAP_VERSION_CODE)"
 
       - name: Add OHOS platform files
         run: |
@@ -167,7 +172,7 @@ jobs:
             --root ohos \
             --bundle "$BUNDLE_NAME" \
             --version-name "$VERSION_NAME" \
-            --version-code "$VERSION_CODE"
+            --version-code "$HAP_VERSION_CODE"
 
       - name: Add OHOS permissions
         run: |
