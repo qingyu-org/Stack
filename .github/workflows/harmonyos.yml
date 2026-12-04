@@ -24,7 +24,7 @@ permissions:
 
 jobs:
   build-hap:
-    name: Build unsigned HAP
+    name: Build HAP (signed if configured)
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -154,6 +154,82 @@ jobs:
             -p "buildMode=$BUILD_MODE" \
             --no-daemon
 
+      - name: Verify unsigned HAP
+        run: |
+          # hvigor exits non-zero when no signing config is present, but it
+          # still emits entry-default-unsigned.hap. Make that the success signal.
+          hap=$(find ohos/entry/build -name '*-unsigned.hap' -print -quit)
+          if [ -z "$hap" ]; then
+            hap=$(find ohos/entry/build -name '*.hap' -print -quit)
+          fi
+          if [ -z "$hap" ]; then
+            echo "No HAP was produced" >&2
+            exit 1
+          fi
+          ls -lh "$hap"
+          echo "HAP: $hap"
+
+      - name: Check signing secrets
+        id: signing
+        env:
+          KEYSTORE: ${{ secrets.HARMONYOS_KEYSTORE_BASE64 }}
+          CERT: ${{ secrets.HARMONYOS_CERT_BASE64 }}
+          PROFILE: ${{ secrets.HARMONYOS_PROFILE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE" ] && [ -n "$CERT" ] && [ -n "$PROFILE" ]; then
+            echo "HAS_SIGNING=true" >> "$GITHUB_ENV"
+            echo "AppGallery signing material found"
+          else
+            echo "No signing secrets; keeping the unsigned HAP only"
+          fi
+
+      - name: Sign HAP with AppGallery certificate
+        if: env.HAS_SIGNING == 'true'
+        env:
+          HARMONYOS_KEYSTORE_BASE64: ${{ secrets.HARMONYOS_KEYSTORE_BASE64 }}
+          HARMONYOS_CERT_BASE64: ${{ secrets.HARMONYOS_CERT_BASE64 }}
+          HARMONYOS_PROFILE_BASE64: ${{ secrets.HARMONYOS_PROFILE_BASE64 }}
+          HARMONYOS_KEY_ALIAS: ${{ secrets.HARMONYOS_KEY_ALIAS }}
+          HARMONYOS_KEYSTORE_PASSWORD: ${{ secrets.HARMONYOS_KEYSTORE_PASSWORD }}
+          HARMONYOS_KEY_PASSWORD: ${{ secrets.HARMONYOS_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          # Signing material comes from AppGallery Connect (debug or release
+          # certificate + profile). Never commit it; it lives in Actions Secrets.
+          mkdir -p signing
+          printf '%s' "$HARMONYOS_KEYSTORE_BASE64" | base64 -d > signing/harmony.p12
+          printf '%s' "$HARMONYOS_CERT_BASE64" | base64 -d > signing/harmony.cer
+          printf '%s' "$HARMONYOS_PROFILE_BASE64" | base64 -d > signing/harmony.p7b
+          tool=$(find "$DEVECO_SDK_HOME" -name hap-sign-tool.jar -print -quit)
+          if [ -z "$tool" ]; then
+            echo "hap-sign-tool.jar not found" >&2
+            exit 1
+          fi
+          if [ -z "$HARMONYOS_KEY_ALIAS" ]; then
+            echo "HARMONYOS_KEY_ALIAS is empty" >&2
+            exit 1
+          fi
+          hap=$(find ohos/entry/build -name '*-unsigned.hap' -print -quit)
+          if [ -z "$hap" ]; then
+            echo "Unsigned HAP not found" >&2
+            exit 1
+          fi
+          signed="$(dirname "$hap")/entry-default-signed.hap"
+          key_pwd="${HARMONYOS_KEY_PASSWORD:-$HARMONYOS_KEYSTORE_PASSWORD}"
+          java -jar "$tool" sign-app \
+            -mode localSign \
+            -keystoreFile signing/harmony.p12 \
+            -keystorePwd "$HARMONYOS_KEYSTORE_PASSWORD" \
+            -keyAlias "$HARMONYOS_KEY_ALIAS" \
+            -keyPwd "$key_pwd" \
+            -signAlg SHA256withECDSA \
+            -profileFile signing/harmony.p7b \
+            -appCertFile signing/harmony.cer \
+            -inFile "$hap" \
+            -outFile "$signed"
+          ls -lh "$signed"
+          echo "Signed HAP: $signed"
+
       - name: Upload HAP and logs
         if: always()
         uses: actions/upload-artifact@v4
@@ -166,15 +242,3 @@ jobs:
             ohos/entry/build/**/outputs/**/*.app
             ohos/**/build/**/*.log
             ohos/**/build/**/*.txt
-
-      - name: Verify unsigned HAP
-        run: |
-          # hvigor exits non-zero when no signing config is present, but it
-          # still emits entry-default-unsigned.hap. Make that the success signal.
-          hap=$(find ohos/entry/build -name '*.hap' -print -quit)
-          if [ -z "$hap" ]; then
-            echo "No HAP was produced" >&2
-            exit 1
-          fi
-          ls -lh "$hap"
-          echo "Unsigned HAP: $hap"

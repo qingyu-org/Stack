@@ -3,7 +3,8 @@
 > 状态：实验性。鸿蒙包不参与正式发布，也不会影响 Android / iOS / Windows 的构建。
 >
 > 已验证：工作流可以产出 **unsigned HAP**（debug，约 218 MB，包含 arm64-v8a 与
-> x86_64 引擎和 `kernel_blob.bin`）。尚未签名，也未在真机/模拟器安装运行。
+> x86_64 引擎和 `kernel_blob.bin`）。配置 AppGallery 签名 Secrets 后，同一工作流会
+> 额外产出 `entry-default-signed.hap`。尚未在真机/模拟器安装运行。
 
 Flutter 官方尚未支持鸿蒙。当前可行路线是使用 OpenHarmony SIG 维护的 Flutter 分支，
 配合 HarmonyOS Command Line Tools（hvigor / ohpm / SDK）构建 HAP。
@@ -36,11 +37,59 @@ Flutter 官方尚未支持鸿蒙。当前可行路线是使用 OpenHarmony SIG �
 | compileSdkVersion | 26.0.0 |
 | compatibleSdkVersion | 5.0.5(17) |
 
+## 签名：能复用安卓签名吗？
+
+**不能直接复用。** 鸿蒙的安装校验使用三件套：
+
+- `.p12` 密钥库（鸿蒙使用 PKCS#12；安卓的 JKS 不能直接用于 DevEco 的 CSR 流程）
+- AppGallery Connect 签发的 `.cer` 数字证书
+- AppGallery Connect 签发的 `.p7b` Profile（Debug Profile 里还要登记设备 UDID）
+
+安卓 keystore 里的密钥对在密码学上可以转换成 PKCS#12，但证书和 Profile 仍然必须是
+鸿蒙体系签发的；跨平台复用同一把应用签名密钥也不推荐。如果确实想复用密钥对，可以
+把 JKS 转成 PKCS#12，再用它生成 CSR 到 AGC 申请鸿蒙证书；但安卓的 `.cer`/`.jks`
+本身不能直接作为鸿蒙签名材料。最省事的做法是为鸿蒙单独生成一把 ECC P-256 的 `.p12`。
+
+**只在模拟器上跑**：不需要签名，工作流产出的 unsigned HAP 可以直接安装。
+**真机 / 上架**：需要华为开发者账号，在 AGC 完成：
+
+1. 创建鸿蒙应用，`bundleName` 与 `ohos/entry/src/main/module.json5` 一致；
+2. 生成 `.p12` 和 `.csr`，在 AGC 申请调试或发布证书 `.cer`；
+3. 申请 Debug/Release Profile `.p7b`（Debug 要先把设备 UDID 加进去）；
+4. 把 `.p12`、`.cer`、`.p7b` 分别 base64 后写入 Actions Secrets。
+
+工作流识别的 Secrets：
+
+| Secret | 内容 |
+| --- | --- |
+| `HARMONYOS_KEYSTORE_BASE64` | `.p12` 的 base64 |
+| `HARMONYOS_CERT_BASE64` | `.cer` 的 base64 |
+| `HARMONYOS_PROFILE_BASE64` | `.p7b` 的 base64 |
+| `HARMONYOS_KEY_ALIAS` | 密钥别名 |
+| `HARMONYOS_KEYSTORE_PASSWORD` | 密钥库口令 |
+| `HARMONYOS_KEY_PASSWORD` | 密钥口令（留空则复用密钥库口令） |
+
+配置后工作流会调用 SDK 自带的 `hap-sign-tool.jar`，在 unsigned HAP 旁生成
+`entry-default-signed.hap`；未配置时只产出 unsigned HAP。签名材料不要提交到仓库。
+
+base64 命令示例：
+
+```bash
+# Linux / macOS
+base64 -w0 harmony.p12 > harmony.p12.b64
+```
+
+```powershell
+# Windows PowerShell
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("harmony.p12")) | Set-Clipboard
+```
+
 ## 已知限制
 
 - **签名**：`hvigor` 在未配置签名时会报错退出，但仍产出
-  `entry-default-unsigned.hap`。安装到真机或上架 AppGallery 需要华为开发者账号、
-  应用证书与 Profile，签名材料不能提交到仓库，应放在 Actions Secrets。
+  `entry-default-unsigned.hap`。配置 AGC 签名 Secrets 后，工作流用
+  `hap-sign-tool.jar` 生成 `entry-default-signed.hap`；模拟器安装不需要签名，
+  真机安装需要 Profile 中包含设备 UDID。
 - **插件**：只有声明了 `ohos` 实现的插件才会被注册。当前依赖中的
   `flutter_inappwebview`、`flutter_secure_storage`、`file_picker`、`share_plus`、
   `local_auth`、`package_info_plus`、`dynamic_app_icon_flutter_plus` 等需要逐一核对
