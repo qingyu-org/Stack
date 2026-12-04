@@ -1,6 +1,6 @@
 flutter_launcher_icons:
   android: true
   ios: true
-  image_path: assets/icons/1panel_mate_app_icon_1.png
+  image_path: assets/icons/featherstack-default.png
   remove_alpha_ios: true
   min_sdk_android: 21

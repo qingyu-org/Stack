@@ -1,6 +1,7 @@
 # 鸿蒙（HarmonyOS / OpenHarmony）打包探索
 
-> 状态：实验性。鸿蒙包不参与正式发布，也不会影响 Android / iOS / Windows 的构建。
+> 状态：实验性。鸿蒙包已接入 Release 工作流，会作为可选产物随 Android 一起发布；
+> HAP 构建失败时 Release 仍会发布 Android 包，并在日志中给出警告。
 >
 > 已验证：工作流可以产出 **unsigned HAP**（debug，约 218 MB，包含 arm64-v8a 与
 > x86_64 引擎和 `kernel_blob.bin`）。核心插件（偏好设置、目录、安全存储、文件选择、
@@ -13,12 +14,15 @@ Flutter 官方尚未支持鸿蒙。当前可行路线是使用 OpenHarmony SIG �
 
 ## 工作流
 
-`.github/workflows/harmonyos.yml` 只能手动触发：
+`.github/workflows/harmonyos.yml` 既可以被 Release 工作流复用，也可以手动触发：
 
-1. 打开 GitHub Actions → **HarmonyOS HAP (experimental)** → **Run workflow**。
-2. `flutter_ref` 默认 `oh-3.44.9-release`（Flutter 3.44.9 + OHOS 适配，Dart 3.12）。
-3. `build_mode` 可选 `debug` / `release`。
-4. 构建完成后下载 `harmonyos-<mode>-hap` 工件。
+1. 打 `v*` 标签（或手动运行 Release）时，Release 会调用本工作流构建 `release` HAP。
+2. 也可以在 Actions → **HarmonyOS HAP** → **Run workflow** 手动构建。
+3. `flutter_ref` 默认 `oh-3.44.9-release`（Flutter 3.44.9 + OHOS 适配，Dart 3.12）。
+4. `build_mode` 可选 `debug` / `release`。
+5. 构建完成后下载 `harmonyos-<mode>-hap` 工件；材料齐全时同时包含
+   `FeatherStack-<version>-ohos-signed.hap`，未配置签名时则是
+   `FeatherStack-<version>-ohos-unsigned.hap`。
 
 工作流会：
 
@@ -26,6 +30,8 @@ Flutter 官方尚未支持鸿蒙。当前可行路线是使用 OpenHarmony SIG �
 - 克隆 OpenHarmony Flutter SDK，并为浅克隆补一个本地版本 tag；
 - 为 `modal_bottom_sheet`、`xterm` 补 `TargetPlatform.ohos` 分支（仅构建期）；
 - 用 `flutter create --platforms ohos` 生成 `ohos/` 工程；
+- 用 `scripts/harmonyos/brand_ohos.py` 写入 FeatherStack / 羽栈名称、品牌图标、
+  `cc.boring_lab.monodash` bundleName 与 pubspec 版本；
 - 用 OHOS 专用 fork 覆盖 `file_picker`、`flutter_secure_storage`（仅构建期）；
 - 写入 `INTERNET` 与 `ACCESS_BIOMETRIC` 权限；
 - 执行 `flutter build hap`，再由 `hvigorw assembleHap` 打包；
@@ -77,7 +83,7 @@ Flutter 官方尚未支持鸿蒙。当前可行路线是使用 OpenHarmony SIG �
 **真机 / 上架**：需要华为开发者账号，在 AGC 完成：
 
 1. 创建鸿蒙应用，`bundleName` 必须与 HAP 一致：当前为
-   `com.qingyu.stack.mono_dash`（来自 `ohos/entry/src/main/module.json5`）；
+   `cc.boring_lab.monodash`（与 Android applicationId 一致）；
 2. 生成 `.p12` 和 `.csr`，在 AGC 申请调试或发布证书 `.cer`；
 3. 申请 Debug/Release Profile `.p7b`（Debug 要先把设备 UDID 加进去）；
 4. 把 `.p12`、`.cer`、`.p7b` 分别 base64 后写入 Actions Secrets。
@@ -93,8 +99,9 @@ Flutter 官方尚未支持鸿蒙。当前可行路线是使用 OpenHarmony SIG �
 | `HARMONYOS_KEYSTORE_PASSWORD` | 密钥库口令 |
 | `HARMONYOS_KEY_PASSWORD` | 密钥口令（留空则复用密钥库口令） |
 
-配置后工作流会调用 SDK 自带的 `hap-sign-tool.jar`，在 unsigned HAP 旁生成
-`entry-default-signed.hap`；未配置时只产出 unsigned HAP。签名材料不要提交到仓库。
+配置齐全后工作流会调用 SDK 自带的 `hap-sign-tool.jar`，生成
+`entry-default-signed.hap` 并打包为签名 HAP；变量不存在或不全时输出
+GitHub Actions warning，跳过签名，继续产出 unsigned HAP。签名材料不要提交到仓库。
 
 本地签名可以直接用 `hap-sign-tool.jar`，或使用仓库内的包装脚本：
 
@@ -126,7 +133,7 @@ base64 -w0 harmony.p12 > harmony.p12.b64
 ```bash
 hdc file send entry-default-unsigned.hap /data/local/tmp/entry-default-unsigned.hap
 hdc shell bm install -p /data/local/tmp/entry-default-unsigned.hap
-hdc shell aa start -a EntryAbility -b com.qingyu.stack.mono_dash -m entry
+hdc shell aa start -a EntryAbility -b cc.boring_lab.monodash -m entry
 ```
 
 真机安装必须使用 AGC 签名后的 `entry-default-signed.hap`，且设备 UDID 在 Profile 中。

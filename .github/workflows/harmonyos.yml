@@ -1,36 +1,68 @@
-name: HarmonyOS HAP (experimental)
+name: HarmonyOS HAP
 
-# 鸿蒙原生包目前仍是探索阶段：Flutter 官方不支持 OHOS，需要 OpenHarmony SIG
-# 维护的 Flutter 分支 + HarmonyOS Command Line Tools。这个工作流只在手动触发，
-# 不参与 release，构建失败也不会影响 Android 发布。
+# 鸿蒙原生包使用 OpenHarmony SIG 维护的 Flutter 分支 + HarmonyOS Command
+# Line Tools 构建。Release 工作流会在发布时调用本工作流；也可以手动触发。
 on:
+  workflow_call:
+    inputs:
+      flutter_ref:
+        description: "OpenHarmony Flutter branch"
+        required: false
+        default: "oh-3.44.9-release"
+        type: string
+      build_mode:
+        description: "HAP build mode"
+        required: false
+        default: "release"
+        type: string
+      version:
+        description: "Release version, e.g. v1.3.0-beta.9"
+        required: false
+        default: ""
+        type: string
+      bundle_name:
+        description: "HarmonyOS bundleName"
+        required: false
+        default: "cc.boring_lab.monodash"
+        type: string
   workflow_dispatch:
     inputs:
       flutter_ref:
-        description: 'OpenHarmony Flutter branch'
+        description: "OpenHarmony Flutter branch"
         required: false
-        default: 'oh-3.44.9-release'
+        default: "oh-3.44.9-release"
       build_mode:
-        description: 'HAP build mode'
+        description: "HAP build mode"
         required: false
-        default: 'debug'
+        default: "release"
         type: choice
         options:
           - debug
           - release
+      version:
+        description: "Version override (leave empty to use pubspec.yaml)"
+        required: false
+        default: ""
+      bundle_name:
+        description: "HarmonyOS bundleName"
+        required: false
+        default: "cc.boring_lab.monodash"
 
 permissions:
   contents: read
 
 jobs:
   build-hap:
-    name: Build HAP (signed if configured)
+    name: Build ${{ inputs.build_mode }} HAP
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     env:
       FLUTTER_OHOS_HOME: /opt/flutter-ohos
       FLUTTER_OHOS_REPO: https://gitcode.com/CPF-Flutter/flutter_flutter.git
       FLUTTER_OHOS_REPO_FALLBACK: https://gitee.com/openharmony-sig/flutter_flutter.git
+      BUILD_MODE: ${{ inputs.build_mode }}
+      RELEASE_VERSION: ${{ inputs.version }}
+      BUNDLE_NAME: ${{ inputs.bundle_name }}
 
     steps:
       - name: Checkout
@@ -95,14 +127,47 @@ jobs:
           flutter config --no-analytics
           flutter doctor -v
 
+      - name: Resolve version
+        run: |
+          set -euo pipefail
+          PUB_LINE="$(grep '^version:' pubspec.yaml | sed 's/version:[[:space:]]*//')"
+          PUB_VERSION="${PUB_LINE%%+*}"
+          VERSION_CODE="${PUB_LINE##*+}"
+          if [ -z "$VERSION_CODE" ] || [ "$VERSION_CODE" = "$PUB_LINE" ]; then
+            echo "::error::pubspec.yaml must include a build number, e.g. version: 1.3.0-beta.9+41"
+            exit 1
+          fi
+          VERSION_NAME="${RELEASE_VERSION#v}"
+          [ -n "$VERSION_NAME" ] || VERSION_NAME="$PUB_VERSION"
+          case "$VERSION_NAME" in
+            ''|*[!A-Za-z0-9._-]*)
+              echo "Invalid version: $VERSION_NAME" >&2
+              exit 1
+              ;;
+          esac
+          echo "VERSION_NAME=$VERSION_NAME" >> "$GITHUB_ENV"
+          echo "VERSION_CODE=$VERSION_CODE" >> "$GITHUB_ENV"
+          echo "HarmonyOS version $VERSION_NAME ($VERSION_CODE)"
+
       - name: Add OHOS platform files
         run: |
-          # The app has no ohos/ directory yet; the OHOS fork generates the
+          # The app has no ohos/ directory in git; the OHOS fork generates the
           # hvigor project, entry module and signing config template.
-          flutter create --platforms ohos --org com.qingyu.stack .
+          flutter create --platforms ohos --org cc.boring_lab .
           # OHOS-only forks for plugins that have no pub.dev OHOS build.
           cp scripts/harmonyos/pubspec_overrides.yaml pubspec_overrides.yaml
           flutter pub get
+
+      - name: Apply FeatherStack branding
+        run: |
+          # flutter create derives the bundleName and label from the Dart
+          # package name (mono_dash), and ships the template Flutter icon.
+          # Apply the product name, localized label and brand icon here.
+          python3 scripts/harmonyos/brand_ohos.py \
+            --root ohos \
+            --bundle "$BUNDLE_NAME" \
+            --version-name "$VERSION_NAME" \
+            --version-code "$VERSION_CODE"
 
       - name: Add OHOS permissions
         run: |
@@ -158,8 +223,6 @@ jobs:
 
       - name: Build HAP with Flutter
         continue-on-error: true
-        env:
-          BUILD_MODE: ${{ inputs.build_mode }}
         run: |
           case "$BUILD_MODE" in
             debug|release) ;;
@@ -172,8 +235,6 @@ jobs:
       - name: Package HAP with hvigor
         continue-on-error: true
         working-directory: ohos
-        env:
-          BUILD_MODE: ${{ inputs.build_mode }}
         run: |
           case "$BUILD_MODE" in
             debug|release) ;;
@@ -185,13 +246,13 @@ jobs:
             -p "buildMode=$BUILD_MODE" \
             --no-daemon
 
-      - name: Verify unsigned HAP
+      - name: Verify HAP
         run: |
           # hvigor exits non-zero when no signing config is present, but it
           # still emits entry-default-unsigned.hap. Make that the success signal.
-          hap=$(find ohos/entry/build -name '*-unsigned.hap' -print -quit)
+          hap=$(find ohos -type f -name '*-unsigned.hap' -print -quit)
           if [ -z "$hap" ]; then
-            hap=$(find ohos/entry/build -name '*.hap' -print -quit)
+            hap=$(find ohos -type f -name '*.hap' -print -quit)
           fi
           if [ -z "$hap" ]; then
             echo "No HAP was produced" >&2
@@ -206,12 +267,19 @@ jobs:
           KEYSTORE: ${{ secrets.HARMONYOS_KEYSTORE_BASE64 }}
           CERT: ${{ secrets.HARMONYOS_CERT_BASE64 }}
           PROFILE: ${{ secrets.HARMONYOS_PROFILE_BASE64 }}
+          KEY_ALIAS: ${{ secrets.HARMONYOS_KEY_ALIAS }}
+          KEYSTORE_PASSWORD: ${{ secrets.HARMONYOS_KEYSTORE_PASSWORD }}
         run: |
-          if [ -n "$KEYSTORE" ] && [ -n "$CERT" ] && [ -n "$PROFILE" ]; then
+          missing=""
+          for name in KEYSTORE CERT PROFILE KEY_ALIAS KEYSTORE_PASSWORD; do
+            value="${!name:-}"
+            [ -n "$value" ] || missing="$missing $name"
+          done
+          if [ -z "$missing" ]; then
             echo "HAS_SIGNING=true" >> "$GITHUB_ENV"
             echo "AppGallery signing material found"
           else
-            echo "No signing secrets; keeping the unsigned HAP only"
+            echo "::warning title=HarmonyOS signing skipped::Missing${missing}; publishing an unsigned HAP. Add the HarmonyOS_* Actions secrets to sign automatically."
           fi
 
       - name: Sign HAP with AppGallery certificate
@@ -236,11 +304,7 @@ jobs:
             echo "hap-sign-tool.jar not found" >&2
             exit 1
           fi
-          if [ -z "$HARMONYOS_KEY_ALIAS" ]; then
-            echo "HARMONYOS_KEY_ALIAS is empty" >&2
-            exit 1
-          fi
-          hap=$(find ohos/entry/build -name '*-unsigned.hap' -print -quit)
+          hap=$(find ohos -type f -name '*-unsigned.hap' -print -quit)
           if [ -z "$hap" ]; then
             echo "Unsigned HAP not found" >&2
             exit 1
@@ -261,6 +325,26 @@ jobs:
           ls -lh "$signed"
           echo "Signed HAP: $signed"
 
+      - name: Collect HAP artifact
+        run: |
+          set -euo pipefail
+          signed=$(find ohos -type f -name '*-signed.hap' -print -quit)
+          if [ -n "$signed" ]; then
+            kind="signed"
+            hap="$signed"
+          else
+            kind="unsigned"
+            hap=$(find ohos -type f -name '*-unsigned.hap' -print -quit)
+          fi
+          if [ -z "$hap" ]; then
+            echo "No HAP found for packaging" >&2
+            exit 1
+          fi
+          mkdir -p dist
+          target="dist/FeatherStack-${VERSION_NAME}-ohos-${kind}.hap"
+          cp "$hap" "$target"
+          ls -lh "$target"
+
       - name: Upload HAP and logs
         if: always()
         uses: actions/upload-artifact@v4
@@ -269,7 +353,6 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
           path: |
-            ohos/entry/build/**/outputs/**/*.hap
-            ohos/entry/build/**/outputs/**/*.app
+            dist/*.hap
             ohos/**/build/**/*.log
             ohos/**/build/**/*.txt

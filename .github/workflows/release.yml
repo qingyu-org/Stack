@@ -223,6 +223,15 @@ jobs:
           path: dist/*
           if-no-files-found: error
 
+  harmonyos:
+    name: HarmonyOS HAP
+    needs: verify
+    uses: ./.github/workflows/harmonyos.yml
+    with:
+      build_mode: release
+      version: ${{ github.event_name == 'push' && github.ref_name || inputs.version }}
+    secrets: inherit
+
   # 暂时停用 iOS：当前只发布 Android。恢复时取消下面整段注释，并把
   # release 任务的 needs / if 一并恢复。
 #   ios:
@@ -338,10 +347,10 @@ jobs:
 #
   release:
     name: Publish GitHub Release
-    needs: [android]
-    # 目前只发布 Android。iOS / Windows 任务已暂时注释；恢复时把这里
-    # 的 needs 与 if 一并改回。
-    if: needs.android.result == 'success'
+    needs: [android, harmonyos]
+    # HarmonyOS 目前仍是实验性产物：HAP 构建失败时仍然发布 Android 包，
+    # 但会在日志中给出警告；iOS / Windows 任务已暂时注释。
+    if: always() && needs.android.result == 'success'
     runs-on: ubuntu-latest
     env:
       RELEASE_TAG: ${{ github.event_name == 'push' && github.ref_name || inputs.version }}
@@ -362,6 +371,14 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           path: artifacts
+
+      - name: Check HarmonyOS artifact
+        run: |
+          if find artifacts -type f -name '*.hap' | grep -q .; then
+            echo "HarmonyOS HAP included in the release"
+          else
+            echo "::warning title=HarmonyOS HAP missing::Publishing Android artifacts only. Check the HarmonyOS job logs."
+          fi
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
