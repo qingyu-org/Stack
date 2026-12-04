@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/data/dto/baota/baota_file_dtos.dart';
+import 'package:featherstack/data/dto/baota/baota_file_dtos.dart';
 
 void main() {
   test('parses BaoTa directory rows without losing paths', () {

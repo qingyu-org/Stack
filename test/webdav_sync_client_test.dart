@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/core/storage/webdav_sync_client.dart';
+import 'package:featherstack/core/storage/webdav_sync_client.dart';
 
 void main() {
   test('creates the configured collection and writes the sync file', () async {

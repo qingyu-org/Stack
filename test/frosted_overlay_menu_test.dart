@@ -1,8 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/core/localization/generated/app_localizations.dart';
-import 'package:mono_dash/core/performance/performance_mode.dart';
-import 'package:mono_dash/presentation/common/components/frosted_overlay_menu.dart';
+import 'package:featherstack/core/localization/generated/app_localizations.dart';
+import 'package:featherstack/core/performance/performance_mode.dart';
+import 'package:featherstack/presentation/common/components/frosted_overlay_menu.dart';
 
 void main() {
   testWidgets('submenu expands inline and runs the child action', (

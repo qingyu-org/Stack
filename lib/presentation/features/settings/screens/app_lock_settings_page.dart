@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:mono_dash/core/widgets/app_toggle_switch.dart';
+import 'package:featherstack/core/widgets/app_toggle_switch.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
@@ -13,7 +13,7 @@ import '../../../common/components/frosted_scaffold.dart';
 import '../../../common/components/sub_menu_page.dart';
 import '../providers/app_lock_provider.dart';
 import '../widgets/app_passcode_pad.dart';
-import 'package:mono_dash/core/utils/app_haptics.dart';
+import 'package:featherstack/core/utils/app_haptics.dart';
 
 enum _PinSheetStep { create, confirm, biometric }
 

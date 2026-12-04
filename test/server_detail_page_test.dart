@@ -3,16 +3,16 @@ import 'dart:async';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/core/localization/generated/app_localizations.dart';
-import 'package:mono_dash/domain/entities/dashboard.dart';
-import 'package:mono_dash/domain/entities/panel_type.dart';
-import 'package:mono_dash/domain/entities/server.dart';
-import 'package:mono_dash/presentation/features/dashboard/models/dashboard_view_state.dart';
-import 'package:mono_dash/presentation/features/dashboard/models/disk_io_rate.dart';
-import 'package:mono_dash/presentation/features/dashboard/models/speed_point.dart';
-import 'package:mono_dash/presentation/features/dashboard/providers/dashboard_provider.dart';
-import 'package:mono_dash/presentation/features/server_detail/screens/server_detail_page.dart';
-import 'package:mono_dash/presentation/features/servers/providers/servers_provider.dart';
+import 'package:featherstack/core/localization/generated/app_localizations.dart';
+import 'package:featherstack/domain/entities/dashboard.dart';
+import 'package:featherstack/domain/entities/panel_type.dart';
+import 'package:featherstack/domain/entities/server.dart';
+import 'package:featherstack/presentation/features/dashboard/models/dashboard_view_state.dart';
+import 'package:featherstack/presentation/features/dashboard/models/disk_io_rate.dart';
+import 'package:featherstack/presentation/features/dashboard/models/speed_point.dart';
+import 'package:featherstack/presentation/features/dashboard/providers/dashboard_provider.dart';
+import 'package:featherstack/presentation/features/server_detail/screens/server_detail_page.dart';
+import 'package:featherstack/presentation/features/servers/providers/servers_provider.dart';
 
 /// 1Panel 服务器详情页回归测试。
 ///

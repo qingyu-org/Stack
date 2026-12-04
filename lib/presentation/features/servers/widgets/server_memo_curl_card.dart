@@ -17,7 +17,7 @@ import '../../../common/components/action_sheet_scaffold.dart';
 import '../../settings/providers/app_settings_provider.dart';
 import '../providers/servers_provider.dart';
 import 'server_card.dart';
-import 'package:mono_dash/core/utils/app_haptics.dart';
+import 'package:featherstack/core/utils/app_haptics.dart';
 
 const _pageCurlShaderAsset = 'assets/shaders/riveo_page_curl.frag';
 

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/core/utils/server_host_normalizer.dart';
+import 'package:featherstack/core/utils/server_host_normalizer.dart';
 
 void main() {
   group('normalizeServerHostInput', () {

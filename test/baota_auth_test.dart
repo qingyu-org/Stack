@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/core/network/baota_auth.dart';
+import 'package:featherstack/core/network/baota_auth.dart';
 
 void main() {
   group('BaotaAuth', () {

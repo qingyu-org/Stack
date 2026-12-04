@@ -1,10 +1,10 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/data/services/baota_probe_service.dart';
-import 'package:mono_dash/domain/entities/panel_edition.dart';
-import 'package:mono_dash/domain/entities/panel_type.dart';
-import 'package:mono_dash/domain/entities/server.dart';
+import 'package:featherstack/data/services/baota_probe_service.dart';
+import 'package:featherstack/domain/entities/panel_edition.dart';
+import 'package:featherstack/domain/entities/panel_type.dart';
+import 'package:featherstack/domain/entities/server.dart';
 
 void main() {
   final now = DateTime.utc(2026, 12, 2);

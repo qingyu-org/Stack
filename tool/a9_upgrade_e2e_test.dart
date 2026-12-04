@@ -7,10 +7,10 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/core/network/dio_client.dart';
-import 'package:mono_dash/data/api/container_api.dart';
-import 'package:mono_dash/data/api/log_api.dart';
-import 'package:mono_dash/data/dto/container/container_info_dto.dart';
+import 'package:featherstack/core/network/dio_client.dart';
+import 'package:featherstack/data/api/container_api.dart';
+import 'package:featherstack/data/api/log_api.dart';
+import 'package:featherstack/data/dto/container/container_info_dto.dart';
 
 import 'a9_safety.dart';
 

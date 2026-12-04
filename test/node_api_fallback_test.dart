@@ -3,9 +3,9 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/core/network/dio_client.dart';
-import 'package:mono_dash/core/network/network_exceptions.dart';
-import 'package:mono_dash/data/api/node_api.dart';
+import 'package:featherstack/core/network/dio_client.dart';
+import 'package:featherstack/core/network/network_exceptions.dart';
+import 'package:featherstack/data/api/node_api.dart';
 
 class _StatusAdapter implements HttpClientAdapter {
   _StatusAdapter(this.searchStatus);

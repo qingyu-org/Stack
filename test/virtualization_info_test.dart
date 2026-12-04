@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/presentation/features/dashboard/utils/virtualization_info.dart';
+import 'package:featherstack/presentation/features/dashboard/utils/virtualization_info.dart';
 
 void main() {
   group('parseVirtualizationInfo', () {

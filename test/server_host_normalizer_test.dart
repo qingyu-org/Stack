@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/core/utils/server_host_normalizer.dart';
-import 'package:mono_dash/domain/entities/server.dart';
+import 'package:featherstack/core/utils/server_host_normalizer.dart';
+import 'package:featherstack/domain/entities/server.dart';
 
 void main() {
   group('parseServerAddressInput', () {

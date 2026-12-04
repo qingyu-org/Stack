@@ -1,12 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/core/localization/generated/app_localizations.dart';
-import 'package:mono_dash/domain/entities/dashboard.dart';
-import 'package:mono_dash/domain/entities/panel_edition.dart';
-import 'package:mono_dash/domain/entities/panel_type.dart';
-import 'package:mono_dash/presentation/common/components/panel_badge.dart';
-import 'package:mono_dash/presentation/features/dashboard/models/speed_point.dart';
-import 'package:mono_dash/presentation/features/dashboard/widgets/dashboard_metric_grid.dart';
+import 'package:featherstack/core/localization/generated/app_localizations.dart';
+import 'package:featherstack/domain/entities/dashboard.dart';
+import 'package:featherstack/domain/entities/panel_edition.dart';
+import 'package:featherstack/domain/entities/panel_type.dart';
+import 'package:featherstack/presentation/common/components/panel_badge.dart';
+import 'package:featherstack/presentation/features/dashboard/models/speed_point.dart';
+import 'package:featherstack/presentation/features/dashboard/widgets/dashboard_metric_grid.dart';
 
 DashboardCurrent _current({
   double cpuUsedPercent = 20,

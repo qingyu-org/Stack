@@ -1,15 +1,15 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/core/localization/generated/app_localizations.dart';
-import 'package:mono_dash/core/performance/performance_mode.dart';
-import 'package:mono_dash/data/dto/baota/baota_dto.dart';
-import 'package:mono_dash/domain/repositories/baota_repository.dart';
-import 'package:mono_dash/presentation/features/baota/providers/baota_providers.dart';
-import 'package:mono_dash/presentation/features/baota/tabs/baota_containers_tab.dart';
-import 'package:mono_dash/presentation/features/baota/tabs/baota_cron_tab.dart';
-import 'package:mono_dash/presentation/features/baota/tabs/baota_databases_tab.dart';
-import 'package:mono_dash/presentation/features/baota/tabs/baota_sites_tab.dart';
+import 'package:featherstack/core/localization/generated/app_localizations.dart';
+import 'package:featherstack/core/performance/performance_mode.dart';
+import 'package:featherstack/data/dto/baota/baota_dto.dart';
+import 'package:featherstack/domain/repositories/baota_repository.dart';
+import 'package:featherstack/presentation/features/baota/providers/baota_providers.dart';
+import 'package:featherstack/presentation/features/baota/tabs/baota_containers_tab.dart';
+import 'package:featherstack/presentation/features/baota/tabs/baota_cron_tab.dart';
+import 'package:featherstack/presentation/features/baota/tabs/baota_databases_tab.dart';
+import 'package:featherstack/presentation/features/baota/tabs/baota_sites_tab.dart';
 import 'package:toastification/toastification.dart';
 
 class _TabRepository implements BaotaRepository {

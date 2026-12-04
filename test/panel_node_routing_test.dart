@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/core/network/interceptors/auth_interceptor.dart';
-import 'package:mono_dash/domain/entities/panel_node.dart';
-import 'package:mono_dash/domain/entities/server.dart';
+import 'package:featherstack/core/network/interceptors/auth_interceptor.dart';
+import 'package:featherstack/domain/entities/panel_node.dart';
+import 'package:featherstack/domain/entities/server.dart';
 
 void main() {
   group('PanelNode', () {

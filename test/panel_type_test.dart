@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/domain/entities/panel_type.dart';
-import 'package:mono_dash/domain/entities/server.dart';
-import 'package:mono_dash/domain/entities/ssh_credentials.dart';
+import 'package:featherstack/domain/entities/panel_type.dart';
+import 'package:featherstack/domain/entities/server.dart';
+import 'package:featherstack/domain/entities/ssh_credentials.dart';
 
 void main() {
   group('PanelType', () {

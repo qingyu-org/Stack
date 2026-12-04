@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'package:mono_dash/core/widgets/app_toggle_switch.dart';
+import 'package:featherstack/core/widgets/app_toggle_switch.dart';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';

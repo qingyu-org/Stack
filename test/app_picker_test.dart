@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/core/localization/generated/app_localizations.dart';
-import 'package:mono_dash/presentation/common/components/app_picker.dart';
+import 'package:featherstack/core/localization/generated/app_localizations.dart';
+import 'package:featherstack/presentation/common/components/app_picker.dart';
 
 void main() {
   testWidgets('inline picker keeps list scroll notifications local', (

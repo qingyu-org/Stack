@@ -7,7 +7,7 @@ import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import '../../../../core/localization/l10n_x.dart';
 import '../../../../core/performance/performance_mode.dart';
-import 'package:mono_dash/core/utils/app_haptics.dart';
+import 'package:featherstack/core/utils/app_haptics.dart';
 
 class ServerContextMenu {
   const ServerContextMenu._();

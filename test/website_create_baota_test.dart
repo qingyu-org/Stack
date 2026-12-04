@@ -2,14 +2,14 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:toastification/toastification.dart';
-import 'package:mono_dash/core/localization/generated/app_localizations.dart';
-import 'package:mono_dash/core/widgets/app_toggle_switch.dart';
-import 'package:mono_dash/data/dto/website/website_create_metadata.dart';
-import 'package:mono_dash/data/dto/website/website_create_req.dart';
-import 'package:mono_dash/domain/entities/panel_capabilities.dart';
-import 'package:mono_dash/presentation/common/providers/panel_capabilities_provider.dart';
-import 'package:mono_dash/presentation/features/websites/providers/website_create_provider.dart';
-import 'package:mono_dash/presentation/features/websites/screens/create/website_create_static_page.dart';
+import 'package:featherstack/core/localization/generated/app_localizations.dart';
+import 'package:featherstack/core/widgets/app_toggle_switch.dart';
+import 'package:featherstack/data/dto/website/website_create_metadata.dart';
+import 'package:featherstack/data/dto/website/website_create_req.dart';
+import 'package:featherstack/domain/entities/panel_capabilities.dart';
+import 'package:featherstack/presentation/common/providers/panel_capabilities_provider.dart';
+import 'package:featherstack/presentation/features/websites/providers/website_create_provider.dart';
+import 'package:featherstack/presentation/features/websites/screens/create/website_create_static_page.dart';
 
 /// 创建站点表单与宝塔能力矩阵的回归测试。
 ///

@@ -6,7 +6,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../../core/performance/performance_mode.dart';
 import '../../../core/theme/app_theme.dart';
-import 'package:mono_dash/core/utils/app_haptics.dart';
+import 'package:featherstack/core/utils/app_haptics.dart';
 
 class FloatingTabItemData {
   const FloatingTabItemData({

@@ -4,14 +4,14 @@ library;
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/core/network/baota_client.dart';
-import 'package:mono_dash/data/api/baota_api.dart';
-import 'package:mono_dash/data/dto/website/website_create_req.dart';
-import 'package:mono_dash/data/dto/website/website_domain_req.dart';
-import 'package:mono_dash/data/dto/website/website_search_req.dart';
-import 'package:mono_dash/data/repositories_impl/baota_dashboard_repository_impl.dart';
-import 'package:mono_dash/data/repositories_impl/baota_website_repository_impl.dart';
-import 'package:mono_dash/data/services/baota_probe_service.dart';
+import 'package:featherstack/core/network/baota_client.dart';
+import 'package:featherstack/data/api/baota_api.dart';
+import 'package:featherstack/data/dto/website/website_create_req.dart';
+import 'package:featherstack/data/dto/website/website_domain_req.dart';
+import 'package:featherstack/data/dto/website/website_search_req.dart';
+import 'package:featherstack/data/repositories_impl/baota_dashboard_repository_impl.dart';
+import 'package:featherstack/data/repositories_impl/baota_website_repository_impl.dart';
+import 'package:featherstack/data/services/baota_probe_service.dart';
 
 /// 真实宝塔面板冒烟测试。
 ///

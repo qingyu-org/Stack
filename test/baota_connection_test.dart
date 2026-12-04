@@ -5,11 +5,11 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/core/network/baota_auth.dart';
-import 'package:mono_dash/core/network/baota_client.dart';
-import 'package:mono_dash/core/network/dio_client.dart';
-import 'package:mono_dash/data/api/dashboard_api.dart';
-import 'package:mono_dash/data/services/baota_probe_service.dart';
+import 'package:featherstack/core/network/baota_auth.dart';
+import 'package:featherstack/core/network/baota_client.dart';
+import 'package:featherstack/core/network/dio_client.dart';
+import 'package:featherstack/data/api/dashboard_api.dart';
+import 'package:featherstack/data/services/baota_probe_service.dart';
 
 class _RequestRecord {
   _RequestRecord(this.method, this.path, this.query, this.body);

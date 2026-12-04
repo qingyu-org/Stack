@@ -2,14 +2,14 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/data/services/ssh/ssh_connection.dart';
-import 'package:mono_dash/data/services/ssh/ssh_containers.dart';
-import 'package:mono_dash/data/services/ssh/ssh_files.dart';
-import 'package:mono_dash/data/services/ssh/ssh_metrics.dart';
-import 'package:mono_dash/data/services/ssh/ssh_processes.dart';
-import 'package:mono_dash/data/services/ssh/ssh_system.dart';
-import 'package:mono_dash/domain/entities/panel_type.dart';
-import 'package:mono_dash/domain/entities/server.dart';
+import 'package:featherstack/data/services/ssh/ssh_connection.dart';
+import 'package:featherstack/data/services/ssh/ssh_containers.dart';
+import 'package:featherstack/data/services/ssh/ssh_files.dart';
+import 'package:featherstack/data/services/ssh/ssh_metrics.dart';
+import 'package:featherstack/data/services/ssh/ssh_processes.dart';
+import 'package:featherstack/data/services/ssh/ssh_system.dart';
+import 'package:featherstack/domain/entities/panel_type.dart';
+import 'package:featherstack/domain/entities/server.dart';
 
 void main() {
   group('parseSshMetricsOutput', () {

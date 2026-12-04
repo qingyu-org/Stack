@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/core/localization/generated/app_localizations.dart';
-import 'package:mono_dash/presentation/common/file/panel_file_source.dart';
-import 'package:mono_dash/presentation/common/file/panel_files_view.dart';
+import 'package:featherstack/core/localization/generated/app_localizations.dart';
+import 'package:featherstack/presentation/common/file/panel_file_source.dart';
+import 'package:featherstack/presentation/common/file/panel_files_view.dart';
 
 class _FakeFileSource implements PanelFileSource {
   @override

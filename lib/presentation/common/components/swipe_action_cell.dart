@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:mono_dash/core/utils/app_haptics.dart';
+import 'package:featherstack/core/utils/app_haptics.dart';
 
 /// 滑动操作按钮的数据。
 class SwipeAction {

@@ -25,7 +25,7 @@ import 'file_compress_sheet.dart';
 import 'file_decompress_sheet.dart';
 import 'file_move_copy_sheet.dart';
 import 'file_share_sheet.dart';
-import 'package:mono_dash/core/utils/app_haptics.dart';
+import 'package:featherstack/core/utils/app_haptics.dart';
 
 class FileContextMenu {
   FileContextMenu._();

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/presentation/features/panel_settings/models/panel_settings_view_state.dart';
+import 'package:featherstack/presentation/features/panel_settings/models/panel_settings_view_state.dart';
 
 void main() {
   group('PanelSettingsViewState.fromSettings', () {

@@ -3,16 +3,16 @@ import 'dart:async';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/core/localization/generated/app_localizations.dart';
-import 'package:mono_dash/core/performance/performance_mode.dart';
-import 'package:mono_dash/domain/entities/server.dart';
-import 'package:mono_dash/presentation/features/baota/providers/baota_providers.dart';
-import 'package:mono_dash/presentation/features/baota/tabs/baota_overview_tab.dart';
-import 'package:mono_dash/presentation/features/baota/tabs/baota_sites_tab.dart';
-import 'package:mono_dash/presentation/features/dashboard/models/dashboard_view_state.dart';
-import 'package:mono_dash/presentation/features/dashboard/providers/dashboard_provider.dart';
-import 'package:mono_dash/presentation/features/dashboard/screens/dashboard_page.dart';
-import 'package:mono_dash/presentation/features/servers/providers/servers_provider.dart';
+import 'package:featherstack/core/localization/generated/app_localizations.dart';
+import 'package:featherstack/core/performance/performance_mode.dart';
+import 'package:featherstack/domain/entities/server.dart';
+import 'package:featherstack/presentation/features/baota/providers/baota_providers.dart';
+import 'package:featherstack/presentation/features/baota/tabs/baota_overview_tab.dart';
+import 'package:featherstack/presentation/features/baota/tabs/baota_sites_tab.dart';
+import 'package:featherstack/presentation/features/dashboard/models/dashboard_view_state.dart';
+import 'package:featherstack/presentation/features/dashboard/providers/dashboard_provider.dart';
+import 'package:featherstack/presentation/features/dashboard/screens/dashboard_page.dart';
+import 'package:featherstack/presentation/features/servers/providers/servers_provider.dart';
 
 Widget _app(Widget child, {List<Override> overrides = const []}) {
   return ProviderScope(

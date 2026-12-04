@@ -2,11 +2,11 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/core/network/dio_client.dart';
-import 'package:mono_dash/core/network/network_exceptions.dart';
-import 'package:mono_dash/data/api/firewall_api.dart';
-import 'package:mono_dash/data/api/unified_firewall_api.dart';
-import 'package:mono_dash/data/dto/firewall/unified_firewall_dto.dart';
+import 'package:featherstack/core/network/dio_client.dart';
+import 'package:featherstack/core/network/network_exceptions.dart';
+import 'package:featherstack/data/api/firewall_api.dart';
+import 'package:featherstack/data/api/unified_firewall_api.dart';
+import 'package:featherstack/data/dto/firewall/unified_firewall_dto.dart';
 
 void main() {
   group('unified firewall capability probe', () {

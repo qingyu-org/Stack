@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Apply FeatherStack branding to the OHOS project generated in CI.
 
-The OHOS Flutter fork generates a project from the Dart package name
-(`mono_dash`), which leaks into the launcher label and uses the template
-Flutter icon. This script rewrites only the generated resource files, so the
+The OHOS Flutter fork generates a project from the Dart package name,
+which leaks into the launcher label and uses the template Flutter icon. This script rewrites only the generated resource files, so the
 workflow can keep generating `ohos/` on a clean runner without committing it.
 
 Usage:

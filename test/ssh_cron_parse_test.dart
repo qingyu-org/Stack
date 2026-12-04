@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/data/services/ssh/ssh_cron.dart';
+import 'package:featherstack/data/services/ssh/ssh_cron.dart';
 
 void main() {
   final service = SshCronService();

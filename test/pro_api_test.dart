@@ -3,8 +3,8 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/core/network/dio_client.dart';
-import 'package:mono_dash/data/api/pro_api.dart';
+import 'package:featherstack/core/network/dio_client.dart';
+import 'package:featherstack/data/api/pro_api.dart';
 
 class _RecordingAdapter implements HttpClientAdapter {
   _RecordingAdapter();

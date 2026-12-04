@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/core/network/app_user_agent.dart';
+import 'package:featherstack/core/network/app_user_agent.dart';
 
 void main() {
   test('sanitizes localized and quoted OS version for HTTP headers', () {

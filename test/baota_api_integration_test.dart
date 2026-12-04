@@ -2,10 +2,10 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/core/network/baota_auth.dart';
-import 'package:mono_dash/core/network/baota_client.dart';
-import 'package:mono_dash/data/repositories_impl/baota_repository_impl.dart';
-import 'package:mono_dash/domain/repositories/baota_repository.dart';
+import 'package:featherstack/core/network/baota_auth.dart';
+import 'package:featherstack/core/network/baota_client.dart';
+import 'package:featherstack/data/repositories_impl/baota_repository_impl.dart';
+import 'package:featherstack/domain/repositories/baota_repository.dart';
 
 /// Full-stack Baota check: a real HTTP server enforcing the official
 /// `request_time` / `request_token` signature, driven through the same

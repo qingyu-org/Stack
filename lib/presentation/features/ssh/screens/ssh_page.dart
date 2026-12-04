@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:mono_dash/core/widgets/app_toggle_switch.dart';
+import 'package:featherstack/core/widgets/app_toggle_switch.dart';
 import 'dart:convert';
 import 'dart:io';
 

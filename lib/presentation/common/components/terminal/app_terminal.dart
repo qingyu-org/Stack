@@ -22,7 +22,7 @@ import '../../../features/servers/providers/node_selection_provider.dart';
 import '../../../../core/router/app_router.dart';
 import 'floating_terminal_controller.dart';
 import 'terminal_shortcut_toolbar.dart';
-import 'package:mono_dash/core/utils/app_haptics.dart';
+import 'package:featherstack/core/utils/app_haptics.dart';
 
 Future<void> showAppTerminal(
   BuildContext context, {

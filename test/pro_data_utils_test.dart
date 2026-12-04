@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/presentation/features/pro/utils/pro_data_utils.dart';
+import 'package:featherstack/presentation/features/pro/utils/pro_data_utils.dart';
 
 void main() {
   test('formatProValue compacts ints and doubles the same way', () {

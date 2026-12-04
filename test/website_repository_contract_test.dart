@@ -2,17 +2,17 @@ import 'dart:convert';
 import 'dart:io' hide HttpException;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/core/network/baota_client.dart';
-import 'package:mono_dash/core/network/dio_client.dart';
-import 'package:mono_dash/core/network/network_exceptions.dart';
-import 'package:mono_dash/data/api/baota_api.dart';
-import 'package:mono_dash/data/api/website_api.dart';
-import 'package:mono_dash/data/baota/baota_website_mapper.dart';
-import 'package:mono_dash/data/dto/website/website_create_req.dart';
-import 'package:mono_dash/data/dto/website/website_domain_req.dart';
-import 'package:mono_dash/data/dto/website/website_log_dto.dart';
-import 'package:mono_dash/data/dto/website/website_search_req.dart';
-import 'package:mono_dash/data/repositories_impl/baota_website_repository_impl.dart';
+import 'package:featherstack/core/network/baota_client.dart';
+import 'package:featherstack/core/network/dio_client.dart';
+import 'package:featherstack/core/network/network_exceptions.dart';
+import 'package:featherstack/data/api/baota_api.dart';
+import 'package:featherstack/data/api/website_api.dart';
+import 'package:featherstack/data/baota/baota_website_mapper.dart';
+import 'package:featherstack/data/dto/website/website_create_req.dart';
+import 'package:featherstack/data/dto/website/website_domain_req.dart';
+import 'package:featherstack/data/dto/website/website_log_dto.dart';
+import 'package:featherstack/data/dto/website/website_search_req.dart';
+import 'package:featherstack/data/repositories_impl/baota_website_repository_impl.dart';
 
 /// 网站接口合约测试。
 ///

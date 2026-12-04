@@ -1,21 +1,21 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/core/localization/generated/app_localizations.dart';
-import 'package:mono_dash/core/performance/performance_mode.dart';
-import 'package:mono_dash/data/dto/baota/baota_dto.dart';
-import 'package:mono_dash/data/dto/baota/baota_overview_dto.dart';
-import 'package:mono_dash/data/dto/baota/baota_security_dtos.dart';
-import 'package:mono_dash/data/dto/baota/baota_site_advanced_dtos.dart';
-import 'package:mono_dash/data/dto/baota/baota_site_settings_dto.dart';
-import 'package:mono_dash/presentation/features/baota/providers/baota_providers.dart';
-import 'package:mono_dash/presentation/features/baota/screens/baota_environment_page.dart';
-import 'package:mono_dash/presentation/features/baota/screens/baota_firewall_page.dart';
-import 'package:mono_dash/presentation/features/baota/screens/baota_monitor_page.dart';
-import 'package:mono_dash/presentation/features/baota/screens/baota_mysql_users_page.dart';
-import 'package:mono_dash/presentation/features/baota/screens/baota_recycle_bin_page.dart';
-import 'package:mono_dash/presentation/features/baota/screens/baota_site_settings_page.dart';
-import 'package:mono_dash/presentation/features/baota/screens/baota_ssh_page.dart';
+import 'package:featherstack/core/localization/generated/app_localizations.dart';
+import 'package:featherstack/core/performance/performance_mode.dart';
+import 'package:featherstack/data/dto/baota/baota_dto.dart';
+import 'package:featherstack/data/dto/baota/baota_overview_dto.dart';
+import 'package:featherstack/data/dto/baota/baota_security_dtos.dart';
+import 'package:featherstack/data/dto/baota/baota_site_advanced_dtos.dart';
+import 'package:featherstack/data/dto/baota/baota_site_settings_dto.dart';
+import 'package:featherstack/presentation/features/baota/providers/baota_providers.dart';
+import 'package:featherstack/presentation/features/baota/screens/baota_environment_page.dart';
+import 'package:featherstack/presentation/features/baota/screens/baota_firewall_page.dart';
+import 'package:featherstack/presentation/features/baota/screens/baota_monitor_page.dart';
+import 'package:featherstack/presentation/features/baota/screens/baota_mysql_users_page.dart';
+import 'package:featherstack/presentation/features/baota/screens/baota_recycle_bin_page.dart';
+import 'package:featherstack/presentation/features/baota/screens/baota_site_settings_page.dart';
+import 'package:featherstack/presentation/features/baota/screens/baota_ssh_page.dart';
 
 Widget _host(Widget child, List<Override> overrides) {
   return ProviderScope(

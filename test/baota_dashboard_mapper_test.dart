@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/data/baota/baota_dashboard_mapper.dart';
+import 'package:featherstack/data/baota/baota_dashboard_mapper.dart';
 
 Map<String, dynamic> _fixture() {
   return {

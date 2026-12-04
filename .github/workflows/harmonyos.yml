@@ -166,8 +166,9 @@ jobs:
       - name: Apply FeatherStack branding
         run: |
           # flutter create derives the bundleName and label from the Dart
-          # package name (mono_dash), and ships the template Flutter icon.
-          # Apply the product name, localized label and brand icon here.
+          # package name, and ships the template Flutter icon. Apply the
+          # product name, localized label, brand icon and the stable
+          # channel bundleName here (changing it would split HAP upgrades).
           python3 scripts/harmonyos/brand_ohos.py \
             --root ohos \
             --bundle "$BUNDLE_NAME" \

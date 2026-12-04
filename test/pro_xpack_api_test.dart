@@ -3,9 +3,9 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/core/network/dio_client.dart';
-import 'package:mono_dash/data/api/monitor_api.dart';
-import 'package:mono_dash/data/api/waf_api.dart';
+import 'package:featherstack/core/network/dio_client.dart';
+import 'package:featherstack/data/api/monitor_api.dart';
+import 'package:featherstack/data/api/waf_api.dart';
 
 class _RoutingAdapter implements HttpClientAdapter {
   _RoutingAdapter(this.handler);

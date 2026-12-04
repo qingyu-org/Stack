@@ -3,17 +3,17 @@ import 'dart:async';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/core/localization/generated/app_localizations.dart';
-import 'package:mono_dash/core/network/network_exceptions.dart';
-import 'package:mono_dash/data/dto/website/website_dto.dart';
-import 'package:mono_dash/domain/entities/panel_type.dart';
-import 'package:mono_dash/domain/entities/server.dart';
-import 'package:mono_dash/presentation/features/server_detail/providers/active_server_provider.dart';
-import 'package:mono_dash/presentation/features/servers/providers/servers_provider.dart';
-import 'package:mono_dash/presentation/features/websites/models/websites_view_state.dart';
-import 'package:mono_dash/presentation/features/websites/providers/websites_provider.dart';
-import 'package:mono_dash/presentation/features/websites/screens/websites_page.dart';
-import 'package:mono_dash/presentation/features/websites/widgets/website_list_item.dart';
+import 'package:featherstack/core/localization/generated/app_localizations.dart';
+import 'package:featherstack/core/network/network_exceptions.dart';
+import 'package:featherstack/data/dto/website/website_dto.dart';
+import 'package:featherstack/domain/entities/panel_type.dart';
+import 'package:featherstack/domain/entities/server.dart';
+import 'package:featherstack/presentation/features/server_detail/providers/active_server_provider.dart';
+import 'package:featherstack/presentation/features/servers/providers/servers_provider.dart';
+import 'package:featherstack/presentation/features/websites/models/websites_view_state.dart';
+import 'package:featherstack/presentation/features/websites/providers/websites_provider.dart';
+import 'package:featherstack/presentation/features/websites/screens/websites_page.dart';
+import 'package:featherstack/presentation/features/websites/widgets/website_list_item.dart';
 
 /// 网站页的状态与交互测试。
 ///

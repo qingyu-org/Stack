@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/core/network/dio_client.dart';
-import 'package:mono_dash/data/api/container_api.dart';
+import 'package:featherstack/core/network/dio_client.dart';
+import 'package:featherstack/data/api/container_api.dart';
 
 void main() {
   late HttpServer server;

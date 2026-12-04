@@ -4,14 +4,14 @@ import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/core/localization/generated/app_localizations.dart';
-import 'package:mono_dash/core/performance/performance_mode.dart';
-import 'package:mono_dash/domain/entities/panel_node.dart';
-import 'package:mono_dash/domain/entities/panel_probe_result.dart';
-import 'package:mono_dash/domain/entities/panel_type.dart';
-import 'package:mono_dash/domain/entities/server.dart';
-import 'package:mono_dash/presentation/features/servers/providers/servers_provider.dart';
-import 'package:mono_dash/presentation/features/servers/widgets/add_server_sheet.dart';
+import 'package:featherstack/core/localization/generated/app_localizations.dart';
+import 'package:featherstack/core/performance/performance_mode.dart';
+import 'package:featherstack/domain/entities/panel_node.dart';
+import 'package:featherstack/domain/entities/panel_probe_result.dart';
+import 'package:featherstack/domain/entities/panel_type.dart';
+import 'package:featherstack/domain/entities/server.dart';
+import 'package:featherstack/presentation/features/servers/providers/servers_provider.dart';
+import 'package:featherstack/presentation/features/servers/widgets/add_server_sheet.dart';
 import 'package:toastification/toastification.dart';
 
 class _RecordingServersNotifier extends ServersNotifier {

@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/data/dto/baota/baota_dto.dart';
-import 'package:mono_dash/domain/repositories/baota_repository.dart';
-import 'package:mono_dash/presentation/features/baota/providers/baota_providers.dart';
+import 'package:featherstack/data/dto/baota/baota_dto.dart';
+import 'package:featherstack/domain/repositories/baota_repository.dart';
+import 'package:featherstack/presentation/features/baota/providers/baota_providers.dart';
 
 class _FakeBaotaRepository implements BaotaRepository {
   _FakeBaotaRepository({this.failOverview = false});

@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:mono_dash/core/widgets/app_toggle_switch.dart';
+import 'package:featherstack/core/widgets/app_toggle_switch.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import '../../../../../core/localization/l10n_x.dart';

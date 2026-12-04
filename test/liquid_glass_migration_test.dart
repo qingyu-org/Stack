@@ -2,11 +2,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:inspire_blur/inspire_blur.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
-import 'package:mono_dash/core/performance/performance_mode.dart';
-import 'package:mono_dash/core/widgets/app_toggle_switch.dart';
-import 'package:mono_dash/presentation/common/components/frosted_action_button.dart';
-import 'package:mono_dash/presentation/common/components/frosted_header.dart';
-import 'package:mono_dash/presentation/common/components/frosted_scaffold.dart';
+import 'package:featherstack/core/performance/performance_mode.dart';
+import 'package:featherstack/core/widgets/app_toggle_switch.dart';
+import 'package:featherstack/presentation/common/components/frosted_action_button.dart';
+import 'package:featherstack/presentation/common/components/frosted_header.dart';
+import 'package:featherstack/presentation/common/components/frosted_scaffold.dart';
 
 void main() {
   testWidgets('frosted actions use a blurred backdrop', (tester) async {

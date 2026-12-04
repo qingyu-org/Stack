@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/core/network/baota_client.dart';
-import 'package:mono_dash/data/api/baota/baota_firewall_api.dart';
-import 'package:mono_dash/data/api/baota/baota_ssh_security_api.dart';
+import 'package:featherstack/core/network/baota_client.dart';
+import 'package:featherstack/data/api/baota/baota_firewall_api.dart';
+import 'package:featherstack/data/api/baota/baota_ssh_security_api.dart';
 
 class _Record {
   _Record(this.path, this.query, this.body);

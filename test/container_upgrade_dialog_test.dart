@@ -4,14 +4,14 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:toastification/toastification.dart';
-import 'package:mono_dash/core/localization/generated/app_localizations.dart';
-import 'package:mono_dash/core/performance/performance_mode.dart';
-import 'package:mono_dash/core/widgets/app_toggle_switch.dart';
-import 'package:mono_dash/data/dto/container/container_by_image_dto.dart';
-import 'package:mono_dash/data/dto/container/container_search_dto.dart';
-import 'package:mono_dash/data/repositories_impl/container_repository_impl.dart';
-import 'package:mono_dash/domain/repositories/container_repository.dart';
-import 'package:mono_dash/presentation/features/containers/widgets/container_upgrade_dialog.dart';
+import 'package:featherstack/core/localization/generated/app_localizations.dart';
+import 'package:featherstack/core/performance/performance_mode.dart';
+import 'package:featherstack/core/widgets/app_toggle_switch.dart';
+import 'package:featherstack/data/dto/container/container_by_image_dto.dart';
+import 'package:featherstack/data/dto/container/container_search_dto.dart';
+import 'package:featherstack/data/repositories_impl/container_repository_impl.dart';
+import 'package:featherstack/domain/repositories/container_repository.dart';
+import 'package:featherstack/presentation/features/containers/widgets/container_upgrade_dialog.dart';
 
 class _FakeContainerRepository implements ContainerRepository {
   _FakeContainerRepository({

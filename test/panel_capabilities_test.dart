@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/domain/entities/panel_capabilities.dart';
-import 'package:mono_dash/domain/entities/panel_type.dart';
+import 'package:featherstack/domain/entities/panel_capabilities.dart';
+import 'package:featherstack/domain/entities/panel_type.dart';
 
 void main() {
   group('PanelCapabilities', () {

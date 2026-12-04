@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mono_dash/presentation/common/components/swipe_action_cell.dart';
+import 'package:featherstack/presentation/common/components/swipe_action_cell.dart';
 
 void main() {
   testWidgets('swiping left reveals actions and tapping one runs it', (
