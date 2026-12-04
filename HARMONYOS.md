@@ -73,6 +73,17 @@ Flutter 官方尚未支持鸿蒙。当前可行路线是使用 OpenHarmony SIG �
 配置后工作流会调用 SDK 自带的 `hap-sign-tool.jar`，在 unsigned HAP 旁生成
 `entry-default-signed.hap`；未配置时只产出 unsigned HAP。签名材料不要提交到仓库。
 
+本地签名可以直接用 `hap-sign-tool.jar`，或使用仓库内的包装脚本：
+
+```bash
+HARMONYOS_KEYSTORE_PASSWORD='...' HARMONYOS_KEY_PASSWORD='...' \
+  scripts/harmonyos/sign_hap.sh \
+  entry-default-unsigned.hap harmony.p12 harmony.cer harmony.p7b debugKey
+```
+
+脚本通过 `HAP_SIGN_TOOL` 或 `DEVECO_SDK_HOME`/`OHOS_SDK_HOME` 定位签名工具，
+口令只从环境变量读取，不会写入命令行历史或仓库。
+
 base64 命令示例：
 
 ```bash
