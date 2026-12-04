@@ -1,0 +1,15 @@
+# Pub overrides used only by the HarmonyOS workflow.
+#
+# These forks carry OHOS platform implementations and are copied to
+# pubspec_overrides.yaml in CI; normal Android/iOS builds keep the pub.dev
+# versions from pubspec.yaml.
+dependency_overrides:
+  file_picker:
+    git:
+      url: https://atomgit.com/oh-flutter/file_picker.git
+      ref: 13.1.0-ohos.2
+  flutter_secure_storage:
+    git:
+      url: https://atomgit.com/oh-flutter/flutter_secure_storage.git
+      path: flutter_secure_storage
+      ref: 11.2.0-ohos.1

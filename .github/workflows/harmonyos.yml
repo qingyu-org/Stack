@@ -100,6 +100,8 @@ jobs:
           # The app has no ohos/ directory yet; the OHOS fork generates the
           # hvigor project, entry module and signing config template.
           flutter create --platforms ohos --org com.qingyu.stack .
+          # OHOS-only forks for plugins that have no pub.dev OHOS build.
+          cp scripts/harmonyos/pubspec_overrides.yaml pubspec_overrides.yaml
           flutter pub get
 
       - name: Patch OHOS enum gaps in dependencies

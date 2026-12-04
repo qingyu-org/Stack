@@ -1,8 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/localization/l10n_x.dart';
+import '../../../../core/platform/app_platform.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../common/app_toast.dart';
 import '../../../../data/repositories_impl/database_repository_impl.dart';
@@ -338,6 +340,20 @@ class _MysqlManagementPageState extends ConsumerState<_MysqlManagementContent> {
         throw StateError(context.l10n.databases_serverAddressUnavailable);
       }
       final uri = Uri(scheme: 'http', host: server.host, port: port);
+      // flutter_inappwebview has no OHOS implementation; use the system
+      // browser there instead of rendering a dead platform view.
+      if (AppPlatform.isOhos) {
+        final opened = await launchUrl(
+          uri,
+          mode: LaunchMode.externalApplication,
+        );
+        if (!opened && mounted) {
+          throw StateError(
+            context.l10n.databases_openManagerFailed(displayName),
+          );
+        }
+        return;
+      }
       await Navigator.of(context).push(
         CupertinoPageRoute<void>(
           builder: (_) => InAppBrowserPage(title: displayName, initialUrl: uri),
