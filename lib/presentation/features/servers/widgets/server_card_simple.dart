@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
@@ -12,8 +13,9 @@ import '../../cronjobs/screens/cronjob_page.dart';
 import '../../databases/screens/database_page.dart';
 import '../../server_detail/screens/server_detail_page.dart';
 import 'server_card_shared.dart';
+import 'server_ip_visibility.dart';
 
-class SimpleServerCard extends StatelessWidget {
+class SimpleServerCard extends ConsumerWidget {
   const SimpleServerCard({
     super.key,
     required this.server,
@@ -42,7 +44,7 @@ class SimpleServerCard extends StatelessWidget {
   final bool showCounts;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final base = dashboard?.base;
     final current = dashboard?.current;
     final disk = current == null ? null : primaryDisk(current.disks);
@@ -65,6 +67,9 @@ class SimpleServerCard extends StatelessWidget {
     final subtitle = server.panelVersion.isEmpty
         ? baseSubtitle
         : '$baseSubtitle  ·  v${server.panelVersion}';
+    final showIp = ref.watch(serverIpVisibleProvider(server.id));
+    final displayTitle = showIp ? title : maskServerIp(title);
+    final displaySubtitle = showIp ? subtitle : maskServerIp(subtitle);
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -95,8 +100,10 @@ class SimpleServerCard extends StatelessWidget {
             children: [
               _SimpleHeader(
                 base: base,
-                title: title,
-                subtitle: subtitle,
+                title: displayTitle,
+                subtitle: displaySubtitle,
+                serverId: server.id,
+                showIpButton: maskServerIp(subtitle) != subtitle,
                 status: status,
                 loading: loading,
                 titleBadge: titleBadge,
@@ -242,6 +249,8 @@ class _SimpleHeader extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.status,
+    this.serverId,
+    this.showIpButton = false,
     this.loading = false,
     this.titleBadge,
   });
@@ -250,6 +259,8 @@ class _SimpleHeader extends StatelessWidget {
   final String title;
   final String subtitle;
   final ServerCardStatus status;
+  final int? serverId;
+  final bool showIpButton;
   final bool loading;
   final Widget? titleBadge;
 
@@ -296,16 +307,24 @@ class _SimpleHeader extends StatelessWidget {
               if (loading)
                 const SkeletonItem.text(width: 160, height: 12)
               else
-                Text(
-                  subtitle.isEmpty ? '--' : subtitle,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                    color: _SimpleCardColors.subtitle(context),
-                    height: 1.16,
-                  ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        subtitle.isEmpty ? '--' : subtitle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          color: _SimpleCardColors.subtitle(context),
+                          height: 1.16,
+                        ),
+                      ),
+                    ),
+                    if (showIpButton && serverId != null)
+                      ServerIpVisibilityButton(serverId: serverId!),
+                  ],
                 ),
             ],
           ),

@@ -10,6 +10,10 @@ class BaotaWafOverview {
     required this.totalBlocks,
     required this.rules,
     required this.logs,
+    this.todayRequests,
+    this.maliciousRequests,
+    this.isolatedTrojan,
+    this.qps,
   });
 
   final bool enabled;
@@ -17,6 +21,13 @@ class BaotaWafOverview {
 
   /// 今日/统计周期内的拦截次数（面板 `get_total.total`）。
   final int totalBlocks;
+
+  /// 以下指标只在面板/插件返回对应字段时展示；缺失时界面显示占位符，
+  /// 不用 0 伪装成真实数据。
+  final int? todayRequests;
+  final int? maliciousRequests;
+  final int? isolatedTrojan;
+  final double? qps;
 
   /// 各规则拦截次数，例如 SQL 注入、CC、扫描器。
   final List<BaotaWafRuleStat> rules;
@@ -36,6 +47,25 @@ class BaotaWafOverview {
       enabled: baotaBool(config['open']) ?? false,
       logEnabled: baotaBool(config['log']) ?? false,
       totalBlocks: baotaInt(total['total']) ?? 0,
+      todayRequests: baotaFirstInt(total, [
+        'requests',
+        'request',
+        'today_request',
+        'day_request',
+        'total_request',
+      ]),
+      maliciousRequests: baotaFirstInt(total, [
+        'malicious',
+        'attack',
+        'safe_total',
+        'malicious_request',
+      ]),
+      isolatedTrojan: baotaFirstInt(total, [
+        'trojan',
+        'isolated_trojan',
+        'trojan_total',
+      ]),
+      qps: baotaFirstDouble(total, ['qps', 'real_qps', 'current_qps']),
       rules: [
         if (total['rules'] is List)
           for (final item in total['rules'] as List)
@@ -58,6 +88,14 @@ class BaotaWafOverview {
   /// 有实际拦截记录的规则，用于概览展示。
   List<BaotaWafRuleStat> get activeRules =>
       rules.where((rule) => rule.value > 0).toList(growable: false);
+}
+
+/// 七日拦截趋势中的一个点；[count] 为 `null` 表示该日读取失败。
+class BaotaWafTrendPoint {
+  const BaotaWafTrendPoint({required this.date, required this.count});
+
+  final DateTime date;
+  final int? count;
 }
 
 class BaotaWafRuleStat {
@@ -126,12 +164,17 @@ class BaotaWafLogPage {
     required this.total,
     required this.page,
     required this.hasMore,
+    this.reportedTotal,
   });
 
   final List<BaotaWafLog> logs;
   final int total;
   final int page;
   final bool hasMore;
+
+  /// 面板明确返回的总数；`null` 表示响应里没有总数，[total] 只是按
+  /// 当前页行数估算，不能用于趋势统计。
+  final int? reportedTotal;
 
   factory BaotaWafLogPage.fromJson(
     Map<String, dynamic> json, {
@@ -160,6 +203,7 @@ class BaotaWafLogPage {
       hasMore: parsedTotal == null
           ? rows.length >= limit
           : parsedTotal > page * limit,
+      reportedTotal: parsedTotal,
     );
   }
 

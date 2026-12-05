@@ -6,7 +6,9 @@ import '../../../../core/localization/l10n_x.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../data/dto/baota/baota_dto.dart';
 import '../../../common/app_toast.dart';
+import '../../../common/components/action_sheet_launcher.dart';
 import '../../../common/components/action_sheet_scaffold.dart';
+import '../../../common/components/app_confirm_sheet.dart';
 import '../providers/baota_providers.dart';
 
 /// 宝塔 Docker 容器的新建 / 设置表单。
@@ -33,12 +35,12 @@ class BaotaDockerContainerFormSheet extends ConsumerStatefulWidget {
     required int serverId,
     BaotaDockerContainerConfig? initial,
   }) {
-    return Navigator.of(context).push<bool>(
-      CupertinoPageRoute<bool>(
-        fullscreenDialog: true,
-        builder: (_) =>
-            BaotaDockerContainerFormSheet(serverId: serverId, initial: initial),
-      ),
+    return showActionSheet<bool>(
+      context: context,
+      useRootNavigator: true,
+      expand: true,
+      builder: (_) =>
+          BaotaDockerContainerFormSheet(serverId: serverId, initial: initial),
     );
   }
 
@@ -196,23 +198,13 @@ class _BaotaDockerContainerFormSheetState
 
   Future<bool?> _confirmUpdate() {
     final l10n = context.l10n;
-    return showCupertinoDialog<bool>(
-      context: context,
-      builder: (dialogContext) => CupertinoAlertDialog(
-        title: Text(l10n.baota_dockerUpdateConfirmTitle),
-        content: Text(l10n.baota_dockerUpdateConfirmBody),
-        actions: [
-          CupertinoDialogAction(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text(l10n.common_cancel),
-          ),
-          CupertinoDialogAction(
-            isDestructiveAction: true,
-            onPressed: () => Navigator.pop(dialogContext, true),
-            child: Text(l10n.common_save),
-          ),
-        ],
-      ),
+    return showAppConfirmSheet(
+      context,
+      title: l10n.baota_dockerUpdateConfirmTitle,
+      content: l10n.baota_dockerUpdateConfirmBody,
+      icon: TablerIcons.alert_triangle,
+      confirmText: l10n.common_save,
+      destructive: true,
     );
   }
 

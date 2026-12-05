@@ -113,6 +113,7 @@ class BaotaCronJob {
     this.shellType = '',
     this.command = '',
     this.note = '',
+    this.target = '',
   });
 
   final String id;
@@ -130,6 +131,9 @@ class BaotaCronJob {
   final String command;
   final String note;
 
+  /// 网站/数据库备份任务的目标名称（面板 `sName`）。
+  final String target;
+
   /// 三态启用状态：未知时返回 `null`，界面不得据此切换任务。
   bool? get isEnabled => _parseCronEnabled(status);
 
@@ -141,6 +145,10 @@ class BaotaCronJob {
       if (hour.isNotEmpty) hour,
       if (minute.isNotEmpty) minute,
     ].join(':');
+    final shellType = baotaFirstString(json, ['sType']);
+    final rawTarget = baotaFirstString(json, ['sName']);
+    final isBackup = shellType == 'site' || shellType == 'database';
+    final rawNote = baotaFirstString(json, ['rname']);
     return BaotaCronJob(
       id: baotaFirstString(json, ['id', 'cron_id']),
       name: baotaFirstString(json, ['name', 'cron_name']),
@@ -149,9 +157,10 @@ class BaotaCronJob {
       period: period.isNotEmpty ? period : where1,
       remark: baotaFirstString(json, ['ps', 'remark', 'description']),
       where1: where1,
-      shellType: baotaFirstString(json, ['sType']),
+      shellType: shellType,
       command: baotaFirstString(json, ['sBody', 'urladdress']),
-      note: baotaFirstString(json, ['sName']),
+      note: rawNote.isNotEmpty ? rawNote : (isBackup ? '' : rawTarget),
+      target: isBackup ? rawTarget : '',
     );
   }
 

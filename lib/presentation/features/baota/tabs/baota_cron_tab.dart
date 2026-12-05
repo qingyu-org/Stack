@@ -196,12 +196,13 @@ class _BaotaCronTabState extends ConsumerState<BaotaCronTab> {
 
   Future<void> _openForm([BaotaCronJob? job]) async {
     final l10n = context.l10n;
+    // 备份任务的 save/backupTo/db_type 由面板维护，本表单没有完整回显，
+    // 编辑会静默覆盖原设置；保留创建能力，编辑仍引导到面板。
+    const creatableKinds = {'toShell', 'toUrl', 'site', 'database'};
     if (job != null &&
         job.shellType.isNotEmpty &&
         job.shellType != 'toShell' &&
         job.shellType != 'toUrl') {
-      // 数据库备份、站点备份等任务由面板维护参数，避免本页把它们改成
-      // Shell 任务。
       showAppErrorToast(l10n.baota_cronEditUnsupported);
       return;
     }
@@ -216,10 +217,13 @@ class _BaotaCronTabState extends ConsumerState<BaotaCronTab> {
     final nameController = TextEditingController(text: job?.name ?? '');
     final whereController = TextEditingController(text: job?.where1 ?? '');
     final commandController = TextEditingController(text: job?.command ?? '');
+    final targetController = TextEditingController(text: job?.target ?? '');
     final noteController = TextEditingController(text: job?.note ?? '');
     final flags = _CronFlags()
       ..cycle = _cycleOf(job?.type)
-      ..shellType = (job?.shellType ?? '').isEmpty ? 'toShell' : job!.shellType;
+      ..shellType = creatableKinds.contains(job?.shellType)
+          ? job!.shellType
+          : 'toShell';
     try {
       final saved = await showActionSheet<bool>(
         context: context,
@@ -246,6 +250,11 @@ class _BaotaCronTabState extends ConsumerState<BaotaCronTab> {
               maxLines: 3,
             ),
             PanelFormField(
+              controller: targetController,
+              label: l10n.baota_cronTarget,
+              placeholder: l10n.baota_cronTargetHint,
+            ),
+            PanelFormField(
               controller: noteController,
               label: l10n.baota_cronNote,
             ),
@@ -256,9 +265,12 @@ class _BaotaCronTabState extends ConsumerState<BaotaCronTab> {
             final name = nameController.text.trim();
             final where = whereController.text.trim();
             final command = commandController.text.trim();
+            final target = targetController.text.trim();
+            final isBackup =
+                flags.shellType == 'site' || flags.shellType == 'database';
             final interval = int.tryParse(where);
             if (name.isEmpty ||
-                command.isEmpty ||
+                (isBackup ? target.isEmpty : command.isEmpty) ||
                 !baotaCronWhereValid(flags.cycle, interval)) {
               showAppErrorToast(l10n.baota_cronInvalid);
               return false;
@@ -271,6 +283,7 @@ class _BaotaCronTabState extends ConsumerState<BaotaCronTab> {
                 where1: '$interval',
                 shellType: flags.shellType,
                 command: command,
+                target: target,
                 note: noteController.text,
               );
             } else {
@@ -281,6 +294,7 @@ class _BaotaCronTabState extends ConsumerState<BaotaCronTab> {
                 where1: '$interval',
                 shellType: flags.shellType,
                 command: command,
+                target: target,
                 note: noteController.text,
               );
             }
@@ -298,6 +312,7 @@ class _BaotaCronTabState extends ConsumerState<BaotaCronTab> {
       nameController.dispose();
       whereController.dispose();
       commandController.dispose();
+      targetController.dispose();
       noteController.dispose();
     }
   }
@@ -436,18 +451,29 @@ class _CronOptionsState extends State<_CronOptions> {
           ),
         ),
         const SizedBox(height: 6),
-        Row(
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
           children: [
             _Choice(
-              label: 'Shell',
+              label: l10n.baota_cronKindShell,
               selected: widget.flags.shellType == 'toShell',
               onTap: () => setState(() => widget.flags.shellType = 'toShell'),
             ),
-            const SizedBox(width: 6),
             _Choice(
-              label: 'URL',
+              label: l10n.baota_cronKindUrl,
               selected: widget.flags.shellType == 'toUrl',
               onTap: () => setState(() => widget.flags.shellType = 'toUrl'),
+            ),
+            _Choice(
+              label: l10n.baota_cronKindSiteBackup,
+              selected: widget.flags.shellType == 'site',
+              onTap: () => setState(() => widget.flags.shellType = 'site'),
+            ),
+            _Choice(
+              label: l10n.baota_cronKindDatabaseBackup,
+              selected: widget.flags.shellType == 'database',
+              onTap: () => setState(() => widget.flags.shellType = 'database'),
             ),
           ],
         ),

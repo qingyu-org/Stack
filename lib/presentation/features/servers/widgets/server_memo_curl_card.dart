@@ -2,7 +2,6 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_shaders/flutter_shaders.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
@@ -195,60 +194,70 @@ class _MemoBackPanel extends StatelessWidget {
         ),
       ),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-        child: Row(
+        padding: const EdgeInsets.fromLTRB(16, 13, 14, 13),
+        child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Icon(TablerIcons.note, size: 18, color: accent),
-                  const SizedBox(width: 8),
-                  Text(
-                    context.l10n.servers_memo,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.label(context),
-                    ),
+            Row(
+              children: [
+                Icon(TablerIcons.note, size: 17, color: accent),
+                const SizedBox(width: 7),
+                Text(
+                  context.l10n.servers_memo,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.label(context),
                   ),
-                ],
+                ),
+                const Spacer(),
+                CupertinoButton(
+                  minimumSize: Size.zero,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
+                  onPressed: onEdit,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(TablerIcons.edit, size: 13, color: accent),
+                      const SizedBox(width: 4),
+                      Text(
+                        context.l10n.servers_editMemo,
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w600,
+                          color: accent,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Container(
+              width: 2,
+              height: 14,
+              margin: const EdgeInsets.only(left: 1, bottom: 5),
+              decoration: BoxDecoration(
+                color: accent.withValues(alpha: 0.35),
+                borderRadius: BorderRadius.circular(1),
               ),
             ),
             Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: CupertinoButton(
-                      minimumSize: Size.zero,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 5,
-                      ),
-                      onPressed: onEdit,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(TablerIcons.edit, size: 14, color: accent),
-                          const SizedBox(width: 4),
-                          Text(
-                            context.l10n.servers_editMemo,
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w800,
-                              color: accent,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Expanded(child: _MemoPreview(memoAsync: memoAsync)),
-                ],
+              child: Align(
+                alignment: Alignment.topLeft,
+                child: _MemoPreview(memoAsync: memoAsync),
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              context.l10n.servers_memoSwipeHint,
+              style: TextStyle(
+                fontSize: 10,
+                color: AppColors.tertiaryLabel(context),
               ),
             ),
           ],
@@ -277,8 +286,8 @@ class _MemoPreview extends StatelessWidget {
 
     return Text(
       text,
-      textAlign: TextAlign.right,
-      maxLines: 5,
+      textAlign: TextAlign.left,
+      maxLines: 4,
       overflow: TextOverflow.ellipsis,
       style: TextStyle(
         fontSize: 12,

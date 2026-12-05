@@ -185,7 +185,8 @@ class _FrostedOverlayMenuButtonState extends State<FrostedOverlayMenuButton>
 
     final panel = SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
-      padding: EdgeInsets.zero,
+      // 首尾菜单项不贴住面板圆角，二级菜单展开时也有稳定的上下呼吸空间。
+      padding: const EdgeInsets.symmetric(vertical: 6),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -233,7 +234,7 @@ class _FrostedOverlayMenuButtonState extends State<FrostedOverlayMenuButton>
       width: width,
       constraints: BoxConstraints(maxHeight: maxHeight),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(18),
         color: panelColor,
         border: Border.all(
           color: widget.isDark
@@ -252,7 +253,7 @@ class _FrostedOverlayMenuButtonState extends State<FrostedOverlayMenuButton>
         ],
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(18),
         child: reduceEffects
             ? panel
             : BackdropFilter(
@@ -408,9 +409,6 @@ class _InlineSubmenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tint = isDark
-        ? CupertinoColors.white.withValues(alpha: 0.035)
-        : CupertinoColors.black.withValues(alpha: 0.025);
     final line = isDark
         ? CupertinoColors.white.withValues(alpha: 0.16)
         : CupertinoColors.black.withValues(alpha: 0.1);
@@ -423,16 +421,17 @@ class _InlineSubmenu extends StatelessWidget {
       child: !expanded
           ? const SizedBox(width: double.infinity)
           : Padding(
-              padding: const EdgeInsets.fromLTRB(12, 0, 8, 6),
+              padding: const EdgeInsets.fromLTRB(14, 2, 10, 8),
               child: Container(
                 decoration: BoxDecoration(
-                  color: tint,
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    color: line.withValues(alpha: 0.45),
-                    width: 0.5,
+                  border: Border(
+                    left: BorderSide(
+                      color: line.withValues(alpha: 0.35),
+                      width: 2,
+                    ),
                   ),
                 ),
+                padding: const EdgeInsets.only(left: 6),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -445,12 +444,12 @@ class _InlineSubmenu extends StatelessWidget {
                       ),
                       if (i < item.children.length - 1)
                         Padding(
-                          padding: const EdgeInsets.only(left: 34),
+                          padding: const EdgeInsets.only(left: 32),
                           child: Container(
                             height: 0.5,
                             color: isDark
-                                ? CupertinoColors.white.withValues(alpha: 0.08)
-                                : CupertinoColors.black.withValues(alpha: 0.06),
+                                ? CupertinoColors.white.withValues(alpha: 0.06)
+                                : CupertinoColors.black.withValues(alpha: 0.05),
                           ),
                         ),
                     ],
@@ -517,8 +516,8 @@ class _FrostedMenuItemWidgetState extends State<_FrostedMenuItemWidget> {
                   : CupertinoColors.black.withValues(alpha: 0.06))
             : const Color(0x00000000),
         padding: EdgeInsets.symmetric(
-          horizontal: isSubmenu ? 10 : 14,
-          vertical: isSubmenu ? 9 : 11,
+          horizontal: isSubmenu ? 12 : 14,
+          vertical: isSubmenu ? 10 : 11,
         ),
         child: Row(
           children: [

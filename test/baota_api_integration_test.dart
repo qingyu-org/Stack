@@ -179,7 +179,9 @@ class _BaotaPanel {
           ],
         };
       }
-      cronStatus[body['id'] ?? ''] = action == 'StartCron' ? '1' : '0';
+      cronStatus[body['id'] ?? ''] = action == 'set_cron_status'
+          ? (body['status'] ?? '0')
+          : (action == 'StartCron' ? '1' : '0');
       return {'status': true};
     }
     if (path.startsWith('/btdocker/container')) {
@@ -268,7 +270,7 @@ void main() {
           'POST /site:SiteStop',
           'POST /site:SiteStart',
           'POST /crontab:GetCrontab',
-          'POST /crontab:StopCron',
+          'POST /crontab:set_cron_status',
           'GET /btdocker/container/get_list:',
           'GET /btdocker/container/stop:',
           'GET /btdocker/container/start:',

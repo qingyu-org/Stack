@@ -30,6 +30,7 @@ import '../../settings/providers/app_settings_provider.dart';
 import '../../settings/screens/app_lock_settings_page.dart';
 import '../../settings/screens/app_icon_settings_page.dart';
 import '../../settings/screens/card_style_settings_page.dart';
+import '../../settings/widgets/app_update_prompt.dart';
 import 'open_source_licenses_page.dart';
 
 const _issueTrackerUrl = 'https://github.com/qingyu-org/Stack/issues';
@@ -396,6 +397,14 @@ class ServersSettingsTab extends ConsumerWidget {
                       title: l10n.settings_help_licensesTitle,
                       subtitle: l10n.settings_help_licensesSubtitle,
                       onTap: () => _showOpenSourceLicenses(context),
+                    ),
+                    _SettingsRow(
+                      icon: CupertinoIcons.arrow_down,
+                      iconColor: CupertinoColors.systemGreen,
+                      title: l10n.settings_update_title,
+                      subtitle: l10n.settings_update_subtitle,
+                      onTap: () =>
+                          runAppUpdateCheck(context, ref, manual: true),
                     ),
                     _SettingsRow(
                       icon: CupertinoIcons.info_circle_fill,

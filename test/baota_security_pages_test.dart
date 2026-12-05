@@ -131,7 +131,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('NGINX · 1.24'), findsOneWidget);
+    expect(find.text('Nginx · 1.24'), findsOneWidget);
     expect(find.text('PHP · 8.2'), findsOneWidget);
     expect(find.text('MySQL · 8.0'), findsOneWidget);
     expect(find.text('Running'), findsNWidgets(2));

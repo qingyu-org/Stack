@@ -576,15 +576,17 @@ class _ProServerCardView extends ConsumerWidget {
       );
     }
 
-    // 组卡不再包 Memo Curl：备注卡会从组卡后面露出来，而且长按预览会
-    // 变成一张满宽的单机卡。分组直接用自带交互的组卡，长按只显示遮罩
-    // 与锚定菜单，原卡尺寸和边距保持不变。
-    return ServerGroupCard(
+    // 组卡与单卡保持一致：左滑露出备注，长按仍由组卡自己处理节点菜单。
+    return ServerMemoCurlCard(
       server: server,
       style: style,
-      onOpenNode: interactive ? onOpenNode : (_) {},
-      onLongPressNode: onLongPressNode,
-      onLongPressHeader: onLongPressHeader,
+      frontChild: ServerGroupCard(
+        server: server,
+        style: style,
+        onOpenNode: interactive ? onOpenNode : (_) {},
+        onLongPressNode: onLongPressNode,
+        onLongPressHeader: onLongPressHeader,
+      ),
     );
   }
 }

@@ -13,7 +13,9 @@ import '../../../common/components/frosted_scaffold.dart';
 import '../../../common/components/panel_list_card.dart';
 import '../../../common/components/panel_list_skeleton.dart';
 import '../../../common/components/status_pill.dart';
+import '../models/baota_env_service.dart';
 import '../providers/baota_providers.dart';
+import 'baota_env_detail_page.dart';
 
 /// 宝塔环境管理：Nginx、PHP、MySQL、Redis、Memcached 与 Pure-FTPd。
 ///
@@ -31,7 +33,7 @@ class BaotaEnvironmentPage extends ConsumerStatefulWidget {
 class _BaotaEnvironmentPageState extends ConsumerState<BaotaEnvironmentPage> {
   String? _busyService;
 
-  Future<void> _operate(_EnvService service, String type) async {
+  Future<void> _operate(BaotaEnvService service, String type) async {
     if (_busyService != null) return;
     setState(() => _busyService = service.service);
     try {
@@ -109,7 +111,7 @@ class _BaotaEnvironmentPageState extends ConsumerState<BaotaEnvironmentPage> {
                 ),
               ),
               data: (config) {
-                final services = _parseServices(config);
+                final services = BaotaEnvService.parseAll(config);
                 if (services.isEmpty) {
                   return SliverToBoxAdapter(
                     child: Padding(
@@ -128,6 +130,14 @@ class _BaotaEnvironmentPageState extends ConsumerState<BaotaEnvironmentPage> {
                         service: service,
                         busy: _busyService == service.service,
                         onOperate: (type) => _operate(service, type),
+                        onOpen: () => Navigator.of(context).push(
+                          CupertinoPageRoute<void>(
+                            builder: (_) => BaotaEnvDetailPage(
+                              serverId: widget.serverId,
+                              service: service,
+                            ),
+                          ),
+                        ),
                       ),
                   ],
                 );
@@ -138,112 +148,6 @@ class _BaotaEnvironmentPageState extends ConsumerState<BaotaEnvironmentPage> {
       ),
     );
   }
-
-  static List<_EnvService> _parseServices(Map<String, dynamic> config) {
-    final services = <_EnvService>[];
-    final web = _map(config['web']);
-    if (web.isNotEmpty) {
-      services.add(
-        _EnvService(
-          name: '${web['type'] ?? 'Web'}'.toUpperCase(),
-          version: '${web['version'] ?? ''}',
-          running: web['status'] == true,
-          service: 'nginx',
-          icon: TablerIcons.world_www,
-          color: CupertinoColors.systemGreen,
-        ),
-      );
-    }
-    final php = config['php'];
-    if (php is List) {
-      for (final item in php.whereType<Map>()) {
-        final map = Map<String, dynamic>.from(item);
-        final version = '${map['version'] ?? ''}'.trim();
-        // ServiceAdmin 的 PHP 服务名是 php-fpm-<版本号>（如 php-fpm-82）；
-        // 只用 `php` 会操作默认版本，多版本共存时容易启停错对象。
-        // 版本缺失时无法确定服务名，直接跳过，避免对错误的服务发起启停。
-        final digits = version.replaceAll('.', '');
-        if (digits.isEmpty) continue;
-        final serviceName = 'php-fpm-$digits';
-        // 面板有时返回 74，有时返回 7.4；展示统一成 7.4。
-        final displayVersion = RegExp(r'^\d{2}$').hasMatch(version)
-            ? '${version[0]}.${version[1]}'
-            : version;
-        services.add(
-          _EnvService(
-            name: 'PHP',
-            version: displayVersion,
-            running: map['status'] == true,
-            service: serviceName,
-            icon: TablerIcons.brand_php,
-            color: CupertinoColors.systemIndigo,
-          ),
-        );
-      }
-    }
-    void addDatabase(String key, String label, IconData icon, Color color) {
-      final map = _map(config[key]);
-      if (map['setup'] != true) return;
-      services.add(
-        _EnvService(
-          name: label,
-          version: '${map['version'] ?? ''}',
-          running: map['status'] == true,
-          service: key == 'mysql' ? 'mysqld' : key,
-          icon: icon,
-          color: color,
-        ),
-      );
-    }
-
-    addDatabase(
-      'mysql',
-      'MySQL',
-      TablerIcons.database,
-      CupertinoColors.systemBlue,
-    );
-    addDatabase(
-      'redis',
-      'Redis',
-      TablerIcons.stack_2,
-      CupertinoColors.systemRed,
-    );
-    addDatabase(
-      'memcached',
-      'Memcached',
-      TablerIcons.bolt,
-      CupertinoColors.systemOrange,
-    );
-    addDatabase(
-      'pure-ftpd',
-      'Pure-FTPd',
-      TablerIcons.folder_share,
-      CupertinoColors.systemTeal,
-    );
-    return services;
-  }
-
-  static Map<String, dynamic> _map(Object? value) {
-    return value is Map ? Map<String, dynamic>.from(value) : const {};
-  }
-}
-
-class _EnvService {
-  const _EnvService({
-    required this.name,
-    required this.version,
-    required this.running,
-    required this.service,
-    required this.icon,
-    required this.color,
-  });
-
-  final String name;
-  final String version;
-  final bool running;
-  final String service;
-  final IconData icon;
-  final Color color;
 }
 
 class _ServiceCard extends StatelessWidget {
@@ -251,18 +155,20 @@ class _ServiceCard extends StatelessWidget {
     required this.service,
     required this.busy,
     required this.onOperate,
+    required this.onOpen,
   });
 
-  final _EnvService service;
+  final BaotaEnvService service;
   final bool busy;
   final ValueChanged<String> onOperate;
+  final VoidCallback onOpen;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final color = CupertinoDynamicColor.resolve(service.color, context);
     return PanelListCard(
-      onTap: busy ? null : () => _showActions(context),
+      onTap: busy ? null : onOpen,
       padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
       child: Row(
         children: [
@@ -311,10 +217,15 @@ class _ServiceCard extends StatelessWidget {
               active: service.running,
             ),
           const SizedBox(width: 4),
-          Icon(
-            TablerIcons.dots_vertical,
-            size: 18,
-            color: AppColors.tertiaryLabel(context),
+          CupertinoButton(
+            padding: EdgeInsets.zero,
+            minimumSize: Size.zero,
+            onPressed: busy ? null : () => _showActions(context),
+            child: Icon(
+              TablerIcons.dots_vertical,
+              size: 18,
+              color: AppColors.tertiaryLabel(context),
+            ),
           ),
         ],
       ),

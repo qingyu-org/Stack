@@ -20,6 +20,7 @@ import 'core/utils/app_haptics.dart';
 import 'core/widgets/ios_server_widget_bridge.dart';
 import 'presentation/features/settings/providers/app_settings_provider.dart';
 import 'presentation/features/settings/widgets/app_lock_gate.dart';
+import 'presentation/features/settings/widgets/app_update_gate.dart';
 import 'presentation/common/components/terminal/floating_terminal_bubble.dart';
 
 /// Release 构建里 Flutter 默认把 build 异常画成一块纯灰色，用户只能看到
@@ -122,8 +123,10 @@ class MyApp extends ConsumerWidget {
             builder: (context, child) => PerformanceModeScope(
               enabled: performanceMode,
               child: AppLockGate(
-                child: FloatingTerminalOverlay(
-                  child: child ?? const SizedBox.shrink(),
+                child: AppUpdateGate(
+                  child: FloatingTerminalOverlay(
+                    child: child ?? const SizedBox.shrink(),
+                  ),
                 ),
               ),
             ),

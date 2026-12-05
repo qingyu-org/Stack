@@ -147,7 +147,7 @@ void main() {
 
     expect(
       requests.map((request) => '${request.path}:${request.query['action']}'),
-      ['/data:getData', '/crontab:GetCrontab', '/crontab:StopCron'],
+      ['/data:getData', '/crontab:GetCrontab', '/crontab:set_cron_status'],
     );
     expect(requests.every((request) => request.method == 'POST'), isTrue);
   });

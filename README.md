@@ -41,6 +41,9 @@ focused, native interface.
 - **Container upgrade with forced pull**: refresh the same tag only when you
   explicitly enable it, with a preview of the affected containers, a rebuild
   warning, and the task log kept open for progress and failures
+- **Update checks**: on launch, the app checks GitHub Releases (including
+  pre-release builds) and offers the release page when a newer version is
+  available; check manually from Settings
 
 ## Open Source
 

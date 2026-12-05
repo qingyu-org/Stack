@@ -2,7 +2,7 @@
 
 Language: English | [简体中文](./PRIVACY.zh-CN.md)
 
-Last updated: May 8, 2026
+Last updated: December 4, 2026
 
 This Privacy Policy explains how FeatherStack ("FeatherStack", "the App", "we", "us", or "our") handles information when you use the App.
 
@@ -142,6 +142,7 @@ To delete data stored on a 1Panel server, use 1Panel, FeatherStack features that
 FeatherStack may interact with third-party services or components, including:
 
 - 1Panel servers configured by you
+- GitHub Releases, when the App checks for updates (a request to the public releases endpoint; no panel data is sent)
 - Operating system services such as secure storage, file pickers, sharing, web views, and local network permission prompts
 
 These services may process data under their own privacy policies.

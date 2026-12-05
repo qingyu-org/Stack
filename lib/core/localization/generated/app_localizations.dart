@@ -26286,6 +26286,720 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Safe {value}'**
   String baota_monitorLoadSafe(String value);
+
+  /// baota_sslTitle
+  ///
+  /// In en, this message translates to:
+  /// **'HTTPS certificate'**
+  String get baota_sslTitle;
+
+  /// baota_sslStatus
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate status'**
+  String get baota_sslStatus;
+
+  /// baota_sslNotDeployed
+  ///
+  /// In en, this message translates to:
+  /// **'No certificate deployed'**
+  String get baota_sslNotDeployed;
+
+  /// baota_sslProvider
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate type'**
+  String get baota_sslProvider;
+
+  /// baota_sslExpires
+  ///
+  /// In en, this message translates to:
+  /// **'Expires'**
+  String get baota_sslExpires;
+
+  /// baota_sslDomains
+  ///
+  /// In en, this message translates to:
+  /// **'Domains'**
+  String get baota_sslDomains;
+
+  /// baota_sslDeployTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Deploy certificate'**
+  String get baota_sslDeployTitle;
+
+  /// baota_sslDeployHint
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a PEM certificate chain and its private key. The panel validates the pair and enables HTTPS.'**
+  String get baota_sslDeployHint;
+
+  /// baota_sslCertificate
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate (PEM)'**
+  String get baota_sslCertificate;
+
+  /// baota_sslPrivateKey
+  ///
+  /// In en, this message translates to:
+  /// **'Private key (PEM)'**
+  String get baota_sslPrivateKey;
+
+  /// baota_sslCertificatePlaceholder
+  ///
+  /// In en, this message translates to:
+  /// **'-----BEGIN CERTIFICATE-----'**
+  String get baota_sslCertificatePlaceholder;
+
+  /// baota_sslPrivateKeyPlaceholder
+  ///
+  /// In en, this message translates to:
+  /// **'-----BEGIN PRIVATE KEY-----'**
+  String get baota_sslPrivateKeyPlaceholder;
+
+  /// baota_sslDeploy
+  ///
+  /// In en, this message translates to:
+  /// **'Deploy and enable'**
+  String get baota_sslDeploy;
+
+  /// baota_sslDeployConfirmTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Replace the current certificate?'**
+  String get baota_sslDeployConfirmTitle;
+
+  /// baota_sslDeployConfirmContent
+  ///
+  /// In en, this message translates to:
+  /// **'HTTPS is already enabled. The new certificate will replace the current one immediately.'**
+  String get baota_sslDeployConfirmContent;
+
+  /// baota_sslDeployed
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate deployed and HTTPS enabled'**
+  String get baota_sslDeployed;
+
+  /// baota_sslInvalid
+  ///
+  /// In en, this message translates to:
+  /// **'Paste both the certificate and the private key'**
+  String get baota_sslInvalid;
+
+  /// baota_sslForceHttps
+  ///
+  /// In en, this message translates to:
+  /// **'Force HTTPS'**
+  String get baota_sslForceHttps;
+
+  /// baota_sslForceHttpsHint
+  ///
+  /// In en, this message translates to:
+  /// **'Redirect HTTP requests to HTTPS'**
+  String get baota_sslForceHttpsHint;
+
+  /// baota_sslForceHttpsSaved
+  ///
+  /// In en, this message translates to:
+  /// **'HTTPS redirect updated'**
+  String get baota_sslForceHttpsSaved;
+
+  /// baota_sslClose
+  ///
+  /// In en, this message translates to:
+  /// **'Disable SSL'**
+  String get baota_sslClose;
+
+  /// baota_sslCloseConfirm
+  ///
+  /// In en, this message translates to:
+  /// **'After disabling SSL, this site will only be reachable over HTTP.'**
+  String get baota_sslCloseConfirm;
+
+  /// baota_sslClosed
+  ///
+  /// In en, this message translates to:
+  /// **'SSL disabled'**
+  String get baota_sslClosed;
+
+  /// baota_sslLoadFailed
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load certificate information'**
+  String get baota_sslLoadFailed;
+
+  /// baota_sslTlsVersions
+  ///
+  /// In en, this message translates to:
+  /// **'TLS versions'**
+  String get baota_sslTlsVersions;
+
+  /// baota_sslProviderLetsEncrypt
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s Encrypt'**
+  String get baota_sslProviderLetsEncrypt;
+
+  /// baota_sslProviderDns
+  ///
+  /// In en, this message translates to:
+  /// **'DNS'**
+  String get baota_sslProviderDns;
+
+  /// baota_sslProviderSelfSigned
+  ///
+  /// In en, this message translates to:
+  /// **'Self-signed'**
+  String get baota_sslProviderSelfSigned;
+
+  /// baota_sslProviderCustom
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get baota_sslProviderCustom;
+
+  /// settings_update_title
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get settings_update_title;
+
+  /// settings_update_subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Check GitHub for new releases, including pre-release builds'**
+  String get settings_update_subtitle;
+
+  /// update_newVersionTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Update available'**
+  String get update_newVersionTitle;
+
+  /// update_currentVersion
+  ///
+  /// In en, this message translates to:
+  /// **'Current version'**
+  String get update_currentVersion;
+
+  /// update_latestVersion
+  ///
+  /// In en, this message translates to:
+  /// **'Latest version'**
+  String get update_latestVersion;
+
+  /// update_prerelease
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-release'**
+  String get update_prerelease;
+
+  /// update_notes
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s new'**
+  String get update_notes;
+
+  /// update_later
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get update_later;
+
+  /// update_download
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get update_download;
+
+  /// update_upToDate
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re up to date'**
+  String get update_upToDate;
+
+  /// update_checkFailed
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to check for updates'**
+  String get update_checkFailed;
+
+  /// update_openFailed
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to open the download page'**
+  String get update_openFailed;
+
+  /// baota_pluginCenterTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Plugin center'**
+  String get baota_pluginCenterTitle;
+
+  /// baota_pluginCenterSubtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Monitoring, protection and add-ons'**
+  String get baota_pluginCenterSubtitle;
+
+  /// baota_pluginInstalled
+  ///
+  /// In en, this message translates to:
+  /// **'Installed'**
+  String get baota_pluginInstalled;
+
+  /// baota_pluginNotInstalled
+  ///
+  /// In en, this message translates to:
+  /// **'Not installed'**
+  String get baota_pluginNotInstalled;
+
+  /// baota_pluginInstall
+  ///
+  /// In en, this message translates to:
+  /// **'Install'**
+  String get baota_pluginInstall;
+
+  /// baota_pluginInstalling
+  ///
+  /// In en, this message translates to:
+  /// **'Installing…'**
+  String get baota_pluginInstalling;
+
+  /// baota_pluginInstalledToast
+  ///
+  /// In en, this message translates to:
+  /// **'Installation submitted'**
+  String get baota_pluginInstalledToast;
+
+  /// baota_pluginInstallFailed
+  ///
+  /// In en, this message translates to:
+  /// **'Installation failed'**
+  String get baota_pluginInstallFailed;
+
+  /// baota_pluginOpen
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get baota_pluginOpen;
+
+  /// baota_pluginUnavailable
+  ///
+  /// In en, this message translates to:
+  /// **'Not available on this panel'**
+  String get baota_pluginUnavailable;
+
+  /// baota_pluginAdapting
+  ///
+  /// In en, this message translates to:
+  /// **'Installed · mobile UI in progress'**
+  String get baota_pluginAdapting;
+
+  /// baota_pluginCheckFailed
+  ///
+  /// In en, this message translates to:
+  /// **'Status check failed'**
+  String get baota_pluginCheckFailed;
+
+  /// baota_pluginSiteMonitor
+  ///
+  /// In en, this message translates to:
+  /// **'Site monitor'**
+  String get baota_pluginSiteMonitor;
+
+  /// baota_pluginSiteMonitorSubtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Visits, traffic and crawler statistics'**
+  String get baota_pluginSiteMonitorSubtitle;
+
+  /// baota_pluginTamper
+  ///
+  /// In en, this message translates to:
+  /// **'Tamper protection'**
+  String get baota_pluginTamper;
+
+  /// baota_pluginTamperSubtitle
+  ///
+  /// In en, this message translates to:
+  /// **'File change monitoring and restore'**
+  String get baota_pluginTamperSubtitle;
+
+  /// baota_pluginSyssafe
+  ///
+  /// In en, this message translates to:
+  /// **'System hardening'**
+  String get baota_pluginSyssafe;
+
+  /// baota_pluginSyssafeSubtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Critical directory and command protection'**
+  String get baota_pluginSyssafeSubtitle;
+
+  /// baota_pluginOpenclaw
+  ///
+  /// In en, this message translates to:
+  /// **'OpenClaw'**
+  String get baota_pluginOpenclaw;
+
+  /// baota_pluginOpenclawSubtitle
+  ///
+  /// In en, this message translates to:
+  /// **'AI operations assistant inside the panel'**
+  String get baota_pluginOpenclawSubtitle;
+
+  /// baota_pluginInstallConfirmContent
+  ///
+  /// In en, this message translates to:
+  /// **'The plugin will be downloaded and installed from the app store; installation may briefly use server resources.'**
+  String get baota_pluginInstallConfirmContent;
+
+  /// baota_pluginVersion
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get baota_pluginVersion;
+
+  /// baota_morePluginsGroup
+  ///
+  /// In en, this message translates to:
+  /// **'Plugins'**
+  String get baota_morePluginsGroup;
+
+  /// baota_morePluginsSubtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Monitoring, firewall, tamper protection, hardening and OpenClaw'**
+  String get baota_morePluginsSubtitle;
+
+  /// baota_wafTodayRequests
+  ///
+  /// In en, this message translates to:
+  /// **'Requests today'**
+  String get baota_wafTodayRequests;
+
+  /// baota_wafMaliciousRequests
+  ///
+  /// In en, this message translates to:
+  /// **'Malicious requests'**
+  String get baota_wafMaliciousRequests;
+
+  /// baota_wafIsolatedTrojan
+  ///
+  /// In en, this message translates to:
+  /// **'Isolated trojans'**
+  String get baota_wafIsolatedTrojan;
+
+  /// baota_wafRealtimeQps
+  ///
+  /// In en, this message translates to:
+  /// **'Real-time QPS'**
+  String get baota_wafRealtimeQps;
+
+  /// baota_wafLast7Days
+  ///
+  /// In en, this message translates to:
+  /// **'Blocks in the last 7 days'**
+  String get baota_wafLast7Days;
+
+  /// baota_wafNoTrendData
+  ///
+  /// In en, this message translates to:
+  /// **'No trend data'**
+  String get baota_wafNoTrendData;
+
+  /// baota_wafRuleHits
+  ///
+  /// In en, this message translates to:
+  /// **'Rule hits'**
+  String get baota_wafRuleHits;
+
+  /// baota_wafTopIps
+  ///
+  /// In en, this message translates to:
+  /// **'Top 5 attack sources'**
+  String get baota_wafTopIps;
+
+  /// baota_wafNoTopIps
+  ///
+  /// In en, this message translates to:
+  /// **'No attack sources'**
+  String get baota_wafNoTopIps;
+
+  /// baota_wafNoRuleData
+  ///
+  /// In en, this message translates to:
+  /// **'No rule hit data'**
+  String get baota_wafNoRuleData;
+
+  /// baota_wafAccumulated
+  ///
+  /// In en, this message translates to:
+  /// **'Total blocks'**
+  String get baota_wafAccumulated;
+
+  /// baota_wafPartialMetrics
+  ///
+  /// In en, this message translates to:
+  /// **'Some metrics depend on the plugin version'**
+  String get baota_wafPartialMetrics;
+
+  /// baota_envDetailConfig
+  ///
+  /// In en, this message translates to:
+  /// **'Configuration file'**
+  String get baota_envDetailConfig;
+
+  /// baota_envDetailErrorLog
+  ///
+  /// In en, this message translates to:
+  /// **'Error log'**
+  String get baota_envDetailErrorLog;
+
+  /// baota_envDetailService
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get baota_envDetailService;
+
+  /// baota_envDetailVersion
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get baota_envDetailVersion;
+
+  /// baota_envDetailStatus
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get baota_envDetailStatus;
+
+  /// baota_envDetailReload
+  ///
+  /// In en, this message translates to:
+  /// **'Reload config'**
+  String get baota_envDetailReload;
+
+  /// baota_envDetailReloaded
+  ///
+  /// In en, this message translates to:
+  /// **'Configuration reloaded'**
+  String get baota_envDetailReloaded;
+
+  /// baota_envDetailView
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get baota_envDetailView;
+
+  /// baota_envDetailNoConfig
+  ///
+  /// In en, this message translates to:
+  /// **'No known configuration file for this service'**
+  String get baota_envDetailNoConfig;
+
+  /// baota_envDetailNoLog
+  ///
+  /// In en, this message translates to:
+  /// **'The panel did not return a log path for this service'**
+  String get baota_envDetailNoLog;
+
+  /// baota_envDetailReadOnly
+  ///
+  /// In en, this message translates to:
+  /// **'Read-only preview; edit in the panel'**
+  String get baota_envDetailReadOnly;
+
+  /// baota_envDetailOpenFailed
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to read'**
+  String get baota_envDetailOpenFailed;
+
+  /// baota_wafFeatures
+  ///
+  /// In en, this message translates to:
+  /// **'Protection'**
+  String get baota_wafFeatures;
+
+  /// baota_wafReadOnlyHint
+  ///
+  /// In en, this message translates to:
+  /// **'Read-only list; edit in the panel'**
+  String get baota_wafReadOnlyHint;
+
+  /// baota_wafSiteProtection
+  ///
+  /// In en, this message translates to:
+  /// **'Site protection'**
+  String get baota_wafSiteProtection;
+
+  /// baota_wafLists
+  ///
+  /// In en, this message translates to:
+  /// **'Allow / block lists'**
+  String get baota_wafLists;
+
+  /// baota_wafReports
+  ///
+  /// In en, this message translates to:
+  /// **'Attack reports'**
+  String get baota_wafReports;
+
+  /// baota_wafRegion
+  ///
+  /// In en, this message translates to:
+  /// **'Region limits'**
+  String get baota_wafRegion;
+
+  /// baota_wafTraffic
+  ///
+  /// In en, this message translates to:
+  /// **'Traffic limits'**
+  String get baota_wafTraffic;
+
+  /// baota_wafCustomRules
+  ///
+  /// In en, this message translates to:
+  /// **'Custom rules'**
+  String get baota_wafCustomRules;
+
+  /// baota_wafExclusiveRules
+  ///
+  /// In en, this message translates to:
+  /// **'Exclusive rules'**
+  String get baota_wafExclusiveRules;
+
+  /// baota_wafGlobalSettings
+  ///
+  /// In en, this message translates to:
+  /// **'Global settings'**
+  String get baota_wafGlobalSettings;
+
+  /// baota_wafEmptyRows
+  ///
+  /// In en, this message translates to:
+  /// **'No data'**
+  String get baota_wafEmptyRows;
+
+  /// baota_wafListLoadFailed
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load'**
+  String get baota_wafListLoadFailed;
+
+  /// baota_wafIpWhite
+  ///
+  /// In en, this message translates to:
+  /// **'IP allowlist'**
+  String get baota_wafIpWhite;
+
+  /// baota_wafIpBlack
+  ///
+  /// In en, this message translates to:
+  /// **'IP blocklist'**
+  String get baota_wafIpBlack;
+
+  /// baota_wafUaWhite
+  ///
+  /// In en, this message translates to:
+  /// **'UA allowlist'**
+  String get baota_wafUaWhite;
+
+  /// baota_wafUaBlack
+  ///
+  /// In en, this message translates to:
+  /// **'UA blocklist'**
+  String get baota_wafUaBlack;
+
+  /// baota_wafUrlWhite
+  ///
+  /// In en, this message translates to:
+  /// **'URL allowlist'**
+  String get baota_wafUrlWhite;
+
+  /// baota_wafUrlBlack
+  ///
+  /// In en, this message translates to:
+  /// **'URL blocklist'**
+  String get baota_wafUrlBlack;
+
+  /// baota_wafTopIpsRecent
+  ///
+  /// In en, this message translates to:
+  /// **'Recent log IP ranking'**
+  String get baota_wafTopIpsRecent;
+
+  /// baota_wafTopIpsSample
+  ///
+  /// In en, this message translates to:
+  /// **'Based on the latest {count} blocked requests'**
+  String baota_wafTopIpsSample(int count);
+
+  /// baota_sshRootLoginPasswordAndKey
+  ///
+  /// In en, this message translates to:
+  /// **'Password and key'**
+  String get baota_sshRootLoginPasswordAndKey;
+
+  /// baota_sshRootLoginKeyOnly
+  ///
+  /// In en, this message translates to:
+  /// **'Key only'**
+  String get baota_sshRootLoginKeyOnly;
+
+  /// baota_sshRootLoginForcedCommands
+  ///
+  /// In en, this message translates to:
+  /// **'Key only (forced commands)'**
+  String get baota_sshRootLoginForcedCommands;
+
+  /// baota_cronKindShell
+  ///
+  /// In en, this message translates to:
+  /// **'Shell script'**
+  String get baota_cronKindShell;
+
+  /// baota_cronKindUrl
+  ///
+  /// In en, this message translates to:
+  /// **'Request URL'**
+  String get baota_cronKindUrl;
+
+  /// baota_cronKindSiteBackup
+  ///
+  /// In en, this message translates to:
+  /// **'Back up site'**
+  String get baota_cronKindSiteBackup;
+
+  /// baota_cronKindDatabaseBackup
+  ///
+  /// In en, this message translates to:
+  /// **'Back up database'**
+  String get baota_cronKindDatabaseBackup;
+
+  /// baota_cronTarget
+  ///
+  /// In en, this message translates to:
+  /// **'Site / database name'**
+  String get baota_cronTarget;
+
+  /// baota_cronTargetHint
+  ///
+  /// In en, this message translates to:
+  /// **'Required for backups, e.g. example.com or db_name'**
+  String get baota_cronTargetHint;
+
+  /// servers_memoSwipeHint
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe left to open; tap to edit'**
+  String get servers_memoSwipeHint;
 }
 
 class _AppLocalizationsDelegate

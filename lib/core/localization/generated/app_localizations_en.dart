@@ -14369,4 +14369,377 @@ class AppLocalizationsEn extends AppLocalizations {
   String baota_monitorLoadSafe(String value) {
     return 'Safe $value';
   }
+
+  @override
+  String get baota_sslTitle => 'HTTPS certificate';
+
+  @override
+  String get baota_sslStatus => 'Certificate status';
+
+  @override
+  String get baota_sslNotDeployed => 'No certificate deployed';
+
+  @override
+  String get baota_sslProvider => 'Certificate type';
+
+  @override
+  String get baota_sslExpires => 'Expires';
+
+  @override
+  String get baota_sslDomains => 'Domains';
+
+  @override
+  String get baota_sslDeployTitle => 'Deploy certificate';
+
+  @override
+  String get baota_sslDeployHint =>
+      'Paste a PEM certificate chain and its private key. The panel validates the pair and enables HTTPS.';
+
+  @override
+  String get baota_sslCertificate => 'Certificate (PEM)';
+
+  @override
+  String get baota_sslPrivateKey => 'Private key (PEM)';
+
+  @override
+  String get baota_sslCertificatePlaceholder => '-----BEGIN CERTIFICATE-----';
+
+  @override
+  String get baota_sslPrivateKeyPlaceholder => '-----BEGIN PRIVATE KEY-----';
+
+  @override
+  String get baota_sslDeploy => 'Deploy and enable';
+
+  @override
+  String get baota_sslDeployConfirmTitle => 'Replace the current certificate?';
+
+  @override
+  String get baota_sslDeployConfirmContent =>
+      'HTTPS is already enabled. The new certificate will replace the current one immediately.';
+
+  @override
+  String get baota_sslDeployed => 'Certificate deployed and HTTPS enabled';
+
+  @override
+  String get baota_sslInvalid =>
+      'Paste both the certificate and the private key';
+
+  @override
+  String get baota_sslForceHttps => 'Force HTTPS';
+
+  @override
+  String get baota_sslForceHttpsHint => 'Redirect HTTP requests to HTTPS';
+
+  @override
+  String get baota_sslForceHttpsSaved => 'HTTPS redirect updated';
+
+  @override
+  String get baota_sslClose => 'Disable SSL';
+
+  @override
+  String get baota_sslCloseConfirm =>
+      'After disabling SSL, this site will only be reachable over HTTP.';
+
+  @override
+  String get baota_sslClosed => 'SSL disabled';
+
+  @override
+  String get baota_sslLoadFailed => 'Failed to load certificate information';
+
+  @override
+  String get baota_sslTlsVersions => 'TLS versions';
+
+  @override
+  String get baota_sslProviderLetsEncrypt => 'Let\'s Encrypt';
+
+  @override
+  String get baota_sslProviderDns => 'DNS';
+
+  @override
+  String get baota_sslProviderSelfSigned => 'Self-signed';
+
+  @override
+  String get baota_sslProviderCustom => 'Custom';
+
+  @override
+  String get settings_update_title => 'Check for updates';
+
+  @override
+  String get settings_update_subtitle =>
+      'Check GitHub for new releases, including pre-release builds';
+
+  @override
+  String get update_newVersionTitle => 'Update available';
+
+  @override
+  String get update_currentVersion => 'Current version';
+
+  @override
+  String get update_latestVersion => 'Latest version';
+
+  @override
+  String get update_prerelease => 'Pre-release';
+
+  @override
+  String get update_notes => 'What\'s new';
+
+  @override
+  String get update_later => 'Later';
+
+  @override
+  String get update_download => 'Download';
+
+  @override
+  String get update_upToDate => 'You\'re up to date';
+
+  @override
+  String get update_checkFailed => 'Failed to check for updates';
+
+  @override
+  String get update_openFailed => 'Unable to open the download page';
+
+  @override
+  String get baota_pluginCenterTitle => 'Plugin center';
+
+  @override
+  String get baota_pluginCenterSubtitle => 'Monitoring, protection and add-ons';
+
+  @override
+  String get baota_pluginInstalled => 'Installed';
+
+  @override
+  String get baota_pluginNotInstalled => 'Not installed';
+
+  @override
+  String get baota_pluginInstall => 'Install';
+
+  @override
+  String get baota_pluginInstalling => 'Installing…';
+
+  @override
+  String get baota_pluginInstalledToast => 'Installation submitted';
+
+  @override
+  String get baota_pluginInstallFailed => 'Installation failed';
+
+  @override
+  String get baota_pluginOpen => 'Open';
+
+  @override
+  String get baota_pluginUnavailable => 'Not available on this panel';
+
+  @override
+  String get baota_pluginAdapting => 'Installed · mobile UI in progress';
+
+  @override
+  String get baota_pluginCheckFailed => 'Status check failed';
+
+  @override
+  String get baota_pluginSiteMonitor => 'Site monitor';
+
+  @override
+  String get baota_pluginSiteMonitorSubtitle =>
+      'Visits, traffic and crawler statistics';
+
+  @override
+  String get baota_pluginTamper => 'Tamper protection';
+
+  @override
+  String get baota_pluginTamperSubtitle => 'File change monitoring and restore';
+
+  @override
+  String get baota_pluginSyssafe => 'System hardening';
+
+  @override
+  String get baota_pluginSyssafeSubtitle =>
+      'Critical directory and command protection';
+
+  @override
+  String get baota_pluginOpenclaw => 'OpenClaw';
+
+  @override
+  String get baota_pluginOpenclawSubtitle =>
+      'AI operations assistant inside the panel';
+
+  @override
+  String get baota_pluginInstallConfirmContent =>
+      'The plugin will be downloaded and installed from the app store; installation may briefly use server resources.';
+
+  @override
+  String get baota_pluginVersion => 'Version';
+
+  @override
+  String get baota_morePluginsGroup => 'Plugins';
+
+  @override
+  String get baota_morePluginsSubtitle =>
+      'Monitoring, firewall, tamper protection, hardening and OpenClaw';
+
+  @override
+  String get baota_wafTodayRequests => 'Requests today';
+
+  @override
+  String get baota_wafMaliciousRequests => 'Malicious requests';
+
+  @override
+  String get baota_wafIsolatedTrojan => 'Isolated trojans';
+
+  @override
+  String get baota_wafRealtimeQps => 'Real-time QPS';
+
+  @override
+  String get baota_wafLast7Days => 'Blocks in the last 7 days';
+
+  @override
+  String get baota_wafNoTrendData => 'No trend data';
+
+  @override
+  String get baota_wafRuleHits => 'Rule hits';
+
+  @override
+  String get baota_wafTopIps => 'Top 5 attack sources';
+
+  @override
+  String get baota_wafNoTopIps => 'No attack sources';
+
+  @override
+  String get baota_wafNoRuleData => 'No rule hit data';
+
+  @override
+  String get baota_wafAccumulated => 'Total blocks';
+
+  @override
+  String get baota_wafPartialMetrics =>
+      'Some metrics depend on the plugin version';
+
+  @override
+  String get baota_envDetailConfig => 'Configuration file';
+
+  @override
+  String get baota_envDetailErrorLog => 'Error log';
+
+  @override
+  String get baota_envDetailService => 'Service';
+
+  @override
+  String get baota_envDetailVersion => 'Version';
+
+  @override
+  String get baota_envDetailStatus => 'Status';
+
+  @override
+  String get baota_envDetailReload => 'Reload config';
+
+  @override
+  String get baota_envDetailReloaded => 'Configuration reloaded';
+
+  @override
+  String get baota_envDetailView => 'View';
+
+  @override
+  String get baota_envDetailNoConfig =>
+      'No known configuration file for this service';
+
+  @override
+  String get baota_envDetailNoLog =>
+      'The panel did not return a log path for this service';
+
+  @override
+  String get baota_envDetailReadOnly => 'Read-only preview; edit in the panel';
+
+  @override
+  String get baota_envDetailOpenFailed => 'Failed to read';
+
+  @override
+  String get baota_wafFeatures => 'Protection';
+
+  @override
+  String get baota_wafReadOnlyHint => 'Read-only list; edit in the panel';
+
+  @override
+  String get baota_wafSiteProtection => 'Site protection';
+
+  @override
+  String get baota_wafLists => 'Allow / block lists';
+
+  @override
+  String get baota_wafReports => 'Attack reports';
+
+  @override
+  String get baota_wafRegion => 'Region limits';
+
+  @override
+  String get baota_wafTraffic => 'Traffic limits';
+
+  @override
+  String get baota_wafCustomRules => 'Custom rules';
+
+  @override
+  String get baota_wafExclusiveRules => 'Exclusive rules';
+
+  @override
+  String get baota_wafGlobalSettings => 'Global settings';
+
+  @override
+  String get baota_wafEmptyRows => 'No data';
+
+  @override
+  String get baota_wafListLoadFailed => 'Failed to load';
+
+  @override
+  String get baota_wafIpWhite => 'IP allowlist';
+
+  @override
+  String get baota_wafIpBlack => 'IP blocklist';
+
+  @override
+  String get baota_wafUaWhite => 'UA allowlist';
+
+  @override
+  String get baota_wafUaBlack => 'UA blocklist';
+
+  @override
+  String get baota_wafUrlWhite => 'URL allowlist';
+
+  @override
+  String get baota_wafUrlBlack => 'URL blocklist';
+
+  @override
+  String get baota_wafTopIpsRecent => 'Recent log IP ranking';
+
+  @override
+  String baota_wafTopIpsSample(int count) {
+    return 'Based on the latest $count blocked requests';
+  }
+
+  @override
+  String get baota_sshRootLoginPasswordAndKey => 'Password and key';
+
+  @override
+  String get baota_sshRootLoginKeyOnly => 'Key only';
+
+  @override
+  String get baota_sshRootLoginForcedCommands => 'Key only (forced commands)';
+
+  @override
+  String get baota_cronKindShell => 'Shell script';
+
+  @override
+  String get baota_cronKindUrl => 'Request URL';
+
+  @override
+  String get baota_cronKindSiteBackup => 'Back up site';
+
+  @override
+  String get baota_cronKindDatabaseBackup => 'Back up database';
+
+  @override
+  String get baota_cronTarget => 'Site / database name';
+
+  @override
+  String get baota_cronTargetHint =>
+      'Required for backups, e.g. example.com or db_name';
+
+  @override
+  String get servers_memoSwipeHint => 'Swipe left to open; tap to edit';
 }

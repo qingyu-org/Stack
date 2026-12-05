@@ -6,13 +6,16 @@ import '../../../../core/storage/storage_service.dart';
 import '../../../../data/api/baota/baota_database_api.dart';
 import '../../../../data/api/baota/baota_file_api.dart';
 import '../../../../data/api/baota/baota_firewall_api.dart';
+import '../../../../data/api/baota/baota_plugin_api.dart';
 import '../../../../data/api/baota/baota_ssh_security_api.dart';
 import '../../../../data/api/baota/baota_system_api.dart';
+import '../../../../data/api/baota/baota_waf_api.dart';
 import '../../../../data/api/baota_api.dart';
 import '../../../../data/dto/baota/baota_security_dtos.dart';
 import '../../../../data/dto/baota/baota_site_advanced_dtos.dart';
 import '../../../../data/dto/baota/baota_site_settings_dto.dart';
 import '../../../../data/dto/baota/baota_dto.dart';
+import '../../../../data/dto/baota/baota_plugin_dto.dart';
 import '../../../../data/repositories_impl/baota_repository_impl.dart';
 import '../../../../domain/repositories/baota_repository.dart';
 import '../../settings/providers/app_settings_provider.dart';
@@ -244,4 +247,47 @@ final baotaMysqlUsersProvider = FutureProvider.autoDispose
     .family<List<BaotaMysqlUser>, int>((ref, serverId) async {
       final client = await ref.watch(baotaClientProvider(serverId).future);
       return BaotaDatabaseApi(client).listMysqlUsers();
+    });
+
+/// 软件商店插件状态（安装/未安装、可安装版本）。
+final baotaPluginProvider = FutureProvider.autoDispose
+    .family<BaotaPluginInfo?, ({int serverId, String name})>((ref, key) async {
+      final client = await ref.watch(baotaClientProvider(key.serverId).future);
+      return BaotaPluginApi(client).find(key.name);
+    });
+
+/// Nginx 防火墙近 7 天拦截趋势。
+///
+/// 每天一次轻量查询（`limit=1` 只取总数），失败的一天保留为 `null`，
+/// 图表不会把未知值画成 0。
+final baotaWafTrendProvider = FutureProvider.autoDispose
+    .family<List<BaotaWafTrendPoint>, int>((ref, serverId) async {
+      final client = await ref.watch(baotaClientProvider(serverId).future);
+      final api = BaotaWafApi(BaotaApi(client));
+      final now = DateTime.now();
+      final start = DateTime(
+        now.year,
+        now.month,
+        now.day,
+      ).subtract(const Duration(days: 6));
+      String dateOf(DateTime day) =>
+          '${day.year}-${day.month.toString().padLeft(2, '0')}-'
+          '${day.day.toString().padLeft(2, '0')}';
+      return Future.wait([
+        for (var i = 0; i < 7; i++)
+          () async {
+            final day = start.add(Duration(days: i));
+            final date = dateOf(day);
+            try {
+              final page = await api.getLogs(
+                limit: 1,
+                startTime: date,
+                endTime: date,
+              );
+              return BaotaWafTrendPoint(date: day, count: page.reportedTotal);
+            } catch (_) {
+              return BaotaWafTrendPoint(date: day, count: null);
+            }
+          }(),
+      ]);
     });

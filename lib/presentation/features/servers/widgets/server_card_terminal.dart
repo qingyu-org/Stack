@@ -1,9 +1,11 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../domain/entities/dashboard.dart';
 import '../../../../domain/entities/server.dart';
 import '../../../common/components/skeleton_item.dart';
 import 'server_card_shared.dart';
+import 'server_ip_visibility.dart';
 
 class TerminalServerCard extends StatelessWidget {
   const TerminalServerCard({
@@ -73,7 +75,7 @@ class TerminalServerCard extends StatelessWidget {
   }
 }
 
-class _DashboardCardContent extends StatelessWidget {
+class _DashboardCardContent extends ConsumerWidget {
   const _DashboardCardContent({
     required this.server,
     required this.dashboard,
@@ -91,7 +93,7 @@ class _DashboardCardContent extends StatelessWidget {
   final Widget? titleBadge;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final base = dashboard.base;
     final current = dashboard.current;
     final disk = primaryDisk(current.disks);
@@ -107,13 +109,16 @@ class _DashboardCardContent extends StatelessWidget {
           ip: base.ipV4Addr,
           fallback: base.platform,
         );
+    final showIp = ref.watch(serverIpVisibleProvider(server.id));
+    final displayTitle = showIp ? title : maskServerIp(title);
+    final displaySubtitle = showIp ? subtitle : maskServerIp(subtitle);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _HeaderLine(title: title, status: status, badge: titleBadge),
+        _HeaderLine(title: displayTitle, status: status, badge: titleBadge),
         const SizedBox(height: 9),
-        _SubtitleLine(text: subtitle),
+        _SubtitleLine(text: displaySubtitle, serverId: server.id),
         const SizedBox(height: 16),
         _MetricsRow(
           items: [
@@ -142,7 +147,7 @@ class _DashboardCardContent extends StatelessWidget {
   }
 }
 
-class _FallbackCardContent extends StatelessWidget {
+class _FallbackCardContent extends ConsumerWidget {
   const _FallbackCardContent({
     required this.server,
     required this.status,
@@ -160,19 +165,23 @@ class _FallbackCardContent extends StatelessWidget {
   final Widget? titleBadge;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final showIp = ref.watch(serverIpVisibleProvider(server.id));
+    final subtitle = subtitleOverride ?? server.baseUrl.toString();
+    final title = titleOverride ?? server.displayName;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _HeaderLine(
-          title: titleOverride ?? server.displayName,
+          title: showIp ? title : maskServerIp(title),
           status: status,
           loading: loading,
           badge: titleBadge,
         ),
         const SizedBox(height: 9),
         _SubtitleLine(
-          text: subtitleOverride ?? server.baseUrl.toString(),
+          text: showIp ? subtitle : maskServerIp(subtitle),
+          serverId: server.id,
           loading: loading,
         ),
         const SizedBox(height: 16),
@@ -256,25 +265,38 @@ class _HeaderLine extends StatelessWidget {
 }
 
 class _SubtitleLine extends StatelessWidget {
-  const _SubtitleLine({required this.text, this.loading = false});
+  const _SubtitleLine({
+    required this.text,
+    this.serverId,
+    this.loading = false,
+  });
 
   final String text;
+  final int? serverId;
   final bool loading;
 
   @override
   Widget build(BuildContext context) {
     if (loading) return const SkeletonItem.text(width: 160, height: 13);
-    return Text(
-      text.isEmpty ? '--' : text,
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
-      style: TextStyle(
-        fontFamily: 'Menlo',
-        fontSize: 13,
-        fontWeight: FontWeight.w500,
-        color: _TerminalCardColors.muted(context),
-        height: 1.25,
-      ),
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            text.isEmpty ? '--' : text,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontFamily: 'Menlo',
+              fontSize: 13,
+              fontWeight: FontWeight.w500,
+              color: _TerminalCardColors.muted(context),
+              height: 1.25,
+            ),
+          ),
+        ),
+        if (serverId != null)
+          ServerIpVisibilityButton(serverId: serverId!, size: 14),
+      ],
     );
   }
 }

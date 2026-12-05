@@ -23,11 +23,16 @@ class BaotaWafApi {
 
   Future<BaotaWafOverview?> getOverview() async {
     try {
-      final config = await _map('get_config');
-      final total = await _map('get_total');
+      final results = await Future.wait([
+        _map('get_config'),
+        _map('get_total'),
+      ]);
+      final config = results[0];
+      final total = results[1];
       Map<String, dynamic> logs = const {};
       try {
-        logs = await _logsRaw(page: 1, limit: 5);
+        // 概览同时用于最新事件与攻击 IP 排行，读取一页即可，避免重复请求。
+        logs = await _logsRaw(page: 1, limit: 50);
       } catch (_) {
         // 日志读取失败不应该让整个概览变成错误页。
       }
@@ -53,6 +58,22 @@ class BaotaWafApi {
 
   Future<BaotaWafConfig> getConfig() async {
     return BaotaWafConfig.fromJson(await _map('get_config'));
+  }
+
+  /// 调用只读插件方法；返回值保持原始结构，交给列表页做宽容解析。
+  Future<Object?> callMethod(
+    String method, [
+    Map<String, Object?> params = const {},
+  ]) {
+    return _api.pluginAction(pluginName, method, params);
+  }
+
+  /// 调用 `.json` 模型路由。
+  Future<Object?> callRoute(
+    String route, [
+    Map<String, Object?> params = const {},
+  ]) {
+    return _api.postRoute(route, params);
   }
 
   Future<BaotaWafLogPage> getLogs({

@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/localization/l10n_x.dart';
@@ -7,9 +8,10 @@ import '../../../../domain/entities/dashboard.dart';
 import '../../../../domain/entities/server.dart';
 import '../../../common/components/skeleton_item.dart';
 import 'server_card_shared.dart';
+import 'server_ip_visibility.dart';
 
 /// 紧凑型服务器卡片：一行标题 + 一行实时指标，适合面板数量较多时快速浏览。
-class CompactServerCard extends StatelessWidget {
+class CompactServerCard extends ConsumerWidget {
   const CompactServerCard({
     super.key,
     required this.server,
@@ -34,7 +36,7 @@ class CompactServerCard extends StatelessWidget {
   final Widget? titleBadge;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final base = dashboard?.base;
     final current = dashboard?.current;
     final disk = current == null ? null : primaryDisk(current.disks);
@@ -54,6 +56,9 @@ class CompactServerCard extends StatelessWidget {
                 ip: base.ipV4Addr,
                 fallback: base.platform,
               ));
+    final showIp = ref.watch(serverIpVisibleProvider(server.id));
+    final displayTitle = showIp ? title : maskServerIp(title);
+    final displaySubtitle = showIp ? subtitle : maskServerIp(subtitle);
 
     final isDark = CupertinoTheme.brightnessOf(context) == Brightness.dark;
 
@@ -105,7 +110,7 @@ class CompactServerCard extends StatelessWidget {
                         children: [
                           Flexible(
                             child: Text(
-                              title,
+                              displayTitle,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
@@ -127,16 +132,24 @@ class CompactServerCard extends StatelessWidget {
                     if (loading)
                       const SkeletonItem.text(width: 150, height: 11)
                     else
-                      Text(
-                        subtitle.isEmpty ? '--' : subtitle,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 11.5,
-                          fontWeight: FontWeight.w500,
-                          height: 1.15,
-                          color: AppColors.secondaryLabel(context),
-                        ),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              subtitle.isEmpty ? '--' : displaySubtitle,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w500,
+                                height: 1.15,
+                                color: AppColors.secondaryLabel(context),
+                              ),
+                            ),
+                          ),
+                          if (maskServerIp(subtitle) != subtitle)
+                            ServerIpVisibilityButton(serverId: server.id),
+                        ],
                       ),
                     const SizedBox(height: 6),
                     _CompactMetrics(

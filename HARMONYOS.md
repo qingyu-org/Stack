@@ -89,7 +89,43 @@ Flutter 官方尚未支持鸿蒙。当前可行路线是使用 OpenHarmony SIG �
 3. 申请 Debug/Release Profile `.p7b`（Debug 要先把设备 UDID 加进去）；
 4. 把 `.p12`、`.cer`、`.p7b` 分别 base64 后写入 Actions Secrets。
 
-工作流识别的 Secrets：
+### 从零生成签名材料（CLI）
+
+前置：JDK 17+ 的 `keytool`、华为开发者账号，以及 AGC 中 `bundleName` 为
+`cc.boring_lab.monodash` 的鸿蒙应用。工作流固定使用 `SHA256withECDSA`，因此密钥必须是
+ECC（P-256），不能用 RSA。
+
+```bash
+# 1. 生成 PKCS#12 密钥库（别名、口令自行替换）
+keytool -genkeypair \
+  -alias featherstack \
+  -keyalg EC -groupname secp256r1 -sigalg SHA256withECDSA \
+  -validity 9125 \
+  -dname "CN=FeatherStack, O=qingyu, C=CN" \
+  -keystore harmony.p12 -storetype PKCS12 \
+  -storepass '你的密钥库口令' -keypass '你的密钥口令'
+
+# 2. 用同一别名生成 CSR
+keytool -certreq \
+  -alias featherstack \
+  -keystore harmony.p12 -storetype PKCS12 \
+  -storepass '你的密钥库口令' -keypass '你的密钥口令' \
+  -sigalg SHA256withECDSA \
+  -file harmony.csr
+```
+
+然后在 AGC 完成签发：
+
+1. **证书**：上传 `harmony.csr`，选择调试或发布证书，下载 `.cer`；
+2. **Profile**：选择刚创建的应用与证书；调试 Profile 先加入测试设备的 UDID，
+   发布 Profile 不需要；下载 `.p7b`；
+3. 确认 `keytool -list -v -keystore harmony.p12 -storetype PKCS12` 中的别名与
+   `HARMONYOS_KEY_ALIAS` 完全一致。
+
+DevEco Studio 的「自动生成签名」也能得到同一套材料（默认别名通常是 `debugKey`），
+适合先在本机真机调试；CI 发布建议用上面的 CLI 流程自己保管口令。
+
+工作流识别的 Secrets（仓库 Settings → Secrets and variables → Actions）：
 
 | Secret | 内容 |
 | --- | --- |

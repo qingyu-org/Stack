@@ -5,14 +5,15 @@ import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import '../../../../core/localization/l10n_x.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../common/components/frosted_scaffold.dart';
-import '../providers/baota_providers.dart';
 import '../screens/baota_environment_page.dart';
 import '../screens/baota_firewall_page.dart';
 import '../screens/baota_monitor_page.dart';
 import '../screens/baota_ssh_page.dart';
-import '../screens/baota_waf_page.dart';
 import '../tabs/baota_cron_tab.dart';
 import '../tabs/baota_databases_tab.dart';
+import '../providers/baota_plugin_provider.dart';
+import '../providers/baota_providers.dart';
+import '../screens/baota_plugin_center_page.dart';
 import '../screens/baota_tools_page.dart';
 
 /// 宝塔“更多”页：把数据库、计划任务和工具箱从主底栏移到二级入口，
@@ -25,8 +26,23 @@ class BaotaMoreTab extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final wafAvailable =
-        ref.watch(baotaWafAvailableProvider(serverId)).valueOrNull ?? false;
+    // 预取五个插件的安装状态：切到“更多”时就开始加载，打开插件中心时
+    // 不再出现从空白骨架到内容的闪烁。
+    final pluginsAsync = ref.watch(baotaPluginCatalogProvider(serverId));
+    final wafInstalled = pluginsAsync.valueOrNull?.entries.any(
+      (entry) => entry.spec.id == 'btwaf' && entry.info?.installed == true,
+    );
+    if (wafInstalled == true) {
+      // 已安装 WAF 时预取概览，打开页面即可看到数据而不是先闪骨架。
+      ref.watch(baotaWafProvider(serverId));
+    }
+    final pluginSubtitle = pluginsAsync.when(
+      data: (catalog) =>
+          '${catalog.installedCount}/${catalog.entries.length} · '
+          '${l10n.baota_morePluginsSubtitle}',
+      loading: () => l10n.common_loading,
+      error: (_, _) => l10n.baota_pluginCheckFailed,
+    );
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(
         parent: BouncingScrollPhysics(),
@@ -74,16 +90,16 @@ class BaotaMoreTab extends ConsumerWidget {
           subtitle: l10n.baota_moreSshSubtitle,
           onTap: () => _push(context, BaotaSshPage(serverId: serverId)),
         ),
-        if (wafAvailable) ...[
-          const SizedBox(height: 8),
-          _MoreTile(
-            icon: TablerIcons.shield_lock,
-            color: CupertinoColors.systemIndigo,
-            title: l10n.baota_wafTitle,
-            subtitle: l10n.baota_wafSubtitle,
-            onTap: () => _push(context, BaotaWafPage(serverId: serverId)),
-          ),
-        ],
+        const SizedBox(height: 20),
+        _MoreGroupLabel(text: l10n.baota_morePluginsGroup),
+        _MoreTile(
+          icon: TablerIcons.plug_connected,
+          color: CupertinoColors.systemIndigo,
+          title: l10n.baota_pluginCenterTitle,
+          subtitle: pluginSubtitle,
+          onTap: () =>
+              _push(context, BaotaPluginCenterPage(serverId: serverId)),
+        ),
         const SizedBox(height: 20),
         _MoreGroupLabel(text: l10n.baota_moreSystemGroup),
         _MoreTile(

@@ -243,6 +243,11 @@ void main() {
                     request.response,
                     'access-line-1\naccess-line-2',
                   );
+                case 'get_site_errlog':
+                  await writeJson(
+                    request.response,
+                    'error-line-1\nerror-line-2',
+                  );
                 case 'GetIndex':
                   await writeJson(request.response, 'index.html,index.php');
                 case 'GetPHPVersion':
@@ -769,15 +774,17 @@ void main() {
       );
     });
 
-    test('reads access and error logs with the log type', () async {
+    test('reads access and error logs from their own endpoints', () async {
       final access = await repo.readWebsiteLog(1, WebsiteLogType.access);
       expect(access.lines, ['access-line-1', 'access-line-2']);
       expect(access.path, '/www/wwwlogs/demo.example.com.log');
-      expect(lastCall('GetSiteLogs')['logType'], 'access');
+      expect(lastCall('GetSiteLogs')['siteName'], 'demo.example.com');
+      expect(lastCall('GetSiteLogs').containsKey('logType'), isFalse);
 
       final error = await repo.readWebsiteLog(1, WebsiteLogType.error);
+      expect(error.lines, ['error-line-1', 'error-line-2']);
       expect(error.path, '/www/wwwlogs/demo.example.com.error.log');
-      expect(lastCall('GetSiteLogs')['logType'], 'error');
+      expect(lastCall('get_site_errlog')['siteName'], 'demo.example.com');
     });
 
     test('reads create metadata from the panel site root', () async {

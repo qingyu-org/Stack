@@ -13822,4 +13822,364 @@ class AppLocalizationsZh extends AppLocalizations {
   String baota_monitorLoadSafe(String value) {
     return '安全线 $value';
   }
+
+  @override
+  String get baota_sslTitle => 'HTTPS 证书';
+
+  @override
+  String get baota_sslStatus => '证书状态';
+
+  @override
+  String get baota_sslNotDeployed => '未部署证书';
+
+  @override
+  String get baota_sslProvider => '证书类型';
+
+  @override
+  String get baota_sslExpires => '到期时间';
+
+  @override
+  String get baota_sslDomains => '覆盖域名';
+
+  @override
+  String get baota_sslDeployTitle => '部署证书';
+
+  @override
+  String get baota_sslDeployHint => '粘贴 PEM 格式的证书链和私钥；面板会校验匹配并开启 HTTPS。';
+
+  @override
+  String get baota_sslCertificate => '证书（PEM）';
+
+  @override
+  String get baota_sslPrivateKey => '私钥（PEM）';
+
+  @override
+  String get baota_sslCertificatePlaceholder => '-----BEGIN CERTIFICATE-----';
+
+  @override
+  String get baota_sslPrivateKeyPlaceholder => '-----BEGIN PRIVATE KEY-----';
+
+  @override
+  String get baota_sslDeploy => '部署并启用';
+
+  @override
+  String get baota_sslDeployConfirmTitle => '替换现有证书？';
+
+  @override
+  String get baota_sslDeployConfirmContent => '当前已启用 HTTPS，新证书会立即替换现有证书。';
+
+  @override
+  String get baota_sslDeployed => '证书已部署，HTTPS 已开启';
+
+  @override
+  String get baota_sslInvalid => '请粘贴证书和私钥';
+
+  @override
+  String get baota_sslForceHttps => '强制 HTTPS 跳转';
+
+  @override
+  String get baota_sslForceHttpsHint => '将 HTTP 请求自动跳转到 HTTPS';
+
+  @override
+  String get baota_sslForceHttpsSaved => 'HTTPS 跳转已更新';
+
+  @override
+  String get baota_sslClose => '关闭 SSL';
+
+  @override
+  String get baota_sslCloseConfirm => '关闭后该站点只能通过 HTTP 访问。';
+
+  @override
+  String get baota_sslClosed => 'SSL 已关闭';
+
+  @override
+  String get baota_sslLoadFailed => '加载证书信息失败';
+
+  @override
+  String get baota_sslTlsVersions => 'TLS 版本';
+
+  @override
+  String get baota_sslProviderLetsEncrypt => 'Let\'s Encrypt';
+
+  @override
+  String get baota_sslProviderDns => 'DNS';
+
+  @override
+  String get baota_sslProviderSelfSigned => '自签证书';
+
+  @override
+  String get baota_sslProviderCustom => '自定义证书';
+
+  @override
+  String get settings_update_title => '检查更新';
+
+  @override
+  String get settings_update_subtitle => '从 GitHub 检查新版本，包含预发行版';
+
+  @override
+  String get update_newVersionTitle => '发现新版本';
+
+  @override
+  String get update_currentVersion => '当前版本';
+
+  @override
+  String get update_latestVersion => '最新版本';
+
+  @override
+  String get update_prerelease => '预发行版';
+
+  @override
+  String get update_notes => '更新内容';
+
+  @override
+  String get update_later => '稍后';
+
+  @override
+  String get update_download => '前往下载';
+
+  @override
+  String get update_upToDate => '已是最新版本';
+
+  @override
+  String get update_checkFailed => '检查更新失败';
+
+  @override
+  String get update_openFailed => '无法打开下载页';
+
+  @override
+  String get baota_pluginCenterTitle => '插件中心';
+
+  @override
+  String get baota_pluginCenterSubtitle => '监控、防护与增强能力';
+
+  @override
+  String get baota_pluginInstalled => '已安装';
+
+  @override
+  String get baota_pluginNotInstalled => '未安装';
+
+  @override
+  String get baota_pluginInstall => '安装';
+
+  @override
+  String get baota_pluginInstalling => '正在安装…';
+
+  @override
+  String get baota_pluginInstalledToast => '安装任务已提交';
+
+  @override
+  String get baota_pluginInstallFailed => '安装失败';
+
+  @override
+  String get baota_pluginOpen => '打开';
+
+  @override
+  String get baota_pluginUnavailable => '面板未提供该插件';
+
+  @override
+  String get baota_pluginAdapting => '已安装 · 移动端适配中';
+
+  @override
+  String get baota_pluginCheckFailed => '状态检查失败';
+
+  @override
+  String get baota_pluginSiteMonitor => '网站监控';
+
+  @override
+  String get baota_pluginSiteMonitorSubtitle => '访问量、流量与蜘蛛统计';
+
+  @override
+  String get baota_pluginTamper => '网站防篡改';
+
+  @override
+  String get baota_pluginTamperSubtitle => '文件变更监控与自动恢复';
+
+  @override
+  String get baota_pluginSyssafe => '系统加固';
+
+  @override
+  String get baota_pluginSyssafeSubtitle => '关键目录与命令防护';
+
+  @override
+  String get baota_pluginOpenclaw => 'OpenClaw';
+
+  @override
+  String get baota_pluginOpenclawSubtitle => '面板内 AI 运维助手';
+
+  @override
+  String get baota_pluginInstallConfirmContent =>
+      '将从软件商店下载并安装该插件，安装期间可能短暂占用服务器资源。';
+
+  @override
+  String get baota_pluginVersion => '版本';
+
+  @override
+  String get baota_morePluginsGroup => '插件';
+
+  @override
+  String get baota_morePluginsSubtitle => '监控、防火墙、防篡改、系统加固与 OpenClaw';
+
+  @override
+  String get baota_wafTodayRequests => '今日请求';
+
+  @override
+  String get baota_wafMaliciousRequests => '恶意请求';
+
+  @override
+  String get baota_wafIsolatedTrojan => '隔离木马';
+
+  @override
+  String get baota_wafRealtimeQps => '实时 QPS';
+
+  @override
+  String get baota_wafLast7Days => '近 7 天拦截';
+
+  @override
+  String get baota_wafNoTrendData => '暂无趋势数据';
+
+  @override
+  String get baota_wafRuleHits => '规则命中';
+
+  @override
+  String get baota_wafTopIps => '攻击来源 Top 5';
+
+  @override
+  String get baota_wafNoTopIps => '暂无攻击来源';
+
+  @override
+  String get baota_wafNoRuleData => '暂无规则命中数据';
+
+  @override
+  String get baota_wafAccumulated => '累计拦截';
+
+  @override
+  String get baota_wafPartialMetrics => '部分指标由插件版本提供';
+
+  @override
+  String get baota_envDetailConfig => '配置文件';
+
+  @override
+  String get baota_envDetailErrorLog => '错误日志';
+
+  @override
+  String get baota_envDetailService => '服务';
+
+  @override
+  String get baota_envDetailVersion => '版本';
+
+  @override
+  String get baota_envDetailStatus => '状态';
+
+  @override
+  String get baota_envDetailReload => '重载配置';
+
+  @override
+  String get baota_envDetailReloaded => '配置已重载';
+
+  @override
+  String get baota_envDetailView => '查看';
+
+  @override
+  String get baota_envDetailNoConfig => '该服务没有已知的配置文件';
+
+  @override
+  String get baota_envDetailNoLog => '面板未返回该服务的日志路径';
+
+  @override
+  String get baota_envDetailReadOnly => '只读预览；修改请在面板中操作';
+
+  @override
+  String get baota_envDetailOpenFailed => '读取失败';
+
+  @override
+  String get baota_wafFeatures => '防护功能';
+
+  @override
+  String get baota_wafReadOnlyHint => '只读列表；编辑请在面板中操作';
+
+  @override
+  String get baota_wafSiteProtection => '网站防护';
+
+  @override
+  String get baota_wafLists => '黑白名单';
+
+  @override
+  String get baota_wafReports => '攻击报表';
+
+  @override
+  String get baota_wafRegion => '地区限制';
+
+  @override
+  String get baota_wafTraffic => '流量限制';
+
+  @override
+  String get baota_wafCustomRules => '自定义规则';
+
+  @override
+  String get baota_wafExclusiveRules => '专属规则';
+
+  @override
+  String get baota_wafGlobalSettings => '全局设置';
+
+  @override
+  String get baota_wafEmptyRows => '暂无数据';
+
+  @override
+  String get baota_wafListLoadFailed => '加载失败';
+
+  @override
+  String get baota_wafIpWhite => 'IP 白名单';
+
+  @override
+  String get baota_wafIpBlack => 'IP 黑名单';
+
+  @override
+  String get baota_wafUaWhite => 'UA 白名单';
+
+  @override
+  String get baota_wafUaBlack => 'UA 黑名单';
+
+  @override
+  String get baota_wafUrlWhite => 'URL 白名单';
+
+  @override
+  String get baota_wafUrlBlack => 'URL 黑名单';
+
+  @override
+  String get baota_wafTopIpsRecent => '最近日志 IP 排名';
+
+  @override
+  String baota_wafTopIpsSample(int count) {
+    return '基于最近 $count 条拦截日志';
+  }
+
+  @override
+  String get baota_sshRootLoginPasswordAndKey => '密码和密钥均可登录';
+
+  @override
+  String get baota_sshRootLoginKeyOnly => '仅允许密钥登录';
+
+  @override
+  String get baota_sshRootLoginForcedCommands => '仅密钥（仅限授权命令）';
+
+  @override
+  String get baota_cronKindShell => 'Shell 脚本';
+
+  @override
+  String get baota_cronKindUrl => '请求 URL';
+
+  @override
+  String get baota_cronKindSiteBackup => '备份网站';
+
+  @override
+  String get baota_cronKindDatabaseBackup => '备份数据库';
+
+  @override
+  String get baota_cronTarget => '网站 / 数据库名称';
+
+  @override
+  String get baota_cronTargetHint => '备份任务必填，例如 example.com 或 db_name';
+
+  @override
+  String get servers_memoSwipeHint => '左滑打开备注，轻点编辑';
 }

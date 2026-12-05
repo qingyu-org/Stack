@@ -1,0 +1,52 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
+
+import '../../../../core/utils/app_haptics.dart';
+
+/// 首页每张卡片自己的 IP 可见性；默认隐藏，切换只在本次运行内保留。
+final serverIpVisibleProvider = StateProvider.family<bool, int>(
+  (ref, serverId) => false,
+);
+
+final _ipv4 = RegExp(r'\b(?:\d{1,3}\.){3}\d{1,3}\b');
+final _ipv6 = RegExp(r'((?:[0-9a-fA-F]{0,4}:){2,}[0-9a-fA-F]{0,4})');
+
+String maskServerIp(String text) {
+  return text.replaceAll(_ipv4, '•••.•••.•••.•••').replaceAllMapped(_ipv6, (
+    match,
+  ) {
+    final value = match.group(0) ?? '';
+    // 只有包含冒号且长度足够的内容才按 IPv6 处理，避免误伤时间等文本。
+    return value.length >= 4 && value.contains(':') ? '••••:••••:••••' : value;
+  });
+}
+
+class ServerIpVisibilityButton extends ConsumerWidget {
+  const ServerIpVisibilityButton({
+    super.key,
+    required this.serverId,
+    this.size = 15,
+  });
+
+  final int serverId;
+  final double size;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final visible = ref.watch(serverIpVisibleProvider(serverId));
+    return CupertinoButton(
+      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 4),
+      minimumSize: Size.zero,
+      onPressed: () {
+        AppHaptics.selectionClick();
+        ref.read(serverIpVisibleProvider(serverId).notifier).state = !visible;
+      },
+      child: Icon(
+        visible ? TablerIcons.eye : TablerIcons.eye_off,
+        size: size,
+        color: CupertinoColors.tertiaryLabel.resolveFrom(context),
+      ),
+    );
+  }
+}

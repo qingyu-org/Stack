@@ -99,6 +99,7 @@ void main() {
       );
 
       expect(page.total, 27);
+      expect(page.reportedTotal, 27);
       expect(page.hasMore, isTrue);
       expect(page.logs.single.serverName, 'demo.example.com');
       expect(page.logs.single.userAgent, 'CensysInspect');
@@ -117,6 +118,7 @@ void main() {
       );
 
       expect(page.total, 20);
+      expect(page.reportedTotal, isNull);
       expect(page.hasMore, isTrue);
     });
   });

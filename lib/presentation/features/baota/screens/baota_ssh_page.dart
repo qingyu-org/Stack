@@ -115,13 +115,18 @@ class _BaotaSshPageState extends ConsumerState<BaotaSshPage> {
   Future<void> _pickRootLogin(BaotaSshConfig config) async {
     final l10n = context.l10n;
     // 面板返回的标签可能是面板语言（常见为中文），界面语言优先。
+    // 只展示面板实际支持的四种取值，并用本地语言解释差异；不再直接
+    // 使用面板返回的「yes - 可密码和密钥登录」这类混合文案。
     final types = <String, String>{
-      ...config.rootLoginTypes,
-      'yes': l10n.baota_sshRootLoginYes,
+      'yes': l10n.baota_sshRootLoginPasswordAndKey,
       'no': l10n.baota_sshRootLoginNo,
-      'without-password': l10n.baota_sshRootLoginForced,
-      'forced-commands-only': l10n.baota_sshRootLoginForced,
+      'without-password': l10n.baota_sshRootLoginKeyOnly,
+      'forced-commands-only': l10n.baota_sshRootLoginForcedCommands,
     };
+    // 兼容面板新增的取值：保留但不覆盖已知项。
+    for (final entry in config.rootLoginTypes.entries) {
+      types.putIfAbsent(entry.key, () => entry.value);
+    }
     final selected = await showCupertinoModalPopup<String>(
       context: context,
       builder: (sheetContext) => CupertinoActionSheet(
@@ -279,13 +284,15 @@ class _ConfigCard extends StatelessWidget {
   }
 
   String _rootLabel(BuildContext context, BaotaSshConfig config) {
-    final mapped = config.rootLoginTypes[config.rootLoginType];
-    if (mapped != null && mapped.isNotEmpty) return mapped;
     return switch (config.rootLoginType) {
+      'yes' => context.l10n.baota_sshRootLoginPasswordAndKey,
       'no' => context.l10n.baota_sshRootLoginNo,
-      'without-password' ||
-      'forced-commands-only' => context.l10n.baota_sshRootLoginForced,
-      _ => context.l10n.baota_sshRootLoginYes,
+      'without-password' => context.l10n.baota_sshRootLoginKeyOnly,
+      'forced-commands-only' => context.l10n.baota_sshRootLoginForcedCommands,
+      final type =>
+        config.rootLoginTypes[type]?.trim().isNotEmpty == true
+            ? config.rootLoginTypes[type]!
+            : type,
     };
   }
 }

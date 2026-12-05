@@ -296,10 +296,9 @@ class BaotaWebsiteRepository implements WebsiteRepository {
     final domain = _siteName(row);
     dynamic payload;
     try {
-      payload = await _api.getSiteLogs(
-        domain,
-        type: type == WebsiteLogType.access ? 'access' : 'error',
-      );
+      payload = type == WebsiteLogType.access
+          ? await _api.getSiteLogs(domain)
+          : await _api.getSiteErrorLog(domain);
     } catch (error) {
       if (error is ApiBusinessException) {
         payload = const <String, dynamic>{};

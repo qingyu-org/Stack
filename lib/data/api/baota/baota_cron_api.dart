@@ -1,4 +1,5 @@
 import '../../../core/network/baota_client.dart';
+import '../../../core/network/network_exceptions.dart';
 import '../../dto/baota/baota_dto.dart';
 
 /// 宝塔计划任务接口。
@@ -19,11 +20,31 @@ class BaotaCronApi {
   }
 
   Future<void> setEnabled(BaotaCronJob job, bool enabled) async {
-    await _client.postForm(
-      cronPath,
-      query: {'action': enabled ? 'StartCron' : 'StopCron'},
-      fields: {if (job.id.isNotEmpty) 'id': job.id, 'name': job.name},
-    );
+    if (job.id.isEmpty) return;
+    try {
+      // 当前面板文档使用 set_cron_status；旧版 StartCron/StopCron 在部分
+      // 版本会返回“指定参数无效”，因此只在明确不支持时回退。
+      await _client.post(cronPath, {
+        'action': 'set_cron_status',
+        'id': job.id,
+        'status': enabled ? '1' : '0',
+      }, true);
+    } on ApiBusinessException catch (error) {
+      if (!_isInvalidParams(error.message)) rethrow;
+      await _client.post(cronPath, {
+        'action': enabled ? 'StartCron' : 'StopCron',
+        'id': job.id,
+        'name': job.name,
+      }, true);
+    }
+  }
+
+  static bool _isInvalidParams(String message) {
+    final text = message.toLowerCase();
+    return text.contains('指定参数无效') ||
+        text.contains('参数无效') ||
+        text.contains('invalid param') ||
+        text.contains('not found');
   }
 
   /// 新增计划任务。
@@ -33,18 +54,26 @@ class BaotaCronApi {
     required String where1,
     required String shellType,
     required String command,
+    String target = '',
     String note = '',
+    int save = 3,
+    String backupTo = 'localhost',
   }) async {
+    final isBackup = shellType == 'site' || shellType == 'database';
     await _client.post(cronPath, {
       'action': 'AddCrontab',
       'name': name,
       'type': type,
       'where1': where1,
       'sType': shellType,
-      'sBody': command,
-      if (note.trim().isNotEmpty) 'sName': note.trim(),
-      'save': 0,
-      'backupTo': 'localhost',
+      'sBody': isBackup ? target.trim() : command,
+      'sName': isBackup
+          ? target.trim()
+          : (note.trim().isNotEmpty ? note.trim() : name),
+      if (note.trim().isNotEmpty) 'rname': note.trim(),
+      'save': isBackup ? save : 0,
+      'backupTo': backupTo,
+      if (shellType == 'database') 'db_type': 'mysql',
     }, true);
   }
 
@@ -56,8 +85,12 @@ class BaotaCronApi {
     required String where1,
     required String shellType,
     required String command,
+    String target = '',
     String note = '',
+    int save = 3,
+    String backupTo = 'localhost',
   }) async {
+    final isBackup = shellType == 'site' || shellType == 'database';
     await _client.post(cronPath, {
       'action': 'modify_crond',
       'id': id,
@@ -65,8 +98,14 @@ class BaotaCronApi {
       'type': type,
       'where1': where1,
       'sType': shellType,
-      'sBody': command,
-      if (note.trim().isNotEmpty) 'sName': note.trim(),
+      'sBody': isBackup ? target.trim() : command,
+      'sName': isBackup
+          ? target.trim()
+          : (note.trim().isNotEmpty ? note.trim() : name),
+      if (note.trim().isNotEmpty) 'rname': note.trim(),
+      'save': isBackup ? save : 0,
+      'backupTo': backupTo,
+      if (shellType == 'database') 'db_type': 'mysql',
     }, true);
   }
 

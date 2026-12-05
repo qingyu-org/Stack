@@ -274,6 +274,24 @@ void main() {
     expect(requests[3].body['id'], '10');
     expect(requests[4].action, 'GetLogs');
     expect(logs, 'log ok');
+
+    await api.createCronJob(
+      name: 'site backup',
+      type: 'day',
+      where1: '1',
+      shellType: 'site',
+      command: '',
+      target: 'example.com',
+      note: 'keep 5',
+      save: 5,
+    );
+    final backup = requests.last;
+    expect(backup.action, 'AddCrontab');
+    expect(backup.body['sType'], 'site');
+    expect(backup.body['sBody'], 'example.com');
+    expect(backup.body['sName'], 'example.com');
+    expect(backup.body['rname'], 'keep 5');
+    expect(backup.body['save'], '5');
   });
 
   test('recycle bin list, restore and toggle use documented fields', () async {

@@ -25,10 +25,10 @@ import '../../../common/file/panel_files_page.dart';
 import '../../server_detail/providers/active_server_provider.dart';
 import '../../websites/providers/website_detail_provider.dart';
 import '../../websites/widgets/website_domain_sheet.dart';
-import '../../websites/widgets/website_https_sheet.dart';
 import '../../websites/widgets/website_log_sheet.dart';
 import '../providers/baota_providers.dart';
 import '../screens/baota_site_settings_page.dart';
+import '../screens/baota_site_ssl_page.dart';
 import '../widgets/baota_state_views.dart';
 
 class BaotaSitesTab extends ConsumerStatefulWidget {
@@ -522,11 +522,18 @@ class _BaotaSiteManagementBody extends StatelessWidget {
                       ? l10n.websites_sslDisabledTitle
                       : l10n.websites_sslEnabledTitle,
                 ),
-                onTap: () => showWebsiteHttpsSheet(
-                  context,
-                  websiteId: website.id,
-                  title: website.primaryDomain,
-                ),
+                onTap: () {
+                  Navigator.of(context).pop();
+                  Navigator.of(context).push(
+                    CupertinoPageRoute<void>(
+                      builder: (_) => BaotaSiteSslPage(
+                        serverId: serverId,
+                        websiteId: website.id,
+                        siteName: website.primaryDomain,
+                      ),
+                    ),
+                  );
+                },
               ),
               AppActionRow(
                 icon: TablerIcons.file_text,

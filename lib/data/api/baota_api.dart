@@ -56,6 +56,30 @@ class BaotaApi {
   Future<Map<String, dynamic>> getConfig() =>
       _map('/config', {'action': 'get_config'});
 
+  /// MySQL 错误日志路径（`/database?action=GetErrorLog`）。
+  ///
+  /// 不同版本可能把路径放在 `path`、`msg` 或 `log_file`，这里只做宽容提取；
+  /// 找不到时返回空字符串，由调用方显示“面板未返回日志路径”。
+  Future<String> getMysqlErrorLogPath() async {
+    final data = await _client.post('/database', {'action': 'GetErrorLog'});
+    String pick(Object? value) {
+      if (value is String) {
+        final text = value.trim();
+        return text.contains('/') && !text.contains('\n') ? text : '';
+      }
+      if (value is Map) {
+        for (final key in ['path', 'log_file', 'file', 'error_log']) {
+          final found = pick(value[key]);
+          if (found.isNotEmpty) return found;
+        }
+        return pick(value['msg']);
+      }
+      return '';
+    }
+
+    return pick(data);
+  }
+
   /// 直接调用面板的 `.json` 模型路由（例如 WAF 的
   /// `/btwaf/attack_report_log.json`）。这类路由不走 `/plugin` 分发。
   Future<dynamic> postRoute(
@@ -151,11 +175,19 @@ class BaotaApi {
     return {'path': data?.toString() ?? ''};
   }
 
-  Future<dynamic> getSiteLogs(String siteName, {String type = 'access'}) {
+  /// 访问日志。面板的 `GetSiteLogs` 只返回访问日志，没有 `logType` 参数。
+  Future<dynamic> getSiteLogs(String siteName) {
     return _client.post(siteRoute, {
       'action': 'GetSiteLogs',
       'siteName': siteName,
-      'logType': type,
+    });
+  }
+
+  /// 错误日志走独立接口 `get_site_errlog`。
+  Future<dynamic> getSiteErrorLog(String siteName) {
+    return _client.post(siteRoute, {
+      'action': 'get_site_errlog',
+      'siteName': siteName,
     });
   }
 
@@ -523,6 +555,39 @@ class BaotaApi {
       'action': 'CloseSSLConf',
       'siteName': siteName,
       'updateOf': '1',
+    }, true);
+  }
+
+  /// 部署自定义 PEM 证书并开启 HTTPS。
+  ///
+  /// 面板把保存证书（`SetSSL`）和启用 HTTPS（`SetSSLConf`）拆成两个动作；
+  /// 两步都成功才算部署完成。证书链校验失败时面板会返回具体原因。
+  Future<void> deploySiteSsl({
+    required String siteName,
+    required String certificate,
+    required String privateKey,
+  }) async {
+    await _client.post(siteRoute, {
+      'action': 'SetSSL',
+      'siteName': siteName,
+      // 官方参数名：`key` 是私钥，`csr` 是证书。
+      'key': privateKey,
+      'csr': certificate,
+    }, true);
+    await _client.post(siteRoute, {
+      'action': 'SetSSLConf',
+      'siteName': siteName,
+    }, true);
+  }
+
+  /// 开启/关闭 HTTP → HTTPS 强制跳转；开启前提是已部署证书。
+  Future<void> setSiteHttpToHttps({
+    required String siteName,
+    required bool enabled,
+  }) {
+    return _client.post(siteRoute, {
+      'action': enabled ? 'HttpToHttps' : 'CloseToHttps',
+      'siteName': siteName,
     }, true);
   }
 
