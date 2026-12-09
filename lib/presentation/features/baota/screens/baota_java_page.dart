@@ -13,6 +13,7 @@ import '../../../common/components/app_choice_sheet.dart';
 import '../../../common/components/app_confirm_sheet.dart';
 import '../../../common/components/app_empty_state.dart';
 import '../../../common/components/app_notice_sheet.dart';
+import '../../../common/components/panel_form_sheet.dart';
 import '../../../common/components/frosted_scaffold.dart';
 import '../../../common/components/panel_list_card.dart';
 import '../../../common/components/panel_list_skeleton.dart';
@@ -66,6 +67,127 @@ class _BaotaJavaPageState extends ConsumerState<BaotaJavaPage> {
       return false;
     } finally {
       if (mounted) setState(() => _busyName = null);
+    }
+  }
+
+  Future<void> _create() async {
+    final l10n = context.l10n;
+    final nameController = TextEditingController();
+    final jarController = TextEditingController();
+    final jdkController = TextEditingController();
+    final userController = TextEditingController(text: 'root');
+    final portController = TextEditingController();
+    final domainsController = TextEditingController();
+    final remarkController = TextEditingController();
+    try {
+      final api = await _api();
+      List<BaotaJdk> jdks = const [];
+      try {
+        jdks = (await api.getJdks()).where((jdk) => jdk.isInstalled).toList();
+      } catch (_) {
+        // 读取 JDK 列表失败时仍允许手动填写路径。
+      }
+      if (jdks.isNotEmpty) jdkController.text = jdks.first.path;
+      await showActionSheet<bool>(
+        context: context,
+        builder: (_) => PanelFormSheet(
+          title: l10n.baota_javaCreate,
+          subtitle: l10n.baota_javaCreateHint,
+          icon: TablerIcons.rocket,
+          fields: [
+            PanelFormField(
+              controller: nameController,
+              label: l10n.baota_javaName,
+              placeholder: 'my-app',
+              autofocus: true,
+            ),
+            PanelFormField(
+              controller: jarController,
+              label: l10n.baota_javaJar,
+              placeholder: '/www/wwwroot/my-app/app.jar',
+            ),
+            PanelFormField(
+              controller: jdkController,
+              label: l10n.baota_javaJdk,
+              placeholder: '/www/server/java/jdk-17/bin/java',
+            ),
+            PanelFormField(
+              controller: userController,
+              label: l10n.baota_javaRunUser,
+              placeholder: 'root',
+            ),
+            PanelFormField(
+              controller: portController,
+              label: l10n.baota_javaPort,
+              placeholder: '8080',
+              keyboardType: TextInputType.number,
+            ),
+            PanelFormField(
+              controller: domainsController,
+              label: l10n.baota_javaDomains,
+              placeholder: l10n.baota_javaDomainsHint,
+              maxLines: 3,
+            ),
+            PanelFormField(
+              controller: remarkController,
+              label: l10n.baota_javaRemark,
+            ),
+          ],
+          submitLabel: l10n.common_create,
+          onSubmit: () async {
+            final name = nameController.text.trim();
+            final jar = jarController.text.trim();
+            final jdk = jdkController.text.trim();
+            if (name.isEmpty || jar.isEmpty || jdk.isEmpty) {
+              showAppErrorToast(l10n.baota_javaInvalid);
+              return false;
+            }
+            final domains = domainsController.text
+                .split(RegExp(r'[\n,，\s]+'))
+                .map((value) => value.trim())
+                .where((value) => value.isNotEmpty)
+                .toList(growable: false);
+            setState(() => _busyName = name);
+            try {
+              await api.createSpringBootProject(
+                name: name,
+                jarPath: jar,
+                jdkPath: jdk,
+                runUser: userController.text.trim().isEmpty
+                    ? 'root'
+                    : userController.text.trim(),
+                remark: remarkController.text.trim(),
+                port: int.tryParse(portController.text.trim()),
+                domains: domains,
+              );
+              if (!mounted) return false;
+              showAppSuccessToast(l10n.baota_javaCreateSuccess);
+              await _refresh();
+              return true;
+            } catch (error) {
+              if (!mounted) return false;
+              showAppErrorToast(
+                l10n.baota_operationFailed,
+                description: '$error',
+              );
+              return false;
+            } finally {
+              if (mounted) setState(() => _busyName = null);
+            }
+          },
+        ),
+      );
+    } catch (error) {
+      if (!mounted) return;
+      showAppErrorToast(l10n.baota_operationFailed, description: '$error');
+    } finally {
+      nameController.dispose();
+      jarController.dispose();
+      jdkController.dispose();
+      userController.dispose();
+      portController.dispose();
+      domainsController.dispose();
+      remarkController.dispose();
     }
   }
 
@@ -198,11 +320,22 @@ class _BaotaJavaPageState extends ConsumerState<BaotaJavaPage> {
     final projects = ref.watch(baotaJavaProjectsProvider(widget.serverId));
     return FrostedScaffold(
       title: l10n.baota_javaTitle,
-      trailingBuilder: (isDark, isOverlapping) => CupertinoButton(
-        padding: const EdgeInsets.all(6),
-        minimumSize: Size.zero,
-        onPressed: _refresh,
-        child: const Icon(TablerIcons.refresh, size: 20),
+      trailingBuilder: (isDark, isOverlapping) => Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          CupertinoButton(
+            padding: const EdgeInsets.all(6),
+            minimumSize: Size.zero,
+            onPressed: _busyName == null ? _create : null,
+            child: const Icon(TablerIcons.plus, size: 20),
+          ),
+          CupertinoButton(
+            padding: const EdgeInsets.all(6),
+            minimumSize: Size.zero,
+            onPressed: _refresh,
+            child: const Icon(TablerIcons.refresh, size: 20),
+          ),
+        ],
       ),
       body: projects.when(
         loading: () => const Padding(

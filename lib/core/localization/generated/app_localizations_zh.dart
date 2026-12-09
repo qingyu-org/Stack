@@ -14833,4 +14833,86 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get baota_siteEdateForever => '设为永久有效';
+
+  @override
+  String get baota_sslDnsTitle => 'DNS 接口';
+
+  @override
+  String get baota_sslDnsSubtitle => '为 ACME 证书配置 DNS 服务商密钥';
+
+  @override
+  String get baota_sslDnsEmpty => '没有配置 DNS 接口';
+
+  @override
+  String get baota_sslDnsAdd => '添加 DNS 接口';
+
+  @override
+  String get baota_sslDnsProvider => '服务商';
+
+  @override
+  String get baota_sslDnsRemark => '备注';
+
+  @override
+  String get baota_sslDnsParams => '参数（JSON）';
+
+  @override
+  String baota_sslDnsParamsFor(String params) {
+    return '需要填写：$params';
+  }
+
+  @override
+  String get baota_sslDnsInvalidJson => 'JSON 格式不正确';
+
+  @override
+  String get baota_sslDnsRequired => '请填写备注与参数';
+
+  @override
+  String get baota_sslDnsEdit => '修改备注';
+
+  @override
+  String get baota_sslDnsDelete => '删除配置';
+
+  @override
+  String baota_sslDnsDeleteConfirm(String name) {
+    return '删除 DNS 接口「$name」？';
+  }
+
+  @override
+  String get baota_sslDnsConfigure => '配置 DNS 接口';
+
+  @override
+  String get baota_sslDnsProviderEmpty => '面板没有返回可用的 DNS 服务商';
+
+  @override
+  String get baota_javaCreate => '新建 Java 项目';
+
+  @override
+  String get baota_javaCreateHint => '从已上传的 jar 包创建 Spring Boot 项目。';
+
+  @override
+  String get baota_javaName => '项目名称';
+
+  @override
+  String get baota_javaJar => 'JAR 路径';
+
+  @override
+  String get baota_javaJdk => 'JDK 路径';
+
+  @override
+  String get baota_javaRunUser => '运行用户';
+
+  @override
+  String get baota_javaDomains => '绑定域名';
+
+  @override
+  String get baota_javaDomainsHint => '每行一个，可带端口，如 app.example.com:8080';
+
+  @override
+  String get baota_javaRemark => '备注';
+
+  @override
+  String get baota_javaCreateSuccess => '创建成功';
+
+  @override
+  String get baota_javaInvalid => '请填写项目名称、JAR 与 JDK 路径';
 }

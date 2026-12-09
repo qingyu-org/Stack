@@ -6777,5 +6777,119 @@
     "baota_siteEdateForever": "设为永久有效",
     "@baota_siteEdateForever": {
       "description": "设为永久有效"
+    },
+    "baota_sslDnsTitle": "DNS 接口",
+    "@baota_sslDnsTitle": {
+      "description": "DNS 接口"
+    },
+    "baota_sslDnsSubtitle": "为 ACME 证书配置 DNS 服务商密钥",
+    "@baota_sslDnsSubtitle": {
+      "description": "为 ACME 证书配置 DNS 服务商密钥"
+    },
+    "baota_sslDnsEmpty": "没有配置 DNS 接口",
+    "@baota_sslDnsEmpty": {
+      "description": "没有配置 DNS 接口"
+    },
+    "baota_sslDnsAdd": "添加 DNS 接口",
+    "@baota_sslDnsAdd": {
+      "description": "添加 DNS 接口"
+    },
+    "baota_sslDnsProvider": "服务商",
+    "@baota_sslDnsProvider": {
+      "description": "服务商"
+    },
+    "baota_sslDnsRemark": "备注",
+    "@baota_sslDnsRemark": {
+      "description": "备注"
+    },
+    "baota_sslDnsParams": "参数（JSON）",
+    "@baota_sslDnsParams": {
+      "description": "参数（JSON）"
+    },
+    "baota_sslDnsParamsFor": "需要填写：{params}",
+    "@baota_sslDnsParamsFor": {
+      "description": "需要填写：{params}",
+      "placeholders": {
+        "params": {
+          "type": "String"
+        }
+      }
+    },
+    "baota_sslDnsInvalidJson": "JSON 格式不正确",
+    "@baota_sslDnsInvalidJson": {
+      "description": "JSON 格式不正确"
+    },
+    "baota_sslDnsRequired": "请填写备注与参数",
+    "@baota_sslDnsRequired": {
+      "description": "请填写备注与参数"
+    },
+    "baota_sslDnsEdit": "修改备注",
+    "@baota_sslDnsEdit": {
+      "description": "修改备注"
+    },
+    "baota_sslDnsDelete": "删除配置",
+    "@baota_sslDnsDelete": {
+      "description": "删除配置"
+    },
+    "baota_sslDnsDeleteConfirm": "删除 DNS 接口「{name}」？",
+    "@baota_sslDnsDeleteConfirm": {
+      "description": "删除 DNS 接口「{name}」？",
+      "placeholders": {
+        "name": {
+          "type": "String"
+        }
+      }
+    },
+    "baota_sslDnsConfigure": "配置 DNS 接口",
+    "@baota_sslDnsConfigure": {
+      "description": "配置 DNS 接口"
+    },
+    "baota_sslDnsProviderEmpty": "面板没有返回可用的 DNS 服务商",
+    "@baota_sslDnsProviderEmpty": {
+      "description": "面板没有返回可用的 DNS 服务商"
+    },
+    "baota_javaCreate": "新建 Java 项目",
+    "@baota_javaCreate": {
+      "description": "新建 Java 项目"
+    },
+    "baota_javaCreateHint": "从已上传的 jar 包创建 Spring Boot 项目。",
+    "@baota_javaCreateHint": {
+      "description": "从已上传的 jar 包创建 Spring Boot 项目。"
+    },
+    "baota_javaName": "项目名称",
+    "@baota_javaName": {
+      "description": "项目名称"
+    },
+    "baota_javaJar": "JAR 路径",
+    "@baota_javaJar": {
+      "description": "JAR 路径"
+    },
+    "baota_javaJdk": "JDK 路径",
+    "@baota_javaJdk": {
+      "description": "JDK 路径"
+    },
+    "baota_javaRunUser": "运行用户",
+    "@baota_javaRunUser": {
+      "description": "运行用户"
+    },
+    "baota_javaDomains": "绑定域名",
+    "@baota_javaDomains": {
+      "description": "绑定域名"
+    },
+    "baota_javaDomainsHint": "每行一个，可带端口，如 app.example.com:8080",
+    "@baota_javaDomainsHint": {
+      "description": "每行一个，可带端口，如 app.example.com:8080"
+    },
+    "baota_javaRemark": "备注",
+    "@baota_javaRemark": {
+      "description": "备注"
+    },
+    "baota_javaCreateSuccess": "创建成功",
+    "@baota_javaCreateSuccess": {
+      "description": "创建成功"
+    },
+    "baota_javaInvalid": "请填写项目名称、JAR 与 JDK 路径",
+    "@baota_javaInvalid": {
+      "description": "请填写项目名称、JAR 与 JDK 路径"
     }
 }

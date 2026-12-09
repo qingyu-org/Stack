@@ -316,6 +316,92 @@ class BaotaDeployResult {
   }
 }
 
+/// SSL DNS API 密钥配置（`/ssl/dnsapi/get_dns_data` 的 `data`）。
+class BaotaDnsConfig {
+  const BaotaDnsConfig({
+    required this.id,
+    required this.ps,
+    this.dnsName = '',
+    this.dnsType = '',
+  });
+
+  final String id;
+  final String ps;
+  final String dnsName;
+  final String dnsType;
+
+  String get displayName => ps.isNotEmpty ? ps : dnsName;
+
+  factory BaotaDnsConfig.fromJson(Map<String, dynamic> json) {
+    return BaotaDnsConfig(
+      id: '${json['id'] ?? ''}',
+      ps: '${json['ps'] ?? json['remark'] ?? ''}'.trim(),
+      dnsName: '${json['dns_name'] ?? json['dnsName'] ?? ''}'.trim(),
+      dnsType: '${json['dns_type'] ?? json['type'] ?? ''}'.trim(),
+    );
+  }
+}
+
+/// 面板支持的 DNS 服务商（`add_data`）。
+class BaotaDnsProvider {
+  const BaotaDnsProvider({
+    required this.id,
+    required this.name,
+    this.params = const [],
+  });
+
+  final String id;
+  final String name;
+  final List<String> params;
+
+  factory BaotaDnsProvider.fromJson(Map<String, dynamic> json) {
+    final raw = json['params'];
+    return BaotaDnsProvider(
+      id: '${json['id'] ?? ''}'.trim(),
+      name: '${json['name'] ?? ''}'.trim(),
+      params: raw is List
+          ? [
+              for (final item in raw)
+                if ('$item'.trim().isNotEmpty) '$item'.trim(),
+            ]
+          : const [],
+    );
+  }
+}
+
+/// DNS 密钥配置与可选服务商。
+class BaotaDnsCatalog {
+  const BaotaDnsCatalog({
+    this.configs = const [],
+    this.providers = const [],
+  });
+
+  final List<BaotaDnsConfig> configs;
+  final List<BaotaDnsProvider> providers;
+
+  factory BaotaDnsCatalog.fromJson(Object? value) {
+    if (value is! Map) return const BaotaDnsCatalog();
+    final configs = value['data'] ?? value['list'];
+    final providers = value['add_data'] ?? value['providers'];
+    return BaotaDnsCatalog(
+      configs: configs is List
+          ? [
+              for (final item in configs)
+                if (item is Map)
+                  BaotaDnsConfig.fromJson(Map<String, dynamic>.from(item)),
+            ]
+          : const [],
+      providers: providers is List
+          ? [
+              for (final item in providers)
+                if (item is Map)
+                  BaotaDnsProvider.fromJson(Map<String, dynamic>.from(item)),
+            ]
+          : const [],
+    );
+  }
+}
+
 /// 面板后台任务队列（`/task?action=get_task_lists`）。
 class BaotaBackgroundTask {
   const BaotaBackgroundTask({
@@ -374,6 +460,52 @@ class BaotaBackgroundTask {
       for (final item in raw)
         if (item is Map)
           BaotaBackgroundTask.fromJson(Map<String, dynamic>.from(item)),
+    ];
+  }
+}
+
+/// 面板已安装/可用的 JDK。
+class BaotaJdk {
+  const BaotaJdk({
+    required this.name,
+    required this.path,
+    this.isCurrent = false,
+  });
+
+  final String name;
+
+  /// `java` 可执行文件完整路径，如 `/www/server/java/jdk-17/bin/java`。
+  final String path;
+  final bool isCurrent;
+
+  bool get isInstalled => path.trim().isNotEmpty;
+
+  String get homePath =>
+      path.replaceFirst(RegExp(r'/bin/java$'), '').trim();
+
+  factory BaotaJdk.fromJson(Map<String, dynamic> json) {
+    final rawCurrent = json['is_current'];
+    return BaotaJdk(
+      name: '${json['name'] ?? ''}'.trim(),
+      path: '${json['path'] ?? ''}'.trim(),
+      isCurrent:
+          rawCurrent == true ||
+          rawCurrent == 1 ||
+          '$rawCurrent'.toLowerCase() == 'true',
+    );
+  }
+
+  static List<BaotaJdk> listFromJson(Object? value) {
+    Object? raw = value;
+    if (raw is Map) {
+      raw = raw['data'] ?? raw['jdk_info'] ?? raw['msg'];
+      if (raw is Map) raw = raw['jdk_info'];
+    }
+    if (raw is! List) return const [];
+    return [
+      for (final item in raw)
+        if (item is Map)
+          BaotaJdk.fromJson(Map<String, dynamic>.from(item)),
     ];
   }
 }

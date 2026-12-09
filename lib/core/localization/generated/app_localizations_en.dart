@@ -15414,4 +15414,89 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get baota_siteEdateForever => 'Set permanent';
+
+  @override
+  String get baota_sslDnsTitle => 'DNS API';
+
+  @override
+  String get baota_sslDnsSubtitle =>
+      'Configure DNS provider credentials for ACME certificates';
+
+  @override
+  String get baota_sslDnsEmpty => 'No DNS API configured';
+
+  @override
+  String get baota_sslDnsAdd => 'Add DNS API';
+
+  @override
+  String get baota_sslDnsProvider => 'Provider';
+
+  @override
+  String get baota_sslDnsRemark => 'Note';
+
+  @override
+  String get baota_sslDnsParams => 'Credentials (JSON)';
+
+  @override
+  String baota_sslDnsParamsFor(String params) {
+    return 'Required fields: $params';
+  }
+
+  @override
+  String get baota_sslDnsInvalidJson => 'Invalid JSON';
+
+  @override
+  String get baota_sslDnsRequired => 'Enter a note and credentials';
+
+  @override
+  String get baota_sslDnsEdit => 'Edit note';
+
+  @override
+  String get baota_sslDnsDelete => 'Delete configuration';
+
+  @override
+  String baota_sslDnsDeleteConfirm(String name) {
+    return 'Delete DNS API \"$name\"?';
+  }
+
+  @override
+  String get baota_sslDnsConfigure => 'Configure DNS API';
+
+  @override
+  String get baota_sslDnsProviderEmpty => 'The panel returned no DNS providers';
+
+  @override
+  String get baota_javaCreate => 'New Java project';
+
+  @override
+  String get baota_javaCreateHint =>
+      'Create a Spring Boot project from an uploaded jar.';
+
+  @override
+  String get baota_javaName => 'Project name';
+
+  @override
+  String get baota_javaJar => 'JAR path';
+
+  @override
+  String get baota_javaJdk => 'JDK path';
+
+  @override
+  String get baota_javaRunUser => 'Run user';
+
+  @override
+  String get baota_javaDomains => 'Domains';
+
+  @override
+  String get baota_javaDomainsHint =>
+      'One per line, optionally with a port, e.g. app.example.com:8080';
+
+  @override
+  String get baota_javaRemark => 'Note';
+
+  @override
+  String get baota_javaCreateSuccess => 'Project created';
+
+  @override
+  String get baota_javaInvalid => 'Enter the project name, JAR and JDK path';
 }

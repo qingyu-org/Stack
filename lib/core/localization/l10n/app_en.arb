@@ -20670,5 +20670,119 @@
     "baota_siteEdateForever": "Set permanent",
     "@baota_siteEdateForever": {
       "description": "Set permanent"
+    },
+    "baota_sslDnsTitle": "DNS API",
+    "@baota_sslDnsTitle": {
+      "description": "DNS API"
+    },
+    "baota_sslDnsSubtitle": "Configure DNS provider credentials for ACME certificates",
+    "@baota_sslDnsSubtitle": {
+      "description": "Configure DNS provider credentials for ACME certificates"
+    },
+    "baota_sslDnsEmpty": "No DNS API configured",
+    "@baota_sslDnsEmpty": {
+      "description": "No DNS API configured"
+    },
+    "baota_sslDnsAdd": "Add DNS API",
+    "@baota_sslDnsAdd": {
+      "description": "Add DNS API"
+    },
+    "baota_sslDnsProvider": "Provider",
+    "@baota_sslDnsProvider": {
+      "description": "Provider"
+    },
+    "baota_sslDnsRemark": "Note",
+    "@baota_sslDnsRemark": {
+      "description": "Note"
+    },
+    "baota_sslDnsParams": "Credentials (JSON)",
+    "@baota_sslDnsParams": {
+      "description": "Credentials (JSON)"
+    },
+    "baota_sslDnsParamsFor": "Required fields: {params}",
+    "@baota_sslDnsParamsFor": {
+      "description": "Required fields: {params}",
+      "placeholders": {
+        "params": {
+          "type": "String"
+        }
+      }
+    },
+    "baota_sslDnsInvalidJson": "Invalid JSON",
+    "@baota_sslDnsInvalidJson": {
+      "description": "Invalid JSON"
+    },
+    "baota_sslDnsRequired": "Enter a note and credentials",
+    "@baota_sslDnsRequired": {
+      "description": "Enter a note and credentials"
+    },
+    "baota_sslDnsEdit": "Edit note",
+    "@baota_sslDnsEdit": {
+      "description": "Edit note"
+    },
+    "baota_sslDnsDelete": "Delete configuration",
+    "@baota_sslDnsDelete": {
+      "description": "Delete configuration"
+    },
+    "baota_sslDnsDeleteConfirm": "Delete DNS API \"{name}\"?",
+    "@baota_sslDnsDeleteConfirm": {
+      "description": "Delete DNS API \"{name}\"?",
+      "placeholders": {
+        "name": {
+          "type": "String"
+        }
+      }
+    },
+    "baota_sslDnsConfigure": "Configure DNS API",
+    "@baota_sslDnsConfigure": {
+      "description": "Configure DNS API"
+    },
+    "baota_sslDnsProviderEmpty": "The panel returned no DNS providers",
+    "@baota_sslDnsProviderEmpty": {
+      "description": "The panel returned no DNS providers"
+    },
+    "baota_javaCreate": "New Java project",
+    "@baota_javaCreate": {
+      "description": "New Java project"
+    },
+    "baota_javaCreateHint": "Create a Spring Boot project from an uploaded jar.",
+    "@baota_javaCreateHint": {
+      "description": "Create a Spring Boot project from an uploaded jar."
+    },
+    "baota_javaName": "Project name",
+    "@baota_javaName": {
+      "description": "Project name"
+    },
+    "baota_javaJar": "JAR path",
+    "@baota_javaJar": {
+      "description": "JAR path"
+    },
+    "baota_javaJdk": "JDK path",
+    "@baota_javaJdk": {
+      "description": "JDK path"
+    },
+    "baota_javaRunUser": "Run user",
+    "@baota_javaRunUser": {
+      "description": "Run user"
+    },
+    "baota_javaDomains": "Domains",
+    "@baota_javaDomains": {
+      "description": "Domains"
+    },
+    "baota_javaDomainsHint": "One per line, optionally with a port, e.g. app.example.com:8080",
+    "@baota_javaDomainsHint": {
+      "description": "One per line, optionally with a port, e.g. app.example.com:8080"
+    },
+    "baota_javaRemark": "Note",
+    "@baota_javaRemark": {
+      "description": "Note"
+    },
+    "baota_javaCreateSuccess": "Project created",
+    "@baota_javaCreateSuccess": {
+      "description": "Project created"
+    },
+    "baota_javaInvalid": "Enter the project name, JAR and JDK path",
+    "@baota_javaInvalid": {
+      "description": "Enter the project name, JAR and JDK path"
     }
 }

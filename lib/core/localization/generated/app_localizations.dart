@@ -28266,6 +28266,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set permanent'**
   String get baota_siteEdateForever;
+
+  /// DNS API
+  ///
+  /// In en, this message translates to:
+  /// **'DNS API'**
+  String get baota_sslDnsTitle;
+
+  /// Configure DNS provider credentials for ACME certificates
+  ///
+  /// In en, this message translates to:
+  /// **'Configure DNS provider credentials for ACME certificates'**
+  String get baota_sslDnsSubtitle;
+
+  /// No DNS API configured
+  ///
+  /// In en, this message translates to:
+  /// **'No DNS API configured'**
+  String get baota_sslDnsEmpty;
+
+  /// Add DNS API
+  ///
+  /// In en, this message translates to:
+  /// **'Add DNS API'**
+  String get baota_sslDnsAdd;
+
+  /// Provider
+  ///
+  /// In en, this message translates to:
+  /// **'Provider'**
+  String get baota_sslDnsProvider;
+
+  /// Note
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get baota_sslDnsRemark;
+
+  /// Credentials (JSON)
+  ///
+  /// In en, this message translates to:
+  /// **'Credentials (JSON)'**
+  String get baota_sslDnsParams;
+
+  /// Required fields: {params}
+  ///
+  /// In en, this message translates to:
+  /// **'Required fields: {params}'**
+  String baota_sslDnsParamsFor(String params);
+
+  /// Invalid JSON
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid JSON'**
+  String get baota_sslDnsInvalidJson;
+
+  /// Enter a note and credentials
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a note and credentials'**
+  String get baota_sslDnsRequired;
+
+  /// Edit note
+  ///
+  /// In en, this message translates to:
+  /// **'Edit note'**
+  String get baota_sslDnsEdit;
+
+  /// Delete configuration
+  ///
+  /// In en, this message translates to:
+  /// **'Delete configuration'**
+  String get baota_sslDnsDelete;
+
+  /// Delete DNS API "{name}"?
+  ///
+  /// In en, this message translates to:
+  /// **'Delete DNS API \"{name}\"?'**
+  String baota_sslDnsDeleteConfirm(String name);
+
+  /// Configure DNS API
+  ///
+  /// In en, this message translates to:
+  /// **'Configure DNS API'**
+  String get baota_sslDnsConfigure;
+
+  /// The panel returned no DNS providers
+  ///
+  /// In en, this message translates to:
+  /// **'The panel returned no DNS providers'**
+  String get baota_sslDnsProviderEmpty;
+
+  /// New Java project
+  ///
+  /// In en, this message translates to:
+  /// **'New Java project'**
+  String get baota_javaCreate;
+
+  /// Create a Spring Boot project from an uploaded jar.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a Spring Boot project from an uploaded jar.'**
+  String get baota_javaCreateHint;
+
+  /// Project name
+  ///
+  /// In en, this message translates to:
+  /// **'Project name'**
+  String get baota_javaName;
+
+  /// JAR path
+  ///
+  /// In en, this message translates to:
+  /// **'JAR path'**
+  String get baota_javaJar;
+
+  /// JDK path
+  ///
+  /// In en, this message translates to:
+  /// **'JDK path'**
+  String get baota_javaJdk;
+
+  /// Run user
+  ///
+  /// In en, this message translates to:
+  /// **'Run user'**
+  String get baota_javaRunUser;
+
+  /// Domains
+  ///
+  /// In en, this message translates to:
+  /// **'Domains'**
+  String get baota_javaDomains;
+
+  /// One per line, optionally with a port, e.g. app.example.com:8080
+  ///
+  /// In en, this message translates to:
+  /// **'One per line, optionally with a port, e.g. app.example.com:8080'**
+  String get baota_javaDomainsHint;
+
+  /// Note
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get baota_javaRemark;
+
+  /// Project created
+  ///
+  /// In en, this message translates to:
+  /// **'Project created'**
+  String get baota_javaCreateSuccess;
+
+  /// Enter the project name, JAR and JDK path
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the project name, JAR and JDK path'**
+  String get baota_javaInvalid;
 }
 
 class _AppLocalizationsDelegate

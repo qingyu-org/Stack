@@ -10,6 +10,7 @@ import '../../../../data/api/baota/baota_acme_api.dart';
 import '../../../common/app_toast.dart';
 import '../../../common/components/frosted_scaffold.dart';
 import '../../../common/components/panel_list_card.dart';
+import 'baota_ssl_dns_page.dart';
 
 /// 申请 Let's Encrypt（ACME）证书。
 ///
@@ -140,6 +141,21 @@ class _BaotaSslApplyPageState extends ConsumerState<BaotaSslApplyPage> {
                       fontSize: 11.5,
                       height: 1.4,
                       color: CupertinoColors.systemOrange.resolveFrom(context),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  CupertinoButton(
+                    padding: EdgeInsets.zero,
+                    minimumSize: Size.zero,
+                    onPressed: () => Navigator.of(context).push(
+                      CupertinoPageRoute<void>(
+                        builder: (_) =>
+                            BaotaSslDnsPage(serverId: widget.serverId),
+                      ),
+                    ),
+                    child: Text(
+                      l10n.baota_sslDnsConfigure,
+                      style: const TextStyle(fontSize: 12),
                     ),
                   ),
                 ],

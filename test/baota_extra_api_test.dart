@@ -12,6 +12,7 @@ import 'package:featherstack/data/api/baota/baota_ftp_api.dart';
 import 'package:featherstack/data/api/baota/baota_java_api.dart';
 import 'package:featherstack/data/api/baota/baota_task_api.dart';
 import 'package:featherstack/data/api/baota/baota_site_extra_api.dart';
+import 'package:featherstack/data/api/baota/baota_ssl_dns_api.dart';
 import 'package:featherstack/data/dto/baota/baota_extra_dtos.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -88,6 +89,31 @@ void main() {
         await request.response.close();
         return;
       }
+      if (path == '/ssl/dnsapi/get_dns_data') {
+        request.response.write(
+          jsonEncode({
+            'data': [
+              {
+                'id': 'dns-1',
+                'ps': 'Tencent',
+                'dns_name': 'TencentCloudDns',
+                'dns_type': 'tencentcloud',
+                'secret_id': 'AKIDxxxx',
+                'secret_key': 'secret',
+              },
+            ],
+            'add_data': [
+              {
+                'name': '腾讯云DNS',
+                'id': 'TencentCloudDns',
+                'params': ['ID', 'Token'],
+              },
+            ],
+          }),
+        );
+        await request.response.close();
+        return;
+      }
       if (path == '/mod/java/project/project_list/stype') {
         request.response.write(
           jsonEncode({
@@ -107,6 +133,25 @@ void main() {
                 'port': 8081,
               },
             ],
+          }),
+        );
+        await request.response.close();
+        return;
+      }
+      if (path == '/mod/java/project/get_system_info/stype') {
+        request.response.write(
+          jsonEncode({
+            'status': true,
+            'data': {
+              'jdk_info': [
+                {
+                  'name': 'jdk-17',
+                  'path': '/www/server/java/jdk-17/bin/java',
+                  'is_current': true,
+                },
+                {'name': 'jdk-8', 'path': '', 'is_current': false},
+              ],
+            },
           }),
         );
         await request.response.close();
@@ -629,5 +674,62 @@ void main() {
     expect(requests.last.action, 'SetEdate');
     expect(requests.last.body['id'], '7');
     expect(requests.last.body['edate'], '2026-12-31');
+  });
+
+  test('ssl dns catalog parses providers and manages credentials', () async {
+    final api = BaotaSslDnsApi(client);
+
+    final catalog = await api.getCatalog();
+    expect(catalog.configs.single.ps, 'Tencent');
+    expect(catalog.configs.single.dnsName, 'TencentCloudDns');
+    expect(catalog.providers.single.id, 'TencentCloudDns');
+    expect(catalog.providers.single.params, ['ID', 'Token']);
+
+    await api.addConfig(
+      dnsName: 'TencentCloudDns',
+      ps: 'Tencent',
+      pdata: {'ID': 'id', 'Token': 'token'},
+    );
+    expect(jsonDecode(requests.last.body['pdata']!), {
+      'ID': 'id',
+      'Token': 'token',
+    });
+
+    await api.updateConfig(dnsId: 'dns-1', ps: 'Tencent 2');
+    expect(requests.last.body['ps'], 'Tencent 2');
+    expect(requests.last.body.containsKey('pdata'), isFalse);
+
+    await api.deleteConfig('dns-1');
+    expect(requests.last.body['dns_id'], 'dns-1');
+  });
+
+  test('java env lists JDKs and builds a Spring Boot create payload', () async {
+    final api = BaotaJavaApi(client);
+
+    final jdks = await api.getJdks();
+    expect(jdks, hasLength(2));
+    expect(jdks.first.path, '/www/server/java/jdk-17/bin/java');
+    expect(jdks.first.homePath, '/www/server/java/jdk-17');
+    expect(jdks.first.isCurrent, isTrue);
+    expect(jdks.last.isInstalled, isFalse);
+
+    await api.createSpringBootProject(
+      name: 'demo',
+      jarPath: '/www/wwwroot/demo/app.jar',
+      jdkPath: '/www/server/java/jdk-17/bin/java',
+      port: 8080,
+      domains: ['app.example.com:8080'],
+      remark: 'demo',
+    );
+    final payload =
+        jsonDecode(requests.last.body['data']!) as Map<String, dynamic>;
+    expect(payload['project_name'], 'demo');
+    expect(payload['project_jdk'], '/www/server/java/jdk-17');
+    expect(
+      payload['project_cmd'],
+      '/www/server/java/jdk-17/bin/java -jar /www/wwwroot/demo/app.jar',
+    );
+    expect(payload['domains'], ['app.example.com:8080']);
+    expect(payload['port'], 8080);
   });
 }

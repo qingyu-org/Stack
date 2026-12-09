@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import '../../../core/network/baota_client.dart';
 import '../../../core/network/network_exceptions.dart';
 import '../../dto/baota/baota_extra_dtos.dart';
@@ -71,6 +73,54 @@ class BaotaJavaApi {
       query: {'project_name': name, 'log_file': file},
     );
     return _messageValue(data)?.toString() ?? '';
+  }
+
+  /// 已安装的 JDK 列表。
+  Future<List<BaotaJdk>> getJdks() async {
+    final data = await _client.getSigned('$basePath/get_system_info/stype');
+    Object? raw = data;
+    if (raw is Map) raw = raw['data'] ?? raw['msg'];
+    final info = raw is Map ? raw['jdk_info'] : null;
+    return BaotaJdk.listFromJson(info);
+  }
+
+  /// 将已有 jar 包创建为 Spring Boot 项目。
+  ///
+  /// `jdkPath` 传 `java` 可执行文件路径；面板要求启动命令包含完整路径。
+  Future<void> createSpringBootProject({
+    required String name,
+    required String jarPath,
+    required String jdkPath,
+    String runUser = 'root',
+    String remark = '',
+    int? port,
+    List<String> domains = const [],
+    String proxyPath = '/',
+  }) async {
+    final home = jdkPath.replaceFirst(RegExp(r'/bin/java$'), '');
+    final payload = <String, dynamic>{
+      'project_name': name,
+      'project_jar': jarPath,
+      'project_jdk': home,
+      'run_user': runUser,
+      'project_cmd': '$jdkPath -jar $jarPath',
+      if (domains.isNotEmpty) 'domains': domains,
+      if (port != null && port > 0) 'port': port,
+      if (remark.trim().isNotEmpty) 'project_ps': remark.trim(),
+      if (proxyPath.trim().isNotEmpty) 'proxy_path': proxyPath.trim(),
+    };
+    final data = await _client.post(
+      '$basePath/create_spring_boot_project/stype',
+      {'data': jsonEncode(payload)},
+      true,
+    );
+    if (data is Map && data['status'] == false) {
+      final message = '${data['msg'] ?? data['message'] ?? ''}'.trim();
+      throw BaotaException(
+        BaotaFailureKind.business,
+        message.isEmpty ? '面板未确认创建结果' : message,
+      );
+    }
   }
 
   Future<void> _operate(String action, String name) async {
