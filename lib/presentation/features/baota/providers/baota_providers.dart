@@ -12,6 +12,7 @@ import '../../../../data/api/baota/baota_java_api.dart';
 import '../../../../data/api/baota/baota_firewall_api.dart';
 import '../../../../data/api/baota/baota_plugin_api.dart';
 import '../../../../data/api/baota/baota_ssh_security_api.dart';
+import '../../../../data/api/baota/baota_task_api.dart';
 import '../../../../data/api/baota/baota_system_api.dart';
 import '../../../../data/api/baota/baota_waf_api.dart';
 import '../../../../data/api/baota_api.dart';
@@ -95,6 +96,13 @@ final baotaCronJobsProvider = FutureProvider.autoDispose
     .family<List<BaotaCronJob>, int>((ref, serverId) async {
       final repo = await ref.watch(baotaRepositoryProvider(serverId).future);
       return repo.listCronJobs();
+    });
+
+/// 面板后台任务队列。
+final baotaBackgroundTasksProvider = FutureProvider.autoDispose
+    .family<List<BaotaBackgroundTask>, int>((ref, serverId) async {
+      final client = await ref.watch(baotaClientProvider(serverId).future);
+      return BaotaTaskApi(client).listTasks();
     });
 
 /// Java（Spring Boot / Tomcat）项目。

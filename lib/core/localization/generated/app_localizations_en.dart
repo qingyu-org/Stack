@@ -15388,4 +15388,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get baota_cronRememoryHint =>
       'Frees system memory cache on schedule; no extra parameters.';
+
+  @override
+  String get baota_tasksTitle => 'Background tasks';
+
+  @override
+  String get baota_tasksSubtitle => 'Async install, backup and upgrade queue';
+
+  @override
+  String get baota_tasksEmpty => 'The task queue is empty';
 }

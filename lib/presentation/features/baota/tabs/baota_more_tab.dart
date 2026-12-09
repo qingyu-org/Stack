@@ -14,6 +14,7 @@ import '../screens/baota_java_page.dart';
 import '../screens/baota_ftp_page.dart';
 import '../screens/baota_monitor_page.dart';
 import '../screens/baota_ssh_page.dart';
+import '../screens/baota_tasks_page.dart';
 import '../tabs/baota_cron_tab.dart';
 import '../tabs/baota_databases_tab.dart';
 import '../../servers/providers/servers_provider.dart';
@@ -165,6 +166,14 @@ class BaotaMoreTab extends ConsumerWidget {
           title: l10n.baota_monitorTitle,
           subtitle: l10n.baota_moreMonitorSubtitle,
           onTap: () => _push(context, BaotaMonitorPage(serverId: serverId)),
+        ),
+        const SizedBox(height: 8),
+        _MoreTile(
+          icon: TablerIcons.list_check,
+          color: CupertinoColors.systemTeal,
+          title: l10n.baota_tasksTitle,
+          subtitle: l10n.baota_tasksSubtitle,
+          onTap: () => _push(context, BaotaTasksPage(serverId: serverId)),
         ),
         const SizedBox(height: 20),
         _MoreGroupLabel(text: l10n.baota_moreToolsGroup),

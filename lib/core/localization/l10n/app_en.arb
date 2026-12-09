@@ -20638,5 +20638,17 @@
     "baota_cronRememoryHint": "Frees system memory cache on schedule; no extra parameters.",
     "@baota_cronRememoryHint": {
       "description": "Frees system memory cache on schedule; no extra parameters."
+    },
+    "baota_tasksTitle": "Background tasks",
+    "@baota_tasksTitle": {
+      "description": "Background tasks"
+    },
+    "baota_tasksSubtitle": "Async install, backup and upgrade queue",
+    "@baota_tasksSubtitle": {
+      "description": "Async install, backup and upgrade queue"
+    },
+    "baota_tasksEmpty": "The task queue is empty",
+    "@baota_tasksEmpty": {
+      "description": "The task queue is empty"
     }
 }

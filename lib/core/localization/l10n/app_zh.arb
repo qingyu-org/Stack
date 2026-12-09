@@ -6745,5 +6745,17 @@
     "baota_cronRememoryHint": "按计划释放系统内存缓存，无需额外参数。",
     "@baota_cronRememoryHint": {
       "description": "按计划释放系统内存缓存，无需额外参数。"
+    },
+    "baota_tasksTitle": "后台任务",
+    "@baota_tasksTitle": {
+      "description": "后台任务"
+    },
+    "baota_tasksSubtitle": "查看安装、备份等异步任务队列",
+    "@baota_tasksSubtitle": {
+      "description": "查看安装、备份等异步任务队列"
+    },
+    "baota_tasksEmpty": "任务队列为空",
+    "@baota_tasksEmpty": {
+      "description": "任务队列为空"
     }
 }

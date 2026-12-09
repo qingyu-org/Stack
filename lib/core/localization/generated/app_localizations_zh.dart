@@ -14809,4 +14809,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get baota_cronRememoryHint => '按计划释放系统内存缓存，无需额外参数。';
+
+  @override
+  String get baota_tasksTitle => '后台任务';
+
+  @override
+  String get baota_tasksSubtitle => '查看安装、备份等异步任务队列';
+
+  @override
+  String get baota_tasksEmpty => '任务队列为空';
 }

@@ -28218,6 +28218,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Frees system memory cache on schedule; no extra parameters.'**
   String get baota_cronRememoryHint;
+
+  /// Background tasks
+  ///
+  /// In en, this message translates to:
+  /// **'Background tasks'**
+  String get baota_tasksTitle;
+
+  /// Async install, backup and upgrade queue
+  ///
+  /// In en, this message translates to:
+  /// **'Async install, backup and upgrade queue'**
+  String get baota_tasksSubtitle;
+
+  /// The task queue is empty
+  ///
+  /// In en, this message translates to:
+  /// **'The task queue is empty'**
+  String get baota_tasksEmpty;
 }
 
 class _AppLocalizationsDelegate

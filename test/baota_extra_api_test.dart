@@ -10,6 +10,7 @@ import 'package:featherstack/data/api/baota/baota_docker_api.dart';
 import 'package:featherstack/data/api/baota/baota_firewall_api.dart';
 import 'package:featherstack/data/api/baota/baota_ftp_api.dart';
 import 'package:featherstack/data/api/baota/baota_java_api.dart';
+import 'package:featherstack/data/api/baota/baota_task_api.dart';
 import 'package:featherstack/data/api/baota/baota_site_extra_api.dart';
 import 'package:featherstack/data/dto/baota/baota_extra_dtos.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -149,6 +150,19 @@ void main() {
         return;
       }
       switch (record.action) {
+        case 'get_task_lists':
+          request.response.write(
+            jsonEncode([
+              {
+                'id': 9,
+                'name': '备份数据库',
+                'status': 'running',
+                'progress': 42,
+                'msg': '正在打包',
+                'addtime': '2026-12-09 00:30:00',
+              },
+            ]),
+          );
         case 'GetInfo':
           request.response.write(
             jsonEncode({
@@ -594,5 +608,17 @@ void main() {
 
     final info = await api.getProjectInfo('demo-boot');
     expect(info['jar_path'], '/www/wwwroot/demo.jar');
+  });
+
+  test('background task queue parses progress and running state', () async {
+    final api = BaotaTaskApi(client);
+    final tasks = await api.listTasks();
+
+    expect(tasks, hasLength(1));
+    expect(tasks.single.name, '备份数据库');
+    expect(tasks.single.progress, 42);
+    expect(tasks.single.isRunning, isTrue);
+    expect(tasks.single.message, '正在打包');
+    expect(requests.last.action, 'get_task_lists');
   });
 }

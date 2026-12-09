@@ -316,6 +316,68 @@ class BaotaDeployResult {
   }
 }
 
+/// 面板后台任务队列（`/task?action=get_task_lists`）。
+class BaotaBackgroundTask {
+  const BaotaBackgroundTask({
+    required this.id,
+    required this.name,
+    this.status = '',
+    this.progress,
+    this.message = '',
+    this.addTime = '',
+  });
+
+  final String id;
+  final String name;
+  final String status;
+
+  /// 进度百分比（0-100）；面板未返回时为 `null`。
+  final int? progress;
+  final String message;
+  final String addTime;
+
+  bool get isRunning {
+    final text = status.toLowerCase();
+    return text.contains('run') ||
+        text.contains('process') ||
+        text.contains('doing') ||
+        text == '1';
+  }
+
+  factory BaotaBackgroundTask.fromJson(Map<String, dynamic> json) {
+    final rawProgress = json['progress'] ?? json['speed'] ?? json['percent'];
+    int? progress;
+    if (rawProgress is num) {
+      progress = rawProgress.round();
+    } else if (rawProgress is String) {
+      progress = int.tryParse(rawProgress.replaceAll('%', '').trim());
+    }
+    return BaotaBackgroundTask(
+      id: '${json['id'] ?? json['task_id'] ?? ''}',
+      name: '${json['name'] ?? json['task_name'] ?? json['title'] ?? json['action'] ?? ''}'
+          .trim(),
+      status: '${json['status'] ?? json['state'] ?? ''}'.trim(),
+      progress: progress,
+      message: '${json['msg'] ?? json['message'] ?? json['ps'] ?? ''}'.trim(),
+      addTime: '${json['addtime'] ?? json['add_time'] ?? json['time'] ?? ''}'
+          .trim(),
+    );
+  }
+
+  static List<BaotaBackgroundTask> listFromJson(Object? value) {
+    Object? raw = value;
+    if (raw is Map) {
+      raw = raw['data'] ?? raw['list'] ?? raw['items'] ?? raw['tasks'] ?? raw['msg'];
+    }
+    if (raw is! List) return const [];
+    return [
+      for (final item in raw)
+        if (item is Map)
+          BaotaBackgroundTask.fromJson(Map<String, dynamic>.from(item)),
+    ];
+  }
+}
+
 /// Java（Spring Boot / Tomcat）项目。
 class BaotaJavaProject {
   const BaotaJavaProject({
