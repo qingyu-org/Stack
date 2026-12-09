@@ -89,6 +89,40 @@ void main() {
         await request.response.close();
         return;
       }
+      if (path == '/mod/docker/com/get_apps/stype') {
+        request.response.write(
+          jsonEncode({
+            'data': [
+              {
+                'appname': 'wordpress',
+                'apptitle': 'WordPress',
+                'apptype': 'BuildWebsite',
+                'appversion': [
+                  {
+                    'm_version': '6',
+                    's_version': ['7.2', '7.1'],
+                  },
+                ],
+                'depend': [
+                  {
+                    'appname': ['mysql'],
+                    'apptype': 'Database',
+                  },
+                ],
+                'env': [
+                  {'key': 'wordpress_port', 'type': 'port', 'desc': '端口'},
+                ],
+                'field': [
+                  {'attr': 'domain', 'name': '域名', 'type': 'textarea'},
+                  {'attr': 'allow_access', 'name': '允许访问', 'type': 'checkbox', 'default': true},
+                ],
+              },
+            ],
+          }),
+        );
+        await request.response.close();
+        return;
+      }
       if (path == '/ssl/dnsapi/get_dns_data') {
         request.response.write(
           jsonEncode({
@@ -731,5 +765,40 @@ void main() {
     );
     expect(payload['domains'], ['app.example.com:8080']);
     expect(payload['port'], 8080);
+  });
+
+  test('docker app store parses definitions and builds install params', () async {
+    final api = BaotaDockerApi(client);
+
+    final apps = await api.listApps();
+    final app = apps.single;
+    expect(app.name, 'wordpress');
+    expect(app.displayTitle, 'WordPress');
+    expect(app.versions.single.major, '6');
+    expect(app.versions.single.minors, ['7.2', '7.1']);
+    expect(app.env.single.key, 'wordpress_port');
+    expect(app.env.single.isPort, isTrue);
+    expect(app.fields, hasLength(2));
+    expect(app.fields.first.key, 'domain');
+    expect(app.fields.last.isCheckbox, isTrue);
+    expect(app.depends, ['mysql']);
+
+    await api.createApp(
+      appName: 'wordpress',
+      serviceName: 'wp',
+      majorVersion: '6',
+      minorVersion: '7.2',
+      allowAccess: true,
+      disableDomain: true,
+      memoryLimit: '512',
+      params: {'wordpress_port': '8080', 'allow_access': '1'},
+    );
+    expect(requests.last.body['app_name'], 'wordpress');
+    expect(requests.last.body['service_name'], 'wp');
+    expect(requests.last.body['m_version'], '6');
+    expect(requests.last.body['s_version'], '7.2');
+    expect(requests.last.body['disable_domain'], '1');
+    expect(requests.last.body['wordpress_port'], '8080');
+    expect(requests.last.body['memory_limit'], '512');
   });
 }

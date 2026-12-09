@@ -18,6 +18,7 @@ import '../../../common/components/panel_list_skeleton.dart';
 import '../../../common/components/status_pill.dart';
 import '../providers/baota_providers.dart';
 import '../widgets/baota_state_views.dart';
+import 'baota_docker_app_store_page.dart';
 
 enum _ResourceTab { images, volumes, networks, projects }
 
@@ -51,6 +52,14 @@ class _BaotaDockerResourcesPageState
       case _ResourceTab.projects:
         ref.invalidate(baotaDockerProjectsProvider(widget.serverId));
     }
+  }
+
+  void _openAppStore() {
+    Navigator.of(context).push(
+      CupertinoPageRoute<void>(
+        builder: (_) => BaotaDockerAppStorePage(serverId: widget.serverId),
+      ),
+    );
   }
 
   Future<void> _refresh() async {
@@ -228,6 +237,12 @@ class _BaotaDockerResourcesPageState
       trailingBuilder: (isDark, isOverlapping) => Row(
         mainAxisSize: MainAxisSize.min,
         children: [
+          CupertinoButton(
+            padding: const EdgeInsets.all(6),
+            minimumSize: Size.zero,
+            onPressed: _busy ? null : _openAppStore,
+            child: const Icon(TablerIcons.shopping_cart, size: 19),
+          ),
           if (_tab == _ResourceTab.volumes)
             CupertinoButton(
               padding: const EdgeInsets.all(6),

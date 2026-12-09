@@ -15499,4 +15499,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get baota_javaInvalid => 'Enter the project name, JAR and JDK path';
+
+  @override
+  String get baota_dockerApps => 'App store';
+
+  @override
+  String get baota_dockerAppsSubtitle => 'Install Docker apps from the store';
+
+  @override
+  String get baota_dockerAppsSearch => 'Search apps';
+
+  @override
+  String get baota_dockerAppsEmpty => 'No apps available';
+
+  @override
+  String get baota_dockerAppInstall => 'Install app';
+
+  @override
+  String get baota_dockerAppVersion => 'Version';
+
+  @override
+  String get baota_dockerAppServiceName => 'Service name';
+
+  @override
+  String get baota_dockerAppAllowAccess => 'Allow external access';
+
+  @override
+  String get baota_dockerAppParams => 'Install parameters';
+
+  @override
+  String baota_dockerAppDepends(String names) {
+    return 'Depends on: $names';
+  }
+
+  @override
+  String get baota_dockerAppInstallSuccess =>
+      'Install submitted; wait for initialization';
+
+  @override
+  String get baota_dockerAppNoVersion => 'No versions available';
+
+  @override
+  String get baota_dockerAppRequired => 'Enter a service name';
+
+  @override
+  String get baota_dockerAppInstalling =>
+      'Installing; this may take a few minutes';
 }

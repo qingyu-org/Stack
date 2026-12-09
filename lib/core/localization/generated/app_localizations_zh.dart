@@ -14915,4 +14915,48 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get baota_javaInvalid => '请填写项目名称、JAR 与 JDK 路径';
+
+  @override
+  String get baota_dockerApps => '应用商店';
+
+  @override
+  String get baota_dockerAppsSubtitle => '从应用商店安装 Docker 应用';
+
+  @override
+  String get baota_dockerAppsSearch => '搜索应用';
+
+  @override
+  String get baota_dockerAppsEmpty => '没有可安装的应用';
+
+  @override
+  String get baota_dockerAppInstall => '安装应用';
+
+  @override
+  String get baota_dockerAppVersion => '版本';
+
+  @override
+  String get baota_dockerAppServiceName => '服务名称';
+
+  @override
+  String get baota_dockerAppAllowAccess => '允许外网访问';
+
+  @override
+  String get baota_dockerAppParams => '安装参数';
+
+  @override
+  String baota_dockerAppDepends(String names) {
+    return '依赖：$names';
+  }
+
+  @override
+  String get baota_dockerAppInstallSuccess => '已提交安装，请等待初始化完成';
+
+  @override
+  String get baota_dockerAppNoVersion => '该应用没有可用版本';
+
+  @override
+  String get baota_dockerAppRequired => '请填写服务名称';
+
+  @override
+  String get baota_dockerAppInstalling => '正在安装，可能需要几分钟';
 }

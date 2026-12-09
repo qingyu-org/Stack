@@ -142,6 +142,48 @@ class BaotaDockerApi {
     return BaotaDockerProject.listFromJson(data);
   }
 
+  /// 应用商店目录（`/mod/docker/com/get_apps/stype`）。
+  Future<List<BaotaDockerApp>> listApps() async {
+    final data = await _client.post(
+      '/mod/docker/com/get_apps/stype',
+      const {},
+      true,
+    );
+    return BaotaDockerApp.listFromJson(data);
+  }
+
+  /// 从应用商店安装应用。
+  Future<void> createApp({
+    required String appName,
+    required String serviceName,
+    required String majorVersion,
+    required String minorVersion,
+    bool allowAccess = true,
+    bool disableDomain = false,
+    String cpus = '',
+    String memoryLimit = '',
+    Map<String, String> params = const {},
+  }) async {
+    final data = await _client.post('/mod/docker/com/create_app/stype', {
+      'app_name': appName,
+      'service_name': serviceName,
+      'm_version': majorVersion,
+      's_version': minorVersion,
+      'allow_access': allowAccess ? '1' : '0',
+      if (disableDomain) 'disable_domain': '1',
+      if (cpus.trim().isNotEmpty) 'cpus': cpus.trim(),
+      if (memoryLimit.trim().isNotEmpty) 'memory_limit': memoryLimit.trim(),
+      ...params,
+    }, true);
+    if (data is Map && data['status'] == false) {
+      final message = '${data['msg'] ?? data['message'] ?? ''}'.trim();
+      throw BaotaException(
+        BaotaFailureKind.business,
+        message.isEmpty ? '面板未确认安装结果' : message,
+      );
+    }
+  }
+
   Future<void> _action(String path, {Map<String, dynamic>? query}) async {
     final data = await _client.getSigned(path, query: query);
     if (data is Map && data['status'] == false) {

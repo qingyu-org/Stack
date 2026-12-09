@@ -20784,5 +20784,66 @@
     "baota_javaInvalid": "Enter the project name, JAR and JDK path",
     "@baota_javaInvalid": {
       "description": "Enter the project name, JAR and JDK path"
+    },
+    "baota_dockerApps": "App store",
+    "@baota_dockerApps": {
+      "description": "App store"
+    },
+    "baota_dockerAppsSubtitle": "Install Docker apps from the store",
+    "@baota_dockerAppsSubtitle": {
+      "description": "Install Docker apps from the store"
+    },
+    "baota_dockerAppsSearch": "Search apps",
+    "@baota_dockerAppsSearch": {
+      "description": "Search apps"
+    },
+    "baota_dockerAppsEmpty": "No apps available",
+    "@baota_dockerAppsEmpty": {
+      "description": "No apps available"
+    },
+    "baota_dockerAppInstall": "Install app",
+    "@baota_dockerAppInstall": {
+      "description": "Install app"
+    },
+    "baota_dockerAppVersion": "Version",
+    "@baota_dockerAppVersion": {
+      "description": "Version"
+    },
+    "baota_dockerAppServiceName": "Service name",
+    "@baota_dockerAppServiceName": {
+      "description": "Service name"
+    },
+    "baota_dockerAppAllowAccess": "Allow external access",
+    "@baota_dockerAppAllowAccess": {
+      "description": "Allow external access"
+    },
+    "baota_dockerAppParams": "Install parameters",
+    "@baota_dockerAppParams": {
+      "description": "Install parameters"
+    },
+    "baota_dockerAppDepends": "Depends on: {names}",
+    "@baota_dockerAppDepends": {
+      "description": "Depends on: {names}",
+      "placeholders": {
+        "names": {
+          "type": "String"
+        }
+      }
+    },
+    "baota_dockerAppInstallSuccess": "Install submitted; wait for initialization",
+    "@baota_dockerAppInstallSuccess": {
+      "description": "Install submitted; wait for initialization"
+    },
+    "baota_dockerAppNoVersion": "No versions available",
+    "@baota_dockerAppNoVersion": {
+      "description": "No versions available"
+    },
+    "baota_dockerAppRequired": "Enter a service name",
+    "@baota_dockerAppRequired": {
+      "description": "Enter a service name"
+    },
+    "baota_dockerAppInstalling": "Installing; this may take a few minutes",
+    "@baota_dockerAppInstalling": {
+      "description": "Installing; this may take a few minutes"
     }
 }

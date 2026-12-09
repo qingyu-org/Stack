@@ -157,6 +157,13 @@ final baotaDockerProjectsProvider = FutureProvider.autoDispose
       return BaotaDockerApi(client).listProjects();
     });
 
+/// Docker 应用商店目录。
+final baotaDockerAppsProvider = FutureProvider.autoDispose
+    .family<List<BaotaDockerApp>, int>((ref, serverId) async {
+      final client = await ref.watch(baotaClientProvider(serverId).future);
+      return BaotaDockerApi(client).listApps();
+    });
+
 typedef BaotaFilesKey = ({int serverId, String path});
 
 /// 宝塔文件列表。路径与服务器一起作为 family key，切换目录时各自缓存。

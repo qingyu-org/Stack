@@ -548,3 +548,156 @@ class BaotaDockerProject {
       BaotaDockerProject.fromJson(item),
   ];
 }
+
+/// Docker 应用商店中的一个应用定义。
+class BaotaDockerApp {
+  const BaotaDockerApp({
+    required this.name,
+    required this.title,
+    this.type = '',
+    this.versions = const [],
+    this.env = const [],
+    this.fields = const [],
+    this.depends = const [],
+  });
+
+  final String name;
+  final String title;
+  final String type;
+  final List<BaotaDockerAppVersion> versions;
+  final List<BaotaDockerAppParam> env;
+  final List<BaotaDockerAppParam> fields;
+  final List<String> depends;
+
+  String get displayTitle => title.isNotEmpty ? title : name;
+
+  factory BaotaDockerApp.fromJson(Map<String, dynamic> json) {
+    final rawVersions = json['appversion'];
+    final versions = <BaotaDockerAppVersion>[];
+    if (rawVersions is List) {
+      for (final item in rawVersions) {
+        if (item is Map) {
+          final version = BaotaDockerAppVersion.fromJson(
+            Map<String, dynamic>.from(item),
+          );
+          if (version.major.isNotEmpty) versions.add(version);
+        }
+      }
+    }
+    final rawDepend = json['depend'];
+    final depends = <String>[];
+    if (rawDepend is List) {
+      for (final item in rawDepend) {
+        if (item is! Map) continue;
+        final rawNames = item['appname'];
+        if (rawNames is List) {
+          for (final name in rawNames) {
+            final text = '$name'.trim();
+            if (text.isNotEmpty) depends.add(text);
+          }
+        } else {
+          final text = '$rawNames'.trim();
+          if (text.isNotEmpty) depends.add(text);
+        }
+      }
+    }
+    return BaotaDockerApp(
+      name: baotaString(json['appname'] ?? json['name']),
+      title: baotaString(json['apptitle'] ?? json['title']),
+      type: baotaString(json['apptype'] ?? json['type']),
+      versions: versions,
+      env: _params(json['env'], keyField: 'key', labelField: 'desc'),
+      fields: _params(json['field'], keyField: 'attr', labelField: 'name'),
+      depends: depends,
+    );
+  }
+
+  static List<BaotaDockerAppParam> _params(
+    Object? raw, {
+    required String keyField,
+    required String labelField,
+  }) {
+    if (raw is! List) return const [];
+    return [
+      for (final item in raw)
+        if (item is Map)
+          BaotaDockerAppParam.fromJson(
+            Map<String, dynamic>.from(item),
+            keyField: keyField,
+            labelField: labelField,
+          ),
+    ];
+  }
+
+  static List<BaotaDockerApp> listFromJson(Object? value) {
+    Object? raw = value;
+    if (raw is Map) {
+      raw = raw['data'] ?? raw['list'] ?? raw['apps'] ?? raw['msg'];
+    }
+    if (raw is! List) return const [];
+    return [
+      for (final item in raw)
+        if (item is Map)
+          BaotaDockerApp.fromJson(Map<String, dynamic>.from(item)),
+    ];
+  }
+}
+
+class BaotaDockerAppVersion {
+  const BaotaDockerAppVersion({
+    required this.major,
+    this.minors = const [],
+  });
+
+  final String major;
+  final List<String> minors;
+
+  factory BaotaDockerAppVersion.fromJson(Map<String, dynamic> json) {
+    final rawMinors = json['s_version'];
+    return BaotaDockerAppVersion(
+      major: baotaString(json['m_version'] ?? json['major']).trim(),
+      minors: rawMinors is List
+          ? [
+              for (final item in rawMinors)
+                if ('$item'.trim().isNotEmpty) '$item'.trim(),
+            ]
+          : const [],
+    );
+  }
+}
+
+class BaotaDockerAppParam {
+  const BaotaDockerAppParam({
+    required this.key,
+    required this.label,
+    this.type = 'string',
+    this.defaultValue = '',
+  });
+
+  final String key;
+  final String label;
+  final String type;
+  final String defaultValue;
+
+  bool get isCheckbox =>
+      type.toLowerCase() == 'checkbox' || defaultValue == 'true';
+  bool get isPassword => type.toLowerCase().contains('password');
+  bool get isPort => type.toLowerCase().contains('port');
+  bool get isTextarea => type.toLowerCase() == 'textarea';
+
+  factory BaotaDockerAppParam.fromJson(
+    Map<String, dynamic> json, {
+    required String keyField,
+    required String labelField,
+  }) {
+    final rawDefault = json['default'] ?? json['default_value'] ?? '';
+    return BaotaDockerAppParam(
+      key: baotaString(json[keyField]).trim(),
+      label: baotaString(json[labelField]).trim(),
+      type: baotaString(json['type'] ?? 'string').trim(),
+      defaultValue: rawDefault is bool
+          ? (rawDefault ? 'true' : 'false')
+          : baotaString(rawDefault).trim(),
+    );
+  }
+}

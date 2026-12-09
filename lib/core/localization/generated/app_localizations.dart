@@ -28422,6 +28422,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter the project name, JAR and JDK path'**
   String get baota_javaInvalid;
+
+  /// App store
+  ///
+  /// In en, this message translates to:
+  /// **'App store'**
+  String get baota_dockerApps;
+
+  /// Install Docker apps from the store
+  ///
+  /// In en, this message translates to:
+  /// **'Install Docker apps from the store'**
+  String get baota_dockerAppsSubtitle;
+
+  /// Search apps
+  ///
+  /// In en, this message translates to:
+  /// **'Search apps'**
+  String get baota_dockerAppsSearch;
+
+  /// No apps available
+  ///
+  /// In en, this message translates to:
+  /// **'No apps available'**
+  String get baota_dockerAppsEmpty;
+
+  /// Install app
+  ///
+  /// In en, this message translates to:
+  /// **'Install app'**
+  String get baota_dockerAppInstall;
+
+  /// Version
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get baota_dockerAppVersion;
+
+  /// Service name
+  ///
+  /// In en, this message translates to:
+  /// **'Service name'**
+  String get baota_dockerAppServiceName;
+
+  /// Allow external access
+  ///
+  /// In en, this message translates to:
+  /// **'Allow external access'**
+  String get baota_dockerAppAllowAccess;
+
+  /// Install parameters
+  ///
+  /// In en, this message translates to:
+  /// **'Install parameters'**
+  String get baota_dockerAppParams;
+
+  /// Depends on: {names}
+  ///
+  /// In en, this message translates to:
+  /// **'Depends on: {names}'**
+  String baota_dockerAppDepends(String names);
+
+  /// Install submitted; wait for initialization
+  ///
+  /// In en, this message translates to:
+  /// **'Install submitted; wait for initialization'**
+  String get baota_dockerAppInstallSuccess;
+
+  /// No versions available
+  ///
+  /// In en, this message translates to:
+  /// **'No versions available'**
+  String get baota_dockerAppNoVersion;
+
+  /// Enter a service name
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a service name'**
+  String get baota_dockerAppRequired;
+
+  /// Installing; this may take a few minutes
+  ///
+  /// In en, this message translates to:
+  /// **'Installing; this may take a few minutes'**
+  String get baota_dockerAppInstalling;
 }
 
 class _AppLocalizationsDelegate

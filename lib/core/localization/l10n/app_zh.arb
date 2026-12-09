@@ -6891,5 +6891,66 @@
     "baota_javaInvalid": "请填写项目名称、JAR 与 JDK 路径",
     "@baota_javaInvalid": {
       "description": "请填写项目名称、JAR 与 JDK 路径"
+    },
+    "baota_dockerApps": "应用商店",
+    "@baota_dockerApps": {
+      "description": "应用商店"
+    },
+    "baota_dockerAppsSubtitle": "从应用商店安装 Docker 应用",
+    "@baota_dockerAppsSubtitle": {
+      "description": "从应用商店安装 Docker 应用"
+    },
+    "baota_dockerAppsSearch": "搜索应用",
+    "@baota_dockerAppsSearch": {
+      "description": "搜索应用"
+    },
+    "baota_dockerAppsEmpty": "没有可安装的应用",
+    "@baota_dockerAppsEmpty": {
+      "description": "没有可安装的应用"
+    },
+    "baota_dockerAppInstall": "安装应用",
+    "@baota_dockerAppInstall": {
+      "description": "安装应用"
+    },
+    "baota_dockerAppVersion": "版本",
+    "@baota_dockerAppVersion": {
+      "description": "版本"
+    },
+    "baota_dockerAppServiceName": "服务名称",
+    "@baota_dockerAppServiceName": {
+      "description": "服务名称"
+    },
+    "baota_dockerAppAllowAccess": "允许外网访问",
+    "@baota_dockerAppAllowAccess": {
+      "description": "允许外网访问"
+    },
+    "baota_dockerAppParams": "安装参数",
+    "@baota_dockerAppParams": {
+      "description": "安装参数"
+    },
+    "baota_dockerAppDepends": "依赖：{names}",
+    "@baota_dockerAppDepends": {
+      "description": "依赖：{names}",
+      "placeholders": {
+        "names": {
+          "type": "String"
+        }
+      }
+    },
+    "baota_dockerAppInstallSuccess": "已提交安装，请等待初始化完成",
+    "@baota_dockerAppInstallSuccess": {
+      "description": "已提交安装，请等待初始化完成"
+    },
+    "baota_dockerAppNoVersion": "该应用没有可用版本",
+    "@baota_dockerAppNoVersion": {
+      "description": "该应用没有可用版本"
+    },
+    "baota_dockerAppRequired": "请填写服务名称",
+    "@baota_dockerAppRequired": {
+      "description": "请填写服务名称"
+    },
+    "baota_dockerAppInstalling": "正在安装，可能需要几分钟",
+    "@baota_dockerAppInstalling": {
+      "description": "正在安装，可能需要几分钟"
     }
 }
