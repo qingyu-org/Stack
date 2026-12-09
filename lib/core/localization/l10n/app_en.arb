@@ -20561,5 +20561,82 @@
     "baota_databaseLogEmpty": "No log content",
     "@baota_databaseLogEmpty": {
       "description": "No log content"
+    },
+    "baota_javaTitle": "Java projects",
+    "@baota_javaTitle": {
+      "description": "Java projects"
+    },
+    "baota_javaSubtitle": "Manage Spring Boot and Tomcat projects",
+    "@baota_javaSubtitle": {
+      "description": "Manage Spring Boot and Tomcat projects"
+    },
+    "baota_javaEmpty": "No Java projects",
+    "@baota_javaEmpty": {
+      "description": "No Java projects"
+    },
+    "baota_javaStart": "Start",
+    "@baota_javaStart": {
+      "description": "Start"
+    },
+    "baota_javaStop": "Stop",
+    "@baota_javaStop": {
+      "description": "Stop"
+    },
+    "baota_javaRestart": "Restart",
+    "@baota_javaRestart": {
+      "description": "Restart"
+    },
+    "baota_javaForceStop": "Force stop",
+    "@baota_javaForceStop": {
+      "description": "Force stop"
+    },
+    "baota_javaLogs": "Logs",
+    "@baota_javaLogs": {
+      "description": "Logs"
+    },
+    "baota_javaDetails": "Project details",
+    "@baota_javaDetails": {
+      "description": "Project details"
+    },
+    "baota_javaRemove": "Remove from panel",
+    "@baota_javaRemove": {
+      "description": "Remove from panel"
+    },
+    "baota_javaRemoveConfirm": "Remove project \"{name}\" from the panel? Project files are kept.",
+    "@baota_javaRemoveConfirm": {
+      "description": "Remove project \"{name}\" from the panel? Project files are kept.",
+      "placeholders": {
+        "name": {
+          "type": "String"
+        }
+      }
+    },
+    "baota_javaNoLogs": "No log files",
+    "@baota_javaNoLogs": {
+      "description": "No log files"
+    },
+    "baota_javaPort": "Port",
+    "@baota_javaPort": {
+      "description": "Port"
+    },
+    "baota_javaType": "Type",
+    "@baota_javaType": {
+      "description": "Type"
+    },
+    "baota_cronKindPython": "Python script",
+    "@baota_cronKindPython": {
+      "description": "Python script"
+    },
+    "baota_cronKindRememory": "Free memory",
+    "@baota_cronKindRememory": {
+      "description": "Free memory"
+    },
+    "baota_cronPythonScript": "Python script",
+    "@baota_cronPythonScript": {
+      "description": "Python script"
+    },
+    "baota_cronRememoryHint": "Frees system memory cache on schedule; no extra parameters.",
+    "@baota_cronRememoryHint": {
+      "description": "Frees system memory cache on schedule; no extra parameters."
     }
 }

@@ -28110,6 +28110,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No log content'**
   String get baota_databaseLogEmpty;
+
+  /// Java projects
+  ///
+  /// In en, this message translates to:
+  /// **'Java projects'**
+  String get baota_javaTitle;
+
+  /// Manage Spring Boot and Tomcat projects
+  ///
+  /// In en, this message translates to:
+  /// **'Manage Spring Boot and Tomcat projects'**
+  String get baota_javaSubtitle;
+
+  /// No Java projects
+  ///
+  /// In en, this message translates to:
+  /// **'No Java projects'**
+  String get baota_javaEmpty;
+
+  /// Start
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get baota_javaStart;
+
+  /// Stop
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get baota_javaStop;
+
+  /// Restart
+  ///
+  /// In en, this message translates to:
+  /// **'Restart'**
+  String get baota_javaRestart;
+
+  /// Force stop
+  ///
+  /// In en, this message translates to:
+  /// **'Force stop'**
+  String get baota_javaForceStop;
+
+  /// Logs
+  ///
+  /// In en, this message translates to:
+  /// **'Logs'**
+  String get baota_javaLogs;
+
+  /// Project details
+  ///
+  /// In en, this message translates to:
+  /// **'Project details'**
+  String get baota_javaDetails;
+
+  /// Remove from panel
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from panel'**
+  String get baota_javaRemove;
+
+  /// Remove project "{name}" from the panel? Project files are kept.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove project \"{name}\" from the panel? Project files are kept.'**
+  String baota_javaRemoveConfirm(String name);
+
+  /// No log files
+  ///
+  /// In en, this message translates to:
+  /// **'No log files'**
+  String get baota_javaNoLogs;
+
+  /// Port
+  ///
+  /// In en, this message translates to:
+  /// **'Port'**
+  String get baota_javaPort;
+
+  /// Type
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get baota_javaType;
+
+  /// Python script
+  ///
+  /// In en, this message translates to:
+  /// **'Python script'**
+  String get baota_cronKindPython;
+
+  /// Free memory
+  ///
+  /// In en, this message translates to:
+  /// **'Free memory'**
+  String get baota_cronKindRememory;
+
+  /// Python script
+  ///
+  /// In en, this message translates to:
+  /// **'Python script'**
+  String get baota_cronPythonScript;
+
+  /// Frees system memory cache on schedule; no extra parameters.
+  ///
+  /// In en, this message translates to:
+  /// **'Frees system memory cache on schedule; no extra parameters.'**
+  String get baota_cronRememoryHint;
 }
 
 class _AppLocalizationsDelegate

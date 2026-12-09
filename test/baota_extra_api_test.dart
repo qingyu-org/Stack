@@ -9,6 +9,7 @@ import 'package:featherstack/data/api/baota/baota_deployment_api.dart';
 import 'package:featherstack/data/api/baota/baota_docker_api.dart';
 import 'package:featherstack/data/api/baota/baota_firewall_api.dart';
 import 'package:featherstack/data/api/baota/baota_ftp_api.dart';
+import 'package:featherstack/data/api/baota/baota_java_api.dart';
 import 'package:featherstack/data/api/baota/baota_site_extra_api.dart';
 import 'package:featherstack/data/dto/baota/baota_extra_dtos.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -83,6 +84,62 @@ void main() {
             {'id': 1, 'server_name': 'nextcloud', 'template_id': 2},
           ]),
         );
+        await request.response.close();
+        return;
+      }
+      if (path == '/mod/java/project/project_list/stype') {
+        request.response.write(
+          jsonEncode({
+            'data': [
+              {
+                'name': 'demo-boot',
+                'project_type': 'spring_boot',
+                'status': true,
+                'port': 8080,
+                'pid': 4321,
+                'java_version': '17',
+              },
+              {
+                'project_name': 'old-tomcat',
+                'type': 'tomcat',
+                'status': 0,
+                'port': 8081,
+              },
+            ],
+          }),
+        );
+        await request.response.close();
+        return;
+      }
+      if (path == '/mod/java/project/get_spring_log_list/stype') {
+        request.response.write(
+          jsonEncode({
+            'status': true,
+            'msg': ['spring.log', 'error.log'],
+          }),
+        );
+        await request.response.close();
+        return;
+      }
+      if (path == '/mod/java/project/get_spring_log_data/stype') {
+        request.response.write(
+          jsonEncode({'status': true, 'msg': 'started on port 8080'}),
+        );
+        await request.response.close();
+        return;
+      }
+      if (path == '/mod/java/project/get_project_info/stype') {
+        request.response.write(
+          jsonEncode({
+            'status': true,
+            'msg': {'project_name': 'demo-boot', 'jar_path': '/www/wwwroot/demo.jar'},
+          }),
+        );
+        await request.response.close();
+        return;
+      }
+      if (path.startsWith('/mod/java/')) {
+        request.response.write(jsonEncode({'status': true, 'msg': 'ok'}));
         await request.response.close();
         return;
       }
@@ -506,5 +563,36 @@ void main() {
     await api.clearBinlog(7);
     expect(requests.last.action, 'ClearMySQLBinlog');
     expect(requests.last.body['days'], '7');
+  });
+
+  test('java projects parse state and expose lifecycle and logs', () async {
+    final api = BaotaJavaApi(client);
+
+    final projects = await api.listProjects();
+    expect(projects, hasLength(2));
+    expect(projects.first.name, 'demo-boot');
+    expect(projects.first.running, isTrue);
+    expect(projects.first.port, '8080');
+    expect(projects.last.name, 'old-tomcat');
+    expect(projects.last.running, isFalse);
+
+    await api.start('demo-boot');
+    expect(requests.last.query['project_name'], 'demo-boot');
+
+    await api.stop('old-tomcat');
+    expect(requests.last.query['project_name'], 'old-tomcat');
+
+    await api.restart('demo-boot');
+    await api.forceStop('demo-boot');
+    await api.remove('demo-boot');
+
+    expect(await api.getLogFiles('demo-boot'), ['spring.log', 'error.log']);
+    expect(
+      await api.getLogData(name: 'demo-boot', file: 'spring.log'),
+      'started on port 8080',
+    );
+
+    final info = await api.getProjectInfo('demo-boot');
+    expect(info['jar_path'], '/www/wwwroot/demo.jar');
   });
 }

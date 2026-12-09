@@ -6668,5 +6668,82 @@
     "baota_databaseLogEmpty": "没有日志内容",
     "@baota_databaseLogEmpty": {
       "description": "没有日志内容"
+    },
+    "baota_javaTitle": "Java 项目",
+    "@baota_javaTitle": {
+      "description": "Java 项目"
+    },
+    "baota_javaSubtitle": "管理 Spring Boot 与 Tomcat 项目",
+    "@baota_javaSubtitle": {
+      "description": "管理 Spring Boot 与 Tomcat 项目"
+    },
+    "baota_javaEmpty": "没有 Java 项目",
+    "@baota_javaEmpty": {
+      "description": "没有 Java 项目"
+    },
+    "baota_javaStart": "启动",
+    "@baota_javaStart": {
+      "description": "启动"
+    },
+    "baota_javaStop": "停止",
+    "@baota_javaStop": {
+      "description": "停止"
+    },
+    "baota_javaRestart": "重启",
+    "@baota_javaRestart": {
+      "description": "重启"
+    },
+    "baota_javaForceStop": "强制停止",
+    "@baota_javaForceStop": {
+      "description": "强制停止"
+    },
+    "baota_javaLogs": "日志",
+    "@baota_javaLogs": {
+      "description": "日志"
+    },
+    "baota_javaDetails": "项目详情",
+    "@baota_javaDetails": {
+      "description": "项目详情"
+    },
+    "baota_javaRemove": "从面板移除",
+    "@baota_javaRemove": {
+      "description": "从面板移除"
+    },
+    "baota_javaRemoveConfirm": "从面板移除项目「{name}」？不会删除项目文件。",
+    "@baota_javaRemoveConfirm": {
+      "description": "从面板移除项目「{name}」？不会删除项目文件。",
+      "placeholders": {
+        "name": {
+          "type": "String"
+        }
+      }
+    },
+    "baota_javaNoLogs": "没有日志文件",
+    "@baota_javaNoLogs": {
+      "description": "没有日志文件"
+    },
+    "baota_javaPort": "端口",
+    "@baota_javaPort": {
+      "description": "端口"
+    },
+    "baota_javaType": "类型",
+    "@baota_javaType": {
+      "description": "类型"
+    },
+    "baota_cronKindPython": "Python 脚本",
+    "@baota_cronKindPython": {
+      "description": "Python 脚本"
+    },
+    "baota_cronKindRememory": "释放内存",
+    "@baota_cronKindRememory": {
+      "description": "释放内存"
+    },
+    "baota_cronPythonScript": "Python 脚本",
+    "@baota_cronPythonScript": {
+      "description": "Python 脚本"
+    },
+    "baota_cronRememoryHint": "按计划释放系统内存缓存，无需额外参数。",
+    "@baota_cronRememoryHint": {
+      "description": "按计划释放系统内存缓存，无需额外参数。"
     }
 }

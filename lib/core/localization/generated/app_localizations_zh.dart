@@ -14753,4 +14753,60 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get baota_databaseLogEmpty => '没有日志内容';
+
+  @override
+  String get baota_javaTitle => 'Java 项目';
+
+  @override
+  String get baota_javaSubtitle => '管理 Spring Boot 与 Tomcat 项目';
+
+  @override
+  String get baota_javaEmpty => '没有 Java 项目';
+
+  @override
+  String get baota_javaStart => '启动';
+
+  @override
+  String get baota_javaStop => '停止';
+
+  @override
+  String get baota_javaRestart => '重启';
+
+  @override
+  String get baota_javaForceStop => '强制停止';
+
+  @override
+  String get baota_javaLogs => '日志';
+
+  @override
+  String get baota_javaDetails => '项目详情';
+
+  @override
+  String get baota_javaRemove => '从面板移除';
+
+  @override
+  String baota_javaRemoveConfirm(String name) {
+    return '从面板移除项目「$name」？不会删除项目文件。';
+  }
+
+  @override
+  String get baota_javaNoLogs => '没有日志文件';
+
+  @override
+  String get baota_javaPort => '端口';
+
+  @override
+  String get baota_javaType => '类型';
+
+  @override
+  String get baota_cronKindPython => 'Python 脚本';
+
+  @override
+  String get baota_cronKindRememory => '释放内存';
+
+  @override
+  String get baota_cronPythonScript => 'Python 脚本';
+
+  @override
+  String get baota_cronRememoryHint => '按计划释放系统内存缓存，无需额外参数。';
 }

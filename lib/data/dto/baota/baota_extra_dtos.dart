@@ -315,3 +315,73 @@ class BaotaDeployResult {
     return BaotaDeployResult(message: '${msg ?? ''}');
   }
 }
+
+/// Java（Spring Boot / Tomcat）项目。
+class BaotaJavaProject {
+  const BaotaJavaProject({
+    required this.name,
+    this.projectType = '',
+    this.port = '',
+    this.pid = '',
+    this.path = '',
+    this.javaVersion = '',
+    this.domain = '',
+    this.running,
+  });
+
+  final String name;
+  final String projectType;
+  final String port;
+  final String pid;
+  final String path;
+  final String javaVersion;
+  final String domain;
+
+  /// 三态运行状态：未知时保持 `null`。
+  final bool? running;
+
+  factory BaotaJavaProject.fromJson(Map<String, dynamic> json) {
+    final rawStatus = json['status'] ?? json['running'] ?? json['state'];
+    return BaotaJavaProject(
+      name: '${json['name'] ?? json['project_name'] ?? ''}'.trim(),
+      projectType:
+          '${json['project_type'] ?? json['type'] ?? json['model_name'] ?? ''}'
+              .trim(),
+      port: '${json['port'] ?? json['project_port'] ?? ''}'.trim(),
+      pid: '${json['pid'] ?? ''}'.trim(),
+      path: '${json['path'] ?? json['project_path'] ?? ''}'.trim(),
+      javaVersion: '${json['java_version'] ?? json['jdk'] ?? ''}'.trim(),
+      domain: '${json['domain'] ?? json['domains'] ?? ''}'.trim(),
+      running: _runningState(rawStatus),
+    );
+  }
+
+  static bool? _runningState(Object? value) {
+    if (value == null) return null;
+    if (value is bool) return value;
+    if (value is num) return value != 0;
+    final text = '$value'.trim().toLowerCase();
+    if (text.isEmpty) return null;
+    if (text == '1' || text == 'true' || text.contains('running')) return true;
+    if (text == '0' ||
+        text == 'false' ||
+        text.contains('stop') ||
+        text.contains('exited')) {
+      return false;
+    }
+    return null;
+  }
+
+  static List<BaotaJavaProject> listFromJson(Object? value) {
+    Object? raw = value;
+    if (raw is Map) {
+      raw = raw['data'] ?? raw['list'] ?? raw['items'] ?? raw['msg'];
+    }
+    if (raw is! List) return const [];
+    return [
+      for (final item in raw)
+        if (item is Map) BaotaJavaProject.fromJson(Map<String, dynamic>.from(item)),
+    ];
+  }
+}
+

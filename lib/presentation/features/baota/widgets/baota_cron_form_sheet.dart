@@ -23,6 +23,8 @@ String baotaCronKindLabel(AppLocalizations l10n, String kind) {
   return switch (kind) {
     'toShell' => l10n.baota_cronKindShell,
     'toUrl' => l10n.baota_cronKindUrl,
+    'toPython' => l10n.baota_cronKindPython,
+    'rememory' => l10n.baota_cronKindRememory,
     'site' || 'toBackup' => l10n.baota_cronKindSiteBackup,
     'database' => l10n.baota_cronKindDatabaseBackup,
     _ => kind,
@@ -76,7 +78,14 @@ class BaotaCronFormSheet extends StatefulWidget {
 }
 
 class _BaotaCronFormSheetState extends State<BaotaCronFormSheet> {
-  static const _kinds = ['toShell', 'toUrl', 'site', 'database'];
+  static const _kinds = [
+    'toShell',
+    'toUrl',
+    'toPython',
+    'rememory',
+    'site',
+    'database',
+  ];
   static const _cycles = ['minute-n', 'hour', 'day', 'day-n', 'week', 'month'];
 
   late final TextEditingController _name;
@@ -131,9 +140,11 @@ class _BaotaCronFormSheetState extends State<BaotaCronFormSheet> {
       'month' => interval != null && interval >= 1 && interval <= 31,
       _ => false,
     };
+    final needsCommand =
+        _kind == 'toShell' || _kind == 'toUrl' || _kind == 'toPython';
     if (name.isEmpty ||
         !valid ||
-        (_isBackup ? target.isEmpty : command.isEmpty)) {
+        (_isBackup ? target.isEmpty : (needsCommand && command.isEmpty))) {
       setState(() => _error = l10n.baota_cronInvalid);
       return;
     }
@@ -214,6 +225,22 @@ class _BaotaCronFormSheetState extends State<BaotaCronFormSheet> {
               controller: _command,
               label: l10n.baota_cronUrlAddress,
               placeholder: 'https://example.com/hook',
+            )
+          else if (_kind == 'toPython')
+            _Field(
+              controller: _command,
+              label: l10n.baota_cronPythonScript,
+              placeholder: 'python3 /www/scripts/task.py',
+              maxLines: 3,
+            )
+          else if (_kind == 'rememory')
+            Text(
+              l10n.baota_cronRememoryHint,
+              style: TextStyle(
+                fontSize: 11.5,
+                height: 1.45,
+                color: AppColors.secondaryLabel(context),
+              ),
             )
           else ...[
             _Field(
@@ -354,6 +381,8 @@ class _TypeGrid extends StatelessWidget {
     final items = [
       ('toShell', l10n.baota_cronKindShell, TablerIcons.terminal),
       ('toUrl', l10n.baota_cronKindUrl, TablerIcons.link),
+      ('toPython', l10n.baota_cronKindPython, TablerIcons.brand_python),
+      ('rememory', l10n.baota_cronKindRememory, TablerIcons.battery),
       ('site', l10n.baota_cronKindSiteBackup, TablerIcons.world_www),
       ('database', l10n.baota_cronKindDatabaseBackup, TablerIcons.database),
     ];

@@ -10,6 +10,7 @@ import '../screens/baota_backups_page.dart';
 import '../screens/baota_environment_page.dart';
 import '../screens/baota_deploy_page.dart';
 import '../screens/baota_firewall_page.dart';
+import '../screens/baota_java_page.dart';
 import '../screens/baota_ftp_page.dart';
 import '../screens/baota_monitor_page.dart';
 import '../screens/baota_ssh_page.dart';
@@ -95,6 +96,14 @@ class BaotaMoreTab extends ConsumerWidget {
           title: l10n.baota_deployTitle,
           subtitle: l10n.baota_deploySubtitle,
           onTap: () => _push(context, BaotaDeployPage(serverId: serverId)),
+        ),
+        const SizedBox(height: 8),
+        _MoreTile(
+          icon: TablerIcons.coffee,
+          color: CupertinoColors.systemOrange,
+          title: l10n.baota_javaTitle,
+          subtitle: l10n.baota_javaSubtitle,
+          onTap: () => _push(context, BaotaJavaPage(serverId: serverId)),
         ),
         const SizedBox(height: 8),
         _MoreTile(

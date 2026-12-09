@@ -15331,4 +15331,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get baota_databaseLogEmpty => 'No log content';
+
+  @override
+  String get baota_javaTitle => 'Java projects';
+
+  @override
+  String get baota_javaSubtitle => 'Manage Spring Boot and Tomcat projects';
+
+  @override
+  String get baota_javaEmpty => 'No Java projects';
+
+  @override
+  String get baota_javaStart => 'Start';
+
+  @override
+  String get baota_javaStop => 'Stop';
+
+  @override
+  String get baota_javaRestart => 'Restart';
+
+  @override
+  String get baota_javaForceStop => 'Force stop';
+
+  @override
+  String get baota_javaLogs => 'Logs';
+
+  @override
+  String get baota_javaDetails => 'Project details';
+
+  @override
+  String get baota_javaRemove => 'Remove from panel';
+
+  @override
+  String baota_javaRemoveConfirm(String name) {
+    return 'Remove project \"$name\" from the panel? Project files are kept.';
+  }
+
+  @override
+  String get baota_javaNoLogs => 'No log files';
+
+  @override
+  String get baota_javaPort => 'Port';
+
+  @override
+  String get baota_javaType => 'Type';
+
+  @override
+  String get baota_cronKindPython => 'Python script';
+
+  @override
+  String get baota_cronKindRememory => 'Free memory';
+
+  @override
+  String get baota_cronPythonScript => 'Python script';
+
+  @override
+  String get baota_cronRememoryHint =>
+      'Frees system memory cache on schedule; no extra parameters.';
 }
