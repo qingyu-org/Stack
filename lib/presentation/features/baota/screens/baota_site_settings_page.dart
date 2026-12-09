@@ -9,10 +9,12 @@ import '../../../../data/api/baota/baota_site_extra_api.dart';
 import '../../../../data/api/baota_api.dart';
 import '../../../../data/dto/baota/baota_site_settings_dto.dart';
 import '../../../common/app_toast.dart';
+import '../../../common/components/action_sheet_launcher.dart';
 import '../../../common/components/app_empty_state.dart';
 import '../../../common/components/frosted_overlay_menu.dart';
 import '../../../common/components/frosted_scaffold.dart';
 import '../../../common/components/panel_list_card.dart';
+import '../../../common/components/panel_form_sheet.dart';
 import '../../../common/components/panel_list_skeleton.dart';
 import '../providers/baota_providers.dart';
 import '../widgets/baota_site_advanced_sections.dart';
@@ -249,6 +251,14 @@ class _SettingsBodyState extends ConsumerState<_SettingsBody> {
                 label: l10n.baota_backupTitle,
                 subtitle: l10n.baota_backupListSubtitle,
                 onTap: _openBackups,
+              ),
+              const _SettingsDivider(),
+              _SettingsActionRow(
+                icon: TablerIcons.calendar_event,
+                label: l10n.baota_siteEdate,
+                subtitle: l10n.baota_siteEdateSubtitle,
+                busy: _busy == 'edate',
+                onTap: _setEdate,
               ),
             ],
           ),
@@ -529,6 +539,73 @@ class _SettingsBodyState extends ConsumerState<_SettingsBody> {
         builder: (_) => BaotaBackupsPage(serverId: widget.serverId),
       ),
     );
+  }
+
+  Future<void> _setEdate() async {
+    if (_busy != null) return;
+    final l10n = context.l10n;
+    final controller = TextEditingController(text: '0000-00-00');
+    try {
+      await showActionSheet<bool>(
+        context: context,
+        builder: (_) => PanelFormSheet(
+          title: l10n.baota_siteEdate,
+          subtitle: l10n.baota_siteEdateHint,
+          icon: TablerIcons.calendar_event,
+          fields: [
+            PanelFormField(
+              controller: controller,
+              label: l10n.baota_siteEdateField,
+              placeholder: '2026-12-31',
+              autofocus: true,
+            ),
+          ],
+          footer: Align(
+            alignment: Alignment.centerLeft,
+            child: CupertinoButton(
+              padding: EdgeInsets.zero,
+              onPressed: () => controller.text = '0000-00-00',
+              child: Text(
+                l10n.baota_siteEdateForever,
+                style: const TextStyle(fontSize: 12),
+              ),
+            ),
+          ),
+          submitLabel: l10n.common_save,
+          onSubmit: () async {
+            final value = controller.text.trim();
+            if (!RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(value)) {
+              showAppErrorToast(l10n.baota_siteEdateHint);
+              return false;
+            }
+            setState(() => _busy = 'edate');
+            try {
+              final client = await ref.read(
+                baotaClientProvider(widget.serverId).future,
+              );
+              await BaotaSiteExtraApi(client).setSiteEdate(
+                siteId: '${widget.websiteId}',
+                edate: value,
+              );
+              if (!mounted) return false;
+              showAppSuccessToast(l10n.common_saved);
+              return true;
+            } catch (error) {
+              if (!mounted) return false;
+              showAppErrorToast(
+                l10n.baota_operationFailed,
+                description: '$error',
+              );
+              return false;
+            } finally {
+              if (mounted) setState(() => _busy = null);
+            }
+          },
+        ),
+      );
+    } finally {
+      controller.dispose();
+    }
   }
 
   Future<void> _backupNow() async {

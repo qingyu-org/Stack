@@ -15397,4 +15397,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get baota_tasksEmpty => 'The task queue is empty';
+
+  @override
+  String get baota_siteEdate => 'Expiry date';
+
+  @override
+  String get baota_siteEdateSubtitle =>
+      'Stop the site automatically after expiry';
+
+  @override
+  String get baota_siteEdateHint =>
+      'Format YYYY-MM-DD; 0000-00-00 means permanent.';
+
+  @override
+  String get baota_siteEdateField => 'Expiry date';
+
+  @override
+  String get baota_siteEdateForever => 'Set permanent';
 }

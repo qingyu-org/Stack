@@ -183,6 +183,18 @@ class BaotaSiteExtraApi {
     await _client.post(_site, {'action': 'ToBackup', 'id': siteId}, true);
   }
 
+  /// 设置站点到期时间；`0000-00-00` 表示永久有效。
+  Future<void> setSiteEdate({
+    required String siteId,
+    required String edate,
+  }) async {
+    await _client.post(_site, {
+      'action': 'SetEdate',
+      'id': siteId,
+      'edate': edate,
+    }, true);
+  }
+
   static String _withScheme(String value) {
     final text = value.trim();
     if (text.isEmpty) return text;

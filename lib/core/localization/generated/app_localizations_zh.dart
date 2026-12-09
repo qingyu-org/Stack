@@ -14818,4 +14818,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get baota_tasksEmpty => '任务队列为空';
+
+  @override
+  String get baota_siteEdate => '到期时间';
+
+  @override
+  String get baota_siteEdateSubtitle => '到期后自动停止站点';
+
+  @override
+  String get baota_siteEdateHint => '格式 YYYY-MM-DD；0000-00-00 表示永久有效。';
+
+  @override
+  String get baota_siteEdateField => '到期日期';
+
+  @override
+  String get baota_siteEdateForever => '设为永久有效';
 }

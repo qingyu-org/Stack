@@ -6757,5 +6757,25 @@
     "baota_tasksEmpty": "任务队列为空",
     "@baota_tasksEmpty": {
       "description": "任务队列为空"
+    },
+    "baota_siteEdate": "到期时间",
+    "@baota_siteEdate": {
+      "description": "到期时间"
+    },
+    "baota_siteEdateSubtitle": "到期后自动停止站点",
+    "@baota_siteEdateSubtitle": {
+      "description": "到期后自动停止站点"
+    },
+    "baota_siteEdateHint": "格式 YYYY-MM-DD；0000-00-00 表示永久有效。",
+    "@baota_siteEdateHint": {
+      "description": "格式 YYYY-MM-DD；0000-00-00 表示永久有效。"
+    },
+    "baota_siteEdateField": "到期日期",
+    "@baota_siteEdateField": {
+      "description": "到期日期"
+    },
+    "baota_siteEdateForever": "设为永久有效",
+    "@baota_siteEdateForever": {
+      "description": "设为永久有效"
     }
 }

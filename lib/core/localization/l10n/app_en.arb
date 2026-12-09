@@ -20650,5 +20650,25 @@
     "baota_tasksEmpty": "The task queue is empty",
     "@baota_tasksEmpty": {
       "description": "The task queue is empty"
+    },
+    "baota_siteEdate": "Expiry date",
+    "@baota_siteEdate": {
+      "description": "Expiry date"
+    },
+    "baota_siteEdateSubtitle": "Stop the site automatically after expiry",
+    "@baota_siteEdateSubtitle": {
+      "description": "Stop the site automatically after expiry"
+    },
+    "baota_siteEdateHint": "Format YYYY-MM-DD; 0000-00-00 means permanent.",
+    "@baota_siteEdateHint": {
+      "description": "Format YYYY-MM-DD; 0000-00-00 means permanent."
+    },
+    "baota_siteEdateField": "Expiry date",
+    "@baota_siteEdateField": {
+      "description": "Expiry date"
+    },
+    "baota_siteEdateForever": "Set permanent",
+    "@baota_siteEdateForever": {
+      "description": "Set permanent"
     }
 }

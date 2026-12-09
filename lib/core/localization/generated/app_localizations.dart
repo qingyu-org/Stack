@@ -28236,6 +28236,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The task queue is empty'**
   String get baota_tasksEmpty;
+
+  /// Expiry date
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry date'**
+  String get baota_siteEdate;
+
+  /// Stop the site automatically after expiry
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the site automatically after expiry'**
+  String get baota_siteEdateSubtitle;
+
+  /// Format YYYY-MM-DD; 0000-00-00 means permanent.
+  ///
+  /// In en, this message translates to:
+  /// **'Format YYYY-MM-DD; 0000-00-00 means permanent.'**
+  String get baota_siteEdateHint;
+
+  /// Expiry date
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry date'**
+  String get baota_siteEdateField;
+
+  /// Set permanent
+  ///
+  /// In en, this message translates to:
+  /// **'Set permanent'**
+  String get baota_siteEdateForever;
 }
 
 class _AppLocalizationsDelegate

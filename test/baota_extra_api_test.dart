@@ -621,4 +621,13 @@ void main() {
     expect(tasks.single.message, '正在打包');
     expect(requests.last.action, 'get_task_lists');
   });
+
+  test('site expiry is sent with the panel date format', () async {
+    final api = BaotaSiteExtraApi(client);
+
+    await api.setSiteEdate(siteId: '7', edate: '2026-12-31');
+    expect(requests.last.action, 'SetEdate');
+    expect(requests.last.body['id'], '7');
+    expect(requests.last.body['edate'], '2026-12-31');
+  });
 }
