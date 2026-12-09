@@ -8,6 +8,9 @@ dependency_overrides:
     git:
       url: https://atomgit.com/oh-flutter/file_picker.git
       ref: 13.1.0-ohos.2
+  # The OHOS fork implements the 4.3.0 platform interface; newer releases
+  # added saveFile(darwinOptions) and break the fork at kernel compile time.
+  file_picker_platform_interface: 4.3.0
   flutter_secure_storage:
     git:
       url: https://atomgit.com/oh-flutter/flutter_secure_storage.git
