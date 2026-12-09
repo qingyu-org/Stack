@@ -54,11 +54,6 @@ class SpeedChartCard extends StatelessWidget {
           .map((point) => point.value),
     ].fold<double>(0, max);
     final maxValue = _calculateMaxScale(currentMax);
-    final downloadSpeed = downloadHistory.isEmpty
-        ? 0.0
-        : downloadHistory.last.value;
-    final uploadSpeed = uploadHistory.isEmpty ? 0.0 : uploadHistory.last.value;
-
     return InfoPanel(
       title: context.l10n.dashboard_realtimeSpeedTitle,
       icon: TablerIcons.chart_area_line,
@@ -71,16 +66,12 @@ class SpeedChartCard extends StatelessWidget {
           _LegendItem(
             color: CupertinoColors.systemBlue.resolveFrom(context),
             icon: TablerIcons.download,
-            semanticLabel: context.l10n.dashboard_download,
-            value: Formatter.speed(downloadSpeed),
-            loading: loading,
+            label: context.l10n.dashboard_download,
           ),
           _LegendItem(
             color: CupertinoColors.systemGreen.resolveFrom(context),
             icon: TablerIcons.upload,
-            semanticLabel: context.l10n.dashboard_upload,
-            value: Formatter.speed(uploadSpeed),
-            loading: loading,
+            label: context.l10n.dashboard_upload,
           ),
         ],
       ),
@@ -126,51 +117,26 @@ class _LegendItem extends StatelessWidget {
   const _LegendItem({
     required this.color,
     required this.icon,
-    required this.semanticLabel,
-    required this.value,
-    this.loading = false,
+    required this.label,
   });
 
   final Color color;
   final IconData icon;
-  final String semanticLabel;
-  final String value;
-  final bool loading;
+  final String label;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Transform.translate(
-          offset: const Offset(0, -1),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              Icon(icon, size: 13, color: color, semanticLabel: semanticLabel),
-              const SizedBox(width: 4),
-              SizedBox(
-                width: 64,
-                child: loading
-                    ? const Align(
-                        alignment: Alignment.centerRight,
-                        child: SkeletonItem.text(width: 48, height: 11),
-                      )
-                    : Text(
-                        value,
-                        textAlign: TextAlign.right,
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.label(context),
-                          fontFeatures: const [FontFeature.tabularFigures()],
-                        ),
-                      ),
-              ),
-            ],
+        Icon(icon, size: 13, color: color, semanticLabel: label),
+        const SizedBox(width: 4),
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 11,
+            fontWeight: FontWeight.w600,
+            color: AppColors.secondaryLabel(context),
           ),
         ),
       ],

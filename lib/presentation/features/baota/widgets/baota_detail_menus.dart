@@ -6,9 +6,9 @@ import '../../../../core/localization/l10n_x.dart';
 import '../../../common/components/frosted_overlay_menu.dart';
 import '../../../common/file/panel_files_controller.dart';
 import '../../../common/file/panel_files_overlay_menu.dart';
-import '../../websites/screens/create/website_create_static_page.dart';
 import '../providers/baota_providers.dart';
 import '../screens/baota_recycle_bin_page.dart';
+import '../screens/baota_site_create_page.dart';
 
 /// 宝塔站点页右上角的全局菜单。
 ///
@@ -40,9 +40,9 @@ class BaotaSitesOverlayMenu extends ConsumerWidget {
           action: () {},
           children: [
             FrostedMenuItem(
-              text: l10n.serverDetail_createStaticWebsite,
-              icon: TablerIcons.file_type_html,
-              action: () => _createStatic(context),
+              text: l10n.baota_siteCreateTitle,
+              icon: TablerIcons.plus,
+              action: () => _createSite(context),
             ),
           ],
         ),
@@ -58,10 +58,10 @@ class BaotaSitesOverlayMenu extends ConsumerWidget {
     );
   }
 
-  Future<void> _createStatic(BuildContext context) async {
+  Future<void> _createSite(BuildContext context) async {
     await Navigator.of(context).push(
       CupertinoPageRoute<void>(
-        builder: (_) => WebsiteCreateStaticPage(serverId: serverId),
+        builder: (_) => BaotaSiteCreatePage(serverId: serverId),
       ),
     );
   }

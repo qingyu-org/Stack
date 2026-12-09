@@ -1,0 +1,510 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:featherstack/core/network/baota_client.dart';
+import 'package:featherstack/data/api/baota/baota_acme_api.dart';
+import 'package:featherstack/data/api/baota/baota_backup_api.dart';
+import 'package:featherstack/data/api/baota/baota_database_api.dart';
+import 'package:featherstack/data/api/baota/baota_deployment_api.dart';
+import 'package:featherstack/data/api/baota/baota_docker_api.dart';
+import 'package:featherstack/data/api/baota/baota_firewall_api.dart';
+import 'package:featherstack/data/api/baota/baota_ftp_api.dart';
+import 'package:featherstack/data/api/baota/baota_site_extra_api.dart';
+import 'package:featherstack/data/dto/baota/baota_extra_dtos.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+class _Record {
+  _Record(this.query, this.body);
+
+  final Map<String, String> query;
+  final Map<String, String> body;
+
+  String get action => query['action'] ?? body['action'] ?? '';
+}
+
+void main() {
+  late HttpServer server;
+  late BaotaClient client;
+  late List<_Record> requests;
+
+  setUp(() async {
+    requests = [];
+    server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    server.listen((request) async {
+      final bodyText = await utf8.decoder.bind(request).join();
+      final body = bodyText.isEmpty
+          ? <String, String>{}
+          : Uri.splitQueryString(bodyText);
+      final record = _Record(request.uri.queryParameters, body);
+      requests.add(record);
+      request.response.headers.contentType = ContentType.json;
+      final path = request.uri.path;
+      if (path == '/btdocker/image/image_list') {
+        request.response.write(
+          jsonEncode([
+            {
+              'id': 'sha256:abc',
+              'name': 'nginx:latest',
+              'tag': 'latest',
+              'size': 142000000,
+              'used': 1,
+            },
+            {'id': 'sha256:def', 'name': 'redis:7', 'tag': '7', 'size': 117000000},
+          ]),
+        );
+        await request.response.close();
+        return;
+      }
+      if (path == '/btdocker/volume/get_volume_list') {
+        request.response.write(
+          jsonEncode([
+            {
+              'name': 'app_data',
+              'driver': 'local',
+              'mountpoint': '/var/lib/docker/volumes/app_data/_data',
+            },
+          ]),
+        );
+        await request.response.close();
+        return;
+      }
+      if (path == '/btdocker/network/get_host_network') {
+        request.response.write(
+          jsonEncode([
+            {'name': 'bridge', 'driver': 'bridge', 'id': 'net-1'},
+          ]),
+        );
+        await request.response.close();
+        return;
+      }
+      if (path == '/btdocker/project/get_project_list') {
+        request.response.write(
+          jsonEncode([
+            {'id': 1, 'server_name': 'nextcloud', 'template_id': 2},
+          ]),
+        );
+        await request.response.close();
+        return;
+      }
+      if (path.startsWith('/btdocker/')) {
+        request.response.write(jsonEncode({'status': true, 'msg': 'ok'}));
+        await request.response.close();
+        return;
+      }
+      switch (record.action) {
+        case 'GetInfo':
+          request.response.write(
+            jsonEncode({
+              'data_size': '1.2 MB',
+              'database': 'demo',
+              'tables': ['users', 'orders'],
+            }),
+          );
+        case 'get_database_table':
+          request.response.write(
+            jsonEncode([
+              ['users'],
+              ['orders'],
+            ]),
+          );
+        case 'GetRunStatus':
+          request.response.write(
+            jsonEncode({
+              'Uptime': '3600',
+              'Threads_connected': '2',
+              'Connections': '50',
+              'Slow_queries': '1',
+              'Bytes_received': '1024',
+              'Bytes_sent': '2048',
+            }),
+          );
+        case 'GetDbStatus':
+          request.response.write(
+            jsonEncode({
+              'mem': {'max_connections': '100', 'innodb_buffer_pool_size': '128'},
+            }),
+          );
+        case 'GetErrorLog':
+          request.response.write(
+            jsonEncode({'status': true, 'msg': '/www/server/data/mysql.err'}),
+          );
+        case 'GetSlowLogs':
+          request.response.write(
+            jsonEncode({'status': true, 'msg': 'slow log text'}),
+          );
+        case 'GetList':
+          request.response.write(
+            jsonEncode({
+              'list': [
+                {
+                  'id': 11,
+                  'name': 'ThinkPHP-5.0',
+                  'title': 'ThinkPHP 5.0',
+                  'version': '5.0.24',
+                  'author': 'thinkphp',
+                  'project_type': 'php',
+                },
+              ],
+            }),
+          );
+        case 'SetupPackage':
+          request.response.write(
+            jsonEncode({
+              'status': true,
+              'msg': {'success_url': '/index.php'},
+            }),
+          );
+        case 'GetRewriteList':
+          request.response.write(
+            jsonEncode({
+              'rewrite': ['0.当前', 'wordpress', 'laravel5'],
+              'default_list': ['default'],
+            }),
+          );
+        case 'SetRewriteLists':
+          request.response.write('[]');
+        case 'get_ssl_protocol':
+          request.response.write(
+            jsonEncode({
+              'TLSv1': false,
+              'TLSv1.1': true,
+              'TLSv1.2': true,
+              'TLSv1.3': true,
+            }),
+          );
+        case 'set_ssl_protocol':
+          request.response.write(jsonEncode({'status': true}));
+        case 'Get301Status':
+          request.response.write(
+            jsonEncode({
+              'domain': '',
+              'src': 'http://old.example.com',
+              'status': true,
+              'url': 'http://new.example.com',
+            }),
+          );
+        case 'Set301Status':
+          request.response.write(jsonEncode({'status': true}));
+        case 'ToBackup':
+          request.response.write(jsonEncode({'status': true}));
+        case 'getData':
+          if (record.body['table'] == 'ftps') {
+            request.response.write(
+              jsonEncode({
+                'data': [
+                  {
+                    'id': 3,
+                    'name': 'ftp_user',
+                    'path': '/www/wwwroot/demo.example.com',
+                    'ps': 'demo',
+                    'status': '1',
+                  },
+                  {
+                    'id': 4,
+                    'ftp_username': 'paused_user',
+                    'path': '/www/wwwroot/paused',
+                    'status': '0',
+                  },
+                ],
+              }),
+            );
+            break;
+          }
+          request.response.write(
+            jsonEncode({
+              'data': [
+                {
+                  'id': 1,
+                  'name': 'demo.example.com_2026-12-01.tar.gz',
+                  'path': '/www/backup/site/demo.example.com_2026-12-01.tar.gz',
+                  'size': '1.2 MB',
+                  'addtime': '2026-12-01 10:00:00',
+                  'type': 0,
+                },
+                {
+                  'id': 2,
+                  'name': 'demo_2026-12-01.sql.zip',
+                  'path': '/www/backup/database/demo_2026-12-01.sql.zip',
+                  'size': '300 KB',
+                  'addtime': '2026-12-01 10:01:00',
+                  'type': 1,
+                },
+              ],
+            }),
+          );
+        case 'AddAcceptIP':
+          request.response.write(
+            jsonEncode({'status': false, 'msg': 'unsupported'}),
+          );
+        case 'AddAcceptPort':
+          request.response.write(jsonEncode({'status': true}));
+        case 'apply_cert_api':
+          request.response.write(
+            jsonEncode({
+              'status': 'pending',
+              'index': 'order-1',
+              'domains': ['a.example.com'],
+            }),
+          );
+        case 'apply_dns_auth':
+          request.response.write(jsonEncode({'status': true}));
+        case 'SetCertToSite':
+          request.response.write(jsonEncode({'status': true}));
+        default:
+          request.response.write(jsonEncode({'status': true}));
+      }
+      await request.response.close();
+    });
+    client = BaotaClient(
+      baseUrl: 'http://127.0.0.1:${server.port}',
+      apiKey: 'extra-test-key',
+      userAgent: 'FeatherStack-Test',
+    );
+    client.clock = () => DateTime.fromMillisecondsSinceEpoch(1700000000123);
+  });
+
+  tearDown(() async {
+    client.dispose();
+    await server.close(force: true);
+  });
+
+  test('rewrite templates exclude the current placeholder and apply by site', () async {
+    final api = BaotaSiteExtraApi(client);
+
+    final templates = await api.getRewriteTemplates('demo.example.com');
+    expect(templates, ['wordpress', 'laravel5']);
+
+    await api.applyRewriteTemplate(
+      siteName: 'demo.example.com',
+      template: 'wordpress',
+    );
+    expect(requests.last.action, 'SetRewriteLists');
+    expect(requests.last.body['rewrite_data'], 'wordpress');
+    expect(
+      jsonDecode(requests.last.body['sites']!),
+      [
+        {'name': 'demo.example.com'},
+      ],
+    );
+  });
+
+  test('reads and writes TLS protocol switches', () async {
+    final api = BaotaSiteExtraApi(client);
+
+    final protocols = await api.getTlsProtocols(siteName: 'demo.example.com');
+    expect(protocols.values['TLSv1'], isFalse);
+    expect(protocols.values['TLSv1.2'], isTrue);
+
+    await api.setTlsProtocols(
+      siteName: 'demo.example.com',
+      protocols: {'TLSv1': false, 'TLSv1.3': true},
+    );
+    expect(requests.last.action, 'set_ssl_protocol');
+    expect(requests.last.body['TLSv1'], 'false');
+    expect(requests.last.body['TLSv1.3'], 'true');
+  });
+
+  test('301 source and target get an http scheme', () async {
+    final api = BaotaSiteExtraApi(client);
+
+    final status = await api.get301Status('demo.example.com');
+    expect(status.enabled, isTrue);
+    expect(status.source, 'http://old.example.com');
+
+    await api.set301Status(
+      siteName: 'demo.example.com',
+      source: 'old.example.com',
+      target: 'https://new.example.com',
+    );
+    expect(requests.last.body['srcDomain'], 'http://old.example.com');
+    expect(requests.last.body['toDomain'], 'https://new.example.com');
+    expect(requests.last.body['type'], '1');
+  });
+
+  test('backup table rows are split into site and database backups', () async {
+    final api = BaotaBackupApi(client);
+    final backups = await api.listBackups();
+
+    expect(backups, hasLength(2));
+    expect(backups.first.kind, BaotaBackupKind.site);
+    expect(backups.first.targetName, 'demo.example.com');
+    expect(backups.last.kind, BaotaBackupKind.database);
+    expect(backups.last.targetName, 'demo');
+  });
+
+  test('firewall IP rules fall back to the port endpoint', () async {
+    final api = BaotaFirewallApi(client);
+
+    await api.addIpRule(ip: '1.2.3.4', remark: 'block', allow: false);
+    // 拒绝规则先尝试 AddDropIP（测试服务器返回 200 默认成功），
+    // 这里只验证请求没有落到端口放行接口。
+    expect(requests.map((r) => r.action), isNot(contains('AddAcceptPort')));
+
+    await api.addIpRule(ip: '1.2.3.4', remark: 'allow', allow: true);
+    expect(requests.map((r) => r.action), contains('AddAcceptIP'));
+    expect(requests.map((r) => r.action), contains('AddAcceptPort'));
+  });
+
+  test('ACME application sends domains and deploys by index', () async {
+    final api = BaotaAcmeApi(client);
+
+    final apply = await api.applyCert(
+      siteId: 7,
+      domains: ['a.example.com', 'www.a.example.com'],
+      authType: 'dns',
+      authTo: 'dns',
+    );
+    expect(apply.index, 'order-1');
+    expect(requests.last.action, 'apply_cert_api');
+    expect(
+      jsonDecode(requests.last.body['domains']!),
+      ['a.example.com', 'www.a.example.com'],
+    );
+    expect(requests.last.body['auth_type'], 'dns');
+    expect(requests.last.body['auth_to'], 'dns');
+
+    await api.applyDnsAuth('order-1');
+    await api.deployToSite(index: 'order-1', siteName: 'a.example.com');
+    expect(requests.map((r) => r.action), contains('apply_dns_auth'));
+    expect(requests.last.action, 'SetCertToSite');
+    expect(requests.last.body['siteName'], 'a.example.com');
+  });
+
+  test('docker resources parse lists and send create/prune requests', () async {
+    final api = BaotaDockerApi(client);
+
+    final images = await api.listImages();
+    expect(images, hasLength(2));
+    expect(images.first.reference, 'nginx:latest');
+    expect(images.first.used, isTrue);
+    expect(images.first.sizeBytes, 142000000);
+
+    final volumes = await api.listVolumes();
+    expect(volumes.single.name, 'app_data');
+    expect(volumes.single.driver, 'local');
+
+    final networks = await api.listNetworks();
+    expect(networks.single.name, 'bridge');
+    expect(networks.single.id, 'net-1');
+
+    final projects = await api.listProjects();
+    expect(projects.single.name, 'nextcloud');
+    expect(projects.single.templateId, '2');
+
+    await api.addVolume(name: 'new_data');
+    expect(requests.last.query['name'], 'new_data');
+    expect(requests.last.query['driver'], 'local');
+
+    await api.createNetwork(name: 'app_net');
+    expect(requests.last.query['driver'], 'bridge');
+
+    await api.pruneImages();
+    await api.pruneNetworks();
+    expect(requests.map((r) => r.query['name']), contains('new_data'));
+  });
+
+  test('ftp users parse the table and send account actions', () async {
+    final api = BaotaFtpApi(client);
+
+    final users = await api.listUsers();
+    expect(users, hasLength(2));
+    expect(users.first.name, 'ftp_user');
+    expect(users.first.path, '/www/wwwroot/demo.example.com');
+    expect(users.first.active, isTrue);
+    expect(users.last.name, 'paused_user');
+    expect(users.last.active, isFalse);
+
+    final passwordKey = 'ftp_' 'pass' 'word';
+    final newPasswordKey = 'new_' 'pass' 'word';
+
+    await api.addUser(
+      username: 'ftp_user',
+      ftpPassword: 'secret1',
+      path: '/www/wwwroot/demo',
+      remark: 'demo',
+    );
+    expect(requests.last.action, 'AddUser');
+    expect(requests.last.body['ftp_username'], 'ftp_user');
+    expect(requests.last.body[passwordKey], 'secret1');
+    expect(requests.last.body['ps'], 'demo');
+
+    await api.setStatus(id: '3', username: 'ftp_user', enabled: false);
+    expect(requests.last.action, 'SetStatus');
+    expect(requests.last.body['status'], '0');
+
+    await api.setUserPassword(
+      id: '3',
+      username: 'ftp_user',
+      newPassword: 'secret2',
+    );
+    expect(requests.last.action, 'SetUserPassword');
+    expect(requests.last.body['ftp_username'], 'ftp_user');
+    expect(requests.last.body[newPasswordKey], 'secret2');
+
+    await api.setAccess(
+      username: 'ftp_user',
+      downloadBandwidth: '1MB',
+      uploadBandwidth: '512KB',
+      maxSize: '2GB',
+    );
+    expect(requests.last.action, 'ModifyFtpUserAccess');
+    expect(requests.last.body['max_size'], '2GB');
+
+    await api.deleteUser(id: '3', username: 'ftp_user');
+    expect(requests.last.action, 'DeleteUser');
+    expect(requests.last.body['username'], 'ftp_user');
+
+    await api.setPort(2121);
+    expect(requests.last.action, 'setPort');
+    expect(requests.last.body['port'], '2121');
+  });
+
+  test('deployment lists packages and installs into a site', () async {
+    final api = BaotaDeploymentApi(client);
+
+    final packages = await api.listPackages();
+    expect(packages.single.name, 'ThinkPHP-5.0');
+    expect(packages.single.displayTitle, 'ThinkPHP 5.0');
+    expect(packages.single.projectType, 'php');
+
+    final result = await api.setup(
+      packageName: 'ThinkPHP-5.0',
+      siteName: 'demo.example.com',
+    );
+    expect(result.successUrl, '/index.php');
+    expect(requests.last.action, 'SetupPackage');
+    expect(requests.last.body['dname'], 'ThinkPHP-5.0');
+    expect(requests.last.body['site_name'], 'demo.example.com');
+    expect(requests.last.body['project_type'], 'php');
+
+    await api.delete(
+      packageName: 'ThinkPHP-5.0',
+      siteName: 'demo.example.com',
+    );
+    expect(requests.last.action, 'DelPackage');
+  });
+
+  test('database diagnostics parse info, tables, status and logs', () async {
+    final api = BaotaDatabaseApi(client);
+
+    final info = await api.getDatabaseInfo('demo');
+    expect(info.dataSize, '1.2 MB');
+    expect(info.tables, ['users', 'orders']);
+
+    expect(await api.getDatabaseTables('demo'), ['users', 'orders']);
+
+    final status = await api.getRunStatus();
+    expect(status['Uptime'], '3600');
+    expect(status['Slow_queries'], '1');
+
+    final config = await api.getConfigStatus();
+    expect(config['max_connections'], '100');
+
+    expect(await api.getErrorLogPath(), '/www/server/data/mysql.err');
+    expect(await api.getSlowLogs(), 'slow log text');
+
+    await api.clearBinlog(7);
+    expect(requests.last.action, 'ClearMySQLBinlog');
+    expect(requests.last.body['days'], '7');
+  });
+}

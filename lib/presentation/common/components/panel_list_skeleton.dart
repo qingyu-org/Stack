@@ -12,7 +12,7 @@ class PanelListSkeleton extends StatelessWidget {
     this.itemCount = 4,
     this.itemHeight = 78,
     this.borderRadius = 14,
-    this.padding = const EdgeInsets.fromLTRB(10, 8, 10, 32),
+    this.padding = const EdgeInsets.fromLTRB(16, 8, 16, 32),
     this.spacing = 8,
   });
 
@@ -57,7 +57,7 @@ class PanelFilteredListSkeleton extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView(
       physics: const NeverScrollableScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(10, 8, 10, 32),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
       children: [
         Row(
           children: [
@@ -97,7 +97,7 @@ class PanelListSkeletonSliver extends StatelessWidget {
     this.itemCount = 4,
     this.itemHeight = 78,
     this.borderRadius = 14,
-    this.padding = const EdgeInsets.fromLTRB(10, 8, 10, 32),
+    this.padding = const EdgeInsets.fromLTRB(16, 8, 16, 32),
     this.spacing = 8,
   });
 

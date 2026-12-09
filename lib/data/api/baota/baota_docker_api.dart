@@ -17,6 +17,10 @@ class BaotaDockerApi {
 
   static const dockerPath = '/btdocker/container';
   static const legacyDockerPath = '/mod/docker/com';
+  static const imagePath = '/btdocker/image';
+  static const volumePath = '/btdocker/volume';
+  static const networkPath = '/btdocker/network';
+  static const projectPath = '/btdocker/project';
 
   Future<List<BaotaDockerContainer>> listContainers() async {
     try {
@@ -84,5 +88,68 @@ class BaotaDockerApi {
     await _client.post('$dockerPath/upgrade_container', {
       'data': jsonEncode(config.toUpdatePayload()),
     }, true);
+  }
+
+  /// 本地镜像列表。
+  Future<List<BaotaDockerImage>> listImages() async {
+    final data = await _client.getSigned('$imagePath/image_list');
+    return BaotaDockerImage.listFromJson(data);
+  }
+
+  /// 清理未被容器使用的悬空镜像。
+  Future<void> pruneImages() => _action('$imagePath/prune');
+
+  /// 清理已停止的容器。
+  Future<void> pruneContainers() => _action('$dockerPath/prune');
+
+  /// 数据卷列表。
+  Future<List<BaotaDockerVolume>> listVolumes() async {
+    final data = await _client.getSigned('$volumePath/get_volume_list');
+    return BaotaDockerVolume.listFromJson(data);
+  }
+
+  /// 创建数据卷。
+  Future<void> addVolume({required String name, String driver = 'local'}) {
+    return _action(
+      '$volumePath/add',
+      query: {'name': name, 'driver': driver.isEmpty ? 'local' : driver},
+    );
+  }
+
+  /// 网络列表。
+  Future<List<BaotaDockerNetwork>> listNetworks() async {
+    final data = await _client.getSigned('$networkPath/get_host_network');
+    return BaotaDockerNetwork.listFromJson(data);
+  }
+
+  /// 创建自定义网络。
+  Future<void> createNetwork({
+    required String name,
+    String driver = 'bridge',
+  }) {
+    return _action(
+      '$networkPath/create_network',
+      query: {'name': name, 'driver': driver.isEmpty ? 'bridge' : driver},
+    );
+  }
+
+  /// 清理未使用的网络。
+  Future<void> pruneNetworks() => _action('$networkPath/prune');
+
+  /// Compose 项目列表。
+  Future<List<BaotaDockerProject>> listProjects() async {
+    final data = await _client.getSigned('$projectPath/get_project_list');
+    return BaotaDockerProject.listFromJson(data);
+  }
+
+  Future<void> _action(String path, {Map<String, dynamic>? query}) async {
+    final data = await _client.getSigned(path, query: query);
+    if (data is Map && data['status'] == false) {
+      final message = '${data['msg'] ?? data['message'] ?? ''}'.trim();
+      throw BaotaException(
+        BaotaFailureKind.business,
+        message.isEmpty ? '面板未确认操作结果' : message,
+      );
+    }
   }
 }

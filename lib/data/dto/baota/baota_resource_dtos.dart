@@ -101,6 +101,37 @@ class BaotaDatabase {
   }
 }
 
+/// 面板数据库详情（`GetInfo`）。
+class BaotaDatabaseInfo {
+  const BaotaDatabaseInfo({
+    required this.name,
+    this.dataSize = '',
+    this.tables = const [],
+  });
+
+  final String name;
+  final String dataSize;
+  final List<String> tables;
+
+  factory BaotaDatabaseInfo.fromJson(Map<String, dynamic> json) {
+    final rawTables = json['tables'];
+    final tables = <String>[];
+    if (rawTables is List) {
+      for (final item in rawTables) {
+        final value = item is List && item.isNotEmpty
+            ? '${item.first}'
+            : '$item';
+        if (value.trim().isNotEmpty) tables.add(value.trim());
+      }
+    }
+    return BaotaDatabaseInfo(
+      name: baotaString(json['database'] ?? json['name']),
+      dataSize: baotaString(json['data_size'] ?? json['size']),
+      tables: tables,
+    );
+  }
+}
+
 class BaotaCronJob {
   const BaotaCronJob({
     required this.id,
@@ -166,6 +197,38 @@ class BaotaCronJob {
 
   static List<BaotaCronJob> listFromJson(Object? value) => [
     for (final item in baotaObjectList(value)) BaotaCronJob.fromJson(item),
+  ];
+}
+
+/// FTP 账户（`/data?table=ftps`）。
+class BaotaFtpUser {
+  const BaotaFtpUser({
+    required this.id,
+    required this.name,
+    this.path = '',
+    this.remark = '',
+    this.active = true,
+  });
+
+  final String id;
+  final String name;
+  final String path;
+  final String remark;
+  final bool active;
+
+  factory BaotaFtpUser.fromJson(Map<String, dynamic> json) {
+    final status = baotaString(json['status']).toLowerCase();
+    return BaotaFtpUser(
+      id: baotaString(json['id']),
+      name: baotaFirstString(json, ['name', 'ftp_username', 'username']),
+      path: baotaString(json['path']),
+      remark: baotaString(json['ps'] ?? json['remark']),
+      active: status.isEmpty || status == '1' || status == 'true',
+    );
+  }
+
+  static List<BaotaFtpUser> listFromJson(Object? value) => [
+    for (final item in baotaObjectList(value)) BaotaFtpUser.fromJson(item),
   ];
 }
 

@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'package:flutter/services.dart';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
@@ -11,10 +13,14 @@ import '../../../../data/api/baota/baota_database_api.dart';
 import '../../../../data/dto/baota/baota_dto.dart';
 import '../../../common/app_toast.dart';
 import '../../../common/components/action_sheet_launcher.dart';
-import '../../../common/components/app_choice_sheet.dart';
+import '../../../common/components/app_action_components.dart';
+import '../../../common/components/action_sheet_scaffold.dart';
 import '../../../common/components/app_confirm_sheet.dart';
+import '../../../common/components/app_notice_sheet.dart';
+import '../../../common/components/panel_list_card.dart';
 import '../../../common/components/panel_form_sheet.dart';
 import '../providers/baota_providers.dart';
+import '../screens/baota_database_status_page.dart';
 import '../screens/baota_mysql_users_page.dart';
 import '../widgets/baota_state_views.dart';
 
@@ -45,43 +51,109 @@ class _BaotaDatabasesTabState extends ConsumerState<BaotaDatabasesTab> {
 
   Future<void> _openActions(BaotaDatabase item) async {
     final l10n = context.l10n;
-    final action = await showAppChoiceSheet<String>(
-      context,
-      title: item.name,
-      subtitle: [
-        if (item.type.isNotEmpty) item.type,
-        if (item.username.isNotEmpty)
-          '${l10n.baota_databaseUser}: ${item.username}',
-      ].join(' · '),
-      actions: [
-        AppChoiceAction(
-          label: l10n.baota_databaseBackupNow,
-          icon: TablerIcons.cloud_upload,
-          value: 'backup',
+    final action = await showActionSheet<String>(
+      context: context,
+      useRootNavigator: true,
+      builder: (sheetContext) => ActionSheetScaffold(
+        isAdaptive: true,
+        isFloating: true,
+        showHandle: false,
+        infoCard: _DatabaseInfoCard(item: item),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+              child: Text(
+                l10n.baota_databaseActions,
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.secondaryLabel(sheetContext),
+                ),
+              ),
+            ),
+            AppActionGroup(
+              children: [
+                AppActionRow(
+                  icon: TablerIcons.cloud_upload,
+                  iconColor: CupertinoColors.systemBlue,
+                  title: l10n.baota_databaseBackupNow,
+                  subtitle: Text(l10n.baota_databaseBackupSubtitle),
+                  onTap: () => Navigator.of(sheetContext).pop('backup'),
+                ),
+                AppActionRow(
+                  icon: TablerIcons.users,
+                  iconColor: CupertinoColors.systemTeal,
+                  title: l10n.baota_mysqlUsers,
+                  subtitle: Text(l10n.baota_mysqlUsersSubtitle),
+                  onTap: () => Navigator.of(sheetContext).pop('users'),
+                ),
+                AppActionRow(
+                  icon: TablerIcons.info_circle,
+                  iconColor: CupertinoColors.systemIndigo,
+                  title: l10n.baota_databaseInfo,
+                  subtitle: Text(l10n.baota_databaseInfoSubtitle),
+                  onTap: () => Navigator.of(sheetContext).pop('info'),
+                ),
+                AppActionRow(
+                  icon: TablerIcons.copy,
+                  iconColor: CupertinoColors.systemIndigo,
+                  title: l10n.baota_databaseCopyName,
+                  subtitle: Text(item.name),
+                  onTap: () => Navigator.of(sheetContext).pop('copy'),
+                ),
+                AppActionRow(
+                  icon: TablerIcons.trash,
+                  iconColor: CupertinoColors.systemRed,
+                  isDestructive: true,
+                  title: l10n.common_delete,
+                  subtitle: Text(l10n.baota_databaseDeleteSubtitle),
+                  onTap: () => Navigator.of(sheetContext).pop('delete'),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            CupertinoButton(
+              padding: const EdgeInsets.symmetric(vertical: 9),
+              minimumSize: Size.zero,
+              onPressed: () => Navigator.of(sheetContext).pop(),
+              child: Text(
+                l10n.common_cancel,
+                style: TextStyle(
+                  fontSize: 13,
+                  color: AppColors.secondaryLabel(sheetContext),
+                ),
+              ),
+            ),
+          ],
         ),
-        AppChoiceAction(
-          label: l10n.common_delete,
-          icon: TablerIcons.trash,
-          value: 'delete',
-          destructive: true,
-        ),
-      ],
+      ),
     );
     if (!mounted || action == null) return;
-    if (action == 'backup') {
-      await _backup(item);
-      return;
+    switch (action) {
+      case 'backup':
+        await _backup(item);
+      case 'info':
+        await _showInfo(item);
+      case 'users':
+        _openMysqlUsers();
+      case 'copy':
+        await Clipboard.setData(ClipboardData(text: item.name));
+        if (mounted) showAppSuccessToast(l10n.common_copiedToClipboard);
+      case 'delete':
+        final confirmed = await showAppConfirmSheet(
+          context,
+          title: l10n.common_delete,
+          content: l10n.baota_databaseDeleteConfirm(item.name),
+          icon: TablerIcons.trash,
+          confirmText: l10n.common_delete,
+          destructive: true,
+        );
+        if (!confirmed || !mounted) return;
+        await _delete(item);
     }
-    final confirmed = await showAppConfirmSheet(
-      context,
-      title: l10n.common_delete,
-      content: l10n.baota_databaseDeleteConfirm(item.name),
-      icon: TablerIcons.trash,
-      confirmText: l10n.common_delete,
-      destructive: true,
-    );
-    if (!confirmed || !mounted) return;
-    await _delete(item);
   }
 
   Future<void> _backup(BaotaDatabase item) async {
@@ -137,6 +209,43 @@ class _BaotaDatabasesTabState extends ConsumerState<BaotaDatabasesTab> {
         builder: (_) => BaotaMysqlUsersPage(serverId: widget.serverId),
       ),
     );
+  }
+
+  void _openStatus() {
+    Navigator.of(context).push(
+      CupertinoPageRoute<void>(
+        builder: (_) => BaotaDatabaseStatusPage(serverId: widget.serverId),
+      ),
+    );
+  }
+
+  Future<void> _showInfo(BaotaDatabase item) async {
+    final l10n = context.l10n;
+    try {
+      final api = await _api();
+      final info = await api.getDatabaseInfo(item.name);
+      if (!mounted) return;
+      final tables = info.tables;
+      final lines = <String>[
+        '${l10n.baota_databaseDataSize}: '
+            '${info.dataSize.isEmpty ? '—' : info.dataSize}',
+        l10n.baota_databaseTables('${tables.length}'),
+        if (tables.isNotEmpty) '',
+        ...tables.take(30),
+        if (tables.length > 30) '…',
+      ];
+      await showActionSheet<void>(
+        context: context,
+        builder: (_) => AppNoticeSheet(
+          title: item.name,
+          content: lines.join('\n'),
+          icon: TablerIcons.database,
+        ),
+      );
+    } catch (error) {
+      if (!mounted) return;
+      showAppErrorToast(l10n.baota_operationFailed, description: '$error');
+    }
   }
 
   Future<void> _openCreate() async {
@@ -257,7 +366,7 @@ class _BaotaDatabasesTabState extends ConsumerState<BaotaDatabasesTab> {
           slivers: [
             CupertinoSliverRefreshControl(onRefresh: _refresh),
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(10, 8, 10, 32),
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
               sliver: SliverList.list(
                 children: [
                   Row(
@@ -274,6 +383,14 @@ class _BaotaDatabasesTabState extends ConsumerState<BaotaDatabasesTab> {
                           label: l10n.baota_mysqlUsers,
                           icon: TablerIcons.users,
                           onTap: _openMysqlUsers,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: _NavTile(
+                          label: l10n.baota_databaseStatus,
+                          icon: TablerIcons.activity,
+                          onTap: _openStatus,
                         ),
                       ),
                     ],
@@ -298,6 +415,72 @@ class _BaotaDatabasesTabState extends ConsumerState<BaotaDatabasesTab> {
           ],
         );
       },
+    );
+  }
+}
+
+class _DatabaseInfoCard extends StatelessWidget {
+  const _DatabaseInfoCard({required this.item});
+
+  final BaotaDatabase item;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return PanelListCard(
+      padding: const EdgeInsets.fromLTRB(14, 13, 14, 13),
+      child: Row(
+        children: [
+          Container(
+            width: 42,
+            height: 42,
+            decoration: BoxDecoration(
+              color: CupertinoColors.systemTeal
+                  .resolveFrom(context)
+                  .withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(
+              TablerIcons.database,
+              size: 21,
+              color: CupertinoColors.systemTeal.resolveFrom(context),
+            ),
+          ),
+          const SizedBox(width: 11),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  item.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.label(context),
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  [
+                    if (item.type.isNotEmpty) item.type,
+                    if (item.username.isNotEmpty)
+                      '${l10n.baota_databaseUser}: ${item.username}',
+                    if (item.remark.isNotEmpty) item.remark,
+                  ].join(' · '),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: AppColors.secondaryLabel(context),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

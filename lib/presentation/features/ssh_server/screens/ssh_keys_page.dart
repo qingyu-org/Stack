@@ -237,7 +237,7 @@ class _SshKeysPageState extends ConsumerState<SshKeysPage> {
             )
           else
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(10, 8, 10, 32),
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
               sliver: SliverList.list(
                 children: [
                   _KeysHint(path: _data!.path),

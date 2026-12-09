@@ -147,11 +147,16 @@ class CronjobCard extends StatelessWidget {
                           color: AppColors.tertiaryLabel(context),
                         ),
                         const SizedBox(width: 5),
-                        Text(
-                          describeSpec(item.spec, context.l10n),
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: AppColors.secondaryLabel(context),
+                        Expanded(
+                          flex: 3,
+                          child: Text(
+                            describeSpec(item.spec, context.l10n),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: AppColors.secondaryLabel(context),
+                            ),
                           ),
                         ),
                         const SizedBox(width: 10),
@@ -161,13 +166,18 @@ class CronjobCard extends StatelessWidget {
                           color: AppColors.tertiaryLabel(context),
                         ),
                         const SizedBox(width: 5),
-                        Text(
-                          context.l10n.cronjobs_retentionCopies(
-                            item.retainCopies,
-                          ),
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: AppColors.secondaryLabel(context),
+                        Expanded(
+                          flex: 2,
+                          child: Text(
+                            context.l10n.cronjobs_retentionCopies(
+                              item.retainCopies,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: AppColors.secondaryLabel(context),
+                            ),
                           ),
                         ),
                       ],

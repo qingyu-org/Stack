@@ -8,18 +8,21 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../data/api/baota/baota_file_api.dart';
 import '../../../../data/api/baota_api.dart';
 import '../../../common/app_toast.dart';
+import '../../../common/components/app_confirm_sheet.dart';
 import '../../../common/components/app_code_editor.dart';
 import '../../../common/components/frosted_overlay_menu.dart';
 import '../../../common/components/frosted_scaffold.dart';
 import '../../../common/components/panel_list_card.dart';
 import '../../../common/components/status_pill.dart';
+import '../../files/screens/files_page.dart';
+import '../../server_detail/providers/active_server_provider.dart';
 import '../models/baota_env_service.dart';
 import '../providers/baota_providers.dart';
 
 /// Nginx / MySQL / Redis / PHP 的通用服务详情。
 ///
 /// 只读取已确认的配置文件与日志路径；读取失败或面板未返回路径时给出明确
-/// 提示，不猜测内容。配置目前为只读预览，修改与重载分离。
+/// 提示，不猜测内容。配置文件可编辑，保存后询问是否重载服务。
 class BaotaEnvDetailPage extends ConsumerStatefulWidget {
   const BaotaEnvDetailPage({
     super.key,
@@ -36,6 +39,87 @@ class BaotaEnvDetailPage extends ConsumerStatefulWidget {
 
 class _BaotaEnvDetailPageState extends ConsumerState<BaotaEnvDetailPage> {
   String? _busy;
+  Map<String, String> _runtimeParams = const {};
+
+  @override
+  void initState() {
+    super.initState();
+    _loadRuntimeParams(widget.service);
+  }
+
+  Future<void> _loadRuntimeParams(BaotaEnvService service) async {
+    final path = _configPath(service);
+    if (path == null) return;
+    try {
+      final client = await ref.read(
+        baotaClientProvider(widget.serverId).future,
+      );
+      final api = BaotaFileApi(client);
+      final paths = service.kind == 'mysql'
+          ? [path, '/www/server/mysql/etc/my.cnf']
+          : [path];
+      String? content;
+      for (final candidate in paths) {
+        try {
+          content = (await api.getFileBody(candidate)).data;
+          break;
+        } catch (_) {
+          // 尝试下一个候选路径。
+        }
+      }
+      if (!mounted || content == null || content.length > 500000) return;
+      final parsed = _parseConfig(content);
+      final keys = switch (service.kind) {
+        'nginx' => const [
+          'worker_processes',
+          'worker_connections',
+          'keepalive_timeout',
+          'client_max_body_size',
+        ],
+        'mysql' => const [
+          'port',
+          'datadir',
+          'socket',
+          'max_connections',
+          'innodb_buffer_pool_size',
+        ],
+        'redis' => const ['port', 'dir', 'maxmemory', 'maxclients'],
+        'php' => const [
+          'memory_limit',
+          'upload_max_filesize',
+          'post_max_size',
+          'max_execution_time',
+        ],
+        _ => const <String>[],
+      };
+      final values = <String, String>{
+        for (final key in keys)
+          if (parsed.containsKey(key)) key: parsed[key]!,
+      };
+      if (mounted) setState(() => _runtimeParams = values);
+    } catch (_) {
+      // 配置文件不可读时仅隐藏运行参数，不影响页面其它操作。
+    }
+  }
+
+  Map<String, String> _parseConfig(String content) {
+    final values = <String, String>{};
+    for (final line in content.split('\n')) {
+      final text = line.trim();
+      if (text.isEmpty || text.startsWith('#') || text.startsWith(';')) {
+        continue;
+      }
+      final match = RegExp(
+        r'^([A-Za-z0-9_]+)\s*(?:=|\s)\s*([^;#]+)',
+      ).firstMatch(text);
+      if (match == null) continue;
+      final key = match.group(1)!;
+      var value = match.group(2)!.trim();
+      if (value.endsWith(';')) value = value.substring(0, value.length - 1);
+      values[key.toLowerCase()] = value.trim();
+    }
+    return values;
+  }
 
   BaotaEnvService _current(BaotaEnvService fallback) {
     final config = ref
@@ -84,6 +168,8 @@ class _BaotaEnvDetailPageState extends ConsumerState<BaotaEnvDetailPage> {
         service.phpDigits == null
             ? null
             : '/www/server/php/${service.phpDigits}/etc/php.ini',
+      'memcached' => '/etc/memcached.conf',
+      'ftp' => '/www/server/pure-ftpd/etc/pure-ftpd.conf',
       _ => null,
     };
   }
@@ -129,6 +215,7 @@ class _BaotaEnvDetailPageState extends ConsumerState<BaotaEnvDetailPage> {
           ? [path, '/www/server/mysql/etc/my.cnf']
           : [path],
       tailOnly: false,
+      editable: true,
     );
   }
 
@@ -154,6 +241,7 @@ class _BaotaEnvDetailPageState extends ConsumerState<BaotaEnvDetailPage> {
     required String language,
     required List<String> paths,
     required bool tailOnly,
+    bool editable = false,
   }) async {
     try {
       final client = await ref.read(
@@ -163,11 +251,17 @@ class _BaotaEnvDetailPageState extends ConsumerState<BaotaEnvDetailPage> {
       String? content;
       Object? lastError;
       String? usedPath;
+      var onlyRead = false;
+      var encoding = 'utf-8';
+      int? stMtime;
       for (final path in paths) {
         try {
           final body = await api.getFileBody(path);
           content = body.data;
           usedPath = path;
+          onlyRead = body.onlyRead;
+          encoding = body.encoding;
+          stMtime = body.stMtime;
           break;
         } catch (error) {
           lastError = error;
@@ -184,14 +278,41 @@ class _BaotaEnvDetailPageState extends ConsumerState<BaotaEnvDetailPage> {
       if (tailOnly && content.length > 200000) {
         content = content.substring(content.length - 200000);
       }
+      final canEdit = editable && !onlyRead;
+      var saved = false;
       await showAppCodeEditorSheet(
         context,
         title: title,
         subtitle:
-            '${usedPath ?? paths.first} · ${context.l10n.baota_envDetailReadOnly}',
+            '${usedPath ?? paths.first} · ${canEdit ? context.l10n.common_edit : context.l10n.baota_envDetailReadOnly}',
         initialContent: content,
         language: language,
+        readOnly: !canEdit,
+        onSave: !canEdit
+            ? null
+            : (next) async {
+                await api.saveFileBody(
+                  usedPath ?? paths.first,
+                  next,
+                  encoding: encoding,
+                  stMtime: stMtime,
+                );
+                saved = true;
+                return true;
+              },
       );
+      if (!mounted || !saved) return;
+      await _loadRuntimeParams(service);
+      if (!mounted) return;
+      showAppSuccessToast(context.l10n.baota_envDetailConfigSaved);
+      final reload = await showAppConfirmSheet(
+        context,
+        title: context.l10n.baota_envDetailConfigSaved,
+        content: context.l10n.baota_envDetailReloadConfirm,
+        icon: TablerIcons.refresh,
+        confirmText: context.l10n.baota_envDetailReload,
+      );
+      if (reload && mounted) await _operate(service, 'reload');
     } catch (error) {
       if (!mounted) return;
       showAppErrorToast(
@@ -199,6 +320,124 @@ class _BaotaEnvDetailPageState extends ConsumerState<BaotaEnvDetailPage> {
         description: '$error',
       );
     }
+  }
+
+  List<String> _slowLogPaths(BaotaEnvService service) {
+    return switch (service.kind) {
+      'mysql' => const [
+        '/www/server/data/mysql-slow.log',
+        '/www/server/mysql/mysql-slow.log',
+        '/var/log/mysql/slow.log',
+      ],
+      _ => const [],
+    };
+  }
+
+  Widget _extraFileRows(BaotaEnvService service) {
+    final l10n = context.l10n;
+    final rows = <Widget>[];
+    void add(Widget row) {
+      if (rows.isNotEmpty) rows.add(const SizedBox(height: 10));
+      rows.add(row);
+    }
+
+    switch (service.kind) {
+      case 'nginx':
+        add(
+          _FileRow(
+            icon: TablerIcons.file_text,
+            title: l10n.baota_envDetailAccessLog,
+            subtitle: '/www/wwwlogs/access.log',
+            enabled: true,
+            onTap: () => _openFile(
+              service,
+              title: l10n.baota_envDetailAccessLog,
+              language: 'bash',
+              paths: const ['/www/wwwlogs/access.log'],
+              tailOnly: true,
+            ),
+          ),
+        );
+        add(
+          _FileRow(
+            icon: TablerIcons.folder_code,
+            title: l10n.baota_envDetailSiteConfigDir,
+            subtitle: '/www/server/panel/vhost/nginx',
+            enabled: true,
+            onTap: () => _openDirectory('/www/server/panel/vhost/nginx'),
+          ),
+        );
+      case 'mysql':
+        add(
+          _FileRow(
+            icon: TablerIcons.file_search,
+            title: l10n.baota_envDetailSlowLog,
+            subtitle: '/www/server/data/mysql-slow.log',
+            enabled: true,
+            onTap: () => _openFile(
+              service,
+              title: l10n.baota_envDetailSlowLog,
+              language: 'bash',
+              paths: _slowLogPaths(service),
+              tailOnly: true,
+            ),
+          ),
+        );
+        add(
+          _FileRow(
+            icon: TablerIcons.folder,
+            title: l10n.baota_envDetailDataDir,
+            subtitle: '/www/server/data',
+            enabled: true,
+            onTap: () => _openDirectory('/www/server/data'),
+          ),
+        );
+      case 'redis':
+        add(
+          _FileRow(
+            icon: TablerIcons.folder,
+            title: l10n.baota_envDetailDataDir,
+            subtitle: '/www/server/redis',
+            enabled: true,
+            onTap: () => _openDirectory('/www/server/redis'),
+          ),
+        );
+      case 'php':
+        final digits = service.phpDigits;
+        if (digits != null) {
+          final path = '/www/server/php/$digits/etc/php-fpm.d/www.conf';
+          add(
+            _FileRow(
+              icon: TablerIcons.file_code,
+              title: l10n.baota_envDetailFpmPool,
+              subtitle: path,
+              enabled: true,
+              onTap: () => _openFile(
+                service,
+                title: l10n.baota_envDetailFpmPool,
+                language: 'ini',
+                paths: [path],
+                tailOnly: false,
+                editable: true,
+              ),
+            ),
+          );
+        }
+    }
+    return Column(children: rows);
+  }
+
+  void _openDirectory(String path) {
+    Navigator.of(context).push(
+      CupertinoPageRoute<void>(
+        builder: (_) => ProviderScope(
+          overrides: [
+            activeServerIdProvider.overrideWithValue(widget.serverId),
+          ],
+          child: StandaloneFilesPage(initialPath: path),
+        ),
+      ),
+    );
   }
 
   @override
@@ -230,9 +469,9 @@ class _BaotaEnvDetailPageState extends ConsumerState<BaotaEnvDetailPage> {
           parent: BouncingScrollPhysics(),
         ),
         padding: EdgeInsets.fromLTRB(
-          10,
+          16,
           FrostedScaffold.contentTopPadding(context) + 16,
-          10,
+          16,
           32,
         ),
         children: [
@@ -290,45 +529,88 @@ class _BaotaEnvDetailPageState extends ConsumerState<BaotaEnvDetailPage> {
                   children: [
                     Expanded(
                       child: Text(
-                        running ? l10n.baota_stop : l10n.baota_start,
+                        running
+                            ? l10n.baota_statusRunning
+                            : l10n.baota_statusStopped,
                         style: TextStyle(
-                          fontSize: 13,
+                          fontSize: 12,
                           color: AppColors.secondaryLabel(context),
                         ),
                       ),
                     ),
-                    if (busy)
-                      const CupertinoActivityIndicator(radius: 8)
-                    else ...[
-                      if (running)
-                        CupertinoButton(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 5,
+                    SizedBox(
+                      width: 51,
+                      height: 31,
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          Opacity(
+                            opacity: busy ? 0.4 : 1,
+                            child: AbsorbPointer(
+                              absorbing: busy,
+                              child: CupertinoSwitch(
+                                value: running,
+                                onChanged: (value) =>
+                                    _operate(service, value ? 'start' : 'stop'),
+                              ),
+                            ),
                           ),
-                          minimumSize: Size.zero,
-                          color: AppColors.tertiaryBackground(
-                            context,
-                          ).withValues(alpha: 0.55),
-                          borderRadius: BorderRadius.circular(8),
-                          onPressed: () => _operate(service, 'reload'),
-                          child: Text(
-                            l10n.baota_envDetailReload,
-                            style: const TextStyle(fontSize: 12),
-                          ),
-                        ),
-                      const SizedBox(width: 8),
-                      CupertinoSwitch(
-                        value: running,
-                        onChanged: (value) =>
-                            _operate(service, value ? 'start' : 'stop'),
+                          if (busy) const CupertinoActivityIndicator(radius: 7),
+                        ],
                       ),
-                    ],
+                    ),
                   ],
                 ),
+                if (running) ...[
+                  const SizedBox(height: 10),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
+                      alignment: WrapAlignment.end,
+                      children: [
+                        _ActionPill(
+                          icon: TablerIcons.refresh,
+                          label: l10n.baota_envDetailReload,
+                          enabled: !busy,
+                          onTap: () => _operate(service, 'reload'),
+                        ),
+                        _ActionPill(
+                          icon: TablerIcons.reload,
+                          label: l10n.baota_envDetailRestart,
+                          enabled: !busy,
+                          onTap: () => _operate(service, 'restart'),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
+          if (_runtimeParams.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            PanelListCard(
+              padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.baota_envDetailRuntimeParams,
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.secondaryLabel(context),
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  for (final entry in _runtimeParams.entries)
+                    _InfoRow(label: entry.key, value: entry.value),
+                ],
+              ),
+            ),
+          ],
           const SizedBox(height: 10),
           _FileRow(
             icon: TablerIcons.file_code,
@@ -349,6 +631,13 @@ class _BaotaEnvDetailPageState extends ConsumerState<BaotaEnvDetailPage> {
             enabled: _directLogPath(service) != null || service.kind == 'mysql',
             onTap: () => _openLog(service),
           ),
+          if (service.kind == 'nginx' ||
+              service.kind == 'mysql' ||
+              service.kind == 'redis' ||
+              service.kind == 'php') ...[
+            const SizedBox(height: 10),
+            _extraFileRows(service),
+          ],
           const SizedBox(height: 10),
           PanelListCard(
             padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
@@ -369,6 +658,53 @@ class _BaotaEnvDetailPageState extends ConsumerState<BaotaEnvDetailPage> {
                       : l10n.baota_statusStopped,
                 ),
               ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ActionPill extends StatelessWidget {
+  const _ActionPill({
+    required this.icon,
+    required this.label,
+    required this.enabled,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final bool enabled;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return CupertinoButton(
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+      minimumSize: Size.zero,
+      color: AppColors.tertiaryBackground(context).withValues(alpha: 0.55),
+      borderRadius: BorderRadius.circular(8),
+      onPressed: enabled ? onTap : null,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            icon,
+            size: 12,
+            color: enabled
+                ? AppColors.secondaryLabel(context)
+                : AppColors.tertiaryLabel(context),
+          ),
+          const SizedBox(width: 4),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 11.5,
+              color: enabled
+                  ? AppColors.label(context)
+                  : AppColors.tertiaryLabel(context),
             ),
           ),
         ],
@@ -453,17 +789,28 @@ class _InfoRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
         children: [
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 12,
-              color: AppColors.secondaryLabel(context),
+          Expanded(
+            flex: 2,
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 12,
+                color: AppColors.secondaryLabel(context),
+              ),
             ),
           ),
-          const Spacer(),
-          Text(
-            value,
-            style: TextStyle(fontSize: 12, color: AppColors.label(context)),
+          const SizedBox(width: 12),
+          Expanded(
+            flex: 3,
+            child: Text(
+              value,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.end,
+              style: TextStyle(fontSize: 12, color: AppColors.label(context)),
+            ),
           ),
         ],
       ),

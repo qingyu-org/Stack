@@ -5,6 +5,7 @@ import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import '../../../../core/localization/l10n_x.dart';
 import '../../../../core/network/baota_client_provider.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../data/api/baota/baota_site_extra_api.dart';
 import '../../../../data/api/baota_api.dart';
 import '../../../../data/dto/baota/baota_site_settings_dto.dart';
 import '../../../common/app_toast.dart';
@@ -15,6 +16,8 @@ import '../../../common/components/panel_list_card.dart';
 import '../../../common/components/panel_list_skeleton.dart';
 import '../providers/baota_providers.dart';
 import '../widgets/baota_site_advanced_sections.dart';
+import 'baota_backups_page.dart';
+import 'baota_site_rewrite_page.dart';
 
 /// 宝塔站点高级设置：PHP 版本、默认文档、运行目录、限流与密码访问。
 ///
@@ -62,7 +65,7 @@ class BaotaSiteSettingsPage extends ConsumerWidget {
             ),
           ),
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(10, 8, 10, 32),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
             sliver: async.when(
               loading: () => const PanelListSkeletonSliver(
                 itemCount: 5,
@@ -220,6 +223,35 @@ class _SettingsBodyState extends ConsumerState<_SettingsBody> {
           onTap: widget.settings.phpLoaded && widget.settings.phpVersionsLoaded
               ? _pickPhpVersion
               : _retry,
+        ),
+        const SizedBox(height: 16),
+        PanelListCard(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+          child: Column(
+            children: [
+              _SettingsActionRow(
+                icon: TablerIcons.wand,
+                label: l10n.baota_rewriteTitle,
+                subtitle: l10n.baota_rewriteSubtitle,
+                onTap: _openRewrite,
+              ),
+              const _SettingsDivider(),
+              _SettingsActionRow(
+                icon: TablerIcons.database_export,
+                label: l10n.baota_backupNow,
+                subtitle: l10n.baota_backupNowSubtitle,
+                busy: _busy == 'backup',
+                onTap: _backupNow,
+              ),
+              const _SettingsDivider(),
+              _SettingsActionRow(
+                icon: TablerIcons.history,
+                label: l10n.baota_backupTitle,
+                subtitle: l10n.baota_backupListSubtitle,
+                onTap: _openBackups,
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: 16),
         _SectionLabel(text: l10n.baota_siteDefaultDocs),
@@ -462,6 +494,11 @@ class _SettingsBodyState extends ConsumerState<_SettingsBody> {
           ),
         ),
         const SizedBox(height: 16),
+        BaotaSite301Section(
+          serverId: widget.serverId,
+          siteName: widget.siteName,
+        ),
+        const SizedBox(height: 16),
         BaotaSiteRedirectSection(
           serverId: widget.serverId,
           siteName: widget.siteName,
@@ -473,6 +510,48 @@ class _SettingsBodyState extends ConsumerState<_SettingsBody> {
         ),
       ],
     );
+  }
+
+  Future<void> _openRewrite() {
+    return Navigator.of(context).push(
+      CupertinoPageRoute<void>(
+        builder: (_) => BaotaSiteRewritePage(
+          serverId: widget.serverId,
+          siteName: widget.siteName,
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openBackups() {
+    return Navigator.of(context).push(
+      CupertinoPageRoute<void>(
+        builder: (_) => BaotaBackupsPage(serverId: widget.serverId),
+      ),
+    );
+  }
+
+  Future<void> _backupNow() async {
+    if (_busy != null) return;
+    setState(() => _busy = 'backup');
+    try {
+      final client = await ref.read(
+        baotaClientProvider(widget.serverId).future,
+      );
+      await BaotaSiteExtraApi(
+        client,
+      ).backupSite(widget.websiteId);
+      if (!mounted) return;
+      showAppSuccessToast(context.l10n.baota_backupNowStarted);
+    } catch (error) {
+      if (!mounted) return;
+      showAppErrorToast(
+        context.l10n.baota_operationFailed,
+        description: '$error',
+      );
+    } finally {
+      if (mounted) setState(() => _busy = null);
+    }
   }
 
   Future<void> _pickPhpVersion() async {
@@ -672,6 +751,82 @@ class _SettingsBodyState extends ConsumerState<_SettingsBody> {
         username: username,
         password: password,
       ),
+    );
+  }
+}
+
+class _SettingsActionRow extends StatelessWidget {
+  const _SettingsActionRow({
+    required this.icon,
+    required this.label,
+    required this.subtitle,
+    required this.onTap,
+    this.busy = false,
+  });
+
+  final IconData icon;
+  final String label;
+  final String subtitle;
+  final VoidCallback onTap;
+  final bool busy;
+
+  @override
+  Widget build(BuildContext context) {
+    return CupertinoButton(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      minimumSize: Size.zero,
+      onPressed: busy ? null : onTap,
+      child: Row(
+        children: [
+          Icon(icon, size: 18, color: AppColors.secondaryLabel(context)),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.label(context),
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  subtitle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: AppColors.secondaryLabel(context),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (busy)
+            const CupertinoActivityIndicator(radius: 8)
+          else
+            Icon(
+              TablerIcons.chevron_right,
+              size: 16,
+              color: AppColors.tertiaryLabel(context),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SettingsDivider extends StatelessWidget {
+  const _SettingsDivider();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 0.5,
+      color: AppColors.separator(context).withValues(alpha: 0.2),
     );
   }
 }

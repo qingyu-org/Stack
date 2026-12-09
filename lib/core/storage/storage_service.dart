@@ -57,7 +57,6 @@ class StorageService {
   static const _serverSyncLastErrorKey = 'server_sync_last_error';
   static const _serverSyncPayloadKey = 'mono_dash_server_sync_payload_v1';
   static const _serverSyncTombstonesKey = 'server_sync_tombstones_v1';
-  static const _serverMemoPrefix = 'server_memo_v1_';
   static const _webDavSyncEnabledKey = 'webdav_sync_enabled';
   static const _webDavSyncUrlKey = 'webdav_sync_url';
   static const _webDavSyncPathKey = 'webdav_sync_path';
@@ -263,7 +262,6 @@ class StorageService {
       await deleteApiKey(id, sync: false);
     }
     await deleteSshCredentials(id);
-    await deleteServerMemo(id);
     await deleteActiveNodeName(id);
   }
 
@@ -287,18 +285,6 @@ class StorageService {
   }
 
   String _activeNodeKey(int serverId) => 'active_node_v1_$serverId';
-
-  Future<String> getServerMemo(int serverId) async {
-    return _prefs.getString('$_serverMemoPrefix$serverId') ?? '';
-  }
-
-  Future<void> saveServerMemo(int serverId, String content) async {
-    await _prefs.setString('$_serverMemoPrefix$serverId', content);
-  }
-
-  Future<void> deleteServerMemo(int serverId) async {
-    await _prefs.remove('$_serverMemoPrefix$serverId');
-  }
 
   bool get isServerSyncEnabled =>
       _prefs.getBool(_serverSyncEnabledKey) ?? false;

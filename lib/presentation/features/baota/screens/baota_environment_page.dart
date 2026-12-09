@@ -89,7 +89,7 @@ class _BaotaEnvironmentPageState extends ConsumerState<BaotaEnvironmentPage> {
             ),
           ),
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(10, 8, 10, 32),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
             sliver: async.when(
               loading: () => const PanelListSkeletonSliver(
                 itemCount: 5,

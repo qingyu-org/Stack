@@ -11,6 +11,7 @@ import '../../../common/components/panel_badge.dart';
 import '../providers/node_providers.dart';
 import '../providers/node_selection_provider.dart';
 import 'node_server_card.dart';
+import 'server_card_masking.dart';
 import 'server_ip_visibility.dart';
 
 /// 专业版多机面板在服务器列表里的组卡。
@@ -45,22 +46,28 @@ class ServerGroupCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final showIp = ref.watch(serverIpVisibleProvider(server.id));
-    final displayTitle = showIp
-        ? server.displayName
-        : maskServerIp(server.displayName);
     final nodesAsync = ref.watch(serverNodesProvider(server.id));
     final activeNode = ref
         .watch(activeNodeControllerProvider(server.id))
         .valueOrNull;
     final nodes = nodesAsync.valueOrNull ?? server.nodes;
     final onlineCount = nodes.where((node) => node.isOnline).length;
+    // 组标题可能是自定义名称，子节点却带地址；只要任意一处有地址就
+    // 显示眼睛按钮，由组标题统一控制整组节点的隐藏状态。
+    final hasAnyAddress =
+        containsServerAddress(server.displayName) ||
+        nodes.any(
+          (node) =>
+              containsServerAddress(node.address) ||
+              containsServerAddress(node.displayName),
+        );
 
     return Builder(
       builder: (cardContext) => Container(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 14),
         decoration: BoxDecoration(
           color: AppColors.secondaryBackground(context).withValues(alpha: 0.64),
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: isSelected
                 ? CupertinoColors.activeBlue.withValues(alpha: 0.55)
@@ -112,8 +119,9 @@ class ServerGroupCard extends ConsumerWidget {
                           Row(
                             children: [
                               Flexible(
-                                child: Text(
-                                  displayTitle,
+                                child: MaskedAddressText(
+                                  text: server.displayName,
+                                  hidden: !showIp,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
@@ -130,7 +138,13 @@ class ServerGroupCard extends ConsumerWidget {
                                 edition: server.effectivePanelEdition,
                                 compact: true,
                               ),
-                              ServerIpVisibilityButton(serverId: server.id),
+                              if (hasAnyAddress)
+                                ServerIpVisibilityButton(
+                                  serverId: server.id,
+                                  semanticLabel: showIp
+                                      ? l10n.servers_hideIp
+                                      : l10n.servers_showIp,
+                                ),
                             ],
                           ),
                           const SizedBox(height: 2),

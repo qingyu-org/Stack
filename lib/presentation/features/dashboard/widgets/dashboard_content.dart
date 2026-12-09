@@ -43,9 +43,8 @@ class DashboardContent extends StatelessWidget {
     final uploadSpeed = state.uploadHistory.isEmpty
         ? 0.0
         : state.uploadHistory.last.value;
-
     return SliverPadding(
-      padding: const EdgeInsets.fromLTRB(10, 8, 10, 132),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 132),
       sliver: SliverList.list(
         children: [
           DashboardServerHeaderCard(

@@ -65,6 +65,7 @@ class NodeServerCard extends ConsumerWidget {
         subtitleOverride: subtitle,
         titleBadge: NodeEditionBadge(isPro: node.isPro),
         showCountLinks: showCountLinks,
+        showIpButton: false,
       ),
       ServerCardStyle.terminal => TerminalServerCard(
         server: server,
@@ -76,6 +77,7 @@ class NodeServerCard extends ConsumerWidget {
         titleOverride: node.displayName,
         subtitleOverride: subtitle,
         titleBadge: NodeEditionBadge(isPro: node.isPro),
+        showIpButton: false,
       ),
       ServerCardStyle.compact => CompactServerCard(
         server: server,
@@ -87,6 +89,7 @@ class NodeServerCard extends ConsumerWidget {
         titleOverride: node.displayName,
         subtitleOverride: subtitle,
         titleBadge: NodeEditionBadge(isPro: node.isPro),
+        showIpButton: false,
       ),
       ServerCardStyle.metrics => MetricsServerCard(
         server: server,
@@ -98,6 +101,7 @@ class NodeServerCard extends ConsumerWidget {
         titleOverride: node.displayName,
         subtitleOverride: subtitle,
         titleBadge: NodeEditionBadge(isPro: node.isPro),
+        showIpButton: false,
       ),
     };
 

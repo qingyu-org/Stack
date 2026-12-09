@@ -2618,27 +2618,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get servers_edit => '编辑';
 
   @override
-  String get servers_memo => '备注';
-
-  @override
-  String get servers_editMemo => '编辑备注';
-
-  @override
-  String get servers_noMemo => '暂无备注';
-
-  @override
-  String get servers_loadingMemo => '正在加载备注...';
-
-  @override
-  String get servers_memoUnavailable => '备注不可用';
-
-  @override
-  String get servers_memoPlaceholder => '写点备注...';
-
-  @override
-  String get servers_memoLoadFailed => '备注加载失败';
-
-  @override
   String get servers_retry => '重试';
 
   @override
@@ -13962,7 +13941,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get baota_pluginInstall => '安装';
 
   @override
-  String get baota_pluginInstalling => '正在安装…';
+  String get baota_pluginInstalling => '安装中';
 
   @override
   String get baota_pluginInstalledToast => '安装任务已提交';
@@ -14181,5 +14160,597 @@ class AppLocalizationsZh extends AppLocalizations {
   String get baota_cronTargetHint => '备份任务必填，例如 example.com 或 db_name';
 
   @override
-  String get servers_memoSwipeHint => '左滑打开备注，轻点编辑';
+  String get baota_cronShellCommand => '命令';
+
+  @override
+  String get baota_cronUrlAddress => 'URL 地址';
+
+  @override
+  String get baota_cronSiteName => '网站';
+
+  @override
+  String get baota_cronDatabaseName => '数据库';
+
+  @override
+  String get baota_cronTypeHint => '先选择任务类型，再填写对应内容';
+
+  @override
+  String get baota_cronSaveCount => '保留份数';
+
+  @override
+  String get baota_databaseCopyName => '复制库名';
+
+  @override
+  String get baota_databaseInfo => '数据库详情';
+
+  @override
+  String get baota_databaseActions => '操作';
+
+  @override
+  String get baota_databaseBackupSubtitle => '创建一次手动备份';
+
+  @override
+  String get baota_mysqlUsersSubtitle => '管理账号与授权主机';
+
+  @override
+  String get baota_databaseDeleteSubtitle => '删除数据库及其账号';
+
+  @override
+  String get servers_emptySubtitle => '添加面板或 SSH 服务器后，这里会显示实时状态与资源概览。';
+
+  @override
+  String get servers_loadFailedTitle => '服务器列表加载失败';
+
+  @override
+  String get servers_showIp => '显示 IP';
+
+  @override
+  String get servers_hideIp => '隐藏 IP';
+
+  @override
+  String get baota_wafAdded => '添加于';
+
+  @override
+  String get baota_wafExpires => '到期';
+
+  @override
+  String get baota_wafLimitLabel => '限制';
+
+  @override
+  String get containers_cgroupDriver => 'Cgroup 驱动';
+
+  @override
+  String get containers_liveRestore => 'Live Restore';
+
+  @override
+  String get containers_fixedCidrV6 => '固定 IPv6 子网';
+
+  @override
+  String get containers_ip6tables => 'ip6tables';
+
+  @override
+  String get containers_iptables => 'iptables';
+
+  @override
+  String get containers_ipv6 => 'IPv6';
+
+  @override
+  String get containers_experimental => '实验特性';
+
+  @override
+  String get baota_moreContainersSubtitle => '容器列表、启停与配置';
+
+  @override
+  String get servers_addServer => '添加服务器';
+
+  @override
+  String get baota_envDetailAccessLog => '访问日志';
+
+  @override
+  String get baota_envDetailSlowLog => '慢查询日志';
+
+  @override
+  String get baota_envDetailFpmPool => 'PHP-FPM 池配置';
+
+  @override
+  String get baota_envDetailDataDir => '数据目录';
+
+  @override
+  String get baota_envDetailConfigSaved => '配置已保存';
+
+  @override
+  String get baota_envDetailReloadConfirm => '配置已保存，是否立即重载服务使改动生效？';
+
+  @override
+  String get baota_envDetailRestart => '重启';
+
+  @override
+  String get baota_envDetailSiteConfigDir => '站点配置目录';
+
+  @override
+  String get baota_envDetailRuntimeParams => '运行参数';
+
+  @override
+  String get baota_siteCreateTitle => '新建站点';
+
+  @override
+  String get baota_siteCreateStatic => '静态站点';
+
+  @override
+  String get baota_siteCreateProxy => '反向代理';
+
+  @override
+  String get baota_siteCreateDomain => '主域名';
+
+  @override
+  String get baota_siteCreateOtherDomains => '其他域名（每行一个）';
+
+  @override
+  String get baota_siteCreatePath => '站点目录';
+
+  @override
+  String get baota_siteCreatePort => '端口';
+
+  @override
+  String get baota_siteCreateRemark => '备注';
+
+  @override
+  String get baota_siteCreateProxyTarget => '代理目标';
+
+  @override
+  String get baota_siteCreateProxyPath => '代理路径';
+
+  @override
+  String get baota_siteCreateProxyHint => '创建后会自动写入 Nginx 配置并放行端口。';
+
+  @override
+  String get baota_siteCreateDatabase => '同时创建数据库';
+
+  @override
+  String get baota_siteCreateSubmit => '创建站点';
+
+  @override
+  String get baota_siteCreateDomainRequired => '请填写主域名';
+
+  @override
+  String get baota_siteCreateSuccess => '站点创建成功';
+
+  @override
+  String get baota_rewriteTitle => '伪静态';
+
+  @override
+  String get baota_rewriteSubtitle => '模板与自定义规则';
+
+  @override
+  String get baota_rewriteTemplates => '模板';
+
+  @override
+  String get baota_rewriteCustom => '自定义规则';
+
+  @override
+  String get baota_rewriteApply => '套用模板';
+
+  @override
+  String get baota_rewriteSaved => '伪静态规则已保存';
+
+  @override
+  String get baota_rewriteLoadFailed => '伪静态规则加载失败';
+
+  @override
+  String get baota_rewriteSaveCustom => '保存并套用';
+
+  @override
+  String get baota_backupTitle => '备份';
+
+  @override
+  String get baota_backupAll => '全部';
+
+  @override
+  String get baota_backupSite => '网站';
+
+  @override
+  String get baota_backupDatabase => '数据库';
+
+  @override
+  String get baota_backupLoadFailed => '备份列表加载失败';
+
+  @override
+  String get baota_backupEmpty => '暂无备份';
+
+  @override
+  String get baota_backupUnsupported => '该备份类型暂不支持恢复';
+
+  @override
+  String get baota_backupRestore => '恢复';
+
+  @override
+  String get baota_backupRestoreStarted => '恢复任务已开始';
+
+  @override
+  String get baota_backupTargetDatabase => '目标数据库';
+
+  @override
+  String get baota_backupTargetSite => '目标站点';
+
+  @override
+  String get baota_backupNow => '立即备份';
+
+  @override
+  String get baota_backupNowStarted => '备份任务已开始';
+
+  @override
+  String get baota_backupNowSubtitle => '备份当前站点文件';
+
+  @override
+  String get baota_backupListSubtitle => '查看、下载与恢复';
+
+  @override
+  String get baota_backupMoreSubtitle => '网站与数据库备份';
+
+  @override
+  String get baota_sslApply => '申请证书';
+
+  @override
+  String get baota_sslApplyTitle => '申请免费证书';
+
+  @override
+  String get baota_sslAuthType => '验证方式';
+
+  @override
+  String get baota_sslAuthHttp => 'HTTP 文件验证';
+
+  @override
+  String get baota_sslAuthDns => 'DNS API 验证';
+
+  @override
+  String get baota_sslDnsHint => '需要先在面板中配置 DNS API 密钥。';
+
+  @override
+  String get baota_sslAutoWildcard => '自动申请泛域名';
+
+  @override
+  String get baota_sslApplyingDns => '正在通过 DNS 验证签发证书…';
+
+  @override
+  String get baota_sslApplyPending => '证书正在签发，请稍后刷新';
+
+  @override
+  String get baota_sslApplySuccess => '证书申请成功';
+
+  @override
+  String get baota_sslOrders => '证书订单';
+
+  @override
+  String get baota_sslOrdersSubtitle => '申请、续期与部署证书';
+
+  @override
+  String get baota_sslRenew => '续期';
+
+  @override
+  String get baota_sslRenewed => '续期任务已提交';
+
+  @override
+  String get baota_sslNoOrders => '暂无证书订单';
+
+  @override
+  String get baota_tlsSaved => 'TLS 版本已保存';
+
+  @override
+  String get baota_firewallAddIp => '添加 IP 规则';
+
+  @override
+  String get baota_firewallPortRules => '端口';
+
+  @override
+  String get baota_firewallIpRules => 'IP 规则';
+
+  @override
+  String get baota_firewallIpPlaceholder => 'IP 或网段，如 1.2.3.4 或 10.0.0.0/8';
+
+  @override
+  String get baota_firewallAllow => '放行';
+
+  @override
+  String get baota_firewallDeny => '拒绝';
+
+  @override
+  String get baota_firewallIpInvalid => 'IP 地址或网段格式不正确';
+
+  @override
+  String get baota_301Title => '301 重定向';
+
+  @override
+  String get baota_301Enabled => '已启用';
+
+  @override
+  String get baota_301Disabled => '未启用';
+
+  @override
+  String get baota_301Hint => '把来源域名永久跳转到目标地址。';
+
+  @override
+  String get baota_301Source => '来源域名';
+
+  @override
+  String get baota_301Target => '目标地址';
+
+  @override
+  String get baota_301Invalid => '请填写来源域名和目标地址';
+
+  @override
+  String get baota_301Saved => '301 重定向已保存';
+
+  @override
+  String get baota_301Clear => '关闭';
+
+  @override
+  String get baota_301ClearConfirm => '确定关闭当前站点的 301 重定向吗？';
+
+  @override
+  String get baota_301Cleared => '301 重定向已关闭';
+
+  @override
+  String baota_rewriteApplyConfirm(String template) {
+    return '套用伪静态模板「$template」？';
+  }
+
+  @override
+  String baota_backupRestoreConfirm(String name, String target) {
+    return '用备份「$name」恢复到「$target」？该操作会覆盖现有数据。';
+  }
+
+  @override
+  String get baota_webPanelGroup => '网页版';
+
+  @override
+  String get baota_webPanel => '打开面板网页版';
+
+  @override
+  String get baota_webPanelSubtitle => '在 App 内使用完整面板功能';
+
+  @override
+  String get baota_dockerResources => 'Docker 资源';
+
+  @override
+  String get baota_dockerTabImages => '镜像';
+
+  @override
+  String get baota_dockerTabVolumes => '数据卷';
+
+  @override
+  String get baota_dockerTabNetworks => '网络';
+
+  @override
+  String get baota_dockerTabProjects => '项目';
+
+  @override
+  String get baota_dockerImagesEmpty => '没有本地镜像';
+
+  @override
+  String get baota_dockerVolumesEmpty => '没有数据卷';
+
+  @override
+  String get baota_dockerNetworksEmpty => '没有 Docker 网络';
+
+  @override
+  String get baota_dockerProjectsEmpty => '没有 Compose 项目';
+
+  @override
+  String get baota_dockerImageUsed => '使用中';
+
+  @override
+  String get baota_dockerImageUnused => '未使用';
+
+  @override
+  String get baota_dockerPruneImages => '清理无用镜像';
+
+  @override
+  String get baota_dockerPruneImagesConfirm => '清理所有未被容器使用的悬空镜像？此操作不可恢复。';
+
+  @override
+  String get baota_dockerPruneNetworks => '清理无用网络';
+
+  @override
+  String get baota_dockerPruneNetworksConfirm => '清理所有未被容器使用的自定义网络？此操作不可恢复。';
+
+  @override
+  String get baota_dockerAddVolume => '新建数据卷';
+
+  @override
+  String get baota_dockerVolumeSubtitle => '数据卷用于持久化容器数据。';
+
+  @override
+  String get baota_dockerVolumeName => '数据卷名称';
+
+  @override
+  String get baota_dockerAddNetwork => '新建网络';
+
+  @override
+  String get baota_dockerNetworkSubtitle => '创建自定义网络，供容器之间互相访问。';
+
+  @override
+  String get baota_dockerNetworkName => '网络名称';
+
+  @override
+  String get baota_dockerDriverLabel => '驱动';
+
+  @override
+  String baota_dockerProjectTemplate(String id) {
+    return '模板 $id';
+  }
+
+  @override
+  String get baota_ftpTitle => 'FTP 账户';
+
+  @override
+  String get baota_ftpSubtitle => '管理 Pure-FTPd 账户、密码与限制';
+
+  @override
+  String get baota_ftpEmpty => '没有 FTP 账户';
+
+  @override
+  String get baota_ftpAdd => '新建 FTP 账户';
+
+  @override
+  String get baota_ftpAddHint => '账户主目录通常是站点根目录。';
+
+  @override
+  String get baota_ftpUsername => '用户名';
+
+  @override
+  String get baota_ftpPassword => '密码';
+
+  @override
+  String get baota_ftpPasswordHint => '密码至少 6 位';
+
+  @override
+  String get baota_ftpPath => '主目录';
+
+  @override
+  String get baota_ftpRemark => '备注';
+
+  @override
+  String get baota_ftpEnable => '启用账户';
+
+  @override
+  String get baota_ftpDisable => '暂停账户';
+
+  @override
+  String get baota_ftpChangePassword => '修改密码';
+
+  @override
+  String get baota_ftpNewPassword => '新密码';
+
+  @override
+  String get baota_ftpAccess => '带宽与空间限制';
+
+  @override
+  String get baota_ftpAccessHint => '留空表示不限制，可填 100KB、1MB、1GB。';
+
+  @override
+  String get baota_ftpDownloadBandwidth => '下载带宽';
+
+  @override
+  String get baota_ftpUploadBandwidth => '上传带宽';
+
+  @override
+  String get baota_ftpMaxSize => '最大空间';
+
+  @override
+  String get baota_ftpDelete => '删除账户';
+
+  @override
+  String baota_ftpDeleteConfirm(String name) {
+    return '删除 FTP 账户「$name」？';
+  }
+
+  @override
+  String get baota_ftpPort => 'FTP 端口';
+
+  @override
+  String get baota_ftpPortHint => '修改后会自动更新防火墙规则。';
+
+  @override
+  String get baota_ftpSetPort => '设置 FTP 端口';
+
+  @override
+  String get baota_deployTitle => '一键部署';
+
+  @override
+  String get baota_deploySubtitle => '把 WordPress、ThinkPHP 等软件包安装到站点';
+
+  @override
+  String get baota_deployEmpty => '没有可用的部署包';
+
+  @override
+  String get baota_deployChooseSite => '选择部署站点';
+
+  @override
+  String get baota_deployNoSite => '请先创建一个网站';
+
+  @override
+  String baota_deployConfirmTitle(String name) {
+    return '部署 $name';
+  }
+
+  @override
+  String baota_deployConfirmContent(String name, String site) {
+    return '将「$name」部署到「$site」？站点中已有的文件可能被覆盖。';
+  }
+
+  @override
+  String get baota_deployProgress => '正在部署，请稍候…';
+
+  @override
+  String get baota_deploySuccess => '部署完成';
+
+  @override
+  String get baota_databaseStatus => '数据库状态';
+
+  @override
+  String get baota_databaseInfoSubtitle => '查看数据大小与表列表';
+
+  @override
+  String get baota_databaseDataSize => '数据大小';
+
+  @override
+  String baota_databaseTables(String count) {
+    return '$count 张表';
+  }
+
+  @override
+  String get baota_databaseKeyMetrics => '运行指标';
+
+  @override
+  String get baota_databaseUptime => '运行时间';
+
+  @override
+  String get baota_databaseConnections => '累计连接';
+
+  @override
+  String get baota_databaseThreads => '当前连接';
+
+  @override
+  String get baota_databaseSlowQueries => '慢查询';
+
+  @override
+  String get baota_databaseTraffic => '收发流量';
+
+  @override
+  String get baota_databaseConfig => '内存配置';
+
+  @override
+  String get baota_databaseMaintenance => '日志与维护';
+
+  @override
+  String get baota_databaseSlowLog => '慢查询日志';
+
+  @override
+  String get baota_databaseSlowLogSubtitle => '查看完整慢查询日志';
+
+  @override
+  String get baota_databaseErrorLog => '错误日志';
+
+  @override
+  String get baota_databaseErrorLogSubtitle => '读取错误日志路径';
+
+  @override
+  String get baota_databaseClearBinlog => '清理二进制日志';
+
+  @override
+  String get baota_databaseClearBinlogSubtitle => '删除指定天数之前的日志';
+
+  @override
+  String get baota_databaseClearBinlogHint => '保留最近几天的日志，更早的会被删除。';
+
+  @override
+  String get baota_databaseBinlogDays => '保留天数';
+
+  @override
+  String baota_databaseClearBinlogConfirm(String days) {
+    return '清理 $days 天之前的二进制日志？此操作不可恢复。';
+  }
+
+  @override
+  String get baota_databaseLogEmpty => '没有日志内容';
 }

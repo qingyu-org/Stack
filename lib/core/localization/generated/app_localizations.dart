@@ -5012,48 +5012,6 @@ abstract class AppLocalizations {
   /// **'Edit'**
   String get servers_edit;
 
-  /// Server memo label.
-  ///
-  /// In en, this message translates to:
-  /// **'Memo'**
-  String get servers_memo;
-
-  /// Action label for opening the server memo editor.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit Memo'**
-  String get servers_editMemo;
-
-  /// Placeholder shown when the server memo is empty.
-  ///
-  /// In en, this message translates to:
-  /// **'No memo yet'**
-  String get servers_noMemo;
-
-  /// Placeholder shown while loading the server memo.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading memo...'**
-  String get servers_loadingMemo;
-
-  /// Placeholder shown when the server memo cannot be loaded.
-  ///
-  /// In en, this message translates to:
-  /// **'Memo unavailable'**
-  String get servers_memoUnavailable;
-
-  /// Text field placeholder for editing the server memo.
-  ///
-  /// In en, this message translates to:
-  /// **'Write a memo...'**
-  String get servers_memoPlaceholder;
-
-  /// Server memo load failure state title.
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to load memo'**
-  String get servers_memoLoadFailed;
-
   /// Retry action label.
   ///
   /// In en, this message translates to:
@@ -26566,7 +26524,7 @@ abstract class AppLocalizations {
   /// baota_pluginInstalling
   ///
   /// In en, this message translates to:
-  /// **'Installing…'**
+  /// **'Installing'**
   String get baota_pluginInstalling;
 
   /// baota_pluginInstalledToast
@@ -26995,11 +26953,1163 @@ abstract class AppLocalizations {
   /// **'Required for backups, e.g. example.com or db_name'**
   String get baota_cronTargetHint;
 
-  /// servers_memoSwipeHint
+  /// baota_cronShellCommand
   ///
   /// In en, this message translates to:
-  /// **'Swipe left to open; tap to edit'**
-  String get servers_memoSwipeHint;
+  /// **'Command'**
+  String get baota_cronShellCommand;
+
+  /// baota_cronUrlAddress
+  ///
+  /// In en, this message translates to:
+  /// **'URL'**
+  String get baota_cronUrlAddress;
+
+  /// baota_cronSiteName
+  ///
+  /// In en, this message translates to:
+  /// **'Site'**
+  String get baota_cronSiteName;
+
+  /// baota_cronDatabaseName
+  ///
+  /// In en, this message translates to:
+  /// **'Database'**
+  String get baota_cronDatabaseName;
+
+  /// baota_cronTypeHint
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a task type, then fill in its fields'**
+  String get baota_cronTypeHint;
+
+  /// baota_cronSaveCount
+  ///
+  /// In en, this message translates to:
+  /// **'Keep copies'**
+  String get baota_cronSaveCount;
+
+  /// baota_databaseCopyName
+  ///
+  /// In en, this message translates to:
+  /// **'Copy database name'**
+  String get baota_databaseCopyName;
+
+  /// Database details
+  ///
+  /// In en, this message translates to:
+  /// **'Database details'**
+  String get baota_databaseInfo;
+
+  /// baota_databaseActions
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get baota_databaseActions;
+
+  /// baota_databaseBackupSubtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Create a manual backup'**
+  String get baota_databaseBackupSubtitle;
+
+  /// baota_mysqlUsersSubtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Manage accounts and allowed hosts'**
+  String get baota_mysqlUsersSubtitle;
+
+  /// baota_databaseDeleteSubtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the database and its user'**
+  String get baota_databaseDeleteSubtitle;
+
+  /// servers_emptySubtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Add a panel or SSH server to see live status and resource overview here.'**
+  String get servers_emptySubtitle;
+
+  /// servers_loadFailedTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load servers'**
+  String get servers_loadFailedTitle;
+
+  /// servers_showIp
+  ///
+  /// In en, this message translates to:
+  /// **'Show IP'**
+  String get servers_showIp;
+
+  /// servers_hideIp
+  ///
+  /// In en, this message translates to:
+  /// **'Hide IP'**
+  String get servers_hideIp;
+
+  /// baota_wafAdded
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get baota_wafAdded;
+
+  /// baota_wafExpires
+  ///
+  /// In en, this message translates to:
+  /// **'Expires'**
+  String get baota_wafExpires;
+
+  /// baota_wafLimitLabel
+  ///
+  /// In en, this message translates to:
+  /// **'Limit'**
+  String get baota_wafLimitLabel;
+
+  /// containers_cgroupDriver
+  ///
+  /// In en, this message translates to:
+  /// **'Cgroup Driver'**
+  String get containers_cgroupDriver;
+
+  /// containers_liveRestore
+  ///
+  /// In en, this message translates to:
+  /// **'Live Restore'**
+  String get containers_liveRestore;
+
+  /// containers_fixedCidrV6
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed CIDR v6'**
+  String get containers_fixedCidrV6;
+
+  /// containers_ip6tables
+  ///
+  /// In en, this message translates to:
+  /// **'ip6tables'**
+  String get containers_ip6tables;
+
+  /// containers_iptables
+  ///
+  /// In en, this message translates to:
+  /// **'iptables'**
+  String get containers_iptables;
+
+  /// containers_ipv6
+  ///
+  /// In en, this message translates to:
+  /// **'IPv6'**
+  String get containers_ipv6;
+
+  /// containers_experimental
+  ///
+  /// In en, this message translates to:
+  /// **'Experimental'**
+  String get containers_experimental;
+
+  /// baota_moreContainersSubtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Container list, start/stop and settings'**
+  String get baota_moreContainersSubtitle;
+
+  /// servers_addServer
+  ///
+  /// In en, this message translates to:
+  /// **'Add server'**
+  String get servers_addServer;
+
+  /// baota_envDetailAccessLog
+  ///
+  /// In en, this message translates to:
+  /// **'Access log'**
+  String get baota_envDetailAccessLog;
+
+  /// baota_envDetailSlowLog
+  ///
+  /// In en, this message translates to:
+  /// **'Slow query log'**
+  String get baota_envDetailSlowLog;
+
+  /// baota_envDetailFpmPool
+  ///
+  /// In en, this message translates to:
+  /// **'PHP-FPM pool config'**
+  String get baota_envDetailFpmPool;
+
+  /// baota_envDetailDataDir
+  ///
+  /// In en, this message translates to:
+  /// **'Data directory'**
+  String get baota_envDetailDataDir;
+
+  /// baota_envDetailConfigSaved
+  ///
+  /// In en, this message translates to:
+  /// **'Configuration saved'**
+  String get baota_envDetailConfigSaved;
+
+  /// baota_envDetailReloadConfirm
+  ///
+  /// In en, this message translates to:
+  /// **'The configuration was saved. Reload the service now to apply it?'**
+  String get baota_envDetailReloadConfirm;
+
+  /// baota_envDetailRestart
+  ///
+  /// In en, this message translates to:
+  /// **'Restart'**
+  String get baota_envDetailRestart;
+
+  /// baota_envDetailSiteConfigDir
+  ///
+  /// In en, this message translates to:
+  /// **'Site config directory'**
+  String get baota_envDetailSiteConfigDir;
+
+  /// baota_envDetailRuntimeParams
+  ///
+  /// In en, this message translates to:
+  /// **'Runtime parameters'**
+  String get baota_envDetailRuntimeParams;
+
+  /// Create site
+  ///
+  /// In en, this message translates to:
+  /// **'Create site'**
+  String get baota_siteCreateTitle;
+
+  /// Static site
+  ///
+  /// In en, this message translates to:
+  /// **'Static site'**
+  String get baota_siteCreateStatic;
+
+  /// Reverse proxy
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse proxy'**
+  String get baota_siteCreateProxy;
+
+  /// Primary domain
+  ///
+  /// In en, this message translates to:
+  /// **'Primary domain'**
+  String get baota_siteCreateDomain;
+
+  /// Other domains (one per line)
+  ///
+  /// In en, this message translates to:
+  /// **'Other domains (one per line)'**
+  String get baota_siteCreateOtherDomains;
+
+  /// Site directory
+  ///
+  /// In en, this message translates to:
+  /// **'Site directory'**
+  String get baota_siteCreatePath;
+
+  /// Port
+  ///
+  /// In en, this message translates to:
+  /// **'Port'**
+  String get baota_siteCreatePort;
+
+  /// Remark
+  ///
+  /// In en, this message translates to:
+  /// **'Remark'**
+  String get baota_siteCreateRemark;
+
+  /// Proxy target
+  ///
+  /// In en, this message translates to:
+  /// **'Proxy target'**
+  String get baota_siteCreateProxyTarget;
+
+  /// Proxy path
+  ///
+  /// In en, this message translates to:
+  /// **'Proxy path'**
+  String get baota_siteCreateProxyPath;
+
+  /// Nginx config and firewall rules are created automatically.
+  ///
+  /// In en, this message translates to:
+  /// **'Nginx config and firewall rules are created automatically.'**
+  String get baota_siteCreateProxyHint;
+
+  /// Create database
+  ///
+  /// In en, this message translates to:
+  /// **'Create database'**
+  String get baota_siteCreateDatabase;
+
+  /// Create site
+  ///
+  /// In en, this message translates to:
+  /// **'Create site'**
+  String get baota_siteCreateSubmit;
+
+  /// Enter the primary domain
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the primary domain'**
+  String get baota_siteCreateDomainRequired;
+
+  /// Site created
+  ///
+  /// In en, this message translates to:
+  /// **'Site created'**
+  String get baota_siteCreateSuccess;
+
+  /// URL rewrite
+  ///
+  /// In en, this message translates to:
+  /// **'URL rewrite'**
+  String get baota_rewriteTitle;
+
+  /// Templates and custom rules
+  ///
+  /// In en, this message translates to:
+  /// **'Templates and custom rules'**
+  String get baota_rewriteSubtitle;
+
+  /// Templates
+  ///
+  /// In en, this message translates to:
+  /// **'Templates'**
+  String get baota_rewriteTemplates;
+
+  /// Custom rules
+  ///
+  /// In en, this message translates to:
+  /// **'Custom rules'**
+  String get baota_rewriteCustom;
+
+  /// Apply template
+  ///
+  /// In en, this message translates to:
+  /// **'Apply template'**
+  String get baota_rewriteApply;
+
+  /// Rewrite rules saved
+  ///
+  /// In en, this message translates to:
+  /// **'Rewrite rules saved'**
+  String get baota_rewriteSaved;
+
+  /// Failed to load rewrite rules
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load rewrite rules'**
+  String get baota_rewriteLoadFailed;
+
+  /// Save and apply
+  ///
+  /// In en, this message translates to:
+  /// **'Save and apply'**
+  String get baota_rewriteSaveCustom;
+
+  /// Backups
+  ///
+  /// In en, this message translates to:
+  /// **'Backups'**
+  String get baota_backupTitle;
+
+  /// All
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get baota_backupAll;
+
+  /// Sites
+  ///
+  /// In en, this message translates to:
+  /// **'Sites'**
+  String get baota_backupSite;
+
+  /// Databases
+  ///
+  /// In en, this message translates to:
+  /// **'Databases'**
+  String get baota_backupDatabase;
+
+  /// Failed to load backups
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load backups'**
+  String get baota_backupLoadFailed;
+
+  /// No backups
+  ///
+  /// In en, this message translates to:
+  /// **'No backups'**
+  String get baota_backupEmpty;
+
+  /// This backup type cannot be restored here
+  ///
+  /// In en, this message translates to:
+  /// **'This backup type cannot be restored here'**
+  String get baota_backupUnsupported;
+
+  /// Restore
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get baota_backupRestore;
+
+  /// Restore started
+  ///
+  /// In en, this message translates to:
+  /// **'Restore started'**
+  String get baota_backupRestoreStarted;
+
+  /// Target database
+  ///
+  /// In en, this message translates to:
+  /// **'Target database'**
+  String get baota_backupTargetDatabase;
+
+  /// Target site
+  ///
+  /// In en, this message translates to:
+  /// **'Target site'**
+  String get baota_backupTargetSite;
+
+  /// Back up now
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now'**
+  String get baota_backupNow;
+
+  /// Backup started
+  ///
+  /// In en, this message translates to:
+  /// **'Backup started'**
+  String get baota_backupNowStarted;
+
+  /// Back up the current site files
+  ///
+  /// In en, this message translates to:
+  /// **'Back up the current site files'**
+  String get baota_backupNowSubtitle;
+
+  /// View, download and restore
+  ///
+  /// In en, this message translates to:
+  /// **'View, download and restore'**
+  String get baota_backupListSubtitle;
+
+  /// Site and database backups
+  ///
+  /// In en, this message translates to:
+  /// **'Site and database backups'**
+  String get baota_backupMoreSubtitle;
+
+  /// Apply for certificate
+  ///
+  /// In en, this message translates to:
+  /// **'Apply for certificate'**
+  String get baota_sslApply;
+
+  /// Apply for a free certificate
+  ///
+  /// In en, this message translates to:
+  /// **'Apply for a free certificate'**
+  String get baota_sslApplyTitle;
+
+  /// Validation method
+  ///
+  /// In en, this message translates to:
+  /// **'Validation method'**
+  String get baota_sslAuthType;
+
+  /// HTTP file
+  ///
+  /// In en, this message translates to:
+  /// **'HTTP file'**
+  String get baota_sslAuthHttp;
+
+  /// DNS API
+  ///
+  /// In en, this message translates to:
+  /// **'DNS API'**
+  String get baota_sslAuthDns;
+
+  /// Configure a DNS API key in the panel first.
+  ///
+  /// In en, this message translates to:
+  /// **'Configure a DNS API key in the panel first.'**
+  String get baota_sslDnsHint;
+
+  /// Apply wildcard automatically
+  ///
+  /// In en, this message translates to:
+  /// **'Apply wildcard automatically'**
+  String get baota_sslAutoWildcard;
+
+  /// Issuing certificate through DNS validation…
+  ///
+  /// In en, this message translates to:
+  /// **'Issuing certificate through DNS validation…'**
+  String get baota_sslApplyingDns;
+
+  /// Certificate is being issued; refresh later
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate is being issued; refresh later'**
+  String get baota_sslApplyPending;
+
+  /// Certificate issued
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate issued'**
+  String get baota_sslApplySuccess;
+
+  /// Certificate orders
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate orders'**
+  String get baota_sslOrders;
+
+  /// Apply, renew and deploy certificates
+  ///
+  /// In en, this message translates to:
+  /// **'Apply, renew and deploy certificates'**
+  String get baota_sslOrdersSubtitle;
+
+  /// Renew
+  ///
+  /// In en, this message translates to:
+  /// **'Renew'**
+  String get baota_sslRenew;
+
+  /// Renewal submitted
+  ///
+  /// In en, this message translates to:
+  /// **'Renewal submitted'**
+  String get baota_sslRenewed;
+
+  /// No certificate orders
+  ///
+  /// In en, this message translates to:
+  /// **'No certificate orders'**
+  String get baota_sslNoOrders;
+
+  /// TLS versions saved
+  ///
+  /// In en, this message translates to:
+  /// **'TLS versions saved'**
+  String get baota_tlsSaved;
+
+  /// Add IP rule
+  ///
+  /// In en, this message translates to:
+  /// **'Add IP rule'**
+  String get baota_firewallAddIp;
+
+  /// Ports
+  ///
+  /// In en, this message translates to:
+  /// **'Ports'**
+  String get baota_firewallPortRules;
+
+  /// IP rules
+  ///
+  /// In en, this message translates to:
+  /// **'IP rules'**
+  String get baota_firewallIpRules;
+
+  /// IP or CIDR, e.g. 1.2.3.4 or 10.0.0.0/8
+  ///
+  /// In en, this message translates to:
+  /// **'IP or CIDR, e.g. 1.2.3.4 or 10.0.0.0/8'**
+  String get baota_firewallIpPlaceholder;
+
+  /// Allow
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get baota_firewallAllow;
+
+  /// Deny
+  ///
+  /// In en, this message translates to:
+  /// **'Deny'**
+  String get baota_firewallDeny;
+
+  /// Invalid IP address or CIDR
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid IP address or CIDR'**
+  String get baota_firewallIpInvalid;
+
+  /// 301 redirect
+  ///
+  /// In en, this message translates to:
+  /// **'301 redirect'**
+  String get baota_301Title;
+
+  /// Enabled
+  ///
+  /// In en, this message translates to:
+  /// **'Enabled'**
+  String get baota_301Enabled;
+
+  /// Disabled
+  ///
+  /// In en, this message translates to:
+  /// **'Disabled'**
+  String get baota_301Disabled;
+
+  /// Permanently redirect the source domain to the target URL.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently redirect the source domain to the target URL.'**
+  String get baota_301Hint;
+
+  /// Source domain
+  ///
+  /// In en, this message translates to:
+  /// **'Source domain'**
+  String get baota_301Source;
+
+  /// Target URL
+  ///
+  /// In en, this message translates to:
+  /// **'Target URL'**
+  String get baota_301Target;
+
+  /// Enter the source domain and target URL
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the source domain and target URL'**
+  String get baota_301Invalid;
+
+  /// 301 redirect saved
+  ///
+  /// In en, this message translates to:
+  /// **'301 redirect saved'**
+  String get baota_301Saved;
+
+  /// Disable
+  ///
+  /// In en, this message translates to:
+  /// **'Disable'**
+  String get baota_301Clear;
+
+  /// Disable the 301 redirect for this site?
+  ///
+  /// In en, this message translates to:
+  /// **'Disable the 301 redirect for this site?'**
+  String get baota_301ClearConfirm;
+
+  /// 301 redirect disabled
+  ///
+  /// In en, this message translates to:
+  /// **'301 redirect disabled'**
+  String get baota_301Cleared;
+
+  /// Apply rewrite template "{template}"?
+  ///
+  /// In en, this message translates to:
+  /// **'Apply rewrite template \"{template}\"?'**
+  String baota_rewriteApplyConfirm(String template);
+
+  /// Restore backup "{name}" to "{target}"? Existing data will be overwritten.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore backup \"{name}\" to \"{target}\"? Existing data will be overwritten.'**
+  String baota_backupRestoreConfirm(String name, String target);
+
+  /// Web panel
+  ///
+  /// In en, this message translates to:
+  /// **'Web panel'**
+  String get baota_webPanelGroup;
+
+  /// Open web panel
+  ///
+  /// In en, this message translates to:
+  /// **'Open web panel'**
+  String get baota_webPanel;
+
+  /// Use the full panel inside the app
+  ///
+  /// In en, this message translates to:
+  /// **'Use the full panel inside the app'**
+  String get baota_webPanelSubtitle;
+
+  /// Docker resources
+  ///
+  /// In en, this message translates to:
+  /// **'Docker resources'**
+  String get baota_dockerResources;
+
+  /// Images
+  ///
+  /// In en, this message translates to:
+  /// **'Images'**
+  String get baota_dockerTabImages;
+
+  /// Volumes
+  ///
+  /// In en, this message translates to:
+  /// **'Volumes'**
+  String get baota_dockerTabVolumes;
+
+  /// Networks
+  ///
+  /// In en, this message translates to:
+  /// **'Networks'**
+  String get baota_dockerTabNetworks;
+
+  /// Projects
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get baota_dockerTabProjects;
+
+  /// No local images
+  ///
+  /// In en, this message translates to:
+  /// **'No local images'**
+  String get baota_dockerImagesEmpty;
+
+  /// No volumes
+  ///
+  /// In en, this message translates to:
+  /// **'No volumes'**
+  String get baota_dockerVolumesEmpty;
+
+  /// No Docker networks
+  ///
+  /// In en, this message translates to:
+  /// **'No Docker networks'**
+  String get baota_dockerNetworksEmpty;
+
+  /// No Compose projects
+  ///
+  /// In en, this message translates to:
+  /// **'No Compose projects'**
+  String get baota_dockerProjectsEmpty;
+
+  /// In use
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get baota_dockerImageUsed;
+
+  /// Unused
+  ///
+  /// In en, this message translates to:
+  /// **'Unused'**
+  String get baota_dockerImageUnused;
+
+  /// Prune images
+  ///
+  /// In en, this message translates to:
+  /// **'Prune images'**
+  String get baota_dockerPruneImages;
+
+  /// Remove all dangling images not used by any container? This cannot be undone.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove all dangling images not used by any container? This cannot be undone.'**
+  String get baota_dockerPruneImagesConfirm;
+
+  /// Prune networks
+  ///
+  /// In en, this message translates to:
+  /// **'Prune networks'**
+  String get baota_dockerPruneNetworks;
+
+  /// Remove all custom networks not used by any container? This cannot be undone.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove all custom networks not used by any container? This cannot be undone.'**
+  String get baota_dockerPruneNetworksConfirm;
+
+  /// New volume
+  ///
+  /// In en, this message translates to:
+  /// **'New volume'**
+  String get baota_dockerAddVolume;
+
+  /// Volumes keep container data across recreations.
+  ///
+  /// In en, this message translates to:
+  /// **'Volumes keep container data across recreations.'**
+  String get baota_dockerVolumeSubtitle;
+
+  /// Volume name
+  ///
+  /// In en, this message translates to:
+  /// **'Volume name'**
+  String get baota_dockerVolumeName;
+
+  /// New network
+  ///
+  /// In en, this message translates to:
+  /// **'New network'**
+  String get baota_dockerAddNetwork;
+
+  /// Create a custom network so containers can reach each other.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a custom network so containers can reach each other.'**
+  String get baota_dockerNetworkSubtitle;
+
+  /// Network name
+  ///
+  /// In en, this message translates to:
+  /// **'Network name'**
+  String get baota_dockerNetworkName;
+
+  /// Driver
+  ///
+  /// In en, this message translates to:
+  /// **'Driver'**
+  String get baota_dockerDriverLabel;
+
+  /// Template {id}
+  ///
+  /// In en, this message translates to:
+  /// **'Template {id}'**
+  String baota_dockerProjectTemplate(String id);
+
+  /// FTP accounts
+  ///
+  /// In en, this message translates to:
+  /// **'FTP accounts'**
+  String get baota_ftpTitle;
+
+  /// Manage Pure-FTPd accounts, passwords and limits
+  ///
+  /// In en, this message translates to:
+  /// **'Manage Pure-FTPd accounts, passwords and limits'**
+  String get baota_ftpSubtitle;
+
+  /// No FTP accounts
+  ///
+  /// In en, this message translates to:
+  /// **'No FTP accounts'**
+  String get baota_ftpEmpty;
+
+  /// New FTP account
+  ///
+  /// In en, this message translates to:
+  /// **'New FTP account'**
+  String get baota_ftpAdd;
+
+  /// The home directory is usually the site root.
+  ///
+  /// In en, this message translates to:
+  /// **'The home directory is usually the site root.'**
+  String get baota_ftpAddHint;
+
+  /// Username
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get baota_ftpUsername;
+
+  /// Password
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get baota_ftpPassword;
+
+  /// Password must be at least 6 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 6 characters'**
+  String get baota_ftpPasswordHint;
+
+  /// Home directory
+  ///
+  /// In en, this message translates to:
+  /// **'Home directory'**
+  String get baota_ftpPath;
+
+  /// Note
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get baota_ftpRemark;
+
+  /// Enable account
+  ///
+  /// In en, this message translates to:
+  /// **'Enable account'**
+  String get baota_ftpEnable;
+
+  /// Suspend account
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend account'**
+  String get baota_ftpDisable;
+
+  /// Change password
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get baota_ftpChangePassword;
+
+  /// New password
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get baota_ftpNewPassword;
+
+  /// Bandwidth and space limits
+  ///
+  /// In en, this message translates to:
+  /// **'Bandwidth and space limits'**
+  String get baota_ftpAccess;
+
+  /// Leave blank for no limit; use values such as 100KB, 1MB or 1GB.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave blank for no limit; use values such as 100KB, 1MB or 1GB.'**
+  String get baota_ftpAccessHint;
+
+  /// Download bandwidth
+  ///
+  /// In en, this message translates to:
+  /// **'Download bandwidth'**
+  String get baota_ftpDownloadBandwidth;
+
+  /// Upload bandwidth
+  ///
+  /// In en, this message translates to:
+  /// **'Upload bandwidth'**
+  String get baota_ftpUploadBandwidth;
+
+  /// Max space
+  ///
+  /// In en, this message translates to:
+  /// **'Max space'**
+  String get baota_ftpMaxSize;
+
+  /// Delete account
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get baota_ftpDelete;
+
+  /// Delete FTP account "{name}"?
+  ///
+  /// In en, this message translates to:
+  /// **'Delete FTP account \"{name}\"?'**
+  String baota_ftpDeleteConfirm(String name);
+
+  /// FTP port
+  ///
+  /// In en, this message translates to:
+  /// **'FTP port'**
+  String get baota_ftpPort;
+
+  /// The firewall rule is updated automatically.
+  ///
+  /// In en, this message translates to:
+  /// **'The firewall rule is updated automatically.'**
+  String get baota_ftpPortHint;
+
+  /// Set FTP port
+  ///
+  /// In en, this message translates to:
+  /// **'Set FTP port'**
+  String get baota_ftpSetPort;
+
+  /// One-click deploy
+  ///
+  /// In en, this message translates to:
+  /// **'One-click deploy'**
+  String get baota_deployTitle;
+
+  /// Install WordPress, ThinkPHP and other packages into a site
+  ///
+  /// In en, this message translates to:
+  /// **'Install WordPress, ThinkPHP and other packages into a site'**
+  String get baota_deploySubtitle;
+
+  /// No deployment packages available
+  ///
+  /// In en, this message translates to:
+  /// **'No deployment packages available'**
+  String get baota_deployEmpty;
+
+  /// Choose a site
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a site'**
+  String get baota_deployChooseSite;
+
+  /// Create a site first
+  ///
+  /// In en, this message translates to:
+  /// **'Create a site first'**
+  String get baota_deployNoSite;
+
+  /// Deploy {name}
+  ///
+  /// In en, this message translates to:
+  /// **'Deploy {name}'**
+  String baota_deployConfirmTitle(String name);
+
+  /// Deploy "{name}" to "{site}"? Existing files may be overwritten.
+  ///
+  /// In en, this message translates to:
+  /// **'Deploy \"{name}\" to \"{site}\"? Existing files may be overwritten.'**
+  String baota_deployConfirmContent(String name, String site);
+
+  /// Deploying, please wait…
+  ///
+  /// In en, this message translates to:
+  /// **'Deploying, please wait…'**
+  String get baota_deployProgress;
+
+  /// Deployment complete
+  ///
+  /// In en, this message translates to:
+  /// **'Deployment complete'**
+  String get baota_deploySuccess;
+
+  /// Database status
+  ///
+  /// In en, this message translates to:
+  /// **'Database status'**
+  String get baota_databaseStatus;
+
+  /// View data size and tables
+  ///
+  /// In en, this message translates to:
+  /// **'View data size and tables'**
+  String get baota_databaseInfoSubtitle;
+
+  /// Data size
+  ///
+  /// In en, this message translates to:
+  /// **'Data size'**
+  String get baota_databaseDataSize;
+
+  /// {count} tables
+  ///
+  /// In en, this message translates to:
+  /// **'{count} tables'**
+  String baota_databaseTables(String count);
+
+  /// Runtime metrics
+  ///
+  /// In en, this message translates to:
+  /// **'Runtime metrics'**
+  String get baota_databaseKeyMetrics;
+
+  /// Uptime
+  ///
+  /// In en, this message translates to:
+  /// **'Uptime'**
+  String get baota_databaseUptime;
+
+  /// Total connections
+  ///
+  /// In en, this message translates to:
+  /// **'Total connections'**
+  String get baota_databaseConnections;
+
+  /// Current connections
+  ///
+  /// In en, this message translates to:
+  /// **'Current connections'**
+  String get baota_databaseThreads;
+
+  /// Slow queries
+  ///
+  /// In en, this message translates to:
+  /// **'Slow queries'**
+  String get baota_databaseSlowQueries;
+
+  /// Traffic
+  ///
+  /// In en, this message translates to:
+  /// **'Traffic'**
+  String get baota_databaseTraffic;
+
+  /// Memory configuration
+  ///
+  /// In en, this message translates to:
+  /// **'Memory configuration'**
+  String get baota_databaseConfig;
+
+  /// Logs and maintenance
+  ///
+  /// In en, this message translates to:
+  /// **'Logs and maintenance'**
+  String get baota_databaseMaintenance;
+
+  /// Slow query log
+  ///
+  /// In en, this message translates to:
+  /// **'Slow query log'**
+  String get baota_databaseSlowLog;
+
+  /// View the full slow query log
+  ///
+  /// In en, this message translates to:
+  /// **'View the full slow query log'**
+  String get baota_databaseSlowLogSubtitle;
+
+  /// Error log
+  ///
+  /// In en, this message translates to:
+  /// **'Error log'**
+  String get baota_databaseErrorLog;
+
+  /// Read the error log path
+  ///
+  /// In en, this message translates to:
+  /// **'Read the error log path'**
+  String get baota_databaseErrorLogSubtitle;
+
+  /// Clear binary logs
+  ///
+  /// In en, this message translates to:
+  /// **'Clear binary logs'**
+  String get baota_databaseClearBinlog;
+
+  /// Delete logs older than the chosen number of days
+  ///
+  /// In en, this message translates to:
+  /// **'Delete logs older than the chosen number of days'**
+  String get baota_databaseClearBinlogSubtitle;
+
+  /// Keep recent days of logs; older entries are deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep recent days of logs; older entries are deleted.'**
+  String get baota_databaseClearBinlogHint;
+
+  /// Days to keep
+  ///
+  /// In en, this message translates to:
+  /// **'Days to keep'**
+  String get baota_databaseBinlogDays;
+
+  /// Delete binary logs older than {days} days? This cannot be undone.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete binary logs older than {days} days? This cannot be undone.'**
+  String baota_databaseClearBinlogConfirm(String days);
+
+  /// No log content
+  ///
+  /// In en, this message translates to:
+  /// **'No log content'**
+  String get baota_databaseLogEmpty;
 }
 
 class _AppLocalizationsDelegate

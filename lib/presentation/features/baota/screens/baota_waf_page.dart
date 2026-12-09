@@ -109,7 +109,7 @@ class _BaotaWafPageState extends ConsumerState<BaotaWafPage> {
             ),
           ),
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(10, 8, 10, 32),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
             sliver: async.when(
               loading: () => const PanelListSkeletonSliver(
                 itemCount: 4,
@@ -239,10 +239,26 @@ class _HeroCard extends StatelessWidget {
                   ],
                 ),
               ),
-              if (busy)
-                const CupertinoActivityIndicator(radius: 9)
-              else
-                CupertinoSwitch(value: waf.enabled, onChanged: onToggle),
+              SizedBox(
+                width: 51,
+                height: 31,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    Opacity(
+                      opacity: busy ? 0.4 : 1,
+                      child: AbsorbPointer(
+                        absorbing: busy,
+                        child: CupertinoSwitch(
+                          value: waf.enabled,
+                          onChanged: onToggle,
+                        ),
+                      ),
+                    ),
+                    if (busy) const CupertinoActivityIndicator(radius: 7),
+                  ],
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 12),
@@ -855,7 +871,6 @@ class _BreakdownCard extends StatelessWidget {
       CupertinoColors.systemTeal,
       CupertinoColors.systemIndigo,
     ];
-    final total = rules.fold<int>(0, (sum, rule) => sum + rule.value);
     return PanelListCard(
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
       child: Column(
@@ -935,17 +950,6 @@ class _BreakdownCard extends StatelessWidget {
                           ],
                         ),
                       ),
-                    const SizedBox(height: 4),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        '$total',
-                        style: TextStyle(
-                          fontSize: 10,
-                          color: AppColors.tertiaryLabel(context),
-                        ),
-                      ),
-                    ),
                   ],
                 ),
               ),

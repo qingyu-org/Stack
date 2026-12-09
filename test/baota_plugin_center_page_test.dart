@@ -72,7 +72,7 @@ void main() {
       expect(find.text('Plugin center'), findsWidgets);
       expect(find.text('1 / 5'), findsOneWidget);
       expect(find.text('Nginx Firewall'), findsOneWidget);
-      expect(find.text('Open'), findsOneWidget);
+      expect(find.text('Open'), findsNothing);
       expect(find.text('System hardening'), findsOneWidget);
       expect(find.text('Install'), findsOneWidget);
       expect(find.text('Not available on this panel'), findsOneWidget);

@@ -50,7 +50,7 @@ class _CgroupDriverSheet extends StatelessWidget {
             ),
           ),
         ),
-        title: 'Cgroup Driver',
+        title: context.l10n.containers_cgroupDriver,
         subtitle: context.l10n.containers_currentValue(current),
         trailing: const SizedBox.shrink(),
       ),

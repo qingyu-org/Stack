@@ -7,6 +7,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../domain/entities/dashboard.dart';
 import '../../../../domain/entities/server.dart';
 import '../../../common/components/skeleton_item.dart';
+import 'server_card_masking.dart';
 import 'server_card_shared.dart';
 import 'server_ip_visibility.dart';
 
@@ -23,6 +24,7 @@ class CompactServerCard extends ConsumerWidget {
     this.titleOverride,
     this.subtitleOverride,
     this.titleBadge,
+    this.showIpButton = true,
   });
 
   final Server server;
@@ -34,6 +36,7 @@ class CompactServerCard extends ConsumerWidget {
   final String? titleOverride;
   final String? subtitleOverride;
   final Widget? titleBadge;
+  final bool showIpButton;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -57,15 +60,14 @@ class CompactServerCard extends ConsumerWidget {
                 fallback: base.platform,
               ));
     final showIp = ref.watch(serverIpVisibleProvider(server.id));
-    final displayTitle = showIp ? title : maskServerIp(title);
-    final displaySubtitle = showIp ? subtitle : maskServerIp(subtitle);
+    final hasAddress = containsServerAddress('$title $subtitle');
 
     final isDark = CupertinoTheme.brightnessOf(context) == Brightness.dark;
 
     return DecoratedBox(
       decoration: BoxDecoration(
         color: isDark ? const Color(0xFF1C1C1E) : const Color(0xFFFFFFFF),
-        borderRadius: BorderRadius.circular(13),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: isSelected
               ? CupertinoColors.activeBlue.resolveFrom(context)
@@ -84,7 +86,7 @@ class CompactServerCard extends ConsumerWidget {
       ),
       child: CupertinoButton(
         padding: EdgeInsets.zero,
-        borderRadius: BorderRadius.circular(13),
+        borderRadius: BorderRadius.circular(16),
         onPressed: loading ? null : onTap,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(13, 12, 13, 12),
@@ -109,8 +111,9 @@ class CompactServerCard extends ConsumerWidget {
                       Row(
                         children: [
                           Flexible(
-                            child: Text(
-                              displayTitle,
+                            child: MaskedAddressText(
+                              text: title,
+                              hidden: !showIp,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
@@ -135,8 +138,9 @@ class CompactServerCard extends ConsumerWidget {
                       Row(
                         children: [
                           Expanded(
-                            child: Text(
-                              subtitle.isEmpty ? '--' : displaySubtitle,
+                            child: MaskedAddressText(
+                              text: subtitle.isEmpty ? '--' : subtitle,
+                              hidden: !showIp,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
@@ -147,7 +151,7 @@ class CompactServerCard extends ConsumerWidget {
                               ),
                             ),
                           ),
-                          if (maskServerIp(subtitle) != subtitle)
+                          if (showIpButton && hasAddress)
                             ServerIpVisibilityButton(serverId: server.id),
                         ],
                       ),

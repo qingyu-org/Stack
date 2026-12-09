@@ -3702,31 +3702,24 @@
   "@servers_edit": {
     "description": "Server context menu edit action."
   },
-  "servers_memo": "Memo",
   "@servers_memo": {
     "description": "Server memo label."
   },
-  "servers_editMemo": "Edit Memo",
   "@servers_editMemo": {
     "description": "Action label for opening the server memo editor."
   },
-  "servers_noMemo": "No memo yet",
   "@servers_noMemo": {
     "description": "Placeholder shown when the server memo is empty."
   },
-  "servers_loadingMemo": "Loading memo...",
   "@servers_loadingMemo": {
     "description": "Placeholder shown while loading the server memo."
   },
-  "servers_memoUnavailable": "Memo unavailable",
   "@servers_memoUnavailable": {
     "description": "Placeholder shown when the server memo cannot be loaded."
   },
-  "servers_memoPlaceholder": "Write a memo...",
   "@servers_memoPlaceholder": {
     "description": "Text field placeholder for editing the server memo."
   },
-  "servers_memoLoadFailed": "Failed to load memo",
   "@servers_memoLoadFailed": {
     "description": "Server memo load failure state title."
   },
@@ -18295,7 +18288,11 @@
   "baota_sitePhpCurrent": "Current: {version}",
   "@baota_sitePhpCurrent": {
     "description": "Current PHP version.",
-    "placeholders": {"version": {"type": "String"}}
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
   },
   "baota_sitePhpStatic": "Static",
   "@baota_sitePhpStatic": {
@@ -18304,7 +18301,11 @@
   "baota_sitePhpSwitchConfirm": "Switch the site PHP version to {version}?",
   "@baota_sitePhpSwitchConfirm": {
     "description": "Confirm PHP version switch.",
-    "placeholders": {"version": {"type": "String"}}
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
   },
   "baota_siteDefaultDocs": "Default documents",
   "@baota_siteDefaultDocs": {
@@ -18486,10 +18487,18 @@
   "baota_proxyInvalid": "Name must be 3-40 characters; path must start with /; backend must start with http(s)://",
   "baota_proxyDeleteConfirm": "Delete reverse proxy {name}?",
   "@baota_redirectDeleteConfirm": {
-    "placeholders": {"name": {"type": "String"}}
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "@baota_proxyDeleteConfirm": {
-    "placeholders": {"name": {"type": "String"}}
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "baota_databaseAdd": "New database",
   "baota_databaseAddHint": "Create a MySQL database and access user",
@@ -18529,10 +18538,18 @@
   "baota_cronLogsEmpty": "No log entries yet",
   "baota_cronDeleteConfirm": "Delete scheduled task {name}?",
   "@baota_databaseDeleteConfirm": {
-    "placeholders": {"name": {"type": "String"}}
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "@baota_cronDeleteConfirm": {
-    "placeholders": {"name": {"type": "String"}}
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "baota_recycleBin": "Recycle bin",
   "baota_recycleEnable": "Enable recycle bin",
@@ -18544,7 +18561,11 @@
   "baota_recycleRestored": "Restored to the original path",
   "baota_recycleRestoreConfirm": "Restore {name} to its original path?",
   "@baota_recycleRestoreConfirm": {
-    "placeholders": {"name": {"type": "String"}}
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "@baota_redirectTitle": {
     "description": "BaoTa UI text."
@@ -18753,8 +18774,7 @@
   },
   "@baota_recycleClearConfirm": {
     "description": "BaoTa UI text."
-  }
-,
+  },
   "baota_mysqlUsers": "MySQL users",
   "@baota_mysqlUsers": {
     "description": "BaoTa UI text."
@@ -18802,7 +18822,14 @@
   "baota_mysqlUserDeleteConfirm": "Delete MySQL user {name} on {host}?",
   "@baota_mysqlUserDeleteConfirm": {
     "description": "BaoTa UI text.",
-    "placeholders": {"name": {"type": "String"}, "host": {"type": "String"}}
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "host": {
+        "type": "String"
+      }
+    }
   },
   "baota_cronClearLog": "Clear log",
   "@baota_cronClearLog": {
@@ -18815,444 +18842,1724 @@
   "baota_cronLogCleared": "Log cleared",
   "@baota_cronLogCleared": {
     "description": "BaoTa UI text."
-  }
-,
+  },
   "baota_dockerAddTitle": "Add container",
-  "@baota_dockerAddTitle": {"description": "baota_dockerAddTitle"},
+  "@baota_dockerAddTitle": {
+    "description": "baota_dockerAddTitle"
+  },
   "baota_dockerEditTitle": "Container settings",
-  "@baota_dockerEditTitle": {"description": "baota_dockerEditTitle"},
+  "@baota_dockerEditTitle": {
+    "description": "baota_dockerEditTitle"
+  },
   "baota_dockerAddSubtitle": "Create a container from an image and configure ports, mounts and environment.",
-  "@baota_dockerAddSubtitle": {"description": "baota_dockerAddSubtitle"},
+  "@baota_dockerAddSubtitle": {
+    "description": "baota_dockerAddSubtitle"
+  },
   "baota_dockerEditSubtitle": "BT Panel recreates the container after saving; unmounted data is lost.",
-  "@baota_dockerEditSubtitle": {"description": "baota_dockerEditSubtitle"},
+  "@baota_dockerEditSubtitle": {
+    "description": "baota_dockerEditSubtitle"
+  },
   "baota_dockerBasicSection": "Basics",
-  "@baota_dockerBasicSection": {"description": "baota_dockerBasicSection"},
+  "@baota_dockerBasicSection": {
+    "description": "baota_dockerBasicSection"
+  },
   "baota_dockerRuntimeSection": "Runtime",
-  "@baota_dockerRuntimeSection": {"description": "baota_dockerRuntimeSection"},
+  "@baota_dockerRuntimeSection": {
+    "description": "baota_dockerRuntimeSection"
+  },
   "baota_dockerStorageSection": "Storage & environment",
-  "@baota_dockerStorageSection": {"description": "baota_dockerStorageSection"},
+  "@baota_dockerStorageSection": {
+    "description": "baota_dockerStorageSection"
+  },
   "baota_dockerName": "Container name",
-  "@baota_dockerName": {"description": "baota_dockerName"},
+  "@baota_dockerName": {
+    "description": "baota_dockerName"
+  },
   "baota_dockerNameHint": "e.g. nginx-web",
-  "@baota_dockerNameHint": {"description": "baota_dockerNameHint"},
+  "@baota_dockerNameHint": {
+    "description": "baota_dockerNameHint"
+  },
   "baota_dockerImage": "Image",
-  "@baota_dockerImage": {"description": "baota_dockerImage"},
+  "@baota_dockerImage": {
+    "description": "baota_dockerImage"
+  },
   "baota_dockerImageHint": "e.g. nginx:latest",
-  "@baota_dockerImageHint": {"description": "baota_dockerImageHint"},
+  "@baota_dockerImageHint": {
+    "description": "baota_dockerImageHint"
+  },
   "baota_dockerPorts": "Port mappings",
-  "@baota_dockerPorts": {"description": "baota_dockerPorts"},
+  "@baota_dockerPorts": {
+    "description": "baota_dockerPorts"
+  },
   "baota_dockerPortsHint": "One per line, e.g. 8080:80 or 53:53/udp",
-  "@baota_dockerPortsHint": {"description": "baota_dockerPortsHint"},
+  "@baota_dockerPortsHint": {
+    "description": "baota_dockerPortsHint"
+  },
   "baota_dockerNetwork": "Network",
-  "@baota_dockerNetwork": {"description": "baota_dockerNetwork"},
+  "@baota_dockerNetwork": {
+    "description": "baota_dockerNetwork"
+  },
   "baota_dockerIp": "Static IP",
-  "@baota_dockerIp": {"description": "baota_dockerIp"},
+  "@baota_dockerIp": {
+    "description": "baota_dockerIp"
+  },
   "baota_dockerIpHint": "Optional",
-  "@baota_dockerIpHint": {"description": "baota_dockerIpHint"},
+  "@baota_dockerIpHint": {
+    "description": "baota_dockerIpHint"
+  },
   "baota_dockerCommand": "Command",
-  "@baota_dockerCommand": {"description": "baota_dockerCommand"},
+  "@baota_dockerCommand": {
+    "description": "baota_dockerCommand"
+  },
   "baota_dockerCommandHint": "Optional; uses the image default",
-  "@baota_dockerCommandHint": {"description": "baota_dockerCommandHint"},
+  "@baota_dockerCommandHint": {
+    "description": "baota_dockerCommandHint"
+  },
   "baota_dockerRestartPolicy": "Restart policy",
-  "@baota_dockerRestartPolicy": {"description": "baota_dockerRestartPolicy"},
+  "@baota_dockerRestartPolicy": {
+    "description": "baota_dockerRestartPolicy"
+  },
   "baota_dockerRestartNo": "No",
-  "@baota_dockerRestartNo": {"description": "baota_dockerRestartNo"},
+  "@baota_dockerRestartNo": {
+    "description": "baota_dockerRestartNo"
+  },
   "baota_dockerRestartAlways": "Always",
-  "@baota_dockerRestartAlways": {"description": "baota_dockerRestartAlways"},
+  "@baota_dockerRestartAlways": {
+    "description": "baota_dockerRestartAlways"
+  },
   "baota_dockerRestartUnless": "Unless stopped",
-  "@baota_dockerRestartUnless": {"description": "baota_dockerRestartUnless"},
+  "@baota_dockerRestartUnless": {
+    "description": "baota_dockerRestartUnless"
+  },
   "baota_dockerRestartOnFailure": "On failure",
-  "@baota_dockerRestartOnFailure": {"description": "baota_dockerRestartOnFailure"},
+  "@baota_dockerRestartOnFailure": {
+    "description": "baota_dockerRestartOnFailure"
+  },
   "baota_dockerAdvanced": "More settings",
-  "@baota_dockerAdvanced": {"description": "baota_dockerAdvanced"},
+  "@baota_dockerAdvanced": {
+    "description": "baota_dockerAdvanced"
+  },
   "baota_dockerVolumes": "Volume mappings",
-  "@baota_dockerVolumes": {"description": "baota_dockerVolumes"},
+  "@baota_dockerVolumes": {
+    "description": "baota_dockerVolumes"
+  },
   "baota_dockerVolumesHint": "One per line, e.g. /data:/app/data:rw",
-  "@baota_dockerVolumesHint": {"description": "baota_dockerVolumesHint"},
+  "@baota_dockerVolumesHint": {
+    "description": "baota_dockerVolumesHint"
+  },
   "baota_dockerEnvironment": "Environment",
-  "@baota_dockerEnvironment": {"description": "baota_dockerEnvironment"},
+  "@baota_dockerEnvironment": {
+    "description": "baota_dockerEnvironment"
+  },
   "baota_dockerEnvironmentHint": "One KEY=VALUE per line",
-  "@baota_dockerEnvironmentHint": {"description": "baota_dockerEnvironmentHint"},
+  "@baota_dockerEnvironmentHint": {
+    "description": "baota_dockerEnvironmentHint"
+  },
   "baota_dockerMemory": "Memory limit",
-  "@baota_dockerMemory": {"description": "baota_dockerMemory"},
+  "@baota_dockerMemory": {
+    "description": "baota_dockerMemory"
+  },
   "baota_dockerCpu": "CPU limit",
-  "@baota_dockerCpu": {"description": "baota_dockerCpu"},
+  "@baota_dockerCpu": {
+    "description": "baota_dockerCpu"
+  },
   "baota_dockerCpuHint": "Cores, e.g. 0.5",
-  "@baota_dockerCpuHint": {"description": "baota_dockerCpuHint"},
+  "@baota_dockerCpuHint": {
+    "description": "baota_dockerCpuHint"
+  },
   "baota_dockerPublishAll": "Publish all ports",
-  "@baota_dockerPublishAll": {"description": "baota_dockerPublishAll"},
+  "@baota_dockerPublishAll": {
+    "description": "baota_dockerPublishAll"
+  },
   "baota_dockerAutoRemove": "Remove when stopped",
-  "@baota_dockerAutoRemove": {"description": "baota_dockerAutoRemove"},
+  "@baota_dockerAutoRemove": {
+    "description": "baota_dockerAutoRemove"
+  },
   "baota_dockerPrivileged": "Privileged mode",
-  "@baota_dockerPrivileged": {"description": "baota_dockerPrivileged"},
+  "@baota_dockerPrivileged": {
+    "description": "baota_dockerPrivileged"
+  },
   "baota_dockerTty": "Allocate TTY",
-  "@baota_dockerTty": {"description": "baota_dockerTty"},
+  "@baota_dockerTty": {
+    "description": "baota_dockerTty"
+  },
   "baota_dockerStdin": "Keep stdin open",
-  "@baota_dockerStdin": {"description": "baota_dockerStdin"},
+  "@baota_dockerStdin": {
+    "description": "baota_dockerStdin"
+  },
   "baota_dockerRemark": "Note",
-  "@baota_dockerRemark": {"description": "baota_dockerRemark"},
+  "@baota_dockerRemark": {
+    "description": "baota_dockerRemark"
+  },
   "baota_dockerRemarkHint": "Optional",
-  "@baota_dockerRemarkHint": {"description": "baota_dockerRemarkHint"},
+  "@baota_dockerRemarkHint": {
+    "description": "baota_dockerRemarkHint"
+  },
   "baota_dockerSettings": "Settings",
-  "@baota_dockerSettings": {"description": "baota_dockerSettings"},
+  "@baota_dockerSettings": {
+    "description": "baota_dockerSettings"
+  },
   "baota_dockerCreateSuccess": "Container created",
-  "@baota_dockerCreateSuccess": {"description": "baota_dockerCreateSuccess"},
+  "@baota_dockerCreateSuccess": {
+    "description": "baota_dockerCreateSuccess"
+  },
   "baota_dockerUpdateSuccess": "Container settings updated",
-  "@baota_dockerUpdateSuccess": {"description": "baota_dockerUpdateSuccess"},
+  "@baota_dockerUpdateSuccess": {
+    "description": "baota_dockerUpdateSuccess"
+  },
   "baota_dockerUpdateConfirmTitle": "Recreate container?",
-  "@baota_dockerUpdateConfirmTitle": {"description": "baota_dockerUpdateConfirmTitle"},
+  "@baota_dockerUpdateConfirmTitle": {
+    "description": "baota_dockerUpdateConfirmTitle"
+  },
   "baota_dockerUpdateConfirmBody": "BT Panel will stop and recreate this container. Mounted directories are kept; unmounted data inside the container is lost.",
-  "@baota_dockerUpdateConfirmBody": {"description": "baota_dockerUpdateConfirmBody"},
+  "@baota_dockerUpdateConfirmBody": {
+    "description": "baota_dockerUpdateConfirmBody"
+  },
   "baota_dockerComposeNotice": "This container belongs to a Docker Compose project. Edit it in the Compose project instead.",
-  "@baota_dockerComposeNotice": {"description": "baota_dockerComposeNotice"},
+  "@baota_dockerComposeNotice": {
+    "description": "baota_dockerComposeNotice"
+  },
   "baota_dockerPortBindIpNotice": "This container binds a port to a specific IP (for example 127.0.0.1). The panel edit API cannot preserve that binding, so editing here could expose the service on every interface. Remove the IP binding from the official panel before editing.",
-  "@baota_dockerPortBindIpNotice": {"description": "baota_dockerPortBindIpNotice"},
+  "@baota_dockerPortBindIpNotice": {
+    "description": "baota_dockerPortBindIpNotice"
+  },
   "baota_dockerNameRequired": "Enter a container name",
-  "@baota_dockerNameRequired": {"description": "baota_dockerNameRequired"},
+  "@baota_dockerNameRequired": {
+    "description": "baota_dockerNameRequired"
+  },
   "baota_dockerImageRequired": "Enter an image name",
-  "@baota_dockerImageRequired": {"description": "baota_dockerImageRequired"},
+  "@baota_dockerImageRequired": {
+    "description": "baota_dockerImageRequired"
+  },
   "baota_dockerCpuInvalid": "CPU limit must be a non-negative number",
-  "@baota_dockerCpuInvalid": {"description": "baota_dockerCpuInvalid"},
+  "@baota_dockerCpuInvalid": {
+    "description": "baota_dockerCpuInvalid"
+  },
   "baota_containersCount": "{count} containers",
-  "@baota_containersCount": {"placeholders": {"count": {"type": "int"}}},
+  "@baota_containersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "baota_wafAllLogs": "All blocked requests",
-  "@baota_wafAllLogs": {"description": "baota_wafAllLogs"},
+  "@baota_wafAllLogs": {
+    "description": "baota_wafAllLogs"
+  },
   "baota_wafSearchHint": "Search IP, URL or rule",
-  "@baota_wafSearchHint": {"description": "baota_wafSearchHint"},
+  "@baota_wafSearchHint": {
+    "description": "baota_wafSearchHint"
+  },
   "baota_wafLoadMore": "Load more",
-  "@baota_wafLoadMore": {"description": "baota_wafLoadMore"},
+  "@baota_wafLoadMore": {
+    "description": "baota_wafLoadMore"
+  },
   "baota_wafAllLoaded": "All {count} records loaded",
-  "@baota_wafAllLoaded": {"placeholders": {"count": {"type": "int"}}},
+  "@baota_wafAllLoaded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "baota_wafLogCount": "{count} blocked requests",
-  "@baota_wafLogCount": {"placeholders": {"count": {"type": "int"}}},
+  "@baota_wafLogCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "baota_wafNoSearchResults": "No matching blocked requests",
-  "@baota_wafNoSearchResults": {"description": "baota_wafNoSearchResults"},
+  "@baota_wafNoSearchResults": {
+    "description": "baota_wafNoSearchResults"
+  },
   "baota_wafMatchedValue": "Matched value",
-  "@baota_wafMatchedValue": {"description": "baota_wafMatchedValue"},
+  "@baota_wafMatchedValue": {
+    "description": "baota_wafMatchedValue"
+  },
   "baota_wafBlockade": "Action",
-  "@baota_wafBlockade": {"description": "baota_wafBlockade"},
+  "@baota_wafBlockade": {
+    "description": "baota_wafBlockade"
+  },
   "baota_wafSettingsTitle": "Protection settings",
-  "@baota_wafSettingsTitle": {"description": "baota_wafSettingsTitle"},
+  "@baota_wafSettingsTitle": {
+    "description": "baota_wafSettingsTitle"
+  },
   "baota_wafSettingsSaved": "Settings saved",
-  "@baota_wafSettingsSaved": {"description": "baota_wafSettingsSaved"},
+  "@baota_wafSettingsSaved": {
+    "description": "baota_wafSettingsSaved"
+  },
   "baota_wafGlobalSwitch": "Firewall",
-  "@baota_wafGlobalSwitch": {"description": "baota_wafGlobalSwitch"},
+  "@baota_wafGlobalSwitch": {
+    "description": "baota_wafGlobalSwitch"
+  },
   "baota_wafLogSwitch": "Block log",
-  "@baota_wafLogSwitch": {"description": "baota_wafLogSwitch"},
+  "@baota_wafLogSwitch": {
+    "description": "baota_wafLogSwitch"
+  },
   "baota_wafLogSwitchHint": "Record request details for each block",
-  "@baota_wafLogSwitchHint": {"description": "baota_wafLogSwitchHint"},
+  "@baota_wafLogSwitchHint": {
+    "description": "baota_wafLogSwitchHint"
+  },
   "baota_wafRuleGroup": "Rule switches",
-  "@baota_wafRuleGroup": {"description": "baota_wafRuleGroup"},
+  "@baota_wafRuleGroup": {
+    "description": "baota_wafRuleGroup"
+  },
   "baota_wafRuleGroupHint": "Disabling a rule lowers protection for that attack surface. Proceed carefully.",
-  "@baota_wafRuleGroupHint": {"description": "baota_wafRuleGroupHint"},
+  "@baota_wafRuleGroupHint": {
+    "description": "baota_wafRuleGroupHint"
+  },
   "baota_wafStatusCode": "Response status code",
-  "@baota_wafStatusCode": {"description": "baota_wafStatusCode"},
+  "@baota_wafStatusCode": {
+    "description": "baota_wafStatusCode"
+  },
   "baota_wafRuleScan": "Scanner protection",
-  "@baota_wafRuleScan": {"description": "baota_wafRuleScan"},
+  "@baota_wafRuleScan": {
+    "description": "baota_wafRuleScan"
+  },
   "baota_wafRuleCc": "CC attacks",
-  "@baota_wafRuleCc": {"description": "baota_wafRuleCc"},
+  "@baota_wafRuleCc": {
+    "description": "baota_wafRuleCc"
+  },
   "baota_wafRuleUserAgent": "Bad User-Agent",
-  "@baota_wafRuleUserAgent": {"description": "baota_wafRuleUserAgent"},
+  "@baota_wafRuleUserAgent": {
+    "description": "baota_wafRuleUserAgent"
+  },
   "baota_wafRuleGet": "GET parameters",
-  "@baota_wafRuleGet": {"description": "baota_wafRuleGet"},
+  "@baota_wafRuleGet": {
+    "description": "baota_wafRuleGet"
+  },
   "baota_wafRulePost": "POST data",
-  "@baota_wafRulePost": {"description": "baota_wafRulePost"},
+  "@baota_wafRulePost": {
+    "description": "baota_wafRulePost"
+  },
   "baota_wafRuleCookie": "Cookie",
-  "@baota_wafRuleCookie": {"description": "baota_wafRuleCookie"},
+  "@baota_wafRuleCookie": {
+    "description": "baota_wafRuleCookie"
+  },
   "baota_wafRuleOther": "Other requests",
-  "@baota_wafRuleOther": {"description": "baota_wafRuleOther"},
+  "@baota_wafRuleOther": {
+    "description": "baota_wafRuleOther"
+  },
   "baota_wafRuleDropAbroad": "Block overseas",
-  "@baota_wafRuleDropAbroad": {"description": "baota_wafRuleDropAbroad"},
+  "@baota_wafRuleDropAbroad": {
+    "description": "baota_wafRuleDropAbroad"
+  },
   "baota_wafRuleDropChina": "Block domestic",
-  "@baota_wafRuleDropChina": {"description": "baota_wafRuleDropChina"},
+  "@baota_wafRuleDropChina": {
+    "description": "baota_wafRuleDropChina"
+  },
   "baota_wafRuleSql": "SQL injection",
-  "@baota_wafRuleSql": {"description": "baota_wafRuleSql"},
+  "@baota_wafRuleSql": {
+    "description": "baota_wafRuleSql"
+  },
   "baota_wafRuleXss": "XSS attacks",
-  "@baota_wafRuleXss": {"description": "baota_wafRuleXss"},
+  "@baota_wafRuleXss": {
+    "description": "baota_wafRuleXss"
+  },
   "baota_wafRuleRce": "Command execution",
-  "@baota_wafRuleRce": {"description": "baota_wafRuleRce"},
+  "@baota_wafRuleRce": {
+    "description": "baota_wafRuleRce"
+  },
   "baota_wafRuleUpload": "File uploads",
-  "@baota_wafRuleUpload": {"description": "baota_wafRuleUpload"},
+  "@baota_wafRuleUpload": {
+    "description": "baota_wafRuleUpload"
+  },
   "baota_wafRuleOtherRule": "Other protection",
-  "@baota_wafRuleOtherRule": {"description": "baota_wafRuleOtherRule"},
+  "@baota_wafRuleOtherRule": {
+    "description": "baota_wafRuleOtherRule"
+  },
   "baota_monitorCpuBreakdown": "CPU time",
-  "@baota_monitorCpuBreakdown": {"description": "baota_monitorCpuBreakdown"},
+  "@baota_monitorCpuBreakdown": {
+    "description": "baota_monitorCpuBreakdown"
+  },
   "baota_monitorCpuUser": "User",
-  "@baota_monitorCpuUser": {"description": "baota_monitorCpuUser"},
+  "@baota_monitorCpuUser": {
+    "description": "baota_monitorCpuUser"
+  },
   "baota_monitorCpuSystem": "System",
-  "@baota_monitorCpuSystem": {"description": "baota_monitorCpuSystem"},
+  "@baota_monitorCpuSystem": {
+    "description": "baota_monitorCpuSystem"
+  },
   "baota_monitorCpuIoWait": "IO wait",
-  "@baota_monitorCpuIoWait": {"description": "baota_monitorCpuIoWait"},
+  "@baota_monitorCpuIoWait": {
+    "description": "baota_monitorCpuIoWait"
+  },
   "baota_monitorCpuIdle": "Idle",
-  "@baota_monitorCpuIdle": {"description": "baota_monitorCpuIdle"},
+  "@baota_monitorCpuIdle": {
+    "description": "baota_monitorCpuIdle"
+  },
   "baota_monitorMemoryBreakdown": "Memory composition",
-  "@baota_monitorMemoryBreakdown": {"description": "baota_monitorMemoryBreakdown"},
+  "@baota_monitorMemoryBreakdown": {
+    "description": "baota_monitorMemoryBreakdown"
+  },
   "baota_monitorMemoryBuffers": "Buffers",
-  "@baota_monitorMemoryBuffers": {"description": "baota_monitorMemoryBuffers"},
+  "@baota_monitorMemoryBuffers": {
+    "description": "baota_monitorMemoryBuffers"
+  },
   "baota_monitorMemoryCached": "Cached",
-  "@baota_monitorMemoryCached": {"description": "baota_monitorMemoryCached"},
+  "@baota_monitorMemoryCached": {
+    "description": "baota_monitorMemoryCached"
+  },
   "baota_monitorMemoryAvailable": "Available",
-  "@baota_monitorMemoryAvailable": {"description": "baota_monitorMemoryAvailable"},
+  "@baota_monitorMemoryAvailable": {
+    "description": "baota_monitorMemoryAvailable"
+  },
   "baota_monitorDiskIo": "Disk IO",
-  "@baota_monitorDiskIo": {"description": "baota_monitorDiskIo"},
+  "@baota_monitorDiskIo": {
+    "description": "baota_monitorDiskIo"
+  },
   "baota_monitorDiskRead": "Read",
-  "@baota_monitorDiskRead": {"description": "baota_monitorDiskRead"},
+  "@baota_monitorDiskRead": {
+    "description": "baota_monitorDiskRead"
+  },
   "baota_monitorDiskWrite": "Write",
-  "@baota_monitorDiskWrite": {"description": "baota_monitorDiskWrite"},
+  "@baota_monitorDiskWrite": {
+    "description": "baota_monitorDiskWrite"
+  },
   "baota_monitorInterfaces": "Network interfaces",
-  "@baota_monitorInterfaces": {"description": "baota_monitorInterfaces"},
+  "@baota_monitorInterfaces": {
+    "description": "baota_monitorInterfaces"
+  },
   "baota_monitorSystemInfo": "System info",
-  "@baota_monitorSystemInfo": {"description": "baota_monitorSystemInfo"},
+  "@baota_monitorSystemInfo": {
+    "description": "baota_monitorSystemInfo"
+  },
   "baota_monitorPanelVersion": "Panel",
-  "@baota_monitorPanelVersion": {"description": "baota_monitorPanelVersion"},
+  "@baota_monitorPanelVersion": {
+    "description": "baota_monitorPanelVersion"
+  },
   "baota_monitorUptime": "Uptime",
-  "@baota_monitorUptime": {"description": "baota_monitorUptime"},
+  "@baota_monitorUptime": {
+    "description": "baota_monitorUptime"
+  },
   "baota_monitorSites": "Sites",
-  "@baota_monitorSites": {"description": "baota_monitorSites"},
+  "@baota_monitorSites": {
+    "description": "baota_monitorSites"
+  },
   "baota_monitorDatabases": "Databases",
-  "@baota_monitorDatabases": {"description": "baota_monitorDatabases"},
+  "@baota_monitorDatabases": {
+    "description": "baota_monitorDatabases"
+  },
   "baota_monitorDockerRunning": "Docker",
-  "@baota_monitorDockerRunning": {"description": "baota_monitorDockerRunning"},
+  "@baota_monitorDockerRunning": {
+    "description": "baota_monitorDockerRunning"
+  },
   "baota_monitorLoadLimit": "Limit {count}",
-  "@baota_monitorLoadLimit": {"placeholders": {"count": {"type": "int"}}},
+  "@baota_monitorLoadLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "baota_monitorLoadSafe": "Safe {value}",
-  "@baota_monitorLoadSafe": {"placeholders": {"value": {"type": "String"}}},
+  "@baota_monitorLoadSafe": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "baota_sslTitle": "HTTPS certificate",
-  "@baota_sslTitle": {"description": "baota_sslTitle"},
+  "@baota_sslTitle": {
+    "description": "baota_sslTitle"
+  },
   "baota_sslStatus": "Certificate status",
-  "@baota_sslStatus": {"description": "baota_sslStatus"},
+  "@baota_sslStatus": {
+    "description": "baota_sslStatus"
+  },
   "baota_sslNotDeployed": "No certificate deployed",
-  "@baota_sslNotDeployed": {"description": "baota_sslNotDeployed"},
+  "@baota_sslNotDeployed": {
+    "description": "baota_sslNotDeployed"
+  },
   "baota_sslProvider": "Certificate type",
-  "@baota_sslProvider": {"description": "baota_sslProvider"},
+  "@baota_sslProvider": {
+    "description": "baota_sslProvider"
+  },
   "baota_sslExpires": "Expires",
-  "@baota_sslExpires": {"description": "baota_sslExpires"},
+  "@baota_sslExpires": {
+    "description": "baota_sslExpires"
+  },
   "baota_sslDomains": "Domains",
-  "@baota_sslDomains": {"description": "baota_sslDomains"},
+  "@baota_sslDomains": {
+    "description": "baota_sslDomains"
+  },
   "baota_sslDeployTitle": "Deploy certificate",
-  "@baota_sslDeployTitle": {"description": "baota_sslDeployTitle"},
+  "@baota_sslDeployTitle": {
+    "description": "baota_sslDeployTitle"
+  },
   "baota_sslDeployHint": "Paste a PEM certificate chain and its private key. The panel validates the pair and enables HTTPS.",
-  "@baota_sslDeployHint": {"description": "baota_sslDeployHint"},
+  "@baota_sslDeployHint": {
+    "description": "baota_sslDeployHint"
+  },
   "baota_sslCertificate": "Certificate (PEM)",
-  "@baota_sslCertificate": {"description": "baota_sslCertificate"},
+  "@baota_sslCertificate": {
+    "description": "baota_sslCertificate"
+  },
   "baota_sslPrivateKey": "Private key (PEM)",
-  "@baota_sslPrivateKey": {"description": "baota_sslPrivateKey"},
+  "@baota_sslPrivateKey": {
+    "description": "baota_sslPrivateKey"
+  },
   "baota_sslCertificatePlaceholder": "-----BEGIN CERTIFICATE-----",
-  "@baota_sslCertificatePlaceholder": {"description": "baota_sslCertificatePlaceholder"},
+  "@baota_sslCertificatePlaceholder": {
+    "description": "baota_sslCertificatePlaceholder"
+  },
   "baota_sslPrivateKeyPlaceholder": "-----BEGIN PRIVATE KEY-----",
-  "@baota_sslPrivateKeyPlaceholder": {"description": "baota_sslPrivateKeyPlaceholder"},
+  "@baota_sslPrivateKeyPlaceholder": {
+    "description": "baota_sslPrivateKeyPlaceholder"
+  },
   "baota_sslDeploy": "Deploy and enable",
-  "@baota_sslDeploy": {"description": "baota_sslDeploy"},
+  "@baota_sslDeploy": {
+    "description": "baota_sslDeploy"
+  },
   "baota_sslDeployConfirmTitle": "Replace the current certificate?",
-  "@baota_sslDeployConfirmTitle": {"description": "baota_sslDeployConfirmTitle"},
+  "@baota_sslDeployConfirmTitle": {
+    "description": "baota_sslDeployConfirmTitle"
+  },
   "baota_sslDeployConfirmContent": "HTTPS is already enabled. The new certificate will replace the current one immediately.",
-  "@baota_sslDeployConfirmContent": {"description": "baota_sslDeployConfirmContent"},
+  "@baota_sslDeployConfirmContent": {
+    "description": "baota_sslDeployConfirmContent"
+  },
   "baota_sslDeployed": "Certificate deployed and HTTPS enabled",
-  "@baota_sslDeployed": {"description": "baota_sslDeployed"},
+  "@baota_sslDeployed": {
+    "description": "baota_sslDeployed"
+  },
   "baota_sslInvalid": "Paste both the certificate and the private key",
-  "@baota_sslInvalid": {"description": "baota_sslInvalid"},
+  "@baota_sslInvalid": {
+    "description": "baota_sslInvalid"
+  },
   "baota_sslForceHttps": "Force HTTPS",
-  "@baota_sslForceHttps": {"description": "baota_sslForceHttps"},
+  "@baota_sslForceHttps": {
+    "description": "baota_sslForceHttps"
+  },
   "baota_sslForceHttpsHint": "Redirect HTTP requests to HTTPS",
-  "@baota_sslForceHttpsHint": {"description": "baota_sslForceHttpsHint"},
+  "@baota_sslForceHttpsHint": {
+    "description": "baota_sslForceHttpsHint"
+  },
   "baota_sslForceHttpsSaved": "HTTPS redirect updated",
-  "@baota_sslForceHttpsSaved": {"description": "baota_sslForceHttpsSaved"},
+  "@baota_sslForceHttpsSaved": {
+    "description": "baota_sslForceHttpsSaved"
+  },
   "baota_sslClose": "Disable SSL",
-  "@baota_sslClose": {"description": "baota_sslClose"},
+  "@baota_sslClose": {
+    "description": "baota_sslClose"
+  },
   "baota_sslCloseConfirm": "After disabling SSL, this site will only be reachable over HTTP.",
-  "@baota_sslCloseConfirm": {"description": "baota_sslCloseConfirm"},
+  "@baota_sslCloseConfirm": {
+    "description": "baota_sslCloseConfirm"
+  },
   "baota_sslClosed": "SSL disabled",
-  "@baota_sslClosed": {"description": "baota_sslClosed"},
+  "@baota_sslClosed": {
+    "description": "baota_sslClosed"
+  },
   "baota_sslLoadFailed": "Failed to load certificate information",
-  "@baota_sslLoadFailed": {"description": "baota_sslLoadFailed"},
+  "@baota_sslLoadFailed": {
+    "description": "baota_sslLoadFailed"
+  },
   "baota_sslTlsVersions": "TLS versions",
-  "@baota_sslTlsVersions": {"description": "baota_sslTlsVersions"},
+  "@baota_sslTlsVersions": {
+    "description": "baota_sslTlsVersions"
+  },
   "baota_sslProviderLetsEncrypt": "Let's Encrypt",
-  "@baota_sslProviderLetsEncrypt": {"description": "baota_sslProviderLetsEncrypt"},
+  "@baota_sslProviderLetsEncrypt": {
+    "description": "baota_sslProviderLetsEncrypt"
+  },
   "baota_sslProviderDns": "DNS",
-  "@baota_sslProviderDns": {"description": "baota_sslProviderDns"},
+  "@baota_sslProviderDns": {
+    "description": "baota_sslProviderDns"
+  },
   "baota_sslProviderSelfSigned": "Self-signed",
-  "@baota_sslProviderSelfSigned": {"description": "baota_sslProviderSelfSigned"},
+  "@baota_sslProviderSelfSigned": {
+    "description": "baota_sslProviderSelfSigned"
+  },
   "baota_sslProviderCustom": "Custom",
-  "@baota_sslProviderCustom": {"description": "baota_sslProviderCustom"},
+  "@baota_sslProviderCustom": {
+    "description": "baota_sslProviderCustom"
+  },
   "settings_update_title": "Check for updates",
-  "@settings_update_title": {"description": "settings_update_title"},
+  "@settings_update_title": {
+    "description": "settings_update_title"
+  },
   "settings_update_subtitle": "Check GitHub for new releases, including pre-release builds",
-  "@settings_update_subtitle": {"description": "settings_update_subtitle"},
+  "@settings_update_subtitle": {
+    "description": "settings_update_subtitle"
+  },
   "update_newVersionTitle": "Update available",
-  "@update_newVersionTitle": {"description": "update_newVersionTitle"},
+  "@update_newVersionTitle": {
+    "description": "update_newVersionTitle"
+  },
   "update_currentVersion": "Current version",
-  "@update_currentVersion": {"description": "update_currentVersion"},
+  "@update_currentVersion": {
+    "description": "update_currentVersion"
+  },
   "update_latestVersion": "Latest version",
-  "@update_latestVersion": {"description": "update_latestVersion"},
+  "@update_latestVersion": {
+    "description": "update_latestVersion"
+  },
   "update_prerelease": "Pre-release",
-  "@update_prerelease": {"description": "update_prerelease"},
+  "@update_prerelease": {
+    "description": "update_prerelease"
+  },
   "update_notes": "What's new",
-  "@update_notes": {"description": "update_notes"},
+  "@update_notes": {
+    "description": "update_notes"
+  },
   "update_later": "Later",
-  "@update_later": {"description": "update_later"},
+  "@update_later": {
+    "description": "update_later"
+  },
   "update_download": "Download",
-  "@update_download": {"description": "update_download"},
+  "@update_download": {
+    "description": "update_download"
+  },
   "update_upToDate": "You're up to date",
-  "@update_upToDate": {"description": "update_upToDate"},
+  "@update_upToDate": {
+    "description": "update_upToDate"
+  },
   "update_checkFailed": "Failed to check for updates",
-  "@update_checkFailed": {"description": "update_checkFailed"},
+  "@update_checkFailed": {
+    "description": "update_checkFailed"
+  },
   "update_openFailed": "Unable to open the download page",
-  "@update_openFailed": {"description": "update_openFailed"},
+  "@update_openFailed": {
+    "description": "update_openFailed"
+  },
   "baota_pluginCenterTitle": "Plugin center",
-  "@baota_pluginCenterTitle": {"description": "baota_pluginCenterTitle"},
+  "@baota_pluginCenterTitle": {
+    "description": "baota_pluginCenterTitle"
+  },
   "baota_pluginCenterSubtitle": "Monitoring, protection and add-ons",
-  "@baota_pluginCenterSubtitle": {"description": "baota_pluginCenterSubtitle"},
+  "@baota_pluginCenterSubtitle": {
+    "description": "baota_pluginCenterSubtitle"
+  },
   "baota_pluginInstalled": "Installed",
-  "@baota_pluginInstalled": {"description": "baota_pluginInstalled"},
+  "@baota_pluginInstalled": {
+    "description": "baota_pluginInstalled"
+  },
   "baota_pluginNotInstalled": "Not installed",
-  "@baota_pluginNotInstalled": {"description": "baota_pluginNotInstalled"},
+  "@baota_pluginNotInstalled": {
+    "description": "baota_pluginNotInstalled"
+  },
   "baota_pluginInstall": "Install",
-  "@baota_pluginInstall": {"description": "baota_pluginInstall"},
-  "baota_pluginInstalling": "Installing…",
-  "@baota_pluginInstalling": {"description": "baota_pluginInstalling"},
+  "@baota_pluginInstall": {
+    "description": "baota_pluginInstall"
+  },
+  "baota_pluginInstalling": "Installing",
+  "@baota_pluginInstalling": {
+    "description": "baota_pluginInstalling"
+  },
   "baota_pluginInstalledToast": "Installation submitted",
-  "@baota_pluginInstalledToast": {"description": "baota_pluginInstalledToast"},
+  "@baota_pluginInstalledToast": {
+    "description": "baota_pluginInstalledToast"
+  },
   "baota_pluginInstallFailed": "Installation failed",
-  "@baota_pluginInstallFailed": {"description": "baota_pluginInstallFailed"},
+  "@baota_pluginInstallFailed": {
+    "description": "baota_pluginInstallFailed"
+  },
   "baota_pluginOpen": "Open",
-  "@baota_pluginOpen": {"description": "baota_pluginOpen"},
+  "@baota_pluginOpen": {
+    "description": "baota_pluginOpen"
+  },
   "baota_pluginUnavailable": "Not available on this panel",
-  "@baota_pluginUnavailable": {"description": "baota_pluginUnavailable"},
+  "@baota_pluginUnavailable": {
+    "description": "baota_pluginUnavailable"
+  },
   "baota_pluginAdapting": "Installed · mobile UI in progress",
-  "@baota_pluginAdapting": {"description": "baota_pluginAdapting"},
+  "@baota_pluginAdapting": {
+    "description": "baota_pluginAdapting"
+  },
   "baota_pluginCheckFailed": "Status check failed",
-  "@baota_pluginCheckFailed": {"description": "baota_pluginCheckFailed"},
+  "@baota_pluginCheckFailed": {
+    "description": "baota_pluginCheckFailed"
+  },
   "baota_pluginSiteMonitor": "Site monitor",
-  "@baota_pluginSiteMonitor": {"description": "baota_pluginSiteMonitor"},
+  "@baota_pluginSiteMonitor": {
+    "description": "baota_pluginSiteMonitor"
+  },
   "baota_pluginSiteMonitorSubtitle": "Visits, traffic and crawler statistics",
-  "@baota_pluginSiteMonitorSubtitle": {"description": "baota_pluginSiteMonitorSubtitle"},
+  "@baota_pluginSiteMonitorSubtitle": {
+    "description": "baota_pluginSiteMonitorSubtitle"
+  },
   "baota_pluginTamper": "Tamper protection",
-  "@baota_pluginTamper": {"description": "baota_pluginTamper"},
+  "@baota_pluginTamper": {
+    "description": "baota_pluginTamper"
+  },
   "baota_pluginTamperSubtitle": "File change monitoring and restore",
-  "@baota_pluginTamperSubtitle": {"description": "baota_pluginTamperSubtitle"},
+  "@baota_pluginTamperSubtitle": {
+    "description": "baota_pluginTamperSubtitle"
+  },
   "baota_pluginSyssafe": "System hardening",
-  "@baota_pluginSyssafe": {"description": "baota_pluginSyssafe"},
+  "@baota_pluginSyssafe": {
+    "description": "baota_pluginSyssafe"
+  },
   "baota_pluginSyssafeSubtitle": "Critical directory and command protection",
-  "@baota_pluginSyssafeSubtitle": {"description": "baota_pluginSyssafeSubtitle"},
+  "@baota_pluginSyssafeSubtitle": {
+    "description": "baota_pluginSyssafeSubtitle"
+  },
   "baota_pluginOpenclaw": "OpenClaw",
-  "@baota_pluginOpenclaw": {"description": "baota_pluginOpenclaw"},
+  "@baota_pluginOpenclaw": {
+    "description": "baota_pluginOpenclaw"
+  },
   "baota_pluginOpenclawSubtitle": "AI operations assistant inside the panel",
-  "@baota_pluginOpenclawSubtitle": {"description": "baota_pluginOpenclawSubtitle"},
+  "@baota_pluginOpenclawSubtitle": {
+    "description": "baota_pluginOpenclawSubtitle"
+  },
   "baota_pluginInstallConfirmContent": "The plugin will be downloaded and installed from the app store; installation may briefly use server resources.",
-  "@baota_pluginInstallConfirmContent": {"description": "baota_pluginInstallConfirmContent"},
+  "@baota_pluginInstallConfirmContent": {
+    "description": "baota_pluginInstallConfirmContent"
+  },
   "baota_pluginVersion": "Version",
-  "@baota_pluginVersion": {"description": "baota_pluginVersion"},
+  "@baota_pluginVersion": {
+    "description": "baota_pluginVersion"
+  },
   "baota_morePluginsGroup": "Plugins",
-  "@baota_morePluginsGroup": {"description": "baota_morePluginsGroup"},
+  "@baota_morePluginsGroup": {
+    "description": "baota_morePluginsGroup"
+  },
   "baota_morePluginsSubtitle": "Monitoring, firewall, tamper protection, hardening and OpenClaw",
-  "@baota_morePluginsSubtitle": {"description": "baota_morePluginsSubtitle"},
+  "@baota_morePluginsSubtitle": {
+    "description": "baota_morePluginsSubtitle"
+  },
   "baota_wafTodayRequests": "Requests today",
-  "@baota_wafTodayRequests": {"description": "baota_wafTodayRequests"},
+  "@baota_wafTodayRequests": {
+    "description": "baota_wafTodayRequests"
+  },
   "baota_wafMaliciousRequests": "Malicious requests",
-  "@baota_wafMaliciousRequests": {"description": "baota_wafMaliciousRequests"},
+  "@baota_wafMaliciousRequests": {
+    "description": "baota_wafMaliciousRequests"
+  },
   "baota_wafIsolatedTrojan": "Isolated trojans",
-  "@baota_wafIsolatedTrojan": {"description": "baota_wafIsolatedTrojan"},
+  "@baota_wafIsolatedTrojan": {
+    "description": "baota_wafIsolatedTrojan"
+  },
   "baota_wafRealtimeQps": "Real-time QPS",
-  "@baota_wafRealtimeQps": {"description": "baota_wafRealtimeQps"},
+  "@baota_wafRealtimeQps": {
+    "description": "baota_wafRealtimeQps"
+  },
   "baota_wafLast7Days": "Blocks in the last 7 days",
-  "@baota_wafLast7Days": {"description": "baota_wafLast7Days"},
+  "@baota_wafLast7Days": {
+    "description": "baota_wafLast7Days"
+  },
   "baota_wafNoTrendData": "No trend data",
-  "@baota_wafNoTrendData": {"description": "baota_wafNoTrendData"},
+  "@baota_wafNoTrendData": {
+    "description": "baota_wafNoTrendData"
+  },
   "baota_wafRuleHits": "Rule hits",
-  "@baota_wafRuleHits": {"description": "baota_wafRuleHits"},
+  "@baota_wafRuleHits": {
+    "description": "baota_wafRuleHits"
+  },
   "baota_wafTopIps": "Top 5 attack sources",
-  "@baota_wafTopIps": {"description": "baota_wafTopIps"},
+  "@baota_wafTopIps": {
+    "description": "baota_wafTopIps"
+  },
   "baota_wafNoTopIps": "No attack sources",
-  "@baota_wafNoTopIps": {"description": "baota_wafNoTopIps"},
+  "@baota_wafNoTopIps": {
+    "description": "baota_wafNoTopIps"
+  },
   "baota_wafNoRuleData": "No rule hit data",
-  "@baota_wafNoRuleData": {"description": "baota_wafNoRuleData"},
+  "@baota_wafNoRuleData": {
+    "description": "baota_wafNoRuleData"
+  },
   "baota_wafAccumulated": "Total blocks",
-  "@baota_wafAccumulated": {"description": "baota_wafAccumulated"},
+  "@baota_wafAccumulated": {
+    "description": "baota_wafAccumulated"
+  },
   "baota_wafPartialMetrics": "Some metrics depend on the plugin version",
-  "@baota_wafPartialMetrics": {"description": "baota_wafPartialMetrics"},
+  "@baota_wafPartialMetrics": {
+    "description": "baota_wafPartialMetrics"
+  },
   "baota_envDetailConfig": "Configuration file",
-  "@baota_envDetailConfig": {"description": "baota_envDetailConfig"},
+  "@baota_envDetailConfig": {
+    "description": "baota_envDetailConfig"
+  },
   "baota_envDetailErrorLog": "Error log",
-  "@baota_envDetailErrorLog": {"description": "baota_envDetailErrorLog"},
+  "@baota_envDetailErrorLog": {
+    "description": "baota_envDetailErrorLog"
+  },
   "baota_envDetailService": "Service",
-  "@baota_envDetailService": {"description": "baota_envDetailService"},
+  "@baota_envDetailService": {
+    "description": "baota_envDetailService"
+  },
   "baota_envDetailVersion": "Version",
-  "@baota_envDetailVersion": {"description": "baota_envDetailVersion"},
+  "@baota_envDetailVersion": {
+    "description": "baota_envDetailVersion"
+  },
   "baota_envDetailStatus": "Status",
-  "@baota_envDetailStatus": {"description": "baota_envDetailStatus"},
+  "@baota_envDetailStatus": {
+    "description": "baota_envDetailStatus"
+  },
   "baota_envDetailReload": "Reload config",
-  "@baota_envDetailReload": {"description": "baota_envDetailReload"},
+  "@baota_envDetailReload": {
+    "description": "baota_envDetailReload"
+  },
   "baota_envDetailReloaded": "Configuration reloaded",
-  "@baota_envDetailReloaded": {"description": "baota_envDetailReloaded"},
+  "@baota_envDetailReloaded": {
+    "description": "baota_envDetailReloaded"
+  },
   "baota_envDetailView": "View",
-  "@baota_envDetailView": {"description": "baota_envDetailView"},
+  "@baota_envDetailView": {
+    "description": "baota_envDetailView"
+  },
   "baota_envDetailNoConfig": "No known configuration file for this service",
-  "@baota_envDetailNoConfig": {"description": "baota_envDetailNoConfig"},
+  "@baota_envDetailNoConfig": {
+    "description": "baota_envDetailNoConfig"
+  },
   "baota_envDetailNoLog": "The panel did not return a log path for this service",
-  "@baota_envDetailNoLog": {"description": "baota_envDetailNoLog"},
+  "@baota_envDetailNoLog": {
+    "description": "baota_envDetailNoLog"
+  },
   "baota_envDetailReadOnly": "Read-only preview; edit in the panel",
-  "@baota_envDetailReadOnly": {"description": "baota_envDetailReadOnly"},
+  "@baota_envDetailReadOnly": {
+    "description": "baota_envDetailReadOnly"
+  },
   "baota_envDetailOpenFailed": "Failed to read",
-  "@baota_envDetailOpenFailed": {"description": "baota_envDetailOpenFailed"},
+  "@baota_envDetailOpenFailed": {
+    "description": "baota_envDetailOpenFailed"
+  },
   "baota_wafFeatures": "Protection",
-  "@baota_wafFeatures": {"description": "baota_wafFeatures"},
+  "@baota_wafFeatures": {
+    "description": "baota_wafFeatures"
+  },
   "baota_wafReadOnlyHint": "Read-only list; edit in the panel",
-  "@baota_wafReadOnlyHint": {"description": "baota_wafReadOnlyHint"},
+  "@baota_wafReadOnlyHint": {
+    "description": "baota_wafReadOnlyHint"
+  },
   "baota_wafSiteProtection": "Site protection",
-  "@baota_wafSiteProtection": {"description": "baota_wafSiteProtection"},
+  "@baota_wafSiteProtection": {
+    "description": "baota_wafSiteProtection"
+  },
   "baota_wafLists": "Allow / block lists",
-  "@baota_wafLists": {"description": "baota_wafLists"},
+  "@baota_wafLists": {
+    "description": "baota_wafLists"
+  },
   "baota_wafReports": "Attack reports",
-  "@baota_wafReports": {"description": "baota_wafReports"},
+  "@baota_wafReports": {
+    "description": "baota_wafReports"
+  },
   "baota_wafRegion": "Region limits",
-  "@baota_wafRegion": {"description": "baota_wafRegion"},
+  "@baota_wafRegion": {
+    "description": "baota_wafRegion"
+  },
   "baota_wafTraffic": "Traffic limits",
-  "@baota_wafTraffic": {"description": "baota_wafTraffic"},
+  "@baota_wafTraffic": {
+    "description": "baota_wafTraffic"
+  },
   "baota_wafCustomRules": "Custom rules",
-  "@baota_wafCustomRules": {"description": "baota_wafCustomRules"},
+  "@baota_wafCustomRules": {
+    "description": "baota_wafCustomRules"
+  },
   "baota_wafExclusiveRules": "Exclusive rules",
-  "@baota_wafExclusiveRules": {"description": "baota_wafExclusiveRules"},
+  "@baota_wafExclusiveRules": {
+    "description": "baota_wafExclusiveRules"
+  },
   "baota_wafGlobalSettings": "Global settings",
-  "@baota_wafGlobalSettings": {"description": "baota_wafGlobalSettings"},
+  "@baota_wafGlobalSettings": {
+    "description": "baota_wafGlobalSettings"
+  },
   "baota_wafEmptyRows": "No data",
-  "@baota_wafEmptyRows": {"description": "baota_wafEmptyRows"},
+  "@baota_wafEmptyRows": {
+    "description": "baota_wafEmptyRows"
+  },
   "baota_wafListLoadFailed": "Failed to load",
-  "@baota_wafListLoadFailed": {"description": "baota_wafListLoadFailed"},
+  "@baota_wafListLoadFailed": {
+    "description": "baota_wafListLoadFailed"
+  },
   "baota_wafIpWhite": "IP allowlist",
-  "@baota_wafIpWhite": {"description": "baota_wafIpWhite"},
+  "@baota_wafIpWhite": {
+    "description": "baota_wafIpWhite"
+  },
   "baota_wafIpBlack": "IP blocklist",
-  "@baota_wafIpBlack": {"description": "baota_wafIpBlack"},
+  "@baota_wafIpBlack": {
+    "description": "baota_wafIpBlack"
+  },
   "baota_wafUaWhite": "UA allowlist",
-  "@baota_wafUaWhite": {"description": "baota_wafUaWhite"},
+  "@baota_wafUaWhite": {
+    "description": "baota_wafUaWhite"
+  },
   "baota_wafUaBlack": "UA blocklist",
-  "@baota_wafUaBlack": {"description": "baota_wafUaBlack"},
+  "@baota_wafUaBlack": {
+    "description": "baota_wafUaBlack"
+  },
   "baota_wafUrlWhite": "URL allowlist",
-  "@baota_wafUrlWhite": {"description": "baota_wafUrlWhite"},
+  "@baota_wafUrlWhite": {
+    "description": "baota_wafUrlWhite"
+  },
   "baota_wafUrlBlack": "URL blocklist",
-  "@baota_wafUrlBlack": {"description": "baota_wafUrlBlack"},
+  "@baota_wafUrlBlack": {
+    "description": "baota_wafUrlBlack"
+  },
   "baota_wafTopIpsRecent": "Recent log IP ranking",
-  "@baota_wafTopIpsRecent": {"description": "baota_wafTopIpsRecent"},
+  "@baota_wafTopIpsRecent": {
+    "description": "baota_wafTopIpsRecent"
+  },
   "baota_wafTopIpsSample": "Based on the latest {count} blocked requests",
-  "@baota_wafTopIpsSample": {"description": "baota_wafTopIpsSample", "placeholders": {"count": {"type": "int"}}},
+  "@baota_wafTopIpsSample": {
+    "description": "baota_wafTopIpsSample",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "baota_sshRootLoginPasswordAndKey": "Password and key",
-  "@baota_sshRootLoginPasswordAndKey": {"description": "baota_sshRootLoginPasswordAndKey"},
+  "@baota_sshRootLoginPasswordAndKey": {
+    "description": "baota_sshRootLoginPasswordAndKey"
+  },
   "baota_sshRootLoginKeyOnly": "Key only",
-  "@baota_sshRootLoginKeyOnly": {"description": "baota_sshRootLoginKeyOnly"},
+  "@baota_sshRootLoginKeyOnly": {
+    "description": "baota_sshRootLoginKeyOnly"
+  },
   "baota_sshRootLoginForcedCommands": "Key only (forced commands)",
-  "@baota_sshRootLoginForcedCommands": {"description": "baota_sshRootLoginForcedCommands"},
+  "@baota_sshRootLoginForcedCommands": {
+    "description": "baota_sshRootLoginForcedCommands"
+  },
   "baota_cronKindShell": "Shell script",
-  "@baota_cronKindShell": {"description": "baota_cronKindShell"},
+  "@baota_cronKindShell": {
+    "description": "baota_cronKindShell"
+  },
   "baota_cronKindUrl": "Request URL",
-  "@baota_cronKindUrl": {"description": "baota_cronKindUrl"},
+  "@baota_cronKindUrl": {
+    "description": "baota_cronKindUrl"
+  },
   "baota_cronKindSiteBackup": "Back up site",
-  "@baota_cronKindSiteBackup": {"description": "baota_cronKindSiteBackup"},
+  "@baota_cronKindSiteBackup": {
+    "description": "baota_cronKindSiteBackup"
+  },
   "baota_cronKindDatabaseBackup": "Back up database",
-  "@baota_cronKindDatabaseBackup": {"description": "baota_cronKindDatabaseBackup"},
+  "@baota_cronKindDatabaseBackup": {
+    "description": "baota_cronKindDatabaseBackup"
+  },
   "baota_cronTarget": "Site / database name",
-  "@baota_cronTarget": {"description": "baota_cronTarget"},
+  "@baota_cronTarget": {
+    "description": "baota_cronTarget"
+  },
   "baota_cronTargetHint": "Required for backups, e.g. example.com or db_name",
-  "@baota_cronTargetHint": {"description": "baota_cronTargetHint"},
-  "servers_memoSwipeHint": "Swipe left to open; tap to edit",
-  "@servers_memoSwipeHint": {"description": "servers_memoSwipeHint"}
+  "@baota_cronTargetHint": {
+    "description": "baota_cronTargetHint"
+  },
+  "baota_cronShellCommand": "Command",
+  "@baota_cronShellCommand": {
+    "description": "baota_cronShellCommand"
+  },
+  "baota_cronUrlAddress": "URL",
+  "@baota_cronUrlAddress": {
+    "description": "baota_cronUrlAddress"
+  },
+  "baota_cronSiteName": "Site",
+  "@baota_cronSiteName": {
+    "description": "baota_cronSiteName"
+  },
+  "baota_cronDatabaseName": "Database",
+  "@baota_cronDatabaseName": {
+    "description": "baota_cronDatabaseName"
+  },
+  "baota_cronTypeHint": "Pick a task type, then fill in its fields",
+  "@baota_cronTypeHint": {
+    "description": "baota_cronTypeHint"
+  },
+  "baota_cronSaveCount": "Keep copies",
+  "@baota_cronSaveCount": {
+    "description": "baota_cronSaveCount"
+  },
+  "baota_databaseCopyName": "Copy database name",
+  "@baota_databaseCopyName": {
+    "description": "baota_databaseCopyName"
+  },
+  "baota_databaseInfo": "Database info",
+  "@baota_databaseInfo": {
+    "description": "baota_databaseInfo"
+  },
+  "baota_databaseActions": "Actions",
+  "@baota_databaseActions": {
+    "description": "baota_databaseActions"
+  },
+  "baota_databaseBackupSubtitle": "Create a manual backup",
+  "@baota_databaseBackupSubtitle": {
+    "description": "baota_databaseBackupSubtitle"
+  },
+  "baota_mysqlUsersSubtitle": "Manage accounts and allowed hosts",
+  "@baota_mysqlUsersSubtitle": {
+    "description": "baota_mysqlUsersSubtitle"
+  },
+  "baota_databaseDeleteSubtitle": "Delete the database and its user",
+  "@baota_databaseDeleteSubtitle": {
+    "description": "baota_databaseDeleteSubtitle"
+  },
+  "servers_emptySubtitle": "Add a panel or SSH server to see live status and resource overview here.",
+  "@servers_emptySubtitle": {
+    "description": "servers_emptySubtitle"
+  },
+  "servers_loadFailedTitle": "Couldn't load servers",
+  "@servers_loadFailedTitle": {
+    "description": "servers_loadFailedTitle"
+  },
+  "servers_showIp": "Show IP",
+  "@servers_showIp": {
+    "description": "servers_showIp"
+  },
+  "servers_hideIp": "Hide IP",
+  "@servers_hideIp": {
+    "description": "servers_hideIp"
+  },
+  "baota_wafAdded": "Added",
+  "@baota_wafAdded": {
+    "description": "baota_wafAdded"
+  },
+  "baota_wafExpires": "Expires",
+  "@baota_wafExpires": {
+    "description": "baota_wafExpires"
+  },
+  "baota_wafLimitLabel": "Limit",
+  "@baota_wafLimitLabel": {
+    "description": "baota_wafLimitLabel"
+  },
+  "containers_cgroupDriver": "Cgroup Driver",
+  "@containers_cgroupDriver": {
+    "description": "containers_cgroupDriver"
+  },
+  "containers_liveRestore": "Live Restore",
+  "@containers_liveRestore": {
+    "description": "containers_liveRestore"
+  },
+  "containers_fixedCidrV6": "Fixed CIDR v6",
+  "@containers_fixedCidrV6": {
+    "description": "containers_fixedCidrV6"
+  },
+  "containers_ip6tables": "ip6tables",
+  "@containers_ip6tables": {
+    "description": "containers_ip6tables"
+  },
+  "containers_iptables": "iptables",
+  "@containers_iptables": {
+    "description": "containers_iptables"
+  },
+  "containers_ipv6": "IPv6",
+  "@containers_ipv6": {
+    "description": "containers_ipv6"
+  },
+  "containers_experimental": "Experimental",
+  "@containers_experimental": {
+    "description": "containers_experimental"
+  },
+  "baota_moreContainersSubtitle": "Container list, start/stop and settings",
+  "@baota_moreContainersSubtitle": {
+    "description": "baota_moreContainersSubtitle"
+  },
+  "servers_addServer": "Add server",
+  "@servers_addServer": {
+    "description": "servers_addServer"
+  },
+  "baota_envDetailAccessLog": "Access log",
+  "@baota_envDetailAccessLog": {
+    "description": "baota_envDetailAccessLog"
+  },
+  "baota_envDetailSlowLog": "Slow query log",
+  "@baota_envDetailSlowLog": {
+    "description": "baota_envDetailSlowLog"
+  },
+  "baota_envDetailFpmPool": "PHP-FPM pool config",
+  "@baota_envDetailFpmPool": {
+    "description": "baota_envDetailFpmPool"
+  },
+  "baota_envDetailDataDir": "Data directory",
+  "@baota_envDetailDataDir": {
+    "description": "baota_envDetailDataDir"
+  },
+  "baota_envDetailConfigSaved": "Configuration saved",
+  "@baota_envDetailConfigSaved": {
+    "description": "baota_envDetailConfigSaved"
+  },
+  "baota_envDetailReloadConfirm": "The configuration was saved. Reload the service now to apply it?",
+  "@baota_envDetailReloadConfirm": {
+    "description": "baota_envDetailReloadConfirm"
+  },
+  "baota_envDetailRestart": "Restart",
+  "@baota_envDetailRestart": {
+    "description": "baota_envDetailRestart"
+  },
+  "baota_envDetailSiteConfigDir": "Site config directory",
+  "@baota_envDetailSiteConfigDir": {
+    "description": "baota_envDetailSiteConfigDir"
+  },
+  "baota_envDetailRuntimeParams": "Runtime parameters",
+  "@baota_envDetailRuntimeParams": {
+    "description": "baota_envDetailRuntimeParams"
+  },
+  "baota_siteCreateTitle": "Create site",
+  "@baota_siteCreateTitle": {
+    "description": "Create site"
+  },
+  "baota_siteCreateStatic": "Static site",
+  "@baota_siteCreateStatic": {
+    "description": "Static site"
+  },
+  "baota_siteCreateProxy": "Reverse proxy",
+  "@baota_siteCreateProxy": {
+    "description": "Reverse proxy"
+  },
+  "baota_siteCreateDomain": "Primary domain",
+  "@baota_siteCreateDomain": {
+    "description": "Primary domain"
+  },
+  "baota_siteCreateOtherDomains": "Other domains (one per line)",
+  "@baota_siteCreateOtherDomains": {
+    "description": "Other domains (one per line)"
+  },
+  "baota_siteCreatePath": "Site directory",
+  "@baota_siteCreatePath": {
+    "description": "Site directory"
+  },
+  "baota_siteCreatePort": "Port",
+  "@baota_siteCreatePort": {
+    "description": "Port"
+  },
+  "baota_siteCreateRemark": "Remark",
+  "@baota_siteCreateRemark": {
+    "description": "Remark"
+  },
+  "baota_siteCreateProxyTarget": "Proxy target",
+  "@baota_siteCreateProxyTarget": {
+    "description": "Proxy target"
+  },
+  "baota_siteCreateProxyPath": "Proxy path",
+  "@baota_siteCreateProxyPath": {
+    "description": "Proxy path"
+  },
+  "baota_siteCreateProxyHint": "Nginx config and firewall rules are created automatically.",
+  "@baota_siteCreateProxyHint": {
+    "description": "Nginx config and firewall rules are created automatically."
+  },
+  "baota_siteCreateDatabase": "Create database",
+  "@baota_siteCreateDatabase": {
+    "description": "Create database"
+  },
+  "baota_siteCreateSubmit": "Create site",
+  "@baota_siteCreateSubmit": {
+    "description": "Create site"
+  },
+  "baota_siteCreateDomainRequired": "Enter the primary domain",
+  "@baota_siteCreateDomainRequired": {
+    "description": "Enter the primary domain"
+  },
+  "baota_siteCreateSuccess": "Site created",
+  "@baota_siteCreateSuccess": {
+    "description": "Site created"
+  },
+  "baota_rewriteTitle": "URL rewrite",
+  "@baota_rewriteTitle": {
+    "description": "URL rewrite"
+  },
+  "baota_rewriteSubtitle": "Templates and custom rules",
+  "@baota_rewriteSubtitle": {
+    "description": "Templates and custom rules"
+  },
+  "baota_rewriteTemplates": "Templates",
+  "@baota_rewriteTemplates": {
+    "description": "Templates"
+  },
+  "baota_rewriteCustom": "Custom rules",
+  "@baota_rewriteCustom": {
+    "description": "Custom rules"
+  },
+  "baota_rewriteApply": "Apply template",
+  "@baota_rewriteApply": {
+    "description": "Apply template"
+  },
+  "baota_rewriteSaved": "Rewrite rules saved",
+  "@baota_rewriteSaved": {
+    "description": "Rewrite rules saved"
+  },
+  "baota_rewriteLoadFailed": "Failed to load rewrite rules",
+  "@baota_rewriteLoadFailed": {
+    "description": "Failed to load rewrite rules"
+  },
+  "baota_rewriteSaveCustom": "Save and apply",
+  "@baota_rewriteSaveCustom": {
+    "description": "Save and apply"
+  },
+  "baota_backupTitle": "Backups",
+  "@baota_backupTitle": {
+    "description": "Backups"
+  },
+  "baota_backupAll": "All",
+  "@baota_backupAll": {
+    "description": "All"
+  },
+  "baota_backupSite": "Sites",
+  "@baota_backupSite": {
+    "description": "Sites"
+  },
+  "baota_backupDatabase": "Databases",
+  "@baota_backupDatabase": {
+    "description": "Databases"
+  },
+  "baota_backupLoadFailed": "Failed to load backups",
+  "@baota_backupLoadFailed": {
+    "description": "Failed to load backups"
+  },
+  "baota_backupEmpty": "No backups",
+  "@baota_backupEmpty": {
+    "description": "No backups"
+  },
+  "baota_backupUnsupported": "This backup type cannot be restored here",
+  "@baota_backupUnsupported": {
+    "description": "This backup type cannot be restored here"
+  },
+  "baota_backupRestore": "Restore",
+  "@baota_backupRestore": {
+    "description": "Restore"
+  },
+  "baota_backupRestoreStarted": "Restore started",
+  "@baota_backupRestoreStarted": {
+    "description": "Restore started"
+  },
+  "baota_backupTargetDatabase": "Target database",
+  "@baota_backupTargetDatabase": {
+    "description": "Target database"
+  },
+  "baota_backupTargetSite": "Target site",
+  "@baota_backupTargetSite": {
+    "description": "Target site"
+  },
+  "baota_backupNow": "Back up now",
+  "@baota_backupNow": {
+    "description": "Back up now"
+  },
+  "baota_backupNowStarted": "Backup started",
+  "@baota_backupNowStarted": {
+    "description": "Backup started"
+  },
+  "baota_backupNowSubtitle": "Back up the current site files",
+  "@baota_backupNowSubtitle": {
+    "description": "Back up the current site files"
+  },
+  "baota_backupListSubtitle": "View, download and restore",
+  "@baota_backupListSubtitle": {
+    "description": "View, download and restore"
+  },
+  "baota_backupMoreSubtitle": "Site and database backups",
+  "@baota_backupMoreSubtitle": {
+    "description": "Site and database backups"
+  },
+  "baota_sslApply": "Apply for certificate",
+  "@baota_sslApply": {
+    "description": "Apply for certificate"
+  },
+  "baota_sslApplyTitle": "Apply for a free certificate",
+  "@baota_sslApplyTitle": {
+    "description": "Apply for a free certificate"
+  },
+  "baota_sslAuthType": "Validation method",
+  "@baota_sslAuthType": {
+    "description": "Validation method"
+  },
+  "baota_sslAuthHttp": "HTTP file",
+  "@baota_sslAuthHttp": {
+    "description": "HTTP file"
+  },
+  "baota_sslAuthDns": "DNS API",
+  "@baota_sslAuthDns": {
+    "description": "DNS API"
+  },
+  "baota_sslDnsHint": "Configure a DNS API key in the panel first.",
+  "@baota_sslDnsHint": {
+    "description": "Configure a DNS API key in the panel first."
+  },
+  "baota_sslAutoWildcard": "Apply wildcard automatically",
+  "@baota_sslAutoWildcard": {
+    "description": "Apply wildcard automatically"
+  },
+  "baota_sslApplyingDns": "Issuing certificate through DNS validation…",
+  "@baota_sslApplyingDns": {
+    "description": "Issuing certificate through DNS validation…"
+  },
+  "baota_sslApplyPending": "Certificate is being issued; refresh later",
+  "@baota_sslApplyPending": {
+    "description": "Certificate is being issued; refresh later"
+  },
+  "baota_sslApplySuccess": "Certificate issued",
+  "@baota_sslApplySuccess": {
+    "description": "Certificate issued"
+  },
+  "baota_sslOrders": "Certificate orders",
+  "@baota_sslOrders": {
+    "description": "Certificate orders"
+  },
+  "baota_sslOrdersSubtitle": "Apply, renew and deploy certificates",
+  "@baota_sslOrdersSubtitle": {
+    "description": "Apply, renew and deploy certificates"
+  },
+  "baota_sslRenew": "Renew",
+  "@baota_sslRenew": {
+    "description": "Renew"
+  },
+  "baota_sslRenewed": "Renewal submitted",
+  "@baota_sslRenewed": {
+    "description": "Renewal submitted"
+  },
+  "baota_sslNoOrders": "No certificate orders",
+  "@baota_sslNoOrders": {
+    "description": "No certificate orders"
+  },
+  "baota_tlsSaved": "TLS versions saved",
+  "@baota_tlsSaved": {
+    "description": "TLS versions saved"
+  },
+  "baota_firewallAddIp": "Add IP rule",
+  "@baota_firewallAddIp": {
+    "description": "Add IP rule"
+  },
+  "baota_firewallPortRules": "Ports",
+  "@baota_firewallPortRules": {
+    "description": "Ports"
+  },
+  "baota_firewallIpRules": "IP rules",
+  "@baota_firewallIpRules": {
+    "description": "IP rules"
+  },
+  "baota_firewallIpPlaceholder": "IP or CIDR, e.g. 1.2.3.4 or 10.0.0.0/8",
+  "@baota_firewallIpPlaceholder": {
+    "description": "IP or CIDR, e.g. 1.2.3.4 or 10.0.0.0/8"
+  },
+  "baota_firewallAllow": "Allow",
+  "@baota_firewallAllow": {
+    "description": "Allow"
+  },
+  "baota_firewallDeny": "Deny",
+  "@baota_firewallDeny": {
+    "description": "Deny"
+  },
+  "baota_firewallIpInvalid": "Invalid IP address or CIDR",
+  "@baota_firewallIpInvalid": {
+    "description": "Invalid IP address or CIDR"
+  },
+  "baota_301Title": "301 redirect",
+  "@baota_301Title": {
+    "description": "301 redirect"
+  },
+  "baota_301Enabled": "Enabled",
+  "@baota_301Enabled": {
+    "description": "Enabled"
+  },
+  "baota_301Disabled": "Disabled",
+  "@baota_301Disabled": {
+    "description": "Disabled"
+  },
+  "baota_301Hint": "Permanently redirect the source domain to the target URL.",
+  "@baota_301Hint": {
+    "description": "Permanently redirect the source domain to the target URL."
+  },
+  "baota_301Source": "Source domain",
+  "@baota_301Source": {
+    "description": "Source domain"
+  },
+  "baota_301Target": "Target URL",
+  "@baota_301Target": {
+    "description": "Target URL"
+  },
+  "baota_301Invalid": "Enter the source domain and target URL",
+  "@baota_301Invalid": {
+    "description": "Enter the source domain and target URL"
+  },
+  "baota_301Saved": "301 redirect saved",
+  "@baota_301Saved": {
+    "description": "301 redirect saved"
+  },
+  "baota_301Clear": "Disable",
+  "@baota_301Clear": {
+    "description": "Disable"
+  },
+  "baota_301ClearConfirm": "Disable the 301 redirect for this site?",
+  "@baota_301ClearConfirm": {
+    "description": "Disable the 301 redirect for this site?"
+  },
+  "baota_301Cleared": "301 redirect disabled",
+  "@baota_301Cleared": {
+    "description": "301 redirect disabled"
+  },
+  "baota_rewriteApplyConfirm": "Apply rewrite template \"{template}\"?",
+  "@baota_rewriteApplyConfirm": {
+    "description": "Apply rewrite template \"{template}\"?",
+    "placeholders": {
+      "template": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_backupRestoreConfirm": "Restore backup \"{name}\" to \"{target}\"? Existing data will be overwritten.",
+  "@baota_backupRestoreConfirm": {
+    "description": "Restore backup \"{name}\" to \"{target}\"? Existing data will be overwritten.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_webPanelGroup": "Web panel",
+  "@baota_webPanelGroup": {
+    "description": "Web panel"
+  },
+  "baota_webPanel": "Open web panel",
+  "@baota_webPanel": {
+    "description": "Open web panel"
+  },
+  "baota_webPanelSubtitle": "Use the full panel inside the app",
+  "@baota_webPanelSubtitle": {
+    "description": "Use the full panel inside the app"
+  },
+    "baota_dockerResources": "Docker resources",
+    "@baota_dockerResources": {
+      "description": "Docker resources"
+    },
+    "baota_dockerTabImages": "Images",
+    "@baota_dockerTabImages": {
+      "description": "Images"
+    },
+    "baota_dockerTabVolumes": "Volumes",
+    "@baota_dockerTabVolumes": {
+      "description": "Volumes"
+    },
+    "baota_dockerTabNetworks": "Networks",
+    "@baota_dockerTabNetworks": {
+      "description": "Networks"
+    },
+    "baota_dockerTabProjects": "Projects",
+    "@baota_dockerTabProjects": {
+      "description": "Projects"
+    },
+    "baota_dockerImagesEmpty": "No local images",
+    "@baota_dockerImagesEmpty": {
+      "description": "No local images"
+    },
+    "baota_dockerVolumesEmpty": "No volumes",
+    "@baota_dockerVolumesEmpty": {
+      "description": "No volumes"
+    },
+    "baota_dockerNetworksEmpty": "No Docker networks",
+    "@baota_dockerNetworksEmpty": {
+      "description": "No Docker networks"
+    },
+    "baota_dockerProjectsEmpty": "No Compose projects",
+    "@baota_dockerProjectsEmpty": {
+      "description": "No Compose projects"
+    },
+    "baota_dockerImageUsed": "In use",
+    "@baota_dockerImageUsed": {
+      "description": "In use"
+    },
+    "baota_dockerImageUnused": "Unused",
+    "@baota_dockerImageUnused": {
+      "description": "Unused"
+    },
+    "baota_dockerPruneImages": "Prune images",
+    "@baota_dockerPruneImages": {
+      "description": "Prune images"
+    },
+    "baota_dockerPruneImagesConfirm": "Remove all dangling images not used by any container? This cannot be undone.",
+    "@baota_dockerPruneImagesConfirm": {
+      "description": "Remove all dangling images not used by any container? This cannot be undone."
+    },
+    "baota_dockerPruneNetworks": "Prune networks",
+    "@baota_dockerPruneNetworks": {
+      "description": "Prune networks"
+    },
+    "baota_dockerPruneNetworksConfirm": "Remove all custom networks not used by any container? This cannot be undone.",
+    "@baota_dockerPruneNetworksConfirm": {
+      "description": "Remove all custom networks not used by any container? This cannot be undone."
+    },
+    "baota_dockerAddVolume": "New volume",
+    "@baota_dockerAddVolume": {
+      "description": "New volume"
+    },
+    "baota_dockerVolumeSubtitle": "Volumes keep container data across recreations.",
+    "@baota_dockerVolumeSubtitle": {
+      "description": "Volumes keep container data across recreations."
+    },
+    "baota_dockerVolumeName": "Volume name",
+    "@baota_dockerVolumeName": {
+      "description": "Volume name"
+    },
+    "baota_dockerAddNetwork": "New network",
+    "@baota_dockerAddNetwork": {
+      "description": "New network"
+    },
+    "baota_dockerNetworkSubtitle": "Create a custom network so containers can reach each other.",
+    "@baota_dockerNetworkSubtitle": {
+      "description": "Create a custom network so containers can reach each other."
+    },
+    "baota_dockerNetworkName": "Network name",
+    "@baota_dockerNetworkName": {
+      "description": "Network name"
+    },
+    "baota_dockerDriverLabel": "Driver",
+    "@baota_dockerDriverLabel": {
+      "description": "Driver"
+    },
+    "baota_dockerProjectTemplate": "Template {id}",
+    "@baota_dockerProjectTemplate": {
+      "description": "Template {id}",
+      "placeholders": {
+        "id": {
+          "type": "String"
+        }
+      }
+    },
+    "baota_ftpTitle": "FTP accounts",
+    "@baota_ftpTitle": {
+      "description": "FTP accounts"
+    },
+    "baota_ftpSubtitle": "Manage Pure-FTPd accounts, passwords and limits",
+    "@baota_ftpSubtitle": {
+      "description": "Manage Pure-FTPd accounts, passwords and limits"
+    },
+    "baota_ftpEmpty": "No FTP accounts",
+    "@baota_ftpEmpty": {
+      "description": "No FTP accounts"
+    },
+    "baota_ftpAdd": "New FTP account",
+    "@baota_ftpAdd": {
+      "description": "New FTP account"
+    },
+    "baota_ftpAddHint": "The home directory is usually the site root.",
+    "@baota_ftpAddHint": {
+      "description": "The home directory is usually the site root."
+    },
+    "baota_ftpUsername": "Username",
+    "@baota_ftpUsername": {
+      "description": "Username"
+    },
+    "baota_ftpPassword": "Password",
+    "@baota_ftpPassword": {
+      "description": "Password"
+    },
+    "baota_ftpPasswordHint": "Password must be at least 6 characters",
+    "@baota_ftpPasswordHint": {
+      "description": "Password must be at least 6 characters"
+    },
+    "baota_ftpPath": "Home directory",
+    "@baota_ftpPath": {
+      "description": "Home directory"
+    },
+    "baota_ftpRemark": "Note",
+    "@baota_ftpRemark": {
+      "description": "Note"
+    },
+    "baota_ftpEnable": "Enable account",
+    "@baota_ftpEnable": {
+      "description": "Enable account"
+    },
+    "baota_ftpDisable": "Suspend account",
+    "@baota_ftpDisable": {
+      "description": "Suspend account"
+    },
+    "baota_ftpChangePassword": "Change password",
+    "@baota_ftpChangePassword": {
+      "description": "Change password"
+    },
+    "baota_ftpNewPassword": "New password",
+    "@baota_ftpNewPassword": {
+      "description": "New password"
+    },
+    "baota_ftpAccess": "Bandwidth and space limits",
+    "@baota_ftpAccess": {
+      "description": "Bandwidth and space limits"
+    },
+    "baota_ftpAccessHint": "Leave blank for no limit; use values such as 100KB, 1MB or 1GB.",
+    "@baota_ftpAccessHint": {
+      "description": "Leave blank for no limit; use values such as 100KB, 1MB or 1GB."
+    },
+    "baota_ftpDownloadBandwidth": "Download bandwidth",
+    "@baota_ftpDownloadBandwidth": {
+      "description": "Download bandwidth"
+    },
+    "baota_ftpUploadBandwidth": "Upload bandwidth",
+    "@baota_ftpUploadBandwidth": {
+      "description": "Upload bandwidth"
+    },
+    "baota_ftpMaxSize": "Max space",
+    "@baota_ftpMaxSize": {
+      "description": "Max space"
+    },
+    "baota_ftpDelete": "Delete account",
+    "@baota_ftpDelete": {
+      "description": "Delete account"
+    },
+    "baota_ftpDeleteConfirm": "Delete FTP account \"{name}\"?",
+    "@baota_ftpDeleteConfirm": {
+      "description": "Delete FTP account \"{name}\"?",
+      "placeholders": {
+        "name": {
+          "type": "String"
+        }
+      }
+    },
+    "baota_ftpPort": "FTP port",
+    "@baota_ftpPort": {
+      "description": "FTP port"
+    },
+    "baota_ftpPortHint": "The firewall rule is updated automatically.",
+    "@baota_ftpPortHint": {
+      "description": "The firewall rule is updated automatically."
+    },
+    "baota_ftpSetPort": "Set FTP port",
+    "@baota_ftpSetPort": {
+      "description": "Set FTP port"
+    },
+    "baota_deployTitle": "One-click deploy",
+    "@baota_deployTitle": {
+      "description": "One-click deploy"
+    },
+    "baota_deploySubtitle": "Install WordPress, ThinkPHP and other packages into a site",
+    "@baota_deploySubtitle": {
+      "description": "Install WordPress, ThinkPHP and other packages into a site"
+    },
+    "baota_deployEmpty": "No deployment packages available",
+    "@baota_deployEmpty": {
+      "description": "No deployment packages available"
+    },
+    "baota_deployChooseSite": "Choose a site",
+    "@baota_deployChooseSite": {
+      "description": "Choose a site"
+    },
+    "baota_deployNoSite": "Create a site first",
+    "@baota_deployNoSite": {
+      "description": "Create a site first"
+    },
+    "baota_deployConfirmTitle": "Deploy {name}",
+    "@baota_deployConfirmTitle": {
+      "description": "Deploy {name}",
+      "placeholders": {
+        "name": {
+          "type": "String"
+        }
+      }
+    },
+    "baota_deployConfirmContent": "Deploy \"{name}\" to \"{site}\"? Existing files may be overwritten.",
+    "@baota_deployConfirmContent": {
+      "description": "Deploy \"{name}\" to \"{site}\"? Existing files may be overwritten.",
+      "placeholders": {
+        "name": {
+          "type": "String"
+        },
+        "site": {
+          "type": "String"
+        }
+      }
+    },
+    "baota_deployProgress": "Deploying, please wait…",
+    "@baota_deployProgress": {
+      "description": "Deploying, please wait…"
+    },
+    "baota_deploySuccess": "Deployment complete",
+    "@baota_deploySuccess": {
+      "description": "Deployment complete"
+    },
+    "baota_databaseStatus": "Database status",
+    "@baota_databaseStatus": {
+      "description": "Database status"
+    },
+    "baota_databaseInfo": "Database details",
+    "@baota_databaseInfo": {
+      "description": "Database details"
+    },
+    "baota_databaseInfoSubtitle": "View data size and tables",
+    "@baota_databaseInfoSubtitle": {
+      "description": "View data size and tables"
+    },
+    "baota_databaseDataSize": "Data size",
+    "@baota_databaseDataSize": {
+      "description": "Data size"
+    },
+    "baota_databaseTables": "{count} tables",
+    "@baota_databaseTables": {
+      "description": "{count} tables",
+      "placeholders": {
+        "count": {
+          "type": "String"
+        }
+      }
+    },
+    "baota_databaseKeyMetrics": "Runtime metrics",
+    "@baota_databaseKeyMetrics": {
+      "description": "Runtime metrics"
+    },
+    "baota_databaseUptime": "Uptime",
+    "@baota_databaseUptime": {
+      "description": "Uptime"
+    },
+    "baota_databaseConnections": "Total connections",
+    "@baota_databaseConnections": {
+      "description": "Total connections"
+    },
+    "baota_databaseThreads": "Current connections",
+    "@baota_databaseThreads": {
+      "description": "Current connections"
+    },
+    "baota_databaseSlowQueries": "Slow queries",
+    "@baota_databaseSlowQueries": {
+      "description": "Slow queries"
+    },
+    "baota_databaseTraffic": "Traffic",
+    "@baota_databaseTraffic": {
+      "description": "Traffic"
+    },
+    "baota_databaseConfig": "Memory configuration",
+    "@baota_databaseConfig": {
+      "description": "Memory configuration"
+    },
+    "baota_databaseMaintenance": "Logs and maintenance",
+    "@baota_databaseMaintenance": {
+      "description": "Logs and maintenance"
+    },
+    "baota_databaseSlowLog": "Slow query log",
+    "@baota_databaseSlowLog": {
+      "description": "Slow query log"
+    },
+    "baota_databaseSlowLogSubtitle": "View the full slow query log",
+    "@baota_databaseSlowLogSubtitle": {
+      "description": "View the full slow query log"
+    },
+    "baota_databaseErrorLog": "Error log",
+    "@baota_databaseErrorLog": {
+      "description": "Error log"
+    },
+    "baota_databaseErrorLogSubtitle": "Read the error log path",
+    "@baota_databaseErrorLogSubtitle": {
+      "description": "Read the error log path"
+    },
+    "baota_databaseClearBinlog": "Clear binary logs",
+    "@baota_databaseClearBinlog": {
+      "description": "Clear binary logs"
+    },
+    "baota_databaseClearBinlogSubtitle": "Delete logs older than the chosen number of days",
+    "@baota_databaseClearBinlogSubtitle": {
+      "description": "Delete logs older than the chosen number of days"
+    },
+    "baota_databaseClearBinlogHint": "Keep recent days of logs; older entries are deleted.",
+    "@baota_databaseClearBinlogHint": {
+      "description": "Keep recent days of logs; older entries are deleted."
+    },
+    "baota_databaseBinlogDays": "Days to keep",
+    "@baota_databaseBinlogDays": {
+      "description": "Days to keep"
+    },
+    "baota_databaseClearBinlogConfirm": "Delete binary logs older than {days} days? This cannot be undone.",
+    "@baota_databaseClearBinlogConfirm": {
+      "description": "Delete binary logs older than {days} days? This cannot be undone.",
+      "placeholders": {
+        "days": {
+          "type": "String"
+        }
+      }
+    },
+    "baota_databaseLogEmpty": "No log content",
+    "@baota_databaseLogEmpty": {
+      "description": "No log content"
+    }
 }

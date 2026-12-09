@@ -4,13 +4,17 @@ import '../../../../core/network/baota_client.dart';
 import '../../../../core/network/baota_client_provider.dart';
 import '../../../../core/storage/storage_service.dart';
 import '../../../../data/api/baota/baota_database_api.dart';
+import '../../../../data/api/baota/baota_deployment_api.dart';
+import '../../../../data/api/baota/baota_docker_api.dart';
 import '../../../../data/api/baota/baota_file_api.dart';
+import '../../../../data/api/baota/baota_ftp_api.dart';
 import '../../../../data/api/baota/baota_firewall_api.dart';
 import '../../../../data/api/baota/baota_plugin_api.dart';
 import '../../../../data/api/baota/baota_ssh_security_api.dart';
 import '../../../../data/api/baota/baota_system_api.dart';
 import '../../../../data/api/baota/baota_waf_api.dart';
 import '../../../../data/api/baota_api.dart';
+import '../../../../data/dto/baota/baota_extra_dtos.dart';
 import '../../../../data/dto/baota/baota_security_dtos.dart';
 import '../../../../data/dto/baota/baota_site_advanced_dtos.dart';
 import '../../../../data/dto/baota/baota_site_settings_dto.dart';
@@ -92,10 +96,49 @@ final baotaCronJobsProvider = FutureProvider.autoDispose
       return repo.listCronJobs();
     });
 
+/// 一键部署软件包。
+final baotaDeployPackagesProvider = FutureProvider.autoDispose
+    .family<List<BaotaDeployPackage>, int>((ref, serverId) async {
+      final client = await ref.watch(baotaClientProvider(serverId).future);
+      return BaotaDeploymentApi(client).listPackages();
+    });
+
+/// FTP 账户列表。
+final baotaFtpUsersProvider = FutureProvider.autoDispose
+    .family<List<BaotaFtpUser>, int>((ref, serverId) async {
+      final client = await ref.watch(baotaClientProvider(serverId).future);
+      return BaotaFtpApi(client).listUsers();
+    });
+
 final baotaDockerContainersProvider = FutureProvider.autoDispose
     .family<List<BaotaDockerContainer>, int>((ref, serverId) async {
       final repo = await ref.watch(baotaRepositoryProvider(serverId).future);
       return repo.listDockerContainers();
+    });
+
+/// Docker 资源列表（镜像 / 数据卷 / 网络 / Compose 项目）。
+final baotaDockerImagesProvider = FutureProvider.autoDispose
+    .family<List<BaotaDockerImage>, int>((ref, serverId) async {
+      final client = await ref.watch(baotaClientProvider(serverId).future);
+      return BaotaDockerApi(client).listImages();
+    });
+
+final baotaDockerVolumesProvider = FutureProvider.autoDispose
+    .family<List<BaotaDockerVolume>, int>((ref, serverId) async {
+      final client = await ref.watch(baotaClientProvider(serverId).future);
+      return BaotaDockerApi(client).listVolumes();
+    });
+
+final baotaDockerNetworksProvider = FutureProvider.autoDispose
+    .family<List<BaotaDockerNetwork>, int>((ref, serverId) async {
+      final client = await ref.watch(baotaClientProvider(serverId).future);
+      return BaotaDockerApi(client).listNetworks();
+    });
+
+final baotaDockerProjectsProvider = FutureProvider.autoDispose
+    .family<List<BaotaDockerProject>, int>((ref, serverId) async {
+      final client = await ref.watch(baotaClientProvider(serverId).future);
+      return BaotaDockerApi(client).listProjects();
     });
 
 typedef BaotaFilesKey = ({int serverId, String path});

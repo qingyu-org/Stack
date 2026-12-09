@@ -5,6 +5,7 @@ import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import '../../../../core/localization/l10n_x.dart';
 import '../../../../core/network/baota_client_provider.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../data/api/baota/baota_site_extra_api.dart';
 import '../../../../data/api/baota_api.dart';
 import '../../../../data/dto/baota/baota_site_advanced_dtos.dart';
 import '../../../common/app_toast.dart';
@@ -745,4 +746,302 @@ bool _isHttpUrl(String value) {
   return uri != null &&
       (uri.scheme == 'http' || uri.scheme == 'https') &&
       uri.host.isNotEmpty;
+}
+
+
+/// 站点级 301 重定向（域名跳转）。
+class BaotaSite301Section extends ConsumerStatefulWidget {
+  const BaotaSite301Section({
+    super.key,
+    required this.serverId,
+    required this.siteName,
+  });
+
+  final int serverId;
+  final String siteName;
+
+  @override
+  ConsumerState<BaotaSite301Section> createState() =>
+      _BaotaSite301SectionState();
+}
+
+class _BaotaSite301SectionState extends ConsumerState<BaotaSite301Section> {
+  final _sourceController = TextEditingController();
+  final _targetController = TextEditingController();
+  bool _loading = true;
+  bool _saving = false;
+  bool _enabled = false;
+  Object? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void dispose() {
+    _sourceController.dispose();
+    _targetController.dispose();
+    super.dispose();
+  }
+
+  Future<BaotaSiteExtraApi> _api() async {
+    final client = await ref.read(
+      baotaClientProvider(widget.serverId).future,
+    );
+    return BaotaSiteExtraApi(client);
+  }
+
+  Future<void> _load() async {
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final status = await (await _api()).get301Status(widget.siteName);
+      if (!mounted) return;
+      setState(() {
+        _enabled = status.enabled;
+        _sourceController.text = status.source;
+        _targetController.text = status.target;
+        _loading = false;
+      });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _error = error;
+        _loading = false;
+      });
+    }
+  }
+
+  Future<void> _save() async {
+    final l10n = context.l10n;
+    final source = _sourceController.text.trim();
+    final target = _targetController.text.trim();
+    if (source.isEmpty || target.isEmpty) {
+      showAppErrorToast(l10n.baota_301Invalid);
+      return;
+    }
+    setState(() => _saving = true);
+    try {
+      await (await _api()).set301Status(
+        siteName: widget.siteName,
+        source: source,
+        target: target,
+      );
+      if (!mounted) return;
+      showAppSuccessToast(l10n.baota_301Saved);
+      await _load();
+    } catch (error) {
+      if (!mounted) return;
+      showAppErrorToast(l10n.baota_operationFailed, description: '$error');
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<void> _clear() async {
+    final l10n = context.l10n;
+    final confirmed = await showAppConfirmSheet(
+      context,
+      title: l10n.baota_301Title,
+      content: l10n.baota_301ClearConfirm,
+      confirmText: l10n.baota_301Clear,
+      destructive: true,
+    );
+    if (confirmed != true || !mounted) return;
+    setState(() => _saving = true);
+    try {
+      await (await _api()).clear301Status(widget.siteName);
+      if (!mounted) return;
+      showAppSuccessToast(l10n.baota_301Cleared);
+      await _load();
+    } catch (error) {
+      if (!mounted) return;
+      showAppErrorToast(l10n.baota_operationFailed, description: '$error');
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return PanelListCard(
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  l10n.baota_301Title,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.label(context),
+                  ),
+                ),
+              ),
+              if (_saving)
+                const CupertinoActivityIndicator(radius: 8)
+              else
+                Text(
+                  _enabled ? l10n.baota_301Enabled : l10n.baota_301Disabled,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: _enabled
+                        ? CupertinoColors.systemGreen.resolveFrom(context)
+                        : AppColors.secondaryLabel(context),
+                  ),
+                ),
+            ],
+          ),
+          if (_loading)
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 18),
+              child: Center(child: CupertinoActivityIndicator()),
+            )
+          else if (_error != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 10),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      '$_error',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: AppColors.secondaryLabel(context),
+                      ),
+                    ),
+                  ),
+                  CupertinoButton(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    minimumSize: Size.zero,
+                    onPressed: _load,
+                    child: Text(
+                      l10n.common_retry,
+                      style: const TextStyle(fontSize: 12),
+                    ),
+                  ),
+                ],
+              ),
+            )
+          else ...[
+            const SizedBox(height: 10),
+            Text(
+              l10n.baota_301Hint,
+              style: TextStyle(
+                fontSize: 11.5,
+                height: 1.4,
+                color: AppColors.secondaryLabel(context),
+              ),
+            ),
+            const SizedBox(height: 10),
+            _TextLine(
+              controller: _sourceController,
+              label: l10n.baota_301Source,
+              placeholder: 'http://old.example.com',
+            ),
+            const SizedBox(height: 8),
+            _TextLine(
+              controller: _targetController,
+              label: l10n.baota_301Target,
+              placeholder: 'http://new.example.com',
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: CupertinoButton(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    minimumSize: Size.zero,
+                    color: CupertinoColors.activeBlue.resolveFrom(context),
+                    borderRadius: BorderRadius.circular(9),
+                    onPressed: _saving ? null : _save,
+                    child: Text(
+                      l10n.common_save,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: CupertinoColors.white,
+                      ),
+                    ),
+                  ),
+                ),
+                if (_enabled) ...[
+                  const SizedBox(width: 10),
+                  CupertinoButton(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
+                    minimumSize: Size.zero,
+                    color: CupertinoColors.systemRed
+                        .resolveFrom(context)
+                        .withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(9),
+                    onPressed: _saving ? null : _clear,
+                    child: Text(
+                      l10n.baota_301Clear,
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: CupertinoColors.systemRed.resolveFrom(context),
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _TextLine extends StatelessWidget {
+  const _TextLine({
+    required this.controller,
+    required this.label,
+    required this.placeholder,
+  });
+
+  final TextEditingController controller;
+  final String label;
+  final String placeholder;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 11,
+            fontWeight: FontWeight.w600,
+            color: AppColors.secondaryLabel(context),
+          ),
+        ),
+        const SizedBox(height: 5),
+        CupertinoTextField(
+          controller: controller,
+          placeholder: placeholder,
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+          decoration: BoxDecoration(
+            color: AppColors.tertiaryBackground(context).withValues(alpha: 0.5),
+            borderRadius: BorderRadius.circular(9),
+          ),
+        ),
+      ],
+    );
+  }
 }

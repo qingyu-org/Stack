@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 
+import '../../../../core/localization/l10n_x.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../data/dto/baota/baota_parsing.dart';
 import '../../../common/components/panel_list_card.dart';
@@ -12,6 +13,7 @@ class BaotaWafRowCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final title = _firstString(row, [
       'name',
       'ps',
@@ -26,21 +28,19 @@ class BaotaWafRowCard extends StatelessWidget {
     ]);
     final status = _status(row);
     final details = <String>[
-      for (final entry in row.entries)
-        if (entry.key != 'name' &&
-            entry.key != 'ps' &&
-            entry.key != 'url' &&
-            entry.key != 'ip' &&
-            entry.key != 'siteName' &&
-            entry.key != 'domain' &&
-            entry.key != 'country' &&
-            entry.key != 'title' &&
-            entry.key != 'start_ip' &&
-            entry.key != 'rule_name' &&
-            entry.key != 'status' &&
-            entry.key != 'open' &&
-            _scalar(entry.value))
-          '${entry.key}: ${entry.value}',
+      if (_hasText(row, 'note')) '${row['note']}'.trim(),
+      if (_hasText(row, 'remarks')) '${row['remarks']}'.trim(),
+      if (_hasText(row, 'remark')) '${row['remark']}'.trim(),
+      if (_hasText(row, 'limit'))
+        '${l10n.baota_wafLimitLabel} ${row['limit']}'.trim(),
+      if (_hasText(row, 'expire'))
+        '${l10n.baota_wafExpires} ${_formatTime(row['expire'])}',
+      if (_hasText(row, 'expires'))
+        '${l10n.baota_wafExpires} ${_formatTime(row['expires'])}',
+      if (_hasText(row, 'addtime'))
+        '${l10n.baota_wafAdded} ${_formatTime(row['addtime'])}',
+      if (_hasText(row, 'time'))
+        '${l10n.baota_wafAdded} ${_formatTime(row['time'])}',
     ];
     return PanelListCard(
       padding: const EdgeInsets.fromLTRB(14, 11, 14, 11),
@@ -64,13 +64,13 @@ class BaotaWafRowCard extends StatelessWidget {
                 if (details.isNotEmpty) ...[
                   const SizedBox(height: 3),
                   Text(
-                    details.take(4).join(' · '),
+                    details.take(3).join(' · '),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 10.5,
                       height: 1.35,
-                      color: AppColors.tertiaryLabel(context),
+                      color: AppColors.secondaryLabel(context),
                     ),
                   ),
                 ],
@@ -94,15 +94,34 @@ class BaotaWafRowCard extends StatelessWidget {
     return '—';
   }
 
+  static bool _hasText(Map<String, dynamic> row, String key) {
+    final value = row[key];
+    return value != null && '$value'.trim().isNotEmpty;
+  }
+
+  static String _formatTime(Object? value) {
+    final text = '$value'.trim();
+    final seconds = int.tryParse(text);
+    if (seconds != null && seconds > 1000000000) {
+      final date = DateTime.fromMillisecondsSinceEpoch(seconds * 1000);
+      return _date(date);
+    }
+    final parsed = DateTime.tryParse(text);
+    if (parsed != null) return _date(parsed);
+    return text.length > 16 ? text.substring(0, 16) : text;
+  }
+
+  static String _date(DateTime date) {
+    String two(int value) => value.toString().padLeft(2, '0');
+    return '${date.year}-${two(date.month)}-${two(date.day)} '
+        '${two(date.hour)}:${two(date.minute)}';
+  }
+
   static bool? _status(Map<String, dynamic> row) {
     for (final key in ['open', 'status', 'enable', 'active']) {
       final value = baotaBool(row[key]);
       if (value != null) return value;
     }
     return null;
-  }
-
-  static bool _scalar(Object? value) {
-    return value == null || value is String || value is num || value is bool;
   }
 }

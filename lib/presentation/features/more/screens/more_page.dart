@@ -365,7 +365,7 @@ class _BaotaMoreView extends StatelessWidget {
           sliver: SliverList.list(
             children: [
               SubMenuCard(
-                title: l10n.baotaTools_title,
+                title: l10n.baota_moreToolsGroup,
                 children: [
                   SubMenuRow(
                     icon: TablerIcons.tool,
@@ -388,7 +388,7 @@ class _BaotaMoreView extends StatelessWidget {
                     icon: TablerIcons.database,
                     iconColor: CupertinoColors.systemTeal,
                     title: l10n.baota_tabDatabases,
-                    subtitle: '',
+                    subtitle: l10n.baota_moreDatabasesSubtitle,
                     onTap: () => Navigator.of(context).push(
                       CupertinoPageRoute<void>(
                         builder: (_) => BaotaDatabasesPage(serverId: serverId),
@@ -399,7 +399,7 @@ class _BaotaMoreView extends StatelessWidget {
                     icon: TablerIcons.brand_docker,
                     iconColor: CupertinoColors.activeBlue,
                     title: l10n.baota_tabContainers,
-                    subtitle: '',
+                    subtitle: l10n.baota_moreContainersSubtitle,
                     onTap: () => Navigator.of(context).push(
                       CupertinoPageRoute<void>(
                         builder: (_) => BaotaContainersPage(serverId: serverId),
@@ -410,7 +410,7 @@ class _BaotaMoreView extends StatelessWidget {
                     icon: TablerIcons.clock,
                     iconColor: CupertinoColors.systemOrange,
                     title: l10n.baota_tabCron,
-                    subtitle: '',
+                    subtitle: l10n.baota_moreCronSubtitle,
                     onTap: () => Navigator.of(context).push(
                       CupertinoPageRoute<void>(
                         builder: (_) => BaotaCronPage(serverId: serverId),

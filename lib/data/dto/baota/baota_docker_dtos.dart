@@ -424,3 +424,127 @@ class BaotaDockerContainerConfig {
     return result;
   }
 }
+
+/// Docker 镜像（`/btdocker/image/image_list`）。
+class BaotaDockerImage {
+  const BaotaDockerImage({
+    required this.id,
+    required this.name,
+    required this.tag,
+    this.sizeBytes = 0,
+    this.used = false,
+  });
+
+  final String id;
+  final String name;
+  final String tag;
+  final int sizeBytes;
+  final bool used;
+
+  String get reference => tag.isEmpty || name.endsWith(':$tag')
+      ? name
+      : '$name:$tag';
+
+  factory BaotaDockerImage.fromJson(Map<String, dynamic> json) {
+    final rawName = baotaString(json['name'] ?? json['repository']);
+    final rawTag = baotaString(json['tag'] ?? json['Tag']);
+    var name = rawName;
+    var tag = rawTag;
+    if (tag.isEmpty && name.contains(':')) {
+      final index = name.lastIndexOf(':');
+      final candidate = name.substring(index + 1);
+      if (!candidate.contains('/')) {
+        tag = candidate;
+        name = name.substring(0, index);
+      }
+    }
+    return BaotaDockerImage(
+      id: baotaString(json['id'] ?? json['Id']),
+      name: name,
+      tag: tag,
+      sizeBytes: baotaInt(json['size'] ?? json['Size']) ?? 0,
+      used: baotaBool(json['used']) ?? false,
+    );
+  }
+
+  static List<BaotaDockerImage> listFromJson(Object? value) => [
+    for (final item in baotaObjectList(value)) BaotaDockerImage.fromJson(item),
+  ];
+}
+
+/// Docker 数据卷（`/btdocker/volume/get_volume_list`）。
+class BaotaDockerVolume {
+  const BaotaDockerVolume({
+    required this.name,
+    this.driver = '',
+    this.mountpoint = '',
+  });
+
+  final String name;
+  final String driver;
+  final String mountpoint;
+
+  factory BaotaDockerVolume.fromJson(Map<String, dynamic> json) {
+    return BaotaDockerVolume(
+      name: baotaString(json['name'] ?? json['Name']),
+      driver: baotaString(json['driver'] ?? json['Driver']),
+      mountpoint: baotaString(json['mountpoint'] ?? json['Mountpoint']),
+    );
+  }
+
+  static List<BaotaDockerVolume> listFromJson(Object? value) => [
+    for (final item in baotaObjectList(value)) BaotaDockerVolume.fromJson(item),
+  ];
+}
+
+/// Docker 网络（`/btdocker/network/get_host_network`）。
+class BaotaDockerNetwork {
+  const BaotaDockerNetwork({
+    required this.name,
+    this.driver = '',
+    this.id = '',
+  });
+
+  final String name;
+  final String driver;
+  final String id;
+
+  factory BaotaDockerNetwork.fromJson(Map<String, dynamic> json) {
+    return BaotaDockerNetwork(
+      name: baotaString(json['name'] ?? json['Name']),
+      driver: baotaString(json['driver'] ?? json['Driver']),
+      id: baotaString(json['id'] ?? json['Id']),
+    );
+  }
+
+  static List<BaotaDockerNetwork> listFromJson(Object? value) => [
+    for (final item in baotaObjectList(value))
+      BaotaDockerNetwork.fromJson(item),
+  ];
+}
+
+/// Docker Compose 项目（`/btdocker/project/get_project_list`）。
+class BaotaDockerProject {
+  const BaotaDockerProject({
+    required this.id,
+    required this.name,
+    this.templateId = '',
+  });
+
+  final String id;
+  final String name;
+  final String templateId;
+
+  factory BaotaDockerProject.fromJson(Map<String, dynamic> json) {
+    return BaotaDockerProject(
+      id: baotaString(json['id']),
+      name: baotaString(json['server_name'] ?? json['name']),
+      templateId: baotaString(json['template_id']),
+    );
+  }
+
+  static List<BaotaDockerProject> listFromJson(Object? value) => [
+    for (final item in baotaObjectList(value))
+      BaotaDockerProject.fromJson(item),
+  ];
+}

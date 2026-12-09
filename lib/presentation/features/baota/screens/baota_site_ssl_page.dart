@@ -5,6 +5,7 @@ import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import '../../../../core/localization/l10n_x.dart';
 import '../../../../core/network/baota_client_provider.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../data/api/baota/baota_site_extra_api.dart';
 import '../../../../data/api/baota_api.dart';
 import '../../../common/app_toast.dart';
 import '../../../common/components/app_confirm_sheet.dart';
@@ -14,7 +15,9 @@ import '../../../common/components/panel_list_card.dart';
 import '../../../common/components/panel_list_skeleton.dart';
 import '../../../common/components/status_pill.dart';
 import '../../websites/providers/website_detail_provider.dart';
+import '../providers/baota_providers.dart';
 import '../providers/baota_ssl_provider.dart';
+import 'baota_ssl_orders_page.dart';
 
 /// 宝塔站点 HTTPS 管理：查看证书、部署 PEM 证书、强制跳转与关闭 SSL。
 ///
@@ -39,7 +42,69 @@ class BaotaSiteSslPage extends ConsumerStatefulWidget {
 class _BaotaSiteSslPageState extends ConsumerState<BaotaSiteSslPage> {
   final _certificate = TextEditingController();
   final _privateKey = TextEditingController();
+  final Map<String, bool> _tlsProtocols = {};
+  bool _tlsLoading = true;
   String? _busy;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadTlsProtocols();
+  }
+
+  Future<void> _loadTlsProtocols() async {
+    try {
+      final client = await ref.read(
+        baotaClientProvider(widget.serverId).future,
+      );
+      final protocols = await BaotaSiteExtraApi(
+        client,
+      ).getTlsProtocols(siteName: widget.siteName);
+      if (!mounted) return;
+      setState(() {
+        _tlsProtocols
+          ..clear()
+          ..addAll(protocols.values);
+        _tlsLoading = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _tlsLoading = false);
+    }
+  }
+
+  Future<void> _setTlsProtocol(String protocol, bool enabled) async {
+    if (_busy != null) return;
+    final previous = Map<String, bool>.from(_tlsProtocols);
+    setState(() {
+      _tlsProtocols[protocol] = enabled;
+      _busy = 'tls-$protocol';
+    });
+    try {
+      final client = await ref.read(
+        baotaClientProvider(widget.serverId).future,
+      );
+      await BaotaSiteExtraApi(client).setTlsProtocols(
+        siteName: widget.siteName,
+        protocols: {protocol: enabled},
+      );
+      if (!mounted) return;
+      showAppSuccessToast(context.l10n.baota_tlsSaved);
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _tlsProtocols
+          ..clear()
+          ..addAll(previous);
+      });
+      showAppErrorToast(
+        context.l10n.baota_operationFailed,
+        description: '$error',
+      );
+    } finally {
+      if (mounted) setState(() => _busy = null);
+    }
+  }
 
   BaotaSiteSslKey get _key =>
       (serverId: widget.serverId, siteName: widget.siteName);
@@ -94,10 +159,7 @@ class _BaotaSiteSslPageState extends ConsumerState<BaotaSiteSslPage> {
       showAppSuccessToast(l10n.baota_sslDeployed);
     } catch (error) {
       if (!mounted) return;
-      showAppErrorToast(
-        l10n.baota_operationFailed,
-        description: '$error',
-      );
+      showAppErrorToast(l10n.baota_operationFailed, description: '$error');
     } finally {
       if (mounted) setState(() => _busy = null);
     }
@@ -109,19 +171,13 @@ class _BaotaSiteSslPageState extends ConsumerState<BaotaSiteSslPage> {
     setState(() => _busy = 'redirect');
     try {
       final api = await _api();
-      await api.setSiteHttpToHttps(
-        siteName: widget.siteName,
-        enabled: enabled,
-      );
+      await api.setSiteHttpToHttps(siteName: widget.siteName, enabled: enabled);
       if (!mounted) return;
       _notifyChanged();
       showAppSuccessToast(l10n.baota_sslForceHttpsSaved);
     } catch (error) {
       if (!mounted) return;
-      showAppErrorToast(
-        l10n.baota_operationFailed,
-        description: '$error',
-      );
+      showAppErrorToast(l10n.baota_operationFailed, description: '$error');
     } finally {
       if (mounted) setState(() => _busy = null);
     }
@@ -148,13 +204,34 @@ class _BaotaSiteSslPageState extends ConsumerState<BaotaSiteSslPage> {
       showAppSuccessToast(l10n.baota_sslClosed);
     } catch (error) {
       if (!mounted) return;
-      showAppErrorToast(
-        l10n.baota_operationFailed,
-        description: '$error',
-      );
+      showAppErrorToast(l10n.baota_operationFailed, description: '$error');
     } finally {
       if (mounted) setState(() => _busy = null);
     }
+  }
+
+  Future<void> _openAcmeOrders() async {
+    final sites =
+        ref.read(baotaSitesProvider(widget.serverId)).valueOrNull ??
+        const [];
+    var sitePath = '';
+    for (final site in sites) {
+      if (site.name == widget.siteName || site.id == '${widget.websiteId}') {
+        sitePath = site.path;
+        break;
+      }
+    }
+    final changed = await Navigator.of(context).push<bool>(
+      CupertinoPageRoute(
+        builder: (_) => BaotaSslOrdersPage(
+          serverId: widget.serverId,
+          siteId: widget.websiteId,
+          siteName: widget.siteName,
+          sitePath: sitePath,
+        ),
+      ),
+    );
+    if (changed == true && mounted) _notifyChanged();
   }
 
   @override
@@ -174,7 +251,7 @@ class _BaotaSiteSslPageState extends ConsumerState<BaotaSiteSslPage> {
             ),
           ),
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(10, 8, 10, 32),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
             sliver: async.when(
               loading: () => const PanelListSkeletonSliver(
                 itemCount: 3,
@@ -203,10 +280,20 @@ class _BaotaSiteSslPageState extends ConsumerState<BaotaSiteSslPage> {
                       certificate: _certificate,
                       privateKey: _privateKey,
                       busy: _busy == 'deploy',
-                      onDeploy: _busy == null
-                          ? () => _deploy(snapshot)
-                          : null,
+                      onDeploy: _busy == null ? () => _deploy(snapshot) : null,
                     ),
+                    const SizedBox(height: 6),
+                    _AcmeCard(
+                      onOpen: () => _openAcmeOrders(),
+                    ),
+                    if (!_tlsLoading && _tlsProtocols.isNotEmpty) ...[
+                      const SizedBox(height: 6),
+                      _TlsCard(
+                        protocols: _tlsProtocols,
+                        busy: _busy,
+                        onChanged: _setTlsProtocol,
+                      ),
+                    ],
                     if (snapshot.enabled) ...[
                       const SizedBox(height: 6),
                       _ForceHttpsCard(
@@ -225,6 +312,120 @@ class _BaotaSiteSslPageState extends ConsumerState<BaotaSiteSslPage> {
               ),
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+class _AcmeCard extends StatelessWidget {
+  const _AcmeCard({required this.onOpen});
+
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return PanelListCard(
+      padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+      margin: EdgeInsets.zero,
+      onTap: onOpen,
+      child: Row(
+        children: [
+          Container(
+            width: 38,
+            height: 38,
+            decoration: BoxDecoration(
+              color: CupertinoColors.systemGreen
+                  .resolveFrom(context)
+                  .withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(11),
+            ),
+            child: const Icon(
+              TablerIcons.certificate,
+              size: 19,
+              color: CupertinoColors.systemGreen,
+            ),
+          ),
+          const SizedBox(width: 11),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.baota_sslOrders,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.label(context),
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  l10n.baota_sslOrdersSubtitle,
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    color: AppColors.secondaryLabel(context),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Icon(
+            TablerIcons.chevron_right,
+            size: 17,
+            color: AppColors.tertiaryLabel(context),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _TlsCard extends StatelessWidget {
+  const _TlsCard({
+    required this.protocols,
+    required this.busy,
+    required this.onChanged,
+  });
+
+  final Map<String, bool> protocols;
+  final String? busy;
+  final void Function(String protocol, bool enabled) onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    const keys = ['TLSv1', 'TLSv1.1', 'TLSv1.2', 'TLSv1.3'];
+    return PanelListCard(
+      padding: const EdgeInsets.fromLTRB(14, 6, 14, 6),
+      margin: EdgeInsets.zero,
+      child: Column(
+        children: [
+          for (final key in keys)
+            if (protocols.containsKey(key))
+              SizedBox(
+                height: 46,
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        key,
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: AppColors.label(context),
+                        ),
+                      ),
+                    ),
+                    if (busy == 'tls-$key')
+                      const CupertinoActivityIndicator(radius: 8)
+                    else
+                      CupertinoSwitch(
+                        value: protocols[key] ?? false,
+                        onChanged: (value) => onChanged(key, value),
+                      ),
+                  ],
+                ),
+              ),
         ],
       ),
     );
@@ -294,10 +495,7 @@ class _StatusCard extends StatelessWidget {
           if (snapshot.enabled) ...[
             const _CardDivider(),
             if (provider.isNotEmpty)
-              _InfoRow(
-                label: l10n.baota_sslProvider,
-                value: provider,
-              ),
+              _InfoRow(label: l10n.baota_sslProvider, value: provider),
             if (snapshot.expireDate.isNotEmpty)
               _InfoRow(
                 label: l10n.baota_sslExpires,
@@ -370,10 +568,7 @@ class _InfoRow extends StatelessWidget {
               textAlign: TextAlign.right,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 12,
-                color: AppColors.label(context),
-              ),
+              style: TextStyle(fontSize: 12, color: AppColors.label(context)),
             ),
           ),
         ],
@@ -575,10 +770,7 @@ class _ForceHttpsCard extends StatelessWidget {
           if (busy)
             const CupertinoActivityIndicator(radius: 8)
           else
-            CupertinoSwitch(
-              value: enabled,
-              onChanged: onChanged,
-            ),
+            CupertinoSwitch(value: enabled, onChanged: onChanged),
         ],
       ),
     );

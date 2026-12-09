@@ -2,19 +2,16 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/localization/locale_controller.dart';
 import '../../../../core/network/baota_client.dart';
 import '../../../../core/network/baota_client_provider.dart';
 import '../../../../core/network/dio_client_provider.dart';
-import '../../../../core/network/network_exceptions.dart';
 import '../../../../core/storage/storage_service.dart';
 import '../../../../core/widgets/ios_server_widget_bridge.dart';
 import '../../../../data/api/baota_api.dart';
 import '../../../../data/api/dashboard_api.dart';
-import '../../../../data/api/setting_api.dart';
 import '../../../../data/repositories_impl/baota_dashboard_repository_impl.dart';
 import '../../../../data/repositories_impl/server_repository_impl.dart';
 import '../../../../data/services/baota_probe_service.dart';
@@ -393,63 +390,3 @@ final serverDashboardSnapshotProvider = FutureProvider.autoDispose
       }
       return snapshot;
     });
-
-final serverMemoControllerProvider = StateNotifierProvider.autoDispose
-    .family<ServerMemoController, AsyncValue<String>, int>(
-      ServerMemoController.new,
-      dependencies: [dioClientProvider],
-    );
-
-class ServerMemoController extends StateNotifier<AsyncValue<String>> {
-  ServerMemoController(this.ref, this.serverId)
-    : super(const AsyncValue.loading()) {
-    unawaited(refresh());
-  }
-
-  final Ref ref;
-  final int serverId;
-
-  Future<void> refresh() async {
-    state = const AsyncValue.loading();
-    state = await AsyncValue.guard(() async {
-      final storage = ref.read(storageServiceProvider);
-      final server = await ref.read(serverRepositoryProvider).find(serverId);
-      // SSH 和宝塔都没有 1Panel 备注接口，直接使用本地备注。
-      if ((server?.isSshServer ?? false) ||
-          server?.panelType == PanelType.baota) {
-        return storage.getServerMemo(serverId);
-      }
-      final client = await ref.read(dioClientProvider(serverId).future);
-      try {
-        return await SettingApi(client).getMemo();
-      } on HttpException catch (e) {
-        if (e.statusCode != 404) rethrow;
-        return storage.getServerMemo(serverId);
-      }
-    });
-  }
-
-  Future<void> save(String content) async {
-    final previous = state;
-    state = AsyncValue.data(content);
-    try {
-      final storage = ref.read(storageServiceProvider);
-      final server = await ref.read(serverRepositoryProvider).find(serverId);
-      if ((server?.isSshServer ?? false) ||
-          server?.panelType == PanelType.baota) {
-        await storage.saveServerMemo(serverId, content);
-        return;
-      }
-      final client = await ref.read(dioClientProvider(serverId).future);
-      try {
-        await SettingApi(client).saveMemo(content);
-      } on HttpException catch (e) {
-        if (e.statusCode != 404) rethrow;
-        await storage.saveServerMemo(serverId, content);
-      }
-    } catch (_) {
-      state = previous;
-      rethrow;
-    }
-  }
-}

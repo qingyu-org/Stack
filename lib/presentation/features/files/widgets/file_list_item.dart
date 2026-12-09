@@ -359,7 +359,7 @@ class _FileListItemState extends ConsumerState<FileListItem> {
       TextSpan(
         children: [
           TextSpan(
-            text: truncateMiddle(widget.item.name, maxLines >= 2 ? 28 : 32),
+            text: widget.item.name,
             style: TextStyle(
               fontSize: fontSize,
               fontWeight: FontWeight.w600,
@@ -377,7 +377,7 @@ class _FileListItemState extends ConsumerState<FileListItem> {
             ),
             const TextSpan(text: ' '),
             TextSpan(
-              text: truncateMiddle(widget.item.linkPath, 24),
+              text: widget.item.linkPath,
               style: TextStyle(
                 fontSize: fontSize - 3,
                 fontWeight: FontWeight.w400,

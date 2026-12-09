@@ -82,10 +82,7 @@ class PanelFilePathBar extends StatelessWidget {
                       size: 11,
                       color: AppColors.tertiaryLabel(context),
                     ),
-                    _Crumb(
-                      label: segments[i],
-                      onTap: () => onSegment(i),
-                    ),
+                    _Crumb(label: segments[i], onTap: () => onSegment(i)),
                   ],
                 ],
               ),

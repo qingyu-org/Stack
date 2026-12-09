@@ -10,9 +10,11 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../domain/entities/panel_node.dart';
 import '../../../../domain/entities/panel_type.dart';
 import '../../../../domain/entities/server.dart';
+import '../../../common/components/app_empty_state.dart';
 import '../../../common/components/floating_tab_bar.dart';
 import '../../../common/components/frosted_action_button.dart';
 import '../../../common/components/frosted_scaffold.dart';
+import '../../../common/components/panel_list_skeleton.dart';
 import '../../settings/providers/app_settings_provider.dart';
 import '../../baota/screens/baota_server_detail_page.dart';
 import '../../ssh_server/screens/ssh_server_detail_page.dart';
@@ -23,9 +25,9 @@ import '../providers/ssh_servers_provider.dart';
 import '../widgets/add_server_sheet.dart';
 import '../widgets/add_ssh_server_sheet.dart';
 import '../widgets/panel_type_picker_sheet.dart';
+import '../widgets/server_card.dart';
 import '../widgets/server_context_menu.dart';
 import '../widgets/server_group_card.dart';
-import '../widgets/server_memo_curl_card.dart';
 import 'servers_settings_tab.dart';
 
 class ServersPage extends ConsumerStatefulWidget {
@@ -333,12 +335,12 @@ class _ServerListTabState extends ConsumerState<_ServerListTab> {
                   child: Padding(
                     padding: const EdgeInsets.only(bottom: 120),
                     child: Center(
-                      child: Text(
-                        l10n.servers_empty,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: AppColors.secondaryLabel(context),
-                        ),
+                      child: AppEmptyState(
+                        icon: CupertinoIcons.rectangle_stack,
+                        title: l10n.servers_empty,
+                        subtitle: l10n.servers_emptySubtitle,
+                        actionLabel: l10n.servers_addServer,
+                        onAction: widget.onAddServer,
                       ),
                     ),
                   ),
@@ -384,11 +386,22 @@ class _ServerListTabState extends ConsumerState<_ServerListTab> {
                 ),
               );
             },
-            loading: () => const SliverFillRemaining(
-              child: Center(child: CupertinoActivityIndicator()),
+            loading: () => const PanelListSkeletonSliver(
+              itemCount: 3,
+              itemHeight: 154,
+              padding: EdgeInsets.fromLTRB(16, 0, 16, 132),
+              spacing: 12,
             ),
             error: (err, stack) => SliverFillRemaining(
-              child: Center(child: Text(l10n.servers_loadFailed('$err'))),
+              hasScrollBody: false,
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 120),
+                child: AppErrorState(
+                  title: l10n.servers_loadFailedTitle,
+                  error: err,
+                  onRetry: () => ref.invalidate(serversNotifierProvider),
+                ),
+              ),
             ),
           ),
         ],
@@ -426,7 +439,7 @@ class _ServerListTabState extends ConsumerState<_ServerListTab> {
             : null,
       );
     }
-    return ServerMemoCurlCard(
+    return ServerCard(
       server: server,
       style: cardStyle,
       onTap: interactive
@@ -569,24 +582,19 @@ class _ProServerCardView extends ConsumerWidget {
     final hasChildren = nodes.any((node) => !node.isLocal);
 
     if (!hasChildren) {
-      return ServerMemoCurlCard(
+      return ServerCard(
         server: server,
         style: style,
         onTap: interactive ? () => onOpenNode(PanelNode.localName) : null,
       );
     }
 
-    // 组卡与单卡保持一致：左滑露出备注，长按仍由组卡自己处理节点菜单。
-    return ServerMemoCurlCard(
+    return ServerGroupCard(
       server: server,
       style: style,
-      frontChild: ServerGroupCard(
-        server: server,
-        style: style,
-        onOpenNode: interactive ? onOpenNode : (_) {},
-        onLongPressNode: onLongPressNode,
-        onLongPressHeader: onLongPressHeader,
-      ),
+      onOpenNode: interactive ? onOpenNode : (_) {},
+      onLongPressNode: onLongPressNode,
+      onLongPressHeader: onLongPressHeader,
     );
   }
 }

@@ -884,13 +884,6 @@
   "servers_tasks": "任务",
   "servers_sort": "排序",
   "servers_edit": "编辑",
-  "servers_memo": "备注",
-  "servers_editMemo": "编辑备注",
-  "servers_noMemo": "暂无备注",
-  "servers_loadingMemo": "正在加载备注...",
-  "servers_memoUnavailable": "备注不可用",
-  "servers_memoPlaceholder": "写点备注...",
-  "servers_memoLoadFailed": "备注加载失败",
   "servers_retry": "重试",
   "premium_terms": "使用条款",
   "premium_privacy": "隐私政策",
@@ -4694,7 +4687,11 @@
   "baota_sitePhpCurrent": "当前版本：{version}",
   "@baota_sitePhpCurrent": {
     "description": "Current PHP version.",
-    "placeholders": {"version": {"type": "String"}}
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
   },
   "baota_sitePhpStatic": "静态",
   "@baota_sitePhpStatic": {
@@ -4703,7 +4700,11 @@
   "baota_sitePhpSwitchConfirm": "切换站点 PHP 版本到 {version}？",
   "@baota_sitePhpSwitchConfirm": {
     "description": "Confirm PHP version switch.",
-    "placeholders": {"version": {"type": "String"}}
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
   },
   "baota_siteDefaultDocs": "默认文档",
   "@baota_siteDefaultDocs": {
@@ -4933,8 +4934,7 @@
   "baota_cronEditUnsupported": "该任务类型需在面板中编辑",
   "baota_recycleClear": "清空回收站",
   "baota_recycleCleared": "回收站已清空",
-  "baota_recycleClearConfirm": "确定永久删除回收站中的所有条目吗？"
-,
+  "baota_recycleClearConfirm": "确定永久删除回收站中的所有条目吗？",
   "baota_mysqlUsers": "MySQL 用户",
   "baota_mysqlUserAdd": "新建 MySQL 用户",
   "baota_mysqlUserHint": "创建账号并设置允许登录的主机",
@@ -4949,444 +4949,1724 @@
   "baota_mysqlUserDeleteConfirm": "确定删除主机 {host} 上的 MySQL 用户 {name} 吗？",
   "baota_cronClearLog": "清除日志",
   "baota_cronClearLogConfirm": "确定删除该任务的运行日志吗？",
-  "baota_cronLogCleared": "日志已清除"
-,
+  "baota_cronLogCleared": "日志已清除",
   "baota_dockerAddTitle": "添加容器",
-  "@baota_dockerAddTitle": {"description": "baota_dockerAddTitle"},
+  "@baota_dockerAddTitle": {
+    "description": "baota_dockerAddTitle"
+  },
   "baota_dockerEditTitle": "设置容器",
-  "@baota_dockerEditTitle": {"description": "baota_dockerEditTitle"},
+  "@baota_dockerEditTitle": {
+    "description": "baota_dockerEditTitle"
+  },
   "baota_dockerAddSubtitle": "从镜像创建容器，端口、挂载和环境变量都可配置。",
-  "@baota_dockerAddSubtitle": {"description": "baota_dockerAddSubtitle"},
+  "@baota_dockerAddSubtitle": {
+    "description": "baota_dockerAddSubtitle"
+  },
   "baota_dockerEditSubtitle": "修改后宝塔会重建容器；未挂载的容器内数据会丢失。",
-  "@baota_dockerEditSubtitle": {"description": "baota_dockerEditSubtitle"},
+  "@baota_dockerEditSubtitle": {
+    "description": "baota_dockerEditSubtitle"
+  },
   "baota_dockerBasicSection": "基本信息",
-  "@baota_dockerBasicSection": {"description": "baota_dockerBasicSection"},
+  "@baota_dockerBasicSection": {
+    "description": "baota_dockerBasicSection"
+  },
   "baota_dockerRuntimeSection": "运行配置",
-  "@baota_dockerRuntimeSection": {"description": "baota_dockerRuntimeSection"},
+  "@baota_dockerRuntimeSection": {
+    "description": "baota_dockerRuntimeSection"
+  },
   "baota_dockerStorageSection": "存储与环境",
-  "@baota_dockerStorageSection": {"description": "baota_dockerStorageSection"},
+  "@baota_dockerStorageSection": {
+    "description": "baota_dockerStorageSection"
+  },
   "baota_dockerName": "容器名称",
-  "@baota_dockerName": {"description": "baota_dockerName"},
+  "@baota_dockerName": {
+    "description": "baota_dockerName"
+  },
   "baota_dockerNameHint": "例如 nginx-web",
-  "@baota_dockerNameHint": {"description": "baota_dockerNameHint"},
+  "@baota_dockerNameHint": {
+    "description": "baota_dockerNameHint"
+  },
   "baota_dockerImage": "镜像",
-  "@baota_dockerImage": {"description": "baota_dockerImage"},
+  "@baota_dockerImage": {
+    "description": "baota_dockerImage"
+  },
   "baota_dockerImageHint": "例如 nginx:latest",
-  "@baota_dockerImageHint": {"description": "baota_dockerImageHint"},
+  "@baota_dockerImageHint": {
+    "description": "baota_dockerImageHint"
+  },
   "baota_dockerPorts": "端口映射",
-  "@baota_dockerPorts": {"description": "baota_dockerPorts"},
+  "@baota_dockerPorts": {
+    "description": "baota_dockerPorts"
+  },
   "baota_dockerPortsHint": "每行一个，例如 8080:80 或 53:53/udp",
-  "@baota_dockerPortsHint": {"description": "baota_dockerPortsHint"},
+  "@baota_dockerPortsHint": {
+    "description": "baota_dockerPortsHint"
+  },
   "baota_dockerNetwork": "网络",
-  "@baota_dockerNetwork": {"description": "baota_dockerNetwork"},
+  "@baota_dockerNetwork": {
+    "description": "baota_dockerNetwork"
+  },
   "baota_dockerIp": "固定 IP",
-  "@baota_dockerIp": {"description": "baota_dockerIp"},
+  "@baota_dockerIp": {
+    "description": "baota_dockerIp"
+  },
   "baota_dockerIpHint": "可留空",
-  "@baota_dockerIpHint": {"description": "baota_dockerIpHint"},
+  "@baota_dockerIpHint": {
+    "description": "baota_dockerIpHint"
+  },
   "baota_dockerCommand": "启动命令",
-  "@baota_dockerCommand": {"description": "baota_dockerCommand"},
+  "@baota_dockerCommand": {
+    "description": "baota_dockerCommand"
+  },
   "baota_dockerCommandHint": "可留空，使用镜像默认命令",
-  "@baota_dockerCommandHint": {"description": "baota_dockerCommandHint"},
+  "@baota_dockerCommandHint": {
+    "description": "baota_dockerCommandHint"
+  },
   "baota_dockerRestartPolicy": "重启策略",
-  "@baota_dockerRestartPolicy": {"description": "baota_dockerRestartPolicy"},
+  "@baota_dockerRestartPolicy": {
+    "description": "baota_dockerRestartPolicy"
+  },
   "baota_dockerRestartNo": "不重启",
-  "@baota_dockerRestartNo": {"description": "baota_dockerRestartNo"},
+  "@baota_dockerRestartNo": {
+    "description": "baota_dockerRestartNo"
+  },
   "baota_dockerRestartAlways": "总是",
-  "@baota_dockerRestartAlways": {"description": "baota_dockerRestartAlways"},
+  "@baota_dockerRestartAlways": {
+    "description": "baota_dockerRestartAlways"
+  },
   "baota_dockerRestartUnless": "非正常",
-  "@baota_dockerRestartUnless": {"description": "baota_dockerRestartUnless"},
+  "@baota_dockerRestartUnless": {
+    "description": "baota_dockerRestartUnless"
+  },
   "baota_dockerRestartOnFailure": "失败重试",
-  "@baota_dockerRestartOnFailure": {"description": "baota_dockerRestartOnFailure"},
+  "@baota_dockerRestartOnFailure": {
+    "description": "baota_dockerRestartOnFailure"
+  },
   "baota_dockerAdvanced": "更多设置",
-  "@baota_dockerAdvanced": {"description": "baota_dockerAdvanced"},
+  "@baota_dockerAdvanced": {
+    "description": "baota_dockerAdvanced"
+  },
   "baota_dockerVolumes": "目录映射",
-  "@baota_dockerVolumes": {"description": "baota_dockerVolumes"},
+  "@baota_dockerVolumes": {
+    "description": "baota_dockerVolumes"
+  },
   "baota_dockerVolumesHint": "每行一个，例如 /data:/app/data:rw",
-  "@baota_dockerVolumesHint": {"description": "baota_dockerVolumesHint"},
+  "@baota_dockerVolumesHint": {
+    "description": "baota_dockerVolumesHint"
+  },
   "baota_dockerEnvironment": "环境变量",
-  "@baota_dockerEnvironment": {"description": "baota_dockerEnvironment"},
+  "@baota_dockerEnvironment": {
+    "description": "baota_dockerEnvironment"
+  },
   "baota_dockerEnvironmentHint": "每行一个 KEY=VALUE",
-  "@baota_dockerEnvironmentHint": {"description": "baota_dockerEnvironmentHint"},
+  "@baota_dockerEnvironmentHint": {
+    "description": "baota_dockerEnvironmentHint"
+  },
   "baota_dockerMemory": "内存限制",
-  "@baota_dockerMemory": {"description": "baota_dockerMemory"},
+  "@baota_dockerMemory": {
+    "description": "baota_dockerMemory"
+  },
   "baota_dockerCpu": "CPU 限制",
-  "@baota_dockerCpu": {"description": "baota_dockerCpu"},
+  "@baota_dockerCpu": {
+    "description": "baota_dockerCpu"
+  },
   "baota_dockerCpuHint": "核心数，例如 0.5",
-  "@baota_dockerCpuHint": {"description": "baota_dockerCpuHint"},
+  "@baota_dockerCpuHint": {
+    "description": "baota_dockerCpuHint"
+  },
   "baota_dockerPublishAll": "暴露所有端口",
-  "@baota_dockerPublishAll": {"description": "baota_dockerPublishAll"},
+  "@baota_dockerPublishAll": {
+    "description": "baota_dockerPublishAll"
+  },
   "baota_dockerAutoRemove": "退出后自动删除",
-  "@baota_dockerAutoRemove": {"description": "baota_dockerAutoRemove"},
+  "@baota_dockerAutoRemove": {
+    "description": "baota_dockerAutoRemove"
+  },
   "baota_dockerPrivileged": "特权模式",
-  "@baota_dockerPrivileged": {"description": "baota_dockerPrivileged"},
+  "@baota_dockerPrivileged": {
+    "description": "baota_dockerPrivileged"
+  },
   "baota_dockerTty": "分配伪终端",
-  "@baota_dockerTty": {"description": "baota_dockerTty"},
+  "@baota_dockerTty": {
+    "description": "baota_dockerTty"
+  },
   "baota_dockerStdin": "保持标准输入",
-  "@baota_dockerStdin": {"description": "baota_dockerStdin"},
+  "@baota_dockerStdin": {
+    "description": "baota_dockerStdin"
+  },
   "baota_dockerRemark": "备注",
-  "@baota_dockerRemark": {"description": "baota_dockerRemark"},
+  "@baota_dockerRemark": {
+    "description": "baota_dockerRemark"
+  },
   "baota_dockerRemarkHint": "可选",
-  "@baota_dockerRemarkHint": {"description": "baota_dockerRemarkHint"},
+  "@baota_dockerRemarkHint": {
+    "description": "baota_dockerRemarkHint"
+  },
   "baota_dockerSettings": "设置",
-  "@baota_dockerSettings": {"description": "baota_dockerSettings"},
+  "@baota_dockerSettings": {
+    "description": "baota_dockerSettings"
+  },
   "baota_dockerCreateSuccess": "容器已创建",
-  "@baota_dockerCreateSuccess": {"description": "baota_dockerCreateSuccess"},
+  "@baota_dockerCreateSuccess": {
+    "description": "baota_dockerCreateSuccess"
+  },
   "baota_dockerUpdateSuccess": "容器设置已更新",
-  "@baota_dockerUpdateSuccess": {"description": "baota_dockerUpdateSuccess"},
+  "@baota_dockerUpdateSuccess": {
+    "description": "baota_dockerUpdateSuccess"
+  },
   "baota_dockerUpdateConfirmTitle": "重建容器？",
-  "@baota_dockerUpdateConfirmTitle": {"description": "baota_dockerUpdateConfirmTitle"},
+  "@baota_dockerUpdateConfirmTitle": {
+    "description": "baota_dockerUpdateConfirmTitle"
+  },
   "baota_dockerUpdateConfirmBody": "宝塔会停止并重建该容器。已挂载的目录会保留，容器内部未挂载的数据会丢失。",
-  "@baota_dockerUpdateConfirmBody": {"description": "baota_dockerUpdateConfirmBody"},
+  "@baota_dockerUpdateConfirmBody": {
+    "description": "baota_dockerUpdateConfirmBody"
+  },
   "baota_dockerComposeNotice": "该容器由 Docker Compose 创建，请到编排项目里修改配置。",
-  "@baota_dockerComposeNotice": {"description": "baota_dockerComposeNotice"},
+  "@baota_dockerComposeNotice": {
+    "description": "baota_dockerComposeNotice"
+  },
   "baota_dockerPortBindIpNotice": "该容器的端口绑定了特定 IP（如 127.0.0.1）。面板编辑接口无法保留绑定地址，为避免服务意外暴露到所有网卡，请先在官方面板解除 IP 绑定后再编辑。",
-  "@baota_dockerPortBindIpNotice": {"description": "baota_dockerPortBindIpNotice"},
+  "@baota_dockerPortBindIpNotice": {
+    "description": "baota_dockerPortBindIpNotice"
+  },
   "baota_dockerNameRequired": "请填写容器名称",
-  "@baota_dockerNameRequired": {"description": "baota_dockerNameRequired"},
+  "@baota_dockerNameRequired": {
+    "description": "baota_dockerNameRequired"
+  },
   "baota_dockerImageRequired": "请填写镜像名称",
-  "@baota_dockerImageRequired": {"description": "baota_dockerImageRequired"},
+  "@baota_dockerImageRequired": {
+    "description": "baota_dockerImageRequired"
+  },
   "baota_dockerCpuInvalid": "CPU 限制必须是非负数字",
-  "@baota_dockerCpuInvalid": {"description": "baota_dockerCpuInvalid"},
+  "@baota_dockerCpuInvalid": {
+    "description": "baota_dockerCpuInvalid"
+  },
   "baota_containersCount": "共 {count} 个容器",
-  "@baota_containersCount": {"placeholders": {"count": {"type": "int"}}},
+  "@baota_containersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "baota_wafAllLogs": "全部拦截记录",
-  "@baota_wafAllLogs": {"description": "baota_wafAllLogs"},
+  "@baota_wafAllLogs": {
+    "description": "baota_wafAllLogs"
+  },
   "baota_wafSearchHint": "搜索 IP、URL 或规则",
-  "@baota_wafSearchHint": {"description": "baota_wafSearchHint"},
+  "@baota_wafSearchHint": {
+    "description": "baota_wafSearchHint"
+  },
   "baota_wafLoadMore": "加载更多",
-  "@baota_wafLoadMore": {"description": "baota_wafLoadMore"},
+  "@baota_wafLoadMore": {
+    "description": "baota_wafLoadMore"
+  },
   "baota_wafAllLoaded": "已加载全部 {count} 条",
-  "@baota_wafAllLoaded": {"placeholders": {"count": {"type": "int"}}},
+  "@baota_wafAllLoaded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "baota_wafLogCount": "共 {count} 条拦截记录",
-  "@baota_wafLogCount": {"placeholders": {"count": {"type": "int"}}},
+  "@baota_wafLogCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "baota_wafNoSearchResults": "没有匹配的拦截记录",
-  "@baota_wafNoSearchResults": {"description": "baota_wafNoSearchResults"},
+  "@baota_wafNoSearchResults": {
+    "description": "baota_wafNoSearchResults"
+  },
   "baota_wafMatchedValue": "命中内容",
-  "@baota_wafMatchedValue": {"description": "baota_wafMatchedValue"},
+  "@baota_wafMatchedValue": {
+    "description": "baota_wafMatchedValue"
+  },
   "baota_wafBlockade": "处置方式",
-  "@baota_wafBlockade": {"description": "baota_wafBlockade"},
+  "@baota_wafBlockade": {
+    "description": "baota_wafBlockade"
+  },
   "baota_wafSettingsTitle": "防护设置",
-  "@baota_wafSettingsTitle": {"description": "baota_wafSettingsTitle"},
+  "@baota_wafSettingsTitle": {
+    "description": "baota_wafSettingsTitle"
+  },
   "baota_wafSettingsSaved": "设置已保存",
-  "@baota_wafSettingsSaved": {"description": "baota_wafSettingsSaved"},
+  "@baota_wafSettingsSaved": {
+    "description": "baota_wafSettingsSaved"
+  },
   "baota_wafGlobalSwitch": "防火墙总开关",
-  "@baota_wafGlobalSwitch": {"description": "baota_wafGlobalSwitch"},
+  "@baota_wafGlobalSwitch": {
+    "description": "baota_wafGlobalSwitch"
+  },
   "baota_wafLogSwitch": "拦截日志",
-  "@baota_wafLogSwitch": {"description": "baota_wafLogSwitch"},
+  "@baota_wafLogSwitch": {
+    "description": "baota_wafLogSwitch"
+  },
   "baota_wafLogSwitchHint": "记录每次拦截的请求详情",
-  "@baota_wafLogSwitchHint": {"description": "baota_wafLogSwitchHint"},
+  "@baota_wafLogSwitchHint": {
+    "description": "baota_wafLogSwitchHint"
+  },
   "baota_wafRuleGroup": "规则开关",
-  "@baota_wafRuleGroup": {"description": "baota_wafRuleGroup"},
+  "@baota_wafRuleGroup": {
+    "description": "baota_wafRuleGroup"
+  },
   "baota_wafRuleGroupHint": "关闭规则会立即降低对应攻击面的防护，请谨慎操作。",
-  "@baota_wafRuleGroupHint": {"description": "baota_wafRuleGroupHint"},
+  "@baota_wafRuleGroupHint": {
+    "description": "baota_wafRuleGroupHint"
+  },
   "baota_wafStatusCode": "响应状态码",
-  "@baota_wafStatusCode": {"description": "baota_wafStatusCode"},
+  "@baota_wafStatusCode": {
+    "description": "baota_wafStatusCode"
+  },
   "baota_wafRuleScan": "扫描器防护",
-  "@baota_wafRuleScan": {"description": "baota_wafRuleScan"},
+  "@baota_wafRuleScan": {
+    "description": "baota_wafRuleScan"
+  },
   "baota_wafRuleCc": "CC 攻击",
-  "@baota_wafRuleCc": {"description": "baota_wafRuleCc"},
+  "@baota_wafRuleCc": {
+    "description": "baota_wafRuleCc"
+  },
   "baota_wafRuleUserAgent": "恶意 User-Agent",
-  "@baota_wafRuleUserAgent": {"description": "baota_wafRuleUserAgent"},
+  "@baota_wafRuleUserAgent": {
+    "description": "baota_wafRuleUserAgent"
+  },
   "baota_wafRuleGet": "GET 参数",
-  "@baota_wafRuleGet": {"description": "baota_wafRuleGet"},
+  "@baota_wafRuleGet": {
+    "description": "baota_wafRuleGet"
+  },
   "baota_wafRulePost": "POST 数据",
-  "@baota_wafRulePost": {"description": "baota_wafRulePost"},
+  "@baota_wafRulePost": {
+    "description": "baota_wafRulePost"
+  },
   "baota_wafRuleCookie": "Cookie",
-  "@baota_wafRuleCookie": {"description": "baota_wafRuleCookie"},
+  "@baota_wafRuleCookie": {
+    "description": "baota_wafRuleCookie"
+  },
   "baota_wafRuleOther": "其他请求",
-  "@baota_wafRuleOther": {"description": "baota_wafRuleOther"},
+  "@baota_wafRuleOther": {
+    "description": "baota_wafRuleOther"
+  },
   "baota_wafRuleDropAbroad": "禁止境外访问",
-  "@baota_wafRuleDropAbroad": {"description": "baota_wafRuleDropAbroad"},
+  "@baota_wafRuleDropAbroad": {
+    "description": "baota_wafRuleDropAbroad"
+  },
   "baota_wafRuleDropChina": "禁止境内访问",
-  "@baota_wafRuleDropChina": {"description": "baota_wafRuleDropChina"},
+  "@baota_wafRuleDropChina": {
+    "description": "baota_wafRuleDropChina"
+  },
   "baota_wafRuleSql": "SQL 注入",
-  "@baota_wafRuleSql": {"description": "baota_wafRuleSql"},
+  "@baota_wafRuleSql": {
+    "description": "baota_wafRuleSql"
+  },
   "baota_wafRuleXss": "XSS 攻击",
-  "@baota_wafRuleXss": {"description": "baota_wafRuleXss"},
+  "@baota_wafRuleXss": {
+    "description": "baota_wafRuleXss"
+  },
   "baota_wafRuleRce": "命令执行",
-  "@baota_wafRuleRce": {"description": "baota_wafRuleRce"},
+  "@baota_wafRuleRce": {
+    "description": "baota_wafRuleRce"
+  },
   "baota_wafRuleUpload": "文件上传",
-  "@baota_wafRuleUpload": {"description": "baota_wafRuleUpload"},
+  "@baota_wafRuleUpload": {
+    "description": "baota_wafRuleUpload"
+  },
   "baota_wafRuleOtherRule": "其他防护",
-  "@baota_wafRuleOtherRule": {"description": "baota_wafRuleOtherRule"},
+  "@baota_wafRuleOtherRule": {
+    "description": "baota_wafRuleOtherRule"
+  },
   "baota_monitorCpuBreakdown": "CPU 时间构成",
-  "@baota_monitorCpuBreakdown": {"description": "baota_monitorCpuBreakdown"},
+  "@baota_monitorCpuBreakdown": {
+    "description": "baota_monitorCpuBreakdown"
+  },
   "baota_monitorCpuUser": "用户",
-  "@baota_monitorCpuUser": {"description": "baota_monitorCpuUser"},
+  "@baota_monitorCpuUser": {
+    "description": "baota_monitorCpuUser"
+  },
   "baota_monitorCpuSystem": "系统",
-  "@baota_monitorCpuSystem": {"description": "baota_monitorCpuSystem"},
+  "@baota_monitorCpuSystem": {
+    "description": "baota_monitorCpuSystem"
+  },
   "baota_monitorCpuIoWait": "IO 等待",
-  "@baota_monitorCpuIoWait": {"description": "baota_monitorCpuIoWait"},
+  "@baota_monitorCpuIoWait": {
+    "description": "baota_monitorCpuIoWait"
+  },
   "baota_monitorCpuIdle": "空闲",
-  "@baota_monitorCpuIdle": {"description": "baota_monitorCpuIdle"},
+  "@baota_monitorCpuIdle": {
+    "description": "baota_monitorCpuIdle"
+  },
   "baota_monitorMemoryBreakdown": "内存构成",
-  "@baota_monitorMemoryBreakdown": {"description": "baota_monitorMemoryBreakdown"},
+  "@baota_monitorMemoryBreakdown": {
+    "description": "baota_monitorMemoryBreakdown"
+  },
   "baota_monitorMemoryBuffers": "缓冲",
-  "@baota_monitorMemoryBuffers": {"description": "baota_monitorMemoryBuffers"},
+  "@baota_monitorMemoryBuffers": {
+    "description": "baota_monitorMemoryBuffers"
+  },
   "baota_monitorMemoryCached": "缓存",
-  "@baota_monitorMemoryCached": {"description": "baota_monitorMemoryCached"},
+  "@baota_monitorMemoryCached": {
+    "description": "baota_monitorMemoryCached"
+  },
   "baota_monitorMemoryAvailable": "可用",
-  "@baota_monitorMemoryAvailable": {"description": "baota_monitorMemoryAvailable"},
+  "@baota_monitorMemoryAvailable": {
+    "description": "baota_monitorMemoryAvailable"
+  },
   "baota_monitorDiskIo": "磁盘 IO",
-  "@baota_monitorDiskIo": {"description": "baota_monitorDiskIo"},
+  "@baota_monitorDiskIo": {
+    "description": "baota_monitorDiskIo"
+  },
   "baota_monitorDiskRead": "读",
-  "@baota_monitorDiskRead": {"description": "baota_monitorDiskRead"},
+  "@baota_monitorDiskRead": {
+    "description": "baota_monitorDiskRead"
+  },
   "baota_monitorDiskWrite": "写",
-  "@baota_monitorDiskWrite": {"description": "baota_monitorDiskWrite"},
+  "@baota_monitorDiskWrite": {
+    "description": "baota_monitorDiskWrite"
+  },
   "baota_monitorInterfaces": "网络接口",
-  "@baota_monitorInterfaces": {"description": "baota_monitorInterfaces"},
+  "@baota_monitorInterfaces": {
+    "description": "baota_monitorInterfaces"
+  },
   "baota_monitorSystemInfo": "系统信息",
-  "@baota_monitorSystemInfo": {"description": "baota_monitorSystemInfo"},
+  "@baota_monitorSystemInfo": {
+    "description": "baota_monitorSystemInfo"
+  },
   "baota_monitorPanelVersion": "面板",
-  "@baota_monitorPanelVersion": {"description": "baota_monitorPanelVersion"},
+  "@baota_monitorPanelVersion": {
+    "description": "baota_monitorPanelVersion"
+  },
   "baota_monitorUptime": "运行",
-  "@baota_monitorUptime": {"description": "baota_monitorUptime"},
+  "@baota_monitorUptime": {
+    "description": "baota_monitorUptime"
+  },
   "baota_monitorSites": "网站",
-  "@baota_monitorSites": {"description": "baota_monitorSites"},
+  "@baota_monitorSites": {
+    "description": "baota_monitorSites"
+  },
   "baota_monitorDatabases": "数据库",
-  "@baota_monitorDatabases": {"description": "baota_monitorDatabases"},
+  "@baota_monitorDatabases": {
+    "description": "baota_monitorDatabases"
+  },
   "baota_monitorDockerRunning": "Docker",
-  "@baota_monitorDockerRunning": {"description": "baota_monitorDockerRunning"},
+  "@baota_monitorDockerRunning": {
+    "description": "baota_monitorDockerRunning"
+  },
   "baota_monitorLoadLimit": "上限 {count}",
-  "@baota_monitorLoadLimit": {"placeholders": {"count": {"type": "int"}}},
+  "@baota_monitorLoadLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "baota_monitorLoadSafe": "安全线 {value}",
-  "@baota_monitorLoadSafe": {"placeholders": {"value": {"type": "String"}}},
+  "@baota_monitorLoadSafe": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "baota_sslTitle": "HTTPS 证书",
-  "@baota_sslTitle": {"description": "baota_sslTitle"},
+  "@baota_sslTitle": {
+    "description": "baota_sslTitle"
+  },
   "baota_sslStatus": "证书状态",
-  "@baota_sslStatus": {"description": "baota_sslStatus"},
+  "@baota_sslStatus": {
+    "description": "baota_sslStatus"
+  },
   "baota_sslNotDeployed": "未部署证书",
-  "@baota_sslNotDeployed": {"description": "baota_sslNotDeployed"},
+  "@baota_sslNotDeployed": {
+    "description": "baota_sslNotDeployed"
+  },
   "baota_sslProvider": "证书类型",
-  "@baota_sslProvider": {"description": "baota_sslProvider"},
+  "@baota_sslProvider": {
+    "description": "baota_sslProvider"
+  },
   "baota_sslExpires": "到期时间",
-  "@baota_sslExpires": {"description": "baota_sslExpires"},
+  "@baota_sslExpires": {
+    "description": "baota_sslExpires"
+  },
   "baota_sslDomains": "覆盖域名",
-  "@baota_sslDomains": {"description": "baota_sslDomains"},
+  "@baota_sslDomains": {
+    "description": "baota_sslDomains"
+  },
   "baota_sslDeployTitle": "部署证书",
-  "@baota_sslDeployTitle": {"description": "baota_sslDeployTitle"},
+  "@baota_sslDeployTitle": {
+    "description": "baota_sslDeployTitle"
+  },
   "baota_sslDeployHint": "粘贴 PEM 格式的证书链和私钥；面板会校验匹配并开启 HTTPS。",
-  "@baota_sslDeployHint": {"description": "baota_sslDeployHint"},
+  "@baota_sslDeployHint": {
+    "description": "baota_sslDeployHint"
+  },
   "baota_sslCertificate": "证书（PEM）",
-  "@baota_sslCertificate": {"description": "baota_sslCertificate"},
+  "@baota_sslCertificate": {
+    "description": "baota_sslCertificate"
+  },
   "baota_sslPrivateKey": "私钥（PEM）",
-  "@baota_sslPrivateKey": {"description": "baota_sslPrivateKey"},
+  "@baota_sslPrivateKey": {
+    "description": "baota_sslPrivateKey"
+  },
   "baota_sslCertificatePlaceholder": "-----BEGIN CERTIFICATE-----",
-  "@baota_sslCertificatePlaceholder": {"description": "baota_sslCertificatePlaceholder"},
+  "@baota_sslCertificatePlaceholder": {
+    "description": "baota_sslCertificatePlaceholder"
+  },
   "baota_sslPrivateKeyPlaceholder": "-----BEGIN PRIVATE KEY-----",
-  "@baota_sslPrivateKeyPlaceholder": {"description": "baota_sslPrivateKeyPlaceholder"},
+  "@baota_sslPrivateKeyPlaceholder": {
+    "description": "baota_sslPrivateKeyPlaceholder"
+  },
   "baota_sslDeploy": "部署并启用",
-  "@baota_sslDeploy": {"description": "baota_sslDeploy"},
+  "@baota_sslDeploy": {
+    "description": "baota_sslDeploy"
+  },
   "baota_sslDeployConfirmTitle": "替换现有证书？",
-  "@baota_sslDeployConfirmTitle": {"description": "baota_sslDeployConfirmTitle"},
+  "@baota_sslDeployConfirmTitle": {
+    "description": "baota_sslDeployConfirmTitle"
+  },
   "baota_sslDeployConfirmContent": "当前已启用 HTTPS，新证书会立即替换现有证书。",
-  "@baota_sslDeployConfirmContent": {"description": "baota_sslDeployConfirmContent"},
+  "@baota_sslDeployConfirmContent": {
+    "description": "baota_sslDeployConfirmContent"
+  },
   "baota_sslDeployed": "证书已部署，HTTPS 已开启",
-  "@baota_sslDeployed": {"description": "baota_sslDeployed"},
+  "@baota_sslDeployed": {
+    "description": "baota_sslDeployed"
+  },
   "baota_sslInvalid": "请粘贴证书和私钥",
-  "@baota_sslInvalid": {"description": "baota_sslInvalid"},
+  "@baota_sslInvalid": {
+    "description": "baota_sslInvalid"
+  },
   "baota_sslForceHttps": "强制 HTTPS 跳转",
-  "@baota_sslForceHttps": {"description": "baota_sslForceHttps"},
+  "@baota_sslForceHttps": {
+    "description": "baota_sslForceHttps"
+  },
   "baota_sslForceHttpsHint": "将 HTTP 请求自动跳转到 HTTPS",
-  "@baota_sslForceHttpsHint": {"description": "baota_sslForceHttpsHint"},
+  "@baota_sslForceHttpsHint": {
+    "description": "baota_sslForceHttpsHint"
+  },
   "baota_sslForceHttpsSaved": "HTTPS 跳转已更新",
-  "@baota_sslForceHttpsSaved": {"description": "baota_sslForceHttpsSaved"},
+  "@baota_sslForceHttpsSaved": {
+    "description": "baota_sslForceHttpsSaved"
+  },
   "baota_sslClose": "关闭 SSL",
-  "@baota_sslClose": {"description": "baota_sslClose"},
+  "@baota_sslClose": {
+    "description": "baota_sslClose"
+  },
   "baota_sslCloseConfirm": "关闭后该站点只能通过 HTTP 访问。",
-  "@baota_sslCloseConfirm": {"description": "baota_sslCloseConfirm"},
+  "@baota_sslCloseConfirm": {
+    "description": "baota_sslCloseConfirm"
+  },
   "baota_sslClosed": "SSL 已关闭",
-  "@baota_sslClosed": {"description": "baota_sslClosed"},
+  "@baota_sslClosed": {
+    "description": "baota_sslClosed"
+  },
   "baota_sslLoadFailed": "加载证书信息失败",
-  "@baota_sslLoadFailed": {"description": "baota_sslLoadFailed"},
+  "@baota_sslLoadFailed": {
+    "description": "baota_sslLoadFailed"
+  },
   "baota_sslTlsVersions": "TLS 版本",
-  "@baota_sslTlsVersions": {"description": "baota_sslTlsVersions"},
+  "@baota_sslTlsVersions": {
+    "description": "baota_sslTlsVersions"
+  },
   "baota_sslProviderLetsEncrypt": "Let's Encrypt",
-  "@baota_sslProviderLetsEncrypt": {"description": "baota_sslProviderLetsEncrypt"},
+  "@baota_sslProviderLetsEncrypt": {
+    "description": "baota_sslProviderLetsEncrypt"
+  },
   "baota_sslProviderDns": "DNS",
-  "@baota_sslProviderDns": {"description": "baota_sslProviderDns"},
+  "@baota_sslProviderDns": {
+    "description": "baota_sslProviderDns"
+  },
   "baota_sslProviderSelfSigned": "自签证书",
-  "@baota_sslProviderSelfSigned": {"description": "baota_sslProviderSelfSigned"},
+  "@baota_sslProviderSelfSigned": {
+    "description": "baota_sslProviderSelfSigned"
+  },
   "baota_sslProviderCustom": "自定义证书",
-  "@baota_sslProviderCustom": {"description": "baota_sslProviderCustom"},
+  "@baota_sslProviderCustom": {
+    "description": "baota_sslProviderCustom"
+  },
   "settings_update_title": "检查更新",
-  "@settings_update_title": {"description": "settings_update_title"},
+  "@settings_update_title": {
+    "description": "settings_update_title"
+  },
   "settings_update_subtitle": "从 GitHub 检查新版本，包含预发行版",
-  "@settings_update_subtitle": {"description": "settings_update_subtitle"},
+  "@settings_update_subtitle": {
+    "description": "settings_update_subtitle"
+  },
   "update_newVersionTitle": "发现新版本",
-  "@update_newVersionTitle": {"description": "update_newVersionTitle"},
+  "@update_newVersionTitle": {
+    "description": "update_newVersionTitle"
+  },
   "update_currentVersion": "当前版本",
-  "@update_currentVersion": {"description": "update_currentVersion"},
+  "@update_currentVersion": {
+    "description": "update_currentVersion"
+  },
   "update_latestVersion": "最新版本",
-  "@update_latestVersion": {"description": "update_latestVersion"},
+  "@update_latestVersion": {
+    "description": "update_latestVersion"
+  },
   "update_prerelease": "预发行版",
-  "@update_prerelease": {"description": "update_prerelease"},
+  "@update_prerelease": {
+    "description": "update_prerelease"
+  },
   "update_notes": "更新内容",
-  "@update_notes": {"description": "update_notes"},
+  "@update_notes": {
+    "description": "update_notes"
+  },
   "update_later": "稍后",
-  "@update_later": {"description": "update_later"},
+  "@update_later": {
+    "description": "update_later"
+  },
   "update_download": "前往下载",
-  "@update_download": {"description": "update_download"},
+  "@update_download": {
+    "description": "update_download"
+  },
   "update_upToDate": "已是最新版本",
-  "@update_upToDate": {"description": "update_upToDate"},
+  "@update_upToDate": {
+    "description": "update_upToDate"
+  },
   "update_checkFailed": "检查更新失败",
-  "@update_checkFailed": {"description": "update_checkFailed"},
+  "@update_checkFailed": {
+    "description": "update_checkFailed"
+  },
   "update_openFailed": "无法打开下载页",
-  "@update_openFailed": {"description": "update_openFailed"},
+  "@update_openFailed": {
+    "description": "update_openFailed"
+  },
   "baota_pluginCenterTitle": "插件中心",
-  "@baota_pluginCenterTitle": {"description": "baota_pluginCenterTitle"},
+  "@baota_pluginCenterTitle": {
+    "description": "baota_pluginCenterTitle"
+  },
   "baota_pluginCenterSubtitle": "监控、防护与增强能力",
-  "@baota_pluginCenterSubtitle": {"description": "baota_pluginCenterSubtitle"},
+  "@baota_pluginCenterSubtitle": {
+    "description": "baota_pluginCenterSubtitle"
+  },
   "baota_pluginInstalled": "已安装",
-  "@baota_pluginInstalled": {"description": "baota_pluginInstalled"},
+  "@baota_pluginInstalled": {
+    "description": "baota_pluginInstalled"
+  },
   "baota_pluginNotInstalled": "未安装",
-  "@baota_pluginNotInstalled": {"description": "baota_pluginNotInstalled"},
+  "@baota_pluginNotInstalled": {
+    "description": "baota_pluginNotInstalled"
+  },
   "baota_pluginInstall": "安装",
-  "@baota_pluginInstall": {"description": "baota_pluginInstall"},
-  "baota_pluginInstalling": "正在安装…",
-  "@baota_pluginInstalling": {"description": "baota_pluginInstalling"},
+  "@baota_pluginInstall": {
+    "description": "baota_pluginInstall"
+  },
+  "baota_pluginInstalling": "安装中",
+  "@baota_pluginInstalling": {
+    "description": "baota_pluginInstalling"
+  },
   "baota_pluginInstalledToast": "安装任务已提交",
-  "@baota_pluginInstalledToast": {"description": "baota_pluginInstalledToast"},
+  "@baota_pluginInstalledToast": {
+    "description": "baota_pluginInstalledToast"
+  },
   "baota_pluginInstallFailed": "安装失败",
-  "@baota_pluginInstallFailed": {"description": "baota_pluginInstallFailed"},
+  "@baota_pluginInstallFailed": {
+    "description": "baota_pluginInstallFailed"
+  },
   "baota_pluginOpen": "打开",
-  "@baota_pluginOpen": {"description": "baota_pluginOpen"},
+  "@baota_pluginOpen": {
+    "description": "baota_pluginOpen"
+  },
   "baota_pluginUnavailable": "面板未提供该插件",
-  "@baota_pluginUnavailable": {"description": "baota_pluginUnavailable"},
+  "@baota_pluginUnavailable": {
+    "description": "baota_pluginUnavailable"
+  },
   "baota_pluginAdapting": "已安装 · 移动端适配中",
-  "@baota_pluginAdapting": {"description": "baota_pluginAdapting"},
+  "@baota_pluginAdapting": {
+    "description": "baota_pluginAdapting"
+  },
   "baota_pluginCheckFailed": "状态检查失败",
-  "@baota_pluginCheckFailed": {"description": "baota_pluginCheckFailed"},
+  "@baota_pluginCheckFailed": {
+    "description": "baota_pluginCheckFailed"
+  },
   "baota_pluginSiteMonitor": "网站监控",
-  "@baota_pluginSiteMonitor": {"description": "baota_pluginSiteMonitor"},
+  "@baota_pluginSiteMonitor": {
+    "description": "baota_pluginSiteMonitor"
+  },
   "baota_pluginSiteMonitorSubtitle": "访问量、流量与蜘蛛统计",
-  "@baota_pluginSiteMonitorSubtitle": {"description": "baota_pluginSiteMonitorSubtitle"},
+  "@baota_pluginSiteMonitorSubtitle": {
+    "description": "baota_pluginSiteMonitorSubtitle"
+  },
   "baota_pluginTamper": "网站防篡改",
-  "@baota_pluginTamper": {"description": "baota_pluginTamper"},
+  "@baota_pluginTamper": {
+    "description": "baota_pluginTamper"
+  },
   "baota_pluginTamperSubtitle": "文件变更监控与自动恢复",
-  "@baota_pluginTamperSubtitle": {"description": "baota_pluginTamperSubtitle"},
+  "@baota_pluginTamperSubtitle": {
+    "description": "baota_pluginTamperSubtitle"
+  },
   "baota_pluginSyssafe": "系统加固",
-  "@baota_pluginSyssafe": {"description": "baota_pluginSyssafe"},
+  "@baota_pluginSyssafe": {
+    "description": "baota_pluginSyssafe"
+  },
   "baota_pluginSyssafeSubtitle": "关键目录与命令防护",
-  "@baota_pluginSyssafeSubtitle": {"description": "baota_pluginSyssafeSubtitle"},
+  "@baota_pluginSyssafeSubtitle": {
+    "description": "baota_pluginSyssafeSubtitle"
+  },
   "baota_pluginOpenclaw": "OpenClaw",
-  "@baota_pluginOpenclaw": {"description": "baota_pluginOpenclaw"},
+  "@baota_pluginOpenclaw": {
+    "description": "baota_pluginOpenclaw"
+  },
   "baota_pluginOpenclawSubtitle": "面板内 AI 运维助手",
-  "@baota_pluginOpenclawSubtitle": {"description": "baota_pluginOpenclawSubtitle"},
+  "@baota_pluginOpenclawSubtitle": {
+    "description": "baota_pluginOpenclawSubtitle"
+  },
   "baota_pluginInstallConfirmContent": "将从软件商店下载并安装该插件，安装期间可能短暂占用服务器资源。",
-  "@baota_pluginInstallConfirmContent": {"description": "baota_pluginInstallConfirmContent"},
+  "@baota_pluginInstallConfirmContent": {
+    "description": "baota_pluginInstallConfirmContent"
+  },
   "baota_pluginVersion": "版本",
-  "@baota_pluginVersion": {"description": "baota_pluginVersion"},
+  "@baota_pluginVersion": {
+    "description": "baota_pluginVersion"
+  },
   "baota_morePluginsGroup": "插件",
-  "@baota_morePluginsGroup": {"description": "baota_morePluginsGroup"},
+  "@baota_morePluginsGroup": {
+    "description": "baota_morePluginsGroup"
+  },
   "baota_morePluginsSubtitle": "监控、防火墙、防篡改、系统加固与 OpenClaw",
-  "@baota_morePluginsSubtitle": {"description": "baota_morePluginsSubtitle"},
+  "@baota_morePluginsSubtitle": {
+    "description": "baota_morePluginsSubtitle"
+  },
   "baota_wafTodayRequests": "今日请求",
-  "@baota_wafTodayRequests": {"description": "baota_wafTodayRequests"},
+  "@baota_wafTodayRequests": {
+    "description": "baota_wafTodayRequests"
+  },
   "baota_wafMaliciousRequests": "恶意请求",
-  "@baota_wafMaliciousRequests": {"description": "baota_wafMaliciousRequests"},
+  "@baota_wafMaliciousRequests": {
+    "description": "baota_wafMaliciousRequests"
+  },
   "baota_wafIsolatedTrojan": "隔离木马",
-  "@baota_wafIsolatedTrojan": {"description": "baota_wafIsolatedTrojan"},
+  "@baota_wafIsolatedTrojan": {
+    "description": "baota_wafIsolatedTrojan"
+  },
   "baota_wafRealtimeQps": "实时 QPS",
-  "@baota_wafRealtimeQps": {"description": "baota_wafRealtimeQps"},
+  "@baota_wafRealtimeQps": {
+    "description": "baota_wafRealtimeQps"
+  },
   "baota_wafLast7Days": "近 7 天拦截",
-  "@baota_wafLast7Days": {"description": "baota_wafLast7Days"},
+  "@baota_wafLast7Days": {
+    "description": "baota_wafLast7Days"
+  },
   "baota_wafNoTrendData": "暂无趋势数据",
-  "@baota_wafNoTrendData": {"description": "baota_wafNoTrendData"},
+  "@baota_wafNoTrendData": {
+    "description": "baota_wafNoTrendData"
+  },
   "baota_wafRuleHits": "规则命中",
-  "@baota_wafRuleHits": {"description": "baota_wafRuleHits"},
+  "@baota_wafRuleHits": {
+    "description": "baota_wafRuleHits"
+  },
   "baota_wafTopIps": "攻击来源 Top 5",
-  "@baota_wafTopIps": {"description": "baota_wafTopIps"},
+  "@baota_wafTopIps": {
+    "description": "baota_wafTopIps"
+  },
   "baota_wafNoTopIps": "暂无攻击来源",
-  "@baota_wafNoTopIps": {"description": "baota_wafNoTopIps"},
+  "@baota_wafNoTopIps": {
+    "description": "baota_wafNoTopIps"
+  },
   "baota_wafNoRuleData": "暂无规则命中数据",
-  "@baota_wafNoRuleData": {"description": "baota_wafNoRuleData"},
+  "@baota_wafNoRuleData": {
+    "description": "baota_wafNoRuleData"
+  },
   "baota_wafAccumulated": "累计拦截",
-  "@baota_wafAccumulated": {"description": "baota_wafAccumulated"},
+  "@baota_wafAccumulated": {
+    "description": "baota_wafAccumulated"
+  },
   "baota_wafPartialMetrics": "部分指标由插件版本提供",
-  "@baota_wafPartialMetrics": {"description": "baota_wafPartialMetrics"},
+  "@baota_wafPartialMetrics": {
+    "description": "baota_wafPartialMetrics"
+  },
   "baota_envDetailConfig": "配置文件",
-  "@baota_envDetailConfig": {"description": "baota_envDetailConfig"},
+  "@baota_envDetailConfig": {
+    "description": "baota_envDetailConfig"
+  },
   "baota_envDetailErrorLog": "错误日志",
-  "@baota_envDetailErrorLog": {"description": "baota_envDetailErrorLog"},
+  "@baota_envDetailErrorLog": {
+    "description": "baota_envDetailErrorLog"
+  },
   "baota_envDetailService": "服务",
-  "@baota_envDetailService": {"description": "baota_envDetailService"},
+  "@baota_envDetailService": {
+    "description": "baota_envDetailService"
+  },
   "baota_envDetailVersion": "版本",
-  "@baota_envDetailVersion": {"description": "baota_envDetailVersion"},
+  "@baota_envDetailVersion": {
+    "description": "baota_envDetailVersion"
+  },
   "baota_envDetailStatus": "状态",
-  "@baota_envDetailStatus": {"description": "baota_envDetailStatus"},
+  "@baota_envDetailStatus": {
+    "description": "baota_envDetailStatus"
+  },
   "baota_envDetailReload": "重载配置",
-  "@baota_envDetailReload": {"description": "baota_envDetailReload"},
+  "@baota_envDetailReload": {
+    "description": "baota_envDetailReload"
+  },
   "baota_envDetailReloaded": "配置已重载",
-  "@baota_envDetailReloaded": {"description": "baota_envDetailReloaded"},
+  "@baota_envDetailReloaded": {
+    "description": "baota_envDetailReloaded"
+  },
   "baota_envDetailView": "查看",
-  "@baota_envDetailView": {"description": "baota_envDetailView"},
+  "@baota_envDetailView": {
+    "description": "baota_envDetailView"
+  },
   "baota_envDetailNoConfig": "该服务没有已知的配置文件",
-  "@baota_envDetailNoConfig": {"description": "baota_envDetailNoConfig"},
+  "@baota_envDetailNoConfig": {
+    "description": "baota_envDetailNoConfig"
+  },
   "baota_envDetailNoLog": "面板未返回该服务的日志路径",
-  "@baota_envDetailNoLog": {"description": "baota_envDetailNoLog"},
+  "@baota_envDetailNoLog": {
+    "description": "baota_envDetailNoLog"
+  },
   "baota_envDetailReadOnly": "只读预览；修改请在面板中操作",
-  "@baota_envDetailReadOnly": {"description": "baota_envDetailReadOnly"},
+  "@baota_envDetailReadOnly": {
+    "description": "baota_envDetailReadOnly"
+  },
   "baota_envDetailOpenFailed": "读取失败",
-  "@baota_envDetailOpenFailed": {"description": "baota_envDetailOpenFailed"},
+  "@baota_envDetailOpenFailed": {
+    "description": "baota_envDetailOpenFailed"
+  },
   "baota_wafFeatures": "防护功能",
-  "@baota_wafFeatures": {"description": "baota_wafFeatures"},
+  "@baota_wafFeatures": {
+    "description": "baota_wafFeatures"
+  },
   "baota_wafReadOnlyHint": "只读列表；编辑请在面板中操作",
-  "@baota_wafReadOnlyHint": {"description": "baota_wafReadOnlyHint"},
+  "@baota_wafReadOnlyHint": {
+    "description": "baota_wafReadOnlyHint"
+  },
   "baota_wafSiteProtection": "网站防护",
-  "@baota_wafSiteProtection": {"description": "baota_wafSiteProtection"},
+  "@baota_wafSiteProtection": {
+    "description": "baota_wafSiteProtection"
+  },
   "baota_wafLists": "黑白名单",
-  "@baota_wafLists": {"description": "baota_wafLists"},
+  "@baota_wafLists": {
+    "description": "baota_wafLists"
+  },
   "baota_wafReports": "攻击报表",
-  "@baota_wafReports": {"description": "baota_wafReports"},
+  "@baota_wafReports": {
+    "description": "baota_wafReports"
+  },
   "baota_wafRegion": "地区限制",
-  "@baota_wafRegion": {"description": "baota_wafRegion"},
+  "@baota_wafRegion": {
+    "description": "baota_wafRegion"
+  },
   "baota_wafTraffic": "流量限制",
-  "@baota_wafTraffic": {"description": "baota_wafTraffic"},
+  "@baota_wafTraffic": {
+    "description": "baota_wafTraffic"
+  },
   "baota_wafCustomRules": "自定义规则",
-  "@baota_wafCustomRules": {"description": "baota_wafCustomRules"},
+  "@baota_wafCustomRules": {
+    "description": "baota_wafCustomRules"
+  },
   "baota_wafExclusiveRules": "专属规则",
-  "@baota_wafExclusiveRules": {"description": "baota_wafExclusiveRules"},
+  "@baota_wafExclusiveRules": {
+    "description": "baota_wafExclusiveRules"
+  },
   "baota_wafGlobalSettings": "全局设置",
-  "@baota_wafGlobalSettings": {"description": "baota_wafGlobalSettings"},
+  "@baota_wafGlobalSettings": {
+    "description": "baota_wafGlobalSettings"
+  },
   "baota_wafEmptyRows": "暂无数据",
-  "@baota_wafEmptyRows": {"description": "baota_wafEmptyRows"},
+  "@baota_wafEmptyRows": {
+    "description": "baota_wafEmptyRows"
+  },
   "baota_wafListLoadFailed": "加载失败",
-  "@baota_wafListLoadFailed": {"description": "baota_wafListLoadFailed"},
+  "@baota_wafListLoadFailed": {
+    "description": "baota_wafListLoadFailed"
+  },
   "baota_wafIpWhite": "IP 白名单",
-  "@baota_wafIpWhite": {"description": "baota_wafIpWhite"},
+  "@baota_wafIpWhite": {
+    "description": "baota_wafIpWhite"
+  },
   "baota_wafIpBlack": "IP 黑名单",
-  "@baota_wafIpBlack": {"description": "baota_wafIpBlack"},
+  "@baota_wafIpBlack": {
+    "description": "baota_wafIpBlack"
+  },
   "baota_wafUaWhite": "UA 白名单",
-  "@baota_wafUaWhite": {"description": "baota_wafUaWhite"},
+  "@baota_wafUaWhite": {
+    "description": "baota_wafUaWhite"
+  },
   "baota_wafUaBlack": "UA 黑名单",
-  "@baota_wafUaBlack": {"description": "baota_wafUaBlack"},
+  "@baota_wafUaBlack": {
+    "description": "baota_wafUaBlack"
+  },
   "baota_wafUrlWhite": "URL 白名单",
-  "@baota_wafUrlWhite": {"description": "baota_wafUrlWhite"},
+  "@baota_wafUrlWhite": {
+    "description": "baota_wafUrlWhite"
+  },
   "baota_wafUrlBlack": "URL 黑名单",
-  "@baota_wafUrlBlack": {"description": "baota_wafUrlBlack"},
+  "@baota_wafUrlBlack": {
+    "description": "baota_wafUrlBlack"
+  },
   "baota_wafTopIpsRecent": "最近日志 IP 排名",
-  "@baota_wafTopIpsRecent": {"description": "baota_wafTopIpsRecent"},
+  "@baota_wafTopIpsRecent": {
+    "description": "baota_wafTopIpsRecent"
+  },
   "baota_wafTopIpsSample": "基于最近 {count} 条拦截日志",
-  "@baota_wafTopIpsSample": {"description": "baota_wafTopIpsSample", "placeholders": {"count": {"type": "int"}}},
+  "@baota_wafTopIpsSample": {
+    "description": "baota_wafTopIpsSample",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "baota_sshRootLoginPasswordAndKey": "密码和密钥均可登录",
-  "@baota_sshRootLoginPasswordAndKey": {"description": "baota_sshRootLoginPasswordAndKey"},
+  "@baota_sshRootLoginPasswordAndKey": {
+    "description": "baota_sshRootLoginPasswordAndKey"
+  },
   "baota_sshRootLoginKeyOnly": "仅允许密钥登录",
-  "@baota_sshRootLoginKeyOnly": {"description": "baota_sshRootLoginKeyOnly"},
+  "@baota_sshRootLoginKeyOnly": {
+    "description": "baota_sshRootLoginKeyOnly"
+  },
   "baota_sshRootLoginForcedCommands": "仅密钥（仅限授权命令）",
-  "@baota_sshRootLoginForcedCommands": {"description": "baota_sshRootLoginForcedCommands"},
+  "@baota_sshRootLoginForcedCommands": {
+    "description": "baota_sshRootLoginForcedCommands"
+  },
   "baota_cronKindShell": "Shell 脚本",
-  "@baota_cronKindShell": {"description": "baota_cronKindShell"},
+  "@baota_cronKindShell": {
+    "description": "baota_cronKindShell"
+  },
   "baota_cronKindUrl": "请求 URL",
-  "@baota_cronKindUrl": {"description": "baota_cronKindUrl"},
+  "@baota_cronKindUrl": {
+    "description": "baota_cronKindUrl"
+  },
   "baota_cronKindSiteBackup": "备份网站",
-  "@baota_cronKindSiteBackup": {"description": "baota_cronKindSiteBackup"},
+  "@baota_cronKindSiteBackup": {
+    "description": "baota_cronKindSiteBackup"
+  },
   "baota_cronKindDatabaseBackup": "备份数据库",
-  "@baota_cronKindDatabaseBackup": {"description": "baota_cronKindDatabaseBackup"},
+  "@baota_cronKindDatabaseBackup": {
+    "description": "baota_cronKindDatabaseBackup"
+  },
   "baota_cronTarget": "网站 / 数据库名称",
-  "@baota_cronTarget": {"description": "baota_cronTarget"},
+  "@baota_cronTarget": {
+    "description": "baota_cronTarget"
+  },
   "baota_cronTargetHint": "备份任务必填，例如 example.com 或 db_name",
-  "@baota_cronTargetHint": {"description": "baota_cronTargetHint"},
-  "servers_memoSwipeHint": "左滑打开备注，轻点编辑",
-  "@servers_memoSwipeHint": {"description": "servers_memoSwipeHint"}
+  "@baota_cronTargetHint": {
+    "description": "baota_cronTargetHint"
+  },
+  "baota_cronShellCommand": "命令",
+  "@baota_cronShellCommand": {
+    "description": "baota_cronShellCommand"
+  },
+  "baota_cronUrlAddress": "URL 地址",
+  "@baota_cronUrlAddress": {
+    "description": "baota_cronUrlAddress"
+  },
+  "baota_cronSiteName": "网站",
+  "@baota_cronSiteName": {
+    "description": "baota_cronSiteName"
+  },
+  "baota_cronDatabaseName": "数据库",
+  "@baota_cronDatabaseName": {
+    "description": "baota_cronDatabaseName"
+  },
+  "baota_cronTypeHint": "先选择任务类型，再填写对应内容",
+  "@baota_cronTypeHint": {
+    "description": "baota_cronTypeHint"
+  },
+  "baota_cronSaveCount": "保留份数",
+  "@baota_cronSaveCount": {
+    "description": "baota_cronSaveCount"
+  },
+  "baota_databaseCopyName": "复制库名",
+  "@baota_databaseCopyName": {
+    "description": "baota_databaseCopyName"
+  },
+  "baota_databaseInfo": "数据库信息",
+  "@baota_databaseInfo": {
+    "description": "baota_databaseInfo"
+  },
+  "baota_databaseActions": "操作",
+  "@baota_databaseActions": {
+    "description": "baota_databaseActions"
+  },
+  "baota_databaseBackupSubtitle": "创建一次手动备份",
+  "@baota_databaseBackupSubtitle": {
+    "description": "baota_databaseBackupSubtitle"
+  },
+  "baota_mysqlUsersSubtitle": "管理账号与授权主机",
+  "@baota_mysqlUsersSubtitle": {
+    "description": "baota_mysqlUsersSubtitle"
+  },
+  "baota_databaseDeleteSubtitle": "删除数据库及其账号",
+  "@baota_databaseDeleteSubtitle": {
+    "description": "baota_databaseDeleteSubtitle"
+  },
+  "servers_emptySubtitle": "添加面板或 SSH 服务器后，这里会显示实时状态与资源概览。",
+  "@servers_emptySubtitle": {
+    "description": "servers_emptySubtitle"
+  },
+  "servers_loadFailedTitle": "服务器列表加载失败",
+  "@servers_loadFailedTitle": {
+    "description": "servers_loadFailedTitle"
+  },
+  "servers_showIp": "显示 IP",
+  "@servers_showIp": {
+    "description": "servers_showIp"
+  },
+  "servers_hideIp": "隐藏 IP",
+  "@servers_hideIp": {
+    "description": "servers_hideIp"
+  },
+  "baota_wafAdded": "添加于",
+  "@baota_wafAdded": {
+    "description": "baota_wafAdded"
+  },
+  "baota_wafExpires": "到期",
+  "@baota_wafExpires": {
+    "description": "baota_wafExpires"
+  },
+  "baota_wafLimitLabel": "限制",
+  "@baota_wafLimitLabel": {
+    "description": "baota_wafLimitLabel"
+  },
+  "containers_cgroupDriver": "Cgroup 驱动",
+  "@containers_cgroupDriver": {
+    "description": "containers_cgroupDriver"
+  },
+  "containers_liveRestore": "Live Restore",
+  "@containers_liveRestore": {
+    "description": "containers_liveRestore"
+  },
+  "containers_fixedCidrV6": "固定 IPv6 子网",
+  "@containers_fixedCidrV6": {
+    "description": "containers_fixedCidrV6"
+  },
+  "containers_ip6tables": "ip6tables",
+  "@containers_ip6tables": {
+    "description": "containers_ip6tables"
+  },
+  "containers_iptables": "iptables",
+  "@containers_iptables": {
+    "description": "containers_iptables"
+  },
+  "containers_ipv6": "IPv6",
+  "@containers_ipv6": {
+    "description": "containers_ipv6"
+  },
+  "containers_experimental": "实验特性",
+  "@containers_experimental": {
+    "description": "containers_experimental"
+  },
+  "baota_moreContainersSubtitle": "容器列表、启停与配置",
+  "@baota_moreContainersSubtitle": {
+    "description": "baota_moreContainersSubtitle"
+  },
+  "servers_addServer": "添加服务器",
+  "@servers_addServer": {
+    "description": "servers_addServer"
+  },
+  "baota_envDetailAccessLog": "访问日志",
+  "@baota_envDetailAccessLog": {
+    "description": "baota_envDetailAccessLog"
+  },
+  "baota_envDetailSlowLog": "慢查询日志",
+  "@baota_envDetailSlowLog": {
+    "description": "baota_envDetailSlowLog"
+  },
+  "baota_envDetailFpmPool": "PHP-FPM 池配置",
+  "@baota_envDetailFpmPool": {
+    "description": "baota_envDetailFpmPool"
+  },
+  "baota_envDetailDataDir": "数据目录",
+  "@baota_envDetailDataDir": {
+    "description": "baota_envDetailDataDir"
+  },
+  "baota_envDetailConfigSaved": "配置已保存",
+  "@baota_envDetailConfigSaved": {
+    "description": "baota_envDetailConfigSaved"
+  },
+  "baota_envDetailReloadConfirm": "配置已保存，是否立即重载服务使改动生效？",
+  "@baota_envDetailReloadConfirm": {
+    "description": "baota_envDetailReloadConfirm"
+  },
+  "baota_envDetailRestart": "重启",
+  "@baota_envDetailRestart": {
+    "description": "baota_envDetailRestart"
+  },
+  "baota_envDetailSiteConfigDir": "站点配置目录",
+  "@baota_envDetailSiteConfigDir": {
+    "description": "baota_envDetailSiteConfigDir"
+  },
+  "baota_envDetailRuntimeParams": "运行参数",
+  "@baota_envDetailRuntimeParams": {
+    "description": "baota_envDetailRuntimeParams"
+  },
+  "baota_siteCreateTitle": "新建站点",
+  "@baota_siteCreateTitle": {
+    "description": "新建站点"
+  },
+  "baota_siteCreateStatic": "静态站点",
+  "@baota_siteCreateStatic": {
+    "description": "静态站点"
+  },
+  "baota_siteCreateProxy": "反向代理",
+  "@baota_siteCreateProxy": {
+    "description": "反向代理"
+  },
+  "baota_siteCreateDomain": "主域名",
+  "@baota_siteCreateDomain": {
+    "description": "主域名"
+  },
+  "baota_siteCreateOtherDomains": "其他域名（每行一个）",
+  "@baota_siteCreateOtherDomains": {
+    "description": "其他域名（每行一个）"
+  },
+  "baota_siteCreatePath": "站点目录",
+  "@baota_siteCreatePath": {
+    "description": "站点目录"
+  },
+  "baota_siteCreatePort": "端口",
+  "@baota_siteCreatePort": {
+    "description": "端口"
+  },
+  "baota_siteCreateRemark": "备注",
+  "@baota_siteCreateRemark": {
+    "description": "备注"
+  },
+  "baota_siteCreateProxyTarget": "代理目标",
+  "@baota_siteCreateProxyTarget": {
+    "description": "代理目标"
+  },
+  "baota_siteCreateProxyPath": "代理路径",
+  "@baota_siteCreateProxyPath": {
+    "description": "代理路径"
+  },
+  "baota_siteCreateProxyHint": "创建后会自动写入 Nginx 配置并放行端口。",
+  "@baota_siteCreateProxyHint": {
+    "description": "创建后会自动写入 Nginx 配置并放行端口。"
+  },
+  "baota_siteCreateDatabase": "同时创建数据库",
+  "@baota_siteCreateDatabase": {
+    "description": "同时创建数据库"
+  },
+  "baota_siteCreateSubmit": "创建站点",
+  "@baota_siteCreateSubmit": {
+    "description": "创建站点"
+  },
+  "baota_siteCreateDomainRequired": "请填写主域名",
+  "@baota_siteCreateDomainRequired": {
+    "description": "请填写主域名"
+  },
+  "baota_siteCreateSuccess": "站点创建成功",
+  "@baota_siteCreateSuccess": {
+    "description": "站点创建成功"
+  },
+  "baota_rewriteTitle": "伪静态",
+  "@baota_rewriteTitle": {
+    "description": "伪静态"
+  },
+  "baota_rewriteSubtitle": "模板与自定义规则",
+  "@baota_rewriteSubtitle": {
+    "description": "模板与自定义规则"
+  },
+  "baota_rewriteTemplates": "模板",
+  "@baota_rewriteTemplates": {
+    "description": "模板"
+  },
+  "baota_rewriteCustom": "自定义规则",
+  "@baota_rewriteCustom": {
+    "description": "自定义规则"
+  },
+  "baota_rewriteApply": "套用模板",
+  "@baota_rewriteApply": {
+    "description": "套用模板"
+  },
+  "baota_rewriteSaved": "伪静态规则已保存",
+  "@baota_rewriteSaved": {
+    "description": "伪静态规则已保存"
+  },
+  "baota_rewriteLoadFailed": "伪静态规则加载失败",
+  "@baota_rewriteLoadFailed": {
+    "description": "伪静态规则加载失败"
+  },
+  "baota_rewriteSaveCustom": "保存并套用",
+  "@baota_rewriteSaveCustom": {
+    "description": "保存并套用"
+  },
+  "baota_backupTitle": "备份",
+  "@baota_backupTitle": {
+    "description": "备份"
+  },
+  "baota_backupAll": "全部",
+  "@baota_backupAll": {
+    "description": "全部"
+  },
+  "baota_backupSite": "网站",
+  "@baota_backupSite": {
+    "description": "网站"
+  },
+  "baota_backupDatabase": "数据库",
+  "@baota_backupDatabase": {
+    "description": "数据库"
+  },
+  "baota_backupLoadFailed": "备份列表加载失败",
+  "@baota_backupLoadFailed": {
+    "description": "备份列表加载失败"
+  },
+  "baota_backupEmpty": "暂无备份",
+  "@baota_backupEmpty": {
+    "description": "暂无备份"
+  },
+  "baota_backupUnsupported": "该备份类型暂不支持恢复",
+  "@baota_backupUnsupported": {
+    "description": "该备份类型暂不支持恢复"
+  },
+  "baota_backupRestore": "恢复",
+  "@baota_backupRestore": {
+    "description": "恢复"
+  },
+  "baota_backupRestoreStarted": "恢复任务已开始",
+  "@baota_backupRestoreStarted": {
+    "description": "恢复任务已开始"
+  },
+  "baota_backupTargetDatabase": "目标数据库",
+  "@baota_backupTargetDatabase": {
+    "description": "目标数据库"
+  },
+  "baota_backupTargetSite": "目标站点",
+  "@baota_backupTargetSite": {
+    "description": "目标站点"
+  },
+  "baota_backupNow": "立即备份",
+  "@baota_backupNow": {
+    "description": "立即备份"
+  },
+  "baota_backupNowStarted": "备份任务已开始",
+  "@baota_backupNowStarted": {
+    "description": "备份任务已开始"
+  },
+  "baota_backupNowSubtitle": "备份当前站点文件",
+  "@baota_backupNowSubtitle": {
+    "description": "备份当前站点文件"
+  },
+  "baota_backupListSubtitle": "查看、下载与恢复",
+  "@baota_backupListSubtitle": {
+    "description": "查看、下载与恢复"
+  },
+  "baota_backupMoreSubtitle": "网站与数据库备份",
+  "@baota_backupMoreSubtitle": {
+    "description": "网站与数据库备份"
+  },
+  "baota_sslApply": "申请证书",
+  "@baota_sslApply": {
+    "description": "申请证书"
+  },
+  "baota_sslApplyTitle": "申请免费证书",
+  "@baota_sslApplyTitle": {
+    "description": "申请免费证书"
+  },
+  "baota_sslAuthType": "验证方式",
+  "@baota_sslAuthType": {
+    "description": "验证方式"
+  },
+  "baota_sslAuthHttp": "HTTP 文件验证",
+  "@baota_sslAuthHttp": {
+    "description": "HTTP 文件验证"
+  },
+  "baota_sslAuthDns": "DNS API 验证",
+  "@baota_sslAuthDns": {
+    "description": "DNS API 验证"
+  },
+  "baota_sslDnsHint": "需要先在面板中配置 DNS API 密钥。",
+  "@baota_sslDnsHint": {
+    "description": "需要先在面板中配置 DNS API 密钥。"
+  },
+  "baota_sslAutoWildcard": "自动申请泛域名",
+  "@baota_sslAutoWildcard": {
+    "description": "自动申请泛域名"
+  },
+  "baota_sslApplyingDns": "正在通过 DNS 验证签发证书…",
+  "@baota_sslApplyingDns": {
+    "description": "正在通过 DNS 验证签发证书…"
+  },
+  "baota_sslApplyPending": "证书正在签发，请稍后刷新",
+  "@baota_sslApplyPending": {
+    "description": "证书正在签发，请稍后刷新"
+  },
+  "baota_sslApplySuccess": "证书申请成功",
+  "@baota_sslApplySuccess": {
+    "description": "证书申请成功"
+  },
+  "baota_sslOrders": "证书订单",
+  "@baota_sslOrders": {
+    "description": "证书订单"
+  },
+  "baota_sslOrdersSubtitle": "申请、续期与部署证书",
+  "@baota_sslOrdersSubtitle": {
+    "description": "申请、续期与部署证书"
+  },
+  "baota_sslRenew": "续期",
+  "@baota_sslRenew": {
+    "description": "续期"
+  },
+  "baota_sslRenewed": "续期任务已提交",
+  "@baota_sslRenewed": {
+    "description": "续期任务已提交"
+  },
+  "baota_sslNoOrders": "暂无证书订单",
+  "@baota_sslNoOrders": {
+    "description": "暂无证书订单"
+  },
+  "baota_tlsSaved": "TLS 版本已保存",
+  "@baota_tlsSaved": {
+    "description": "TLS 版本已保存"
+  },
+  "baota_firewallAddIp": "添加 IP 规则",
+  "@baota_firewallAddIp": {
+    "description": "添加 IP 规则"
+  },
+  "baota_firewallPortRules": "端口",
+  "@baota_firewallPortRules": {
+    "description": "端口"
+  },
+  "baota_firewallIpRules": "IP 规则",
+  "@baota_firewallIpRules": {
+    "description": "IP 规则"
+  },
+  "baota_firewallIpPlaceholder": "IP 或网段，如 1.2.3.4 或 10.0.0.0/8",
+  "@baota_firewallIpPlaceholder": {
+    "description": "IP 或网段，如 1.2.3.4 或 10.0.0.0/8"
+  },
+  "baota_firewallAllow": "放行",
+  "@baota_firewallAllow": {
+    "description": "放行"
+  },
+  "baota_firewallDeny": "拒绝",
+  "@baota_firewallDeny": {
+    "description": "拒绝"
+  },
+  "baota_firewallIpInvalid": "IP 地址或网段格式不正确",
+  "@baota_firewallIpInvalid": {
+    "description": "IP 地址或网段格式不正确"
+  },
+  "baota_301Title": "301 重定向",
+  "@baota_301Title": {
+    "description": "301 重定向"
+  },
+  "baota_301Enabled": "已启用",
+  "@baota_301Enabled": {
+    "description": "已启用"
+  },
+  "baota_301Disabled": "未启用",
+  "@baota_301Disabled": {
+    "description": "未启用"
+  },
+  "baota_301Hint": "把来源域名永久跳转到目标地址。",
+  "@baota_301Hint": {
+    "description": "把来源域名永久跳转到目标地址。"
+  },
+  "baota_301Source": "来源域名",
+  "@baota_301Source": {
+    "description": "来源域名"
+  },
+  "baota_301Target": "目标地址",
+  "@baota_301Target": {
+    "description": "目标地址"
+  },
+  "baota_301Invalid": "请填写来源域名和目标地址",
+  "@baota_301Invalid": {
+    "description": "请填写来源域名和目标地址"
+  },
+  "baota_301Saved": "301 重定向已保存",
+  "@baota_301Saved": {
+    "description": "301 重定向已保存"
+  },
+  "baota_301Clear": "关闭",
+  "@baota_301Clear": {
+    "description": "关闭"
+  },
+  "baota_301ClearConfirm": "确定关闭当前站点的 301 重定向吗？",
+  "@baota_301ClearConfirm": {
+    "description": "确定关闭当前站点的 301 重定向吗？"
+  },
+  "baota_301Cleared": "301 重定向已关闭",
+  "@baota_301Cleared": {
+    "description": "301 重定向已关闭"
+  },
+  "baota_rewriteApplyConfirm": "套用伪静态模板「{template}」？",
+  "@baota_rewriteApplyConfirm": {
+    "description": "套用伪静态模板「{template}」？",
+    "placeholders": {
+      "template": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_backupRestoreConfirm": "用备份「{name}」恢复到「{target}」？该操作会覆盖现有数据。",
+  "@baota_backupRestoreConfirm": {
+    "description": "用备份「{name}」恢复到「{target}」？该操作会覆盖现有数据。",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_webPanelGroup": "网页版",
+  "@baota_webPanelGroup": {
+    "description": "网页版"
+  },
+  "baota_webPanel": "打开面板网页版",
+  "@baota_webPanel": {
+    "description": "打开面板网页版"
+  },
+  "baota_webPanelSubtitle": "在 App 内使用完整面板功能",
+  "@baota_webPanelSubtitle": {
+    "description": "在 App 内使用完整面板功能"
+  },
+    "baota_dockerResources": "Docker 资源",
+    "@baota_dockerResources": {
+      "description": "Docker 资源"
+    },
+    "baota_dockerTabImages": "镜像",
+    "@baota_dockerTabImages": {
+      "description": "镜像"
+    },
+    "baota_dockerTabVolumes": "数据卷",
+    "@baota_dockerTabVolumes": {
+      "description": "数据卷"
+    },
+    "baota_dockerTabNetworks": "网络",
+    "@baota_dockerTabNetworks": {
+      "description": "网络"
+    },
+    "baota_dockerTabProjects": "项目",
+    "@baota_dockerTabProjects": {
+      "description": "项目"
+    },
+    "baota_dockerImagesEmpty": "没有本地镜像",
+    "@baota_dockerImagesEmpty": {
+      "description": "没有本地镜像"
+    },
+    "baota_dockerVolumesEmpty": "没有数据卷",
+    "@baota_dockerVolumesEmpty": {
+      "description": "没有数据卷"
+    },
+    "baota_dockerNetworksEmpty": "没有 Docker 网络",
+    "@baota_dockerNetworksEmpty": {
+      "description": "没有 Docker 网络"
+    },
+    "baota_dockerProjectsEmpty": "没有 Compose 项目",
+    "@baota_dockerProjectsEmpty": {
+      "description": "没有 Compose 项目"
+    },
+    "baota_dockerImageUsed": "使用中",
+    "@baota_dockerImageUsed": {
+      "description": "使用中"
+    },
+    "baota_dockerImageUnused": "未使用",
+    "@baota_dockerImageUnused": {
+      "description": "未使用"
+    },
+    "baota_dockerPruneImages": "清理无用镜像",
+    "@baota_dockerPruneImages": {
+      "description": "清理无用镜像"
+    },
+    "baota_dockerPruneImagesConfirm": "清理所有未被容器使用的悬空镜像？此操作不可恢复。",
+    "@baota_dockerPruneImagesConfirm": {
+      "description": "清理所有未被容器使用的悬空镜像？此操作不可恢复。"
+    },
+    "baota_dockerPruneNetworks": "清理无用网络",
+    "@baota_dockerPruneNetworks": {
+      "description": "清理无用网络"
+    },
+    "baota_dockerPruneNetworksConfirm": "清理所有未被容器使用的自定义网络？此操作不可恢复。",
+    "@baota_dockerPruneNetworksConfirm": {
+      "description": "清理所有未被容器使用的自定义网络？此操作不可恢复。"
+    },
+    "baota_dockerAddVolume": "新建数据卷",
+    "@baota_dockerAddVolume": {
+      "description": "新建数据卷"
+    },
+    "baota_dockerVolumeSubtitle": "数据卷用于持久化容器数据。",
+    "@baota_dockerVolumeSubtitle": {
+      "description": "数据卷用于持久化容器数据。"
+    },
+    "baota_dockerVolumeName": "数据卷名称",
+    "@baota_dockerVolumeName": {
+      "description": "数据卷名称"
+    },
+    "baota_dockerAddNetwork": "新建网络",
+    "@baota_dockerAddNetwork": {
+      "description": "新建网络"
+    },
+    "baota_dockerNetworkSubtitle": "创建自定义网络，供容器之间互相访问。",
+    "@baota_dockerNetworkSubtitle": {
+      "description": "创建自定义网络，供容器之间互相访问。"
+    },
+    "baota_dockerNetworkName": "网络名称",
+    "@baota_dockerNetworkName": {
+      "description": "网络名称"
+    },
+    "baota_dockerDriverLabel": "驱动",
+    "@baota_dockerDriverLabel": {
+      "description": "驱动"
+    },
+    "baota_dockerProjectTemplate": "模板 {id}",
+    "@baota_dockerProjectTemplate": {
+      "description": "模板 {id}",
+      "placeholders": {
+        "id": {
+          "type": "String"
+        }
+      }
+    },
+    "baota_ftpTitle": "FTP 账户",
+    "@baota_ftpTitle": {
+      "description": "FTP 账户"
+    },
+    "baota_ftpSubtitle": "管理 Pure-FTPd 账户、密码与限制",
+    "@baota_ftpSubtitle": {
+      "description": "管理 Pure-FTPd 账户、密码与限制"
+    },
+    "baota_ftpEmpty": "没有 FTP 账户",
+    "@baota_ftpEmpty": {
+      "description": "没有 FTP 账户"
+    },
+    "baota_ftpAdd": "新建 FTP 账户",
+    "@baota_ftpAdd": {
+      "description": "新建 FTP 账户"
+    },
+    "baota_ftpAddHint": "账户主目录通常是站点根目录。",
+    "@baota_ftpAddHint": {
+      "description": "账户主目录通常是站点根目录。"
+    },
+    "baota_ftpUsername": "用户名",
+    "@baota_ftpUsername": {
+      "description": "用户名"
+    },
+    "baota_ftpPassword": "密码",
+    "@baota_ftpPassword": {
+      "description": "密码"
+    },
+    "baota_ftpPasswordHint": "密码至少 6 位",
+    "@baota_ftpPasswordHint": {
+      "description": "密码至少 6 位"
+    },
+    "baota_ftpPath": "主目录",
+    "@baota_ftpPath": {
+      "description": "主目录"
+    },
+    "baota_ftpRemark": "备注",
+    "@baota_ftpRemark": {
+      "description": "备注"
+    },
+    "baota_ftpEnable": "启用账户",
+    "@baota_ftpEnable": {
+      "description": "启用账户"
+    },
+    "baota_ftpDisable": "暂停账户",
+    "@baota_ftpDisable": {
+      "description": "暂停账户"
+    },
+    "baota_ftpChangePassword": "修改密码",
+    "@baota_ftpChangePassword": {
+      "description": "修改密码"
+    },
+    "baota_ftpNewPassword": "新密码",
+    "@baota_ftpNewPassword": {
+      "description": "新密码"
+    },
+    "baota_ftpAccess": "带宽与空间限制",
+    "@baota_ftpAccess": {
+      "description": "带宽与空间限制"
+    },
+    "baota_ftpAccessHint": "留空表示不限制，可填 100KB、1MB、1GB。",
+    "@baota_ftpAccessHint": {
+      "description": "留空表示不限制，可填 100KB、1MB、1GB。"
+    },
+    "baota_ftpDownloadBandwidth": "下载带宽",
+    "@baota_ftpDownloadBandwidth": {
+      "description": "下载带宽"
+    },
+    "baota_ftpUploadBandwidth": "上传带宽",
+    "@baota_ftpUploadBandwidth": {
+      "description": "上传带宽"
+    },
+    "baota_ftpMaxSize": "最大空间",
+    "@baota_ftpMaxSize": {
+      "description": "最大空间"
+    },
+    "baota_ftpDelete": "删除账户",
+    "@baota_ftpDelete": {
+      "description": "删除账户"
+    },
+    "baota_ftpDeleteConfirm": "删除 FTP 账户「{name}」？",
+    "@baota_ftpDeleteConfirm": {
+      "description": "删除 FTP 账户「{name}」？",
+      "placeholders": {
+        "name": {
+          "type": "String"
+        }
+      }
+    },
+    "baota_ftpPort": "FTP 端口",
+    "@baota_ftpPort": {
+      "description": "FTP 端口"
+    },
+    "baota_ftpPortHint": "修改后会自动更新防火墙规则。",
+    "@baota_ftpPortHint": {
+      "description": "修改后会自动更新防火墙规则。"
+    },
+    "baota_ftpSetPort": "设置 FTP 端口",
+    "@baota_ftpSetPort": {
+      "description": "设置 FTP 端口"
+    },
+    "baota_deployTitle": "一键部署",
+    "@baota_deployTitle": {
+      "description": "一键部署"
+    },
+    "baota_deploySubtitle": "把 WordPress、ThinkPHP 等软件包安装到站点",
+    "@baota_deploySubtitle": {
+      "description": "把 WordPress、ThinkPHP 等软件包安装到站点"
+    },
+    "baota_deployEmpty": "没有可用的部署包",
+    "@baota_deployEmpty": {
+      "description": "没有可用的部署包"
+    },
+    "baota_deployChooseSite": "选择部署站点",
+    "@baota_deployChooseSite": {
+      "description": "选择部署站点"
+    },
+    "baota_deployNoSite": "请先创建一个网站",
+    "@baota_deployNoSite": {
+      "description": "请先创建一个网站"
+    },
+    "baota_deployConfirmTitle": "部署 {name}",
+    "@baota_deployConfirmTitle": {
+      "description": "部署 {name}",
+      "placeholders": {
+        "name": {
+          "type": "String"
+        }
+      }
+    },
+    "baota_deployConfirmContent": "将「{name}」部署到「{site}」？站点中已有的文件可能被覆盖。",
+    "@baota_deployConfirmContent": {
+      "description": "将「{name}」部署到「{site}」？站点中已有的文件可能被覆盖。",
+      "placeholders": {
+        "name": {
+          "type": "String"
+        },
+        "site": {
+          "type": "String"
+        }
+      }
+    },
+    "baota_deployProgress": "正在部署，请稍候…",
+    "@baota_deployProgress": {
+      "description": "正在部署，请稍候…"
+    },
+    "baota_deploySuccess": "部署完成",
+    "@baota_deploySuccess": {
+      "description": "部署完成"
+    },
+    "baota_databaseStatus": "数据库状态",
+    "@baota_databaseStatus": {
+      "description": "数据库状态"
+    },
+    "baota_databaseInfo": "数据库详情",
+    "@baota_databaseInfo": {
+      "description": "数据库详情"
+    },
+    "baota_databaseInfoSubtitle": "查看数据大小与表列表",
+    "@baota_databaseInfoSubtitle": {
+      "description": "查看数据大小与表列表"
+    },
+    "baota_databaseDataSize": "数据大小",
+    "@baota_databaseDataSize": {
+      "description": "数据大小"
+    },
+    "baota_databaseTables": "{count} 张表",
+    "@baota_databaseTables": {
+      "description": "{count} 张表",
+      "placeholders": {
+        "count": {
+          "type": "String"
+        }
+      }
+    },
+    "baota_databaseKeyMetrics": "运行指标",
+    "@baota_databaseKeyMetrics": {
+      "description": "运行指标"
+    },
+    "baota_databaseUptime": "运行时间",
+    "@baota_databaseUptime": {
+      "description": "运行时间"
+    },
+    "baota_databaseConnections": "累计连接",
+    "@baota_databaseConnections": {
+      "description": "累计连接"
+    },
+    "baota_databaseThreads": "当前连接",
+    "@baota_databaseThreads": {
+      "description": "当前连接"
+    },
+    "baota_databaseSlowQueries": "慢查询",
+    "@baota_databaseSlowQueries": {
+      "description": "慢查询"
+    },
+    "baota_databaseTraffic": "收发流量",
+    "@baota_databaseTraffic": {
+      "description": "收发流量"
+    },
+    "baota_databaseConfig": "内存配置",
+    "@baota_databaseConfig": {
+      "description": "内存配置"
+    },
+    "baota_databaseMaintenance": "日志与维护",
+    "@baota_databaseMaintenance": {
+      "description": "日志与维护"
+    },
+    "baota_databaseSlowLog": "慢查询日志",
+    "@baota_databaseSlowLog": {
+      "description": "慢查询日志"
+    },
+    "baota_databaseSlowLogSubtitle": "查看完整慢查询日志",
+    "@baota_databaseSlowLogSubtitle": {
+      "description": "查看完整慢查询日志"
+    },
+    "baota_databaseErrorLog": "错误日志",
+    "@baota_databaseErrorLog": {
+      "description": "错误日志"
+    },
+    "baota_databaseErrorLogSubtitle": "读取错误日志路径",
+    "@baota_databaseErrorLogSubtitle": {
+      "description": "读取错误日志路径"
+    },
+    "baota_databaseClearBinlog": "清理二进制日志",
+    "@baota_databaseClearBinlog": {
+      "description": "清理二进制日志"
+    },
+    "baota_databaseClearBinlogSubtitle": "删除指定天数之前的日志",
+    "@baota_databaseClearBinlogSubtitle": {
+      "description": "删除指定天数之前的日志"
+    },
+    "baota_databaseClearBinlogHint": "保留最近几天的日志，更早的会被删除。",
+    "@baota_databaseClearBinlogHint": {
+      "description": "保留最近几天的日志，更早的会被删除。"
+    },
+    "baota_databaseBinlogDays": "保留天数",
+    "@baota_databaseBinlogDays": {
+      "description": "保留天数"
+    },
+    "baota_databaseClearBinlogConfirm": "清理 {days} 天之前的二进制日志？此操作不可恢复。",
+    "@baota_databaseClearBinlogConfirm": {
+      "description": "清理 {days} 天之前的二进制日志？此操作不可恢复。",
+      "placeholders": {
+        "days": {
+          "type": "String"
+        }
+      }
+    },
+    "baota_databaseLogEmpty": "没有日志内容",
+    "@baota_databaseLogEmpty": {
+      "description": "没有日志内容"
+    }
 }

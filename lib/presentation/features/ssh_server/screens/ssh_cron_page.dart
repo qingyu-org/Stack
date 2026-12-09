@@ -202,7 +202,7 @@ class _SshCronPageState extends ConsumerState<SshCronPage> {
             )
           else
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(10, 8, 10, 32),
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
               sliver: SliverList.list(
                 children: [
                   _HintCard(text: l10n.ssh_cron_hint),

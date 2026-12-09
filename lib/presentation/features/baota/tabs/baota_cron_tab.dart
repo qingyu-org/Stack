@@ -12,8 +12,8 @@ import '../../../common/components/action_sheet_launcher.dart';
 import '../../../common/components/action_sheet_scaffold.dart';
 import '../../../common/components/app_choice_sheet.dart';
 import '../../../common/components/app_confirm_sheet.dart';
-import '../../../common/components/panel_form_sheet.dart';
 import '../providers/baota_providers.dart';
+import '../widgets/baota_cron_form_sheet.dart';
 import '../widgets/baota_state_views.dart';
 
 class BaotaCronTab extends ConsumerStatefulWidget {
@@ -196,124 +196,51 @@ class _BaotaCronTabState extends ConsumerState<BaotaCronTab> {
 
   Future<void> _openForm([BaotaCronJob? job]) async {
     final l10n = context.l10n;
-    // 备份任务的 save/backupTo/db_type 由面板维护，本表单没有完整回显，
-    // 编辑会静默覆盖原设置；保留创建能力，编辑仍引导到面板。
-    const creatableKinds = {'toShell', 'toUrl', 'site', 'database'};
     if (job != null &&
         job.shellType.isNotEmpty &&
         job.shellType != 'toShell' &&
         job.shellType != 'toUrl') {
+      // 备份任务的 save/backupTo/db_type 由面板维护，本表单没有完整回显，
+      // 编辑会静默覆盖原设置；保留创建能力，编辑仍引导到面板。
       showAppErrorToast(l10n.baota_cronEditUnsupported);
       return;
     }
-    if (job != null &&
-        const {'day', 'hour', 'week', 'month'}.contains(job.type) &&
-        job.where1.trim().isEmpty) {
-      // 这类任务使用面板的 where_hour / where_minute 等扩展字段，
-      // 本表单只覆盖 where1，避免保存后丢失原时间点。
-      showAppErrorToast(l10n.baota_cronEditUnsupported);
-      return;
-    }
-    final nameController = TextEditingController(text: job?.name ?? '');
-    final whereController = TextEditingController(text: job?.where1 ?? '');
-    final commandController = TextEditingController(text: job?.command ?? '');
-    final targetController = TextEditingController(text: job?.target ?? '');
-    final noteController = TextEditingController(text: job?.note ?? '');
-    final flags = _CronFlags()
-      ..cycle = _cycleOf(job?.type)
-      ..shellType = creatableKinds.contains(job?.shellType)
-          ? job!.shellType
-          : 'toShell';
-    try {
-      final saved = await showActionSheet<bool>(
-        context: context,
-        builder: (_) => PanelFormSheet(
-          title: job == null ? l10n.baota_cronAdd : l10n.baota_cronEdit,
-          subtitle: l10n.baota_cronFormHint,
-          icon: TablerIcons.clock_plus,
-          fields: [
-            PanelFormField(
-              controller: nameController,
-              label: l10n.baota_cronName,
-              autofocus: job == null,
-            ),
-            PanelFormField(
-              controller: whereController,
-              label: l10n.baota_cronInterval,
-              placeholder: l10n.baota_cronIntervalHint,
-              keyboardType: TextInputType.number,
-            ),
-            PanelFormField(
-              controller: commandController,
-              label: l10n.baota_cronCommand,
-              placeholder: l10n.baota_cronCommandHint,
-              maxLines: 3,
-            ),
-            PanelFormField(
-              controller: targetController,
-              label: l10n.baota_cronTarget,
-              placeholder: l10n.baota_cronTargetHint,
-            ),
-            PanelFormField(
-              controller: noteController,
-              label: l10n.baota_cronNote,
-            ),
-          ],
-          footer: _CronOptions(flags: flags),
-          submitLabel: l10n.common_save,
-          onSubmit: () async {
-            final name = nameController.text.trim();
-            final where = whereController.text.trim();
-            final command = commandController.text.trim();
-            final target = targetController.text.trim();
-            final isBackup =
-                flags.shellType == 'site' || flags.shellType == 'database';
-            final interval = int.tryParse(where);
-            if (name.isEmpty ||
-                (isBackup ? target.isEmpty : command.isEmpty) ||
-                !baotaCronWhereValid(flags.cycle, interval)) {
-              showAppErrorToast(l10n.baota_cronInvalid);
-              return false;
-            }
-            final api = await _api();
-            if (job == null) {
-              await api.createCronJob(
-                name: name,
-                type: flags.cycle,
-                where1: '$interval',
-                shellType: flags.shellType,
-                command: command,
-                target: target,
-                note: noteController.text,
-              );
-            } else {
-              await api.updateCronJob(
-                id: job.id,
-                name: name,
-                type: flags.cycle,
-                where1: '$interval',
-                shellType: flags.shellType,
-                command: command,
-                target: target,
-                note: noteController.text,
-              );
-            }
-            ref.invalidate(baotaCronJobsProvider(widget.serverId));
-            return true;
-          },
-        ),
+    final saved = await BaotaCronFormSheet.show(
+      context,
+      job: job,
+      onSubmit: (draft) async {
+        final api = await _api();
+        if (job == null) {
+          await api.createCronJob(
+            name: draft.name,
+            type: draft.cycle,
+            where1: draft.where1,
+            shellType: draft.kind,
+            command: draft.command,
+            target: draft.target,
+            note: draft.note,
+            save: draft.save,
+          );
+        } else {
+          await api.updateCronJob(
+            id: job.id,
+            name: draft.name,
+            type: draft.cycle,
+            where1: draft.where1,
+            shellType: draft.kind,
+            command: draft.command,
+            target: draft.target,
+            note: draft.note,
+            save: draft.save,
+          );
+        }
+      },
+    );
+    if (saved == true && mounted) {
+      ref.invalidate(baotaCronJobsProvider(widget.serverId));
+      showAppSuccessToast(
+        job == null ? l10n.baota_cronCreated : l10n.baota_cronUpdated,
       );
-      if (saved == true && mounted) {
-        showAppSuccessToast(
-          job == null ? l10n.baota_cronCreated : l10n.baota_cronUpdated,
-        );
-      }
-    } finally {
-      nameController.dispose();
-      whereController.dispose();
-      commandController.dispose();
-      targetController.dispose();
-      noteController.dispose();
     }
   }
 
@@ -333,7 +260,7 @@ class _BaotaCronTabState extends ConsumerState<BaotaCronTab> {
           slivers: [
             CupertinoSliverRefreshControl(onRefresh: _refresh),
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(10, 8, 10, 32),
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
               sliver: SliverList.list(
                 children: [
                   _AddTile(label: l10n.baota_cronAdd, onTap: _openForm),
@@ -371,17 +298,6 @@ class _BaotaCronTabState extends ConsumerState<BaotaCronTab> {
   }
 }
 
-class _CronFlags {
-  String cycle = 'day';
-  String shellType = 'toShell';
-}
-
-String _cycleOf(String? type) {
-  const supported = {'minute-n', 'hour', 'day', 'day-n', 'week', 'month'};
-  return supported.contains(type) ? type! : 'day';
-}
-
-/// 各周期 `where1` 的有效范围：间隔、分钟、小时、星期几或日期。
 bool baotaCronWhereValid(String cycle, int? value) {
   if (value == null) return false;
   return switch (cycle) {
@@ -392,130 +308,6 @@ bool baotaCronWhereValid(String cycle, int? value) {
     'month' => value >= 1 && value <= 31,
     _ => false,
   };
-}
-
-class _CronOptions extends StatefulWidget {
-  const _CronOptions({required this.flags});
-
-  final _CronFlags flags;
-
-  @override
-  State<_CronOptions> createState() => _CronOptionsState();
-}
-
-class _CronOptionsState extends State<_CronOptions> {
-  static const _cycles = ['minute-n', 'hour', 'day', 'day-n', 'week', 'month'];
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    String cycleLabel(String value) => switch (value) {
-      'minute-n' => l10n.baota_cronCycleMinute,
-      'hour' => l10n.baota_cronCycleHour,
-      'day-n' => l10n.baota_cronCycleDayN,
-      'week' => l10n.baota_cronCycleWeek,
-      'month' => l10n.baota_cronCycleMonth,
-      _ => l10n.baota_cronCycleDay,
-    };
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          l10n.baota_cronCycle,
-          style: TextStyle(
-            fontSize: 11,
-            fontWeight: FontWeight.w600,
-            color: AppColors.secondaryLabel(context),
-          ),
-        ),
-        const SizedBox(height: 6),
-        Wrap(
-          spacing: 6,
-          runSpacing: 6,
-          children: [
-            for (final value in _cycles)
-              _Choice(
-                label: cycleLabel(value),
-                selected: widget.flags.cycle == value,
-                onTap: () => setState(() => widget.flags.cycle = value),
-              ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        Text(
-          l10n.baota_cronKind,
-          style: TextStyle(
-            fontSize: 11,
-            fontWeight: FontWeight.w600,
-            color: AppColors.secondaryLabel(context),
-          ),
-        ),
-        const SizedBox(height: 6),
-        Wrap(
-          spacing: 6,
-          runSpacing: 6,
-          children: [
-            _Choice(
-              label: l10n.baota_cronKindShell,
-              selected: widget.flags.shellType == 'toShell',
-              onTap: () => setState(() => widget.flags.shellType = 'toShell'),
-            ),
-            _Choice(
-              label: l10n.baota_cronKindUrl,
-              selected: widget.flags.shellType == 'toUrl',
-              onTap: () => setState(() => widget.flags.shellType = 'toUrl'),
-            ),
-            _Choice(
-              label: l10n.baota_cronKindSiteBackup,
-              selected: widget.flags.shellType == 'site',
-              onTap: () => setState(() => widget.flags.shellType = 'site'),
-            ),
-            _Choice(
-              label: l10n.baota_cronKindDatabaseBackup,
-              selected: widget.flags.shellType == 'database',
-              onTap: () => setState(() => widget.flags.shellType = 'database'),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-}
-
-class _Choice extends StatelessWidget {
-  const _Choice({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = selected
-        ? CupertinoColors.activeBlue.resolveFrom(context)
-        : AppColors.secondaryLabel(context);
-    return CupertinoButton(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      minimumSize: Size.zero,
-      borderRadius: BorderRadius.circular(8),
-      color: selected
-          ? color.withValues(alpha: 0.12)
-          : AppColors.tertiaryBackground(context).withValues(alpha: 0.4),
-      onPressed: onTap,
-      child: Text(
-        label,
-        style: TextStyle(
-          fontSize: 11.5,
-          fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
-          color: color,
-        ),
-      ),
-    );
-  }
 }
 
 class _AddTile extends StatelessWidget {
@@ -615,7 +407,10 @@ class _CronCard extends StatelessWidget {
                         const SizedBox(height: 2),
                         Text(
                           [
-                            if (job.type.isNotEmpty) job.type,
+                            if (job.type.isNotEmpty)
+                              baotaCronCycleLabel(l10n, job.type),
+                            if (job.shellType.isNotEmpty)
+                              baotaCronKindLabel(l10n, job.shellType),
                             if (job.period.isNotEmpty) job.period,
                           ].join(' · '),
                           maxLines: 1,
@@ -633,20 +428,34 @@ class _CronCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          if (busy)
-            const CupertinoActivityIndicator(radius: 8)
-          else if (enabled == null)
+          if (enabled == null && !busy)
             Text(
               l10n.common_unknown,
               style: TextStyle(fontSize: 10.5, color: color),
             )
           else
-            CupertinoSwitch(
-              key: ValueKey(
-                'baota-cron-switch-${job.id.isNotEmpty ? job.id : job.name}',
+            SizedBox(
+              width: 51,
+              height: 31,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Opacity(
+                    opacity: busy ? 0.4 : 1,
+                    child: AbsorbPointer(
+                      absorbing: busy,
+                      child: CupertinoSwitch(
+                        key: ValueKey(
+                          'baota-cron-switch-${job.id.isNotEmpty ? job.id : job.name}',
+                        ),
+                        value: enabled ?? false,
+                        onChanged: onChanged,
+                      ),
+                    ),
+                  ),
+                  if (busy) const CupertinoActivityIndicator(radius: 7),
+                ],
               ),
-              value: enabled,
-              onChanged: onChanged,
             ),
         ],
       ),

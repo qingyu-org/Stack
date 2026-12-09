@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../domain/entities/dashboard.dart';
 import '../../../../domain/entities/server.dart';
 import '../../../common/components/skeleton_item.dart';
+import 'server_card_masking.dart';
 import 'server_card_shared.dart';
 import 'server_ip_visibility.dart';
 
@@ -19,6 +20,7 @@ class TerminalServerCard extends StatelessWidget {
     this.titleOverride,
     this.subtitleOverride,
     this.titleBadge,
+    this.showIpButton = true,
   });
 
   final Server server;
@@ -30,6 +32,7 @@ class TerminalServerCard extends StatelessWidget {
   final String? titleOverride;
   final String? subtitleOverride;
   final Widget? titleBadge;
+  final bool showIpButton;
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +41,7 @@ class TerminalServerCard extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: _TerminalCardColors.background(context),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: isSelected
               ? _TerminalCardColors.selectedBorder(context)
@@ -48,7 +51,7 @@ class TerminalServerCard extends StatelessWidget {
       ),
       child: CupertinoButton(
         padding: EdgeInsets.zero,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(16),
         onPressed: loading ? null : onTap,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(14, 13, 14, 12),
@@ -60,6 +63,7 @@ class TerminalServerCard extends StatelessWidget {
                   titleOverride: titleOverride,
                   subtitleOverride: subtitleOverride,
                   titleBadge: titleBadge,
+                  showIpButton: showIpButton,
                 )
               : _DashboardCardContent(
                   server: server,
@@ -68,6 +72,7 @@ class TerminalServerCard extends StatelessWidget {
                   titleOverride: titleOverride,
                   subtitleOverride: subtitleOverride,
                   titleBadge: titleBadge,
+                  showIpButton: showIpButton,
                 ),
         ),
       ),
@@ -83,6 +88,7 @@ class _DashboardCardContent extends ConsumerWidget {
     this.titleOverride,
     this.subtitleOverride,
     this.titleBadge,
+    this.showIpButton = true,
   });
 
   final Server server;
@@ -91,6 +97,7 @@ class _DashboardCardContent extends ConsumerWidget {
   final String? titleOverride;
   final String? subtitleOverride;
   final Widget? titleBadge;
+  final bool showIpButton;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -110,15 +117,23 @@ class _DashboardCardContent extends ConsumerWidget {
           fallback: base.platform,
         );
     final showIp = ref.watch(serverIpVisibleProvider(server.id));
-    final displayTitle = showIp ? title : maskServerIp(title);
-    final displaySubtitle = showIp ? subtitle : maskServerIp(subtitle);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _HeaderLine(title: displayTitle, status: status, badge: titleBadge),
+        _HeaderLine(
+          title: title,
+          hidden: !showIp,
+          status: status,
+          badge: titleBadge,
+        ),
         const SizedBox(height: 9),
-        _SubtitleLine(text: displaySubtitle, serverId: server.id),
+        _SubtitleLine(
+          text: subtitle,
+          hidden: !showIp,
+          serverId: server.id,
+          showIpButton: showIpButton,
+        ),
         const SizedBox(height: 16),
         _MetricsRow(
           items: [
@@ -155,6 +170,7 @@ class _FallbackCardContent extends ConsumerWidget {
     this.titleOverride,
     this.subtitleOverride,
     this.titleBadge,
+    this.showIpButton = true,
   });
 
   final Server server;
@@ -163,6 +179,7 @@ class _FallbackCardContent extends ConsumerWidget {
   final String? titleOverride;
   final String? subtitleOverride;
   final Widget? titleBadge;
+  final bool showIpButton;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -173,15 +190,18 @@ class _FallbackCardContent extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _HeaderLine(
-          title: showIp ? title : maskServerIp(title),
+          title: title,
+          hidden: !showIp,
           status: status,
           loading: loading,
           badge: titleBadge,
         ),
         const SizedBox(height: 9),
         _SubtitleLine(
-          text: showIp ? subtitle : maskServerIp(subtitle),
+          text: subtitle,
+          hidden: !showIp,
           serverId: server.id,
+          showIpButton: showIpButton,
           loading: loading,
         ),
         const SizedBox(height: 16),
@@ -206,12 +226,14 @@ class _FallbackCardContent extends ConsumerWidget {
 class _HeaderLine extends StatelessWidget {
   const _HeaderLine({
     required this.title,
+    required this.hidden,
     required this.status,
     this.loading = false,
     this.badge,
   });
 
   final String title;
+  final bool hidden;
   final ServerCardStatus status;
   final bool loading;
   final Widget? badge;
@@ -237,8 +259,9 @@ class _HeaderLine extends StatelessWidget {
               : Row(
                   children: [
                     Flexible(
-                      child: Text(
-                        title,
+                      child: MaskedAddressText(
+                        text: title,
+                        hidden: hidden,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -267,12 +290,16 @@ class _HeaderLine extends StatelessWidget {
 class _SubtitleLine extends StatelessWidget {
   const _SubtitleLine({
     required this.text,
+    required this.hidden,
     this.serverId,
+    this.showIpButton = true,
     this.loading = false,
   });
 
   final String text;
+  final bool hidden;
   final int? serverId;
+  final bool showIpButton;
   final bool loading;
 
   @override
@@ -281,8 +308,9 @@ class _SubtitleLine extends StatelessWidget {
     return Row(
       children: [
         Expanded(
-          child: Text(
-            text.isEmpty ? '--' : text,
+          child: MaskedAddressText(
+            text: text.isEmpty ? '--' : text,
+            hidden: hidden,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
@@ -294,7 +322,7 @@ class _SubtitleLine extends StatelessWidget {
             ),
           ),
         ),
-        if (serverId != null)
+        if (serverId != null && showIpButton && containsServerAddress(text))
           ServerIpVisibilityButton(serverId: serverId!, size: 14),
       ],
     );
@@ -312,9 +340,11 @@ class _StatusLabel extends StatelessWidget {
       return const CupertinoActivityIndicator(radius: 7);
     }
 
-    final color = status.hasData
+    final color = status.hasFreshData
         ? _TerminalCardColors.green(context)
-        : _TerminalCardColors.orange(context);
+        : status.hasRefreshError && status.hasData
+        ? _TerminalCardColors.orange(context)
+        : _TerminalCardColors.muted(context);
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [

@@ -107,7 +107,7 @@ class _BaotaPluginCenterPageState extends ConsumerState<BaotaPluginCenterPage> {
             ),
           ),
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(10, 8, 10, 32),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
             sliver: async.when(
               loading: () => const PanelListSkeletonSliver(
                 itemCount: 5,
@@ -141,12 +141,10 @@ class _BaotaPluginCenterPageState extends ConsumerState<BaotaPluginCenterPage> {
                         busy: _busyPlugin == entry.spec.id,
                         title: _titleFor(context, entry.spec),
                         subtitle: _subtitleFor(context, entry.spec),
-                        onInstall:
-                            entry.info != null &&
-                                entry.info!.canInstall &&
-                                _busyPlugin == null
+                        onInstall: entry.info != null && entry.info!.canInstall
                             ? () => _install(entry.spec, entry.info!)
                             : null,
+                        installEnabled: _busyPlugin == null,
                         onOpen:
                             entry.info?.installed == true &&
                                 entry.spec.id == 'btwaf'
@@ -297,6 +295,7 @@ class _PluginCard extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.onInstall,
+    required this.installEnabled,
     required this.onOpen,
     required this.onRetry,
   });
@@ -306,6 +305,7 @@ class _PluginCard extends StatelessWidget {
   final String title;
   final String subtitle;
   final VoidCallback? onInstall;
+  final bool installEnabled;
   final VoidCallback? onOpen;
   final VoidCallback? onRetry;
 
@@ -321,6 +321,7 @@ class _PluginCard extends StatelessWidget {
         : (info?.availableVersion ?? '');
     return PanelListCard(
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      onTap: onOpen,
       child: Column(
         children: [
           Row(
@@ -358,6 +359,7 @@ class _PluginCard extends StatelessWidget {
                                 ? l10n.baota_pluginInstalled
                                 : l10n.baota_pluginNotInstalled,
                             active: installed,
+                            inactiveColor: AppColors.secondaryLabel(context),
                           ),
                       ],
                     ),
@@ -387,25 +389,27 @@ class _PluginCard extends StatelessWidget {
                   ),
                 ),
               ),
-              if (busy)
-                const CupertinoActivityIndicator(radius: 8)
-              else if (onInstall != null)
+              if (onInstall != null)
                 _CardAction(
-                  label: l10n.baota_pluginInstall,
+                  label: busy
+                      ? l10n.baota_pluginInstalling
+                      : l10n.baota_pluginInstall,
                   filled: true,
-                  onTap: onInstall!,
-                )
-              else if (onOpen != null)
-                _CardAction(
-                  label: l10n.baota_pluginOpen,
-                  filled: true,
-                  onTap: onOpen!,
+                  enabled: installEnabled && !busy,
+                  loading: busy,
+                  onTap: onInstall,
                 )
               else if (onRetry != null)
                 _CardAction(
                   label: l10n.common_retry,
                   filled: false,
                   onTap: onRetry!,
+                )
+              else if (onOpen != null)
+                Icon(
+                  TablerIcons.chevron_right,
+                  size: 18,
+                  color: AppColors.tertiaryLabel(context),
                 ),
             ],
           ),
@@ -435,29 +439,50 @@ class _CardAction extends StatelessWidget {
     required this.label,
     required this.filled,
     required this.onTap,
+    this.enabled = true,
+    this.loading = false,
   });
 
   final String label;
   final bool filled;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
+  final bool enabled;
+  final bool loading;
 
   @override
   Widget build(BuildContext context) {
+    final accent = CupertinoColors.activeBlue.resolveFrom(context);
     return CupertinoButton(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       minimumSize: Size.zero,
-      color: filled ? CupertinoColors.activeBlue.resolveFrom(context) : null,
+      color: filled ? accent.withValues(alpha: enabled ? 1 : 0.4) : null,
       borderRadius: BorderRadius.circular(8),
-      onPressed: onTap,
-      child: Text(
-        label,
-        style: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-          color: filled
-              ? CupertinoColors.white
-              : CupertinoColors.activeBlue.resolveFrom(context),
-        ),
+      onPressed: enabled ? onTap : null,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (loading) ...[
+            const SizedBox(
+              width: 11,
+              height: 11,
+              child: CupertinoActivityIndicator(
+                radius: 5.5,
+                color: CupertinoColors.white,
+              ),
+            ),
+            const SizedBox(width: 6),
+          ],
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: filled
+                  ? CupertinoColors.white.withValues(alpha: enabled ? 1 : 0.7)
+                  : accent.withValues(alpha: enabled ? 1 : 0.45),
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -2688,27 +2688,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get servers_edit => 'Edit';
 
   @override
-  String get servers_memo => 'Memo';
-
-  @override
-  String get servers_editMemo => 'Edit Memo';
-
-  @override
-  String get servers_noMemo => 'No memo yet';
-
-  @override
-  String get servers_loadingMemo => 'Loading memo...';
-
-  @override
-  String get servers_memoUnavailable => 'Memo unavailable';
-
-  @override
-  String get servers_memoPlaceholder => 'Write a memo...';
-
-  @override
-  String get servers_memoLoadFailed => 'Failed to load memo';
-
-  @override
   String get servers_retry => 'Retry';
 
   @override
@@ -14514,7 +14493,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get baota_pluginInstall => 'Install';
 
   @override
-  String get baota_pluginInstalling => 'Installing…';
+  String get baota_pluginInstalling => 'Installing';
 
   @override
   String get baota_pluginInstalledToast => 'Installation submitted';
@@ -14741,5 +14720,615 @@ class AppLocalizationsEn extends AppLocalizations {
       'Required for backups, e.g. example.com or db_name';
 
   @override
-  String get servers_memoSwipeHint => 'Swipe left to open; tap to edit';
+  String get baota_cronShellCommand => 'Command';
+
+  @override
+  String get baota_cronUrlAddress => 'URL';
+
+  @override
+  String get baota_cronSiteName => 'Site';
+
+  @override
+  String get baota_cronDatabaseName => 'Database';
+
+  @override
+  String get baota_cronTypeHint => 'Pick a task type, then fill in its fields';
+
+  @override
+  String get baota_cronSaveCount => 'Keep copies';
+
+  @override
+  String get baota_databaseCopyName => 'Copy database name';
+
+  @override
+  String get baota_databaseInfo => 'Database details';
+
+  @override
+  String get baota_databaseActions => 'Actions';
+
+  @override
+  String get baota_databaseBackupSubtitle => 'Create a manual backup';
+
+  @override
+  String get baota_mysqlUsersSubtitle => 'Manage accounts and allowed hosts';
+
+  @override
+  String get baota_databaseDeleteSubtitle => 'Delete the database and its user';
+
+  @override
+  String get servers_emptySubtitle =>
+      'Add a panel or SSH server to see live status and resource overview here.';
+
+  @override
+  String get servers_loadFailedTitle => 'Couldn\'t load servers';
+
+  @override
+  String get servers_showIp => 'Show IP';
+
+  @override
+  String get servers_hideIp => 'Hide IP';
+
+  @override
+  String get baota_wafAdded => 'Added';
+
+  @override
+  String get baota_wafExpires => 'Expires';
+
+  @override
+  String get baota_wafLimitLabel => 'Limit';
+
+  @override
+  String get containers_cgroupDriver => 'Cgroup Driver';
+
+  @override
+  String get containers_liveRestore => 'Live Restore';
+
+  @override
+  String get containers_fixedCidrV6 => 'Fixed CIDR v6';
+
+  @override
+  String get containers_ip6tables => 'ip6tables';
+
+  @override
+  String get containers_iptables => 'iptables';
+
+  @override
+  String get containers_ipv6 => 'IPv6';
+
+  @override
+  String get containers_experimental => 'Experimental';
+
+  @override
+  String get baota_moreContainersSubtitle =>
+      'Container list, start/stop and settings';
+
+  @override
+  String get servers_addServer => 'Add server';
+
+  @override
+  String get baota_envDetailAccessLog => 'Access log';
+
+  @override
+  String get baota_envDetailSlowLog => 'Slow query log';
+
+  @override
+  String get baota_envDetailFpmPool => 'PHP-FPM pool config';
+
+  @override
+  String get baota_envDetailDataDir => 'Data directory';
+
+  @override
+  String get baota_envDetailConfigSaved => 'Configuration saved';
+
+  @override
+  String get baota_envDetailReloadConfirm =>
+      'The configuration was saved. Reload the service now to apply it?';
+
+  @override
+  String get baota_envDetailRestart => 'Restart';
+
+  @override
+  String get baota_envDetailSiteConfigDir => 'Site config directory';
+
+  @override
+  String get baota_envDetailRuntimeParams => 'Runtime parameters';
+
+  @override
+  String get baota_siteCreateTitle => 'Create site';
+
+  @override
+  String get baota_siteCreateStatic => 'Static site';
+
+  @override
+  String get baota_siteCreateProxy => 'Reverse proxy';
+
+  @override
+  String get baota_siteCreateDomain => 'Primary domain';
+
+  @override
+  String get baota_siteCreateOtherDomains => 'Other domains (one per line)';
+
+  @override
+  String get baota_siteCreatePath => 'Site directory';
+
+  @override
+  String get baota_siteCreatePort => 'Port';
+
+  @override
+  String get baota_siteCreateRemark => 'Remark';
+
+  @override
+  String get baota_siteCreateProxyTarget => 'Proxy target';
+
+  @override
+  String get baota_siteCreateProxyPath => 'Proxy path';
+
+  @override
+  String get baota_siteCreateProxyHint =>
+      'Nginx config and firewall rules are created automatically.';
+
+  @override
+  String get baota_siteCreateDatabase => 'Create database';
+
+  @override
+  String get baota_siteCreateSubmit => 'Create site';
+
+  @override
+  String get baota_siteCreateDomainRequired => 'Enter the primary domain';
+
+  @override
+  String get baota_siteCreateSuccess => 'Site created';
+
+  @override
+  String get baota_rewriteTitle => 'URL rewrite';
+
+  @override
+  String get baota_rewriteSubtitle => 'Templates and custom rules';
+
+  @override
+  String get baota_rewriteTemplates => 'Templates';
+
+  @override
+  String get baota_rewriteCustom => 'Custom rules';
+
+  @override
+  String get baota_rewriteApply => 'Apply template';
+
+  @override
+  String get baota_rewriteSaved => 'Rewrite rules saved';
+
+  @override
+  String get baota_rewriteLoadFailed => 'Failed to load rewrite rules';
+
+  @override
+  String get baota_rewriteSaveCustom => 'Save and apply';
+
+  @override
+  String get baota_backupTitle => 'Backups';
+
+  @override
+  String get baota_backupAll => 'All';
+
+  @override
+  String get baota_backupSite => 'Sites';
+
+  @override
+  String get baota_backupDatabase => 'Databases';
+
+  @override
+  String get baota_backupLoadFailed => 'Failed to load backups';
+
+  @override
+  String get baota_backupEmpty => 'No backups';
+
+  @override
+  String get baota_backupUnsupported =>
+      'This backup type cannot be restored here';
+
+  @override
+  String get baota_backupRestore => 'Restore';
+
+  @override
+  String get baota_backupRestoreStarted => 'Restore started';
+
+  @override
+  String get baota_backupTargetDatabase => 'Target database';
+
+  @override
+  String get baota_backupTargetSite => 'Target site';
+
+  @override
+  String get baota_backupNow => 'Back up now';
+
+  @override
+  String get baota_backupNowStarted => 'Backup started';
+
+  @override
+  String get baota_backupNowSubtitle => 'Back up the current site files';
+
+  @override
+  String get baota_backupListSubtitle => 'View, download and restore';
+
+  @override
+  String get baota_backupMoreSubtitle => 'Site and database backups';
+
+  @override
+  String get baota_sslApply => 'Apply for certificate';
+
+  @override
+  String get baota_sslApplyTitle => 'Apply for a free certificate';
+
+  @override
+  String get baota_sslAuthType => 'Validation method';
+
+  @override
+  String get baota_sslAuthHttp => 'HTTP file';
+
+  @override
+  String get baota_sslAuthDns => 'DNS API';
+
+  @override
+  String get baota_sslDnsHint => 'Configure a DNS API key in the panel first.';
+
+  @override
+  String get baota_sslAutoWildcard => 'Apply wildcard automatically';
+
+  @override
+  String get baota_sslApplyingDns =>
+      'Issuing certificate through DNS validation…';
+
+  @override
+  String get baota_sslApplyPending =>
+      'Certificate is being issued; refresh later';
+
+  @override
+  String get baota_sslApplySuccess => 'Certificate issued';
+
+  @override
+  String get baota_sslOrders => 'Certificate orders';
+
+  @override
+  String get baota_sslOrdersSubtitle => 'Apply, renew and deploy certificates';
+
+  @override
+  String get baota_sslRenew => 'Renew';
+
+  @override
+  String get baota_sslRenewed => 'Renewal submitted';
+
+  @override
+  String get baota_sslNoOrders => 'No certificate orders';
+
+  @override
+  String get baota_tlsSaved => 'TLS versions saved';
+
+  @override
+  String get baota_firewallAddIp => 'Add IP rule';
+
+  @override
+  String get baota_firewallPortRules => 'Ports';
+
+  @override
+  String get baota_firewallIpRules => 'IP rules';
+
+  @override
+  String get baota_firewallIpPlaceholder =>
+      'IP or CIDR, e.g. 1.2.3.4 or 10.0.0.0/8';
+
+  @override
+  String get baota_firewallAllow => 'Allow';
+
+  @override
+  String get baota_firewallDeny => 'Deny';
+
+  @override
+  String get baota_firewallIpInvalid => 'Invalid IP address or CIDR';
+
+  @override
+  String get baota_301Title => '301 redirect';
+
+  @override
+  String get baota_301Enabled => 'Enabled';
+
+  @override
+  String get baota_301Disabled => 'Disabled';
+
+  @override
+  String get baota_301Hint =>
+      'Permanently redirect the source domain to the target URL.';
+
+  @override
+  String get baota_301Source => 'Source domain';
+
+  @override
+  String get baota_301Target => 'Target URL';
+
+  @override
+  String get baota_301Invalid => 'Enter the source domain and target URL';
+
+  @override
+  String get baota_301Saved => '301 redirect saved';
+
+  @override
+  String get baota_301Clear => 'Disable';
+
+  @override
+  String get baota_301ClearConfirm => 'Disable the 301 redirect for this site?';
+
+  @override
+  String get baota_301Cleared => '301 redirect disabled';
+
+  @override
+  String baota_rewriteApplyConfirm(String template) {
+    return 'Apply rewrite template \"$template\"?';
+  }
+
+  @override
+  String baota_backupRestoreConfirm(String name, String target) {
+    return 'Restore backup \"$name\" to \"$target\"? Existing data will be overwritten.';
+  }
+
+  @override
+  String get baota_webPanelGroup => 'Web panel';
+
+  @override
+  String get baota_webPanel => 'Open web panel';
+
+  @override
+  String get baota_webPanelSubtitle => 'Use the full panel inside the app';
+
+  @override
+  String get baota_dockerResources => 'Docker resources';
+
+  @override
+  String get baota_dockerTabImages => 'Images';
+
+  @override
+  String get baota_dockerTabVolumes => 'Volumes';
+
+  @override
+  String get baota_dockerTabNetworks => 'Networks';
+
+  @override
+  String get baota_dockerTabProjects => 'Projects';
+
+  @override
+  String get baota_dockerImagesEmpty => 'No local images';
+
+  @override
+  String get baota_dockerVolumesEmpty => 'No volumes';
+
+  @override
+  String get baota_dockerNetworksEmpty => 'No Docker networks';
+
+  @override
+  String get baota_dockerProjectsEmpty => 'No Compose projects';
+
+  @override
+  String get baota_dockerImageUsed => 'In use';
+
+  @override
+  String get baota_dockerImageUnused => 'Unused';
+
+  @override
+  String get baota_dockerPruneImages => 'Prune images';
+
+  @override
+  String get baota_dockerPruneImagesConfirm =>
+      'Remove all dangling images not used by any container? This cannot be undone.';
+
+  @override
+  String get baota_dockerPruneNetworks => 'Prune networks';
+
+  @override
+  String get baota_dockerPruneNetworksConfirm =>
+      'Remove all custom networks not used by any container? This cannot be undone.';
+
+  @override
+  String get baota_dockerAddVolume => 'New volume';
+
+  @override
+  String get baota_dockerVolumeSubtitle =>
+      'Volumes keep container data across recreations.';
+
+  @override
+  String get baota_dockerVolumeName => 'Volume name';
+
+  @override
+  String get baota_dockerAddNetwork => 'New network';
+
+  @override
+  String get baota_dockerNetworkSubtitle =>
+      'Create a custom network so containers can reach each other.';
+
+  @override
+  String get baota_dockerNetworkName => 'Network name';
+
+  @override
+  String get baota_dockerDriverLabel => 'Driver';
+
+  @override
+  String baota_dockerProjectTemplate(String id) {
+    return 'Template $id';
+  }
+
+  @override
+  String get baota_ftpTitle => 'FTP accounts';
+
+  @override
+  String get baota_ftpSubtitle =>
+      'Manage Pure-FTPd accounts, passwords and limits';
+
+  @override
+  String get baota_ftpEmpty => 'No FTP accounts';
+
+  @override
+  String get baota_ftpAdd => 'New FTP account';
+
+  @override
+  String get baota_ftpAddHint => 'The home directory is usually the site root.';
+
+  @override
+  String get baota_ftpUsername => 'Username';
+
+  @override
+  String get baota_ftpPassword => 'Password';
+
+  @override
+  String get baota_ftpPasswordHint => 'Password must be at least 6 characters';
+
+  @override
+  String get baota_ftpPath => 'Home directory';
+
+  @override
+  String get baota_ftpRemark => 'Note';
+
+  @override
+  String get baota_ftpEnable => 'Enable account';
+
+  @override
+  String get baota_ftpDisable => 'Suspend account';
+
+  @override
+  String get baota_ftpChangePassword => 'Change password';
+
+  @override
+  String get baota_ftpNewPassword => 'New password';
+
+  @override
+  String get baota_ftpAccess => 'Bandwidth and space limits';
+
+  @override
+  String get baota_ftpAccessHint =>
+      'Leave blank for no limit; use values such as 100KB, 1MB or 1GB.';
+
+  @override
+  String get baota_ftpDownloadBandwidth => 'Download bandwidth';
+
+  @override
+  String get baota_ftpUploadBandwidth => 'Upload bandwidth';
+
+  @override
+  String get baota_ftpMaxSize => 'Max space';
+
+  @override
+  String get baota_ftpDelete => 'Delete account';
+
+  @override
+  String baota_ftpDeleteConfirm(String name) {
+    return 'Delete FTP account \"$name\"?';
+  }
+
+  @override
+  String get baota_ftpPort => 'FTP port';
+
+  @override
+  String get baota_ftpPortHint => 'The firewall rule is updated automatically.';
+
+  @override
+  String get baota_ftpSetPort => 'Set FTP port';
+
+  @override
+  String get baota_deployTitle => 'One-click deploy';
+
+  @override
+  String get baota_deploySubtitle =>
+      'Install WordPress, ThinkPHP and other packages into a site';
+
+  @override
+  String get baota_deployEmpty => 'No deployment packages available';
+
+  @override
+  String get baota_deployChooseSite => 'Choose a site';
+
+  @override
+  String get baota_deployNoSite => 'Create a site first';
+
+  @override
+  String baota_deployConfirmTitle(String name) {
+    return 'Deploy $name';
+  }
+
+  @override
+  String baota_deployConfirmContent(String name, String site) {
+    return 'Deploy \"$name\" to \"$site\"? Existing files may be overwritten.';
+  }
+
+  @override
+  String get baota_deployProgress => 'Deploying, please wait…';
+
+  @override
+  String get baota_deploySuccess => 'Deployment complete';
+
+  @override
+  String get baota_databaseStatus => 'Database status';
+
+  @override
+  String get baota_databaseInfoSubtitle => 'View data size and tables';
+
+  @override
+  String get baota_databaseDataSize => 'Data size';
+
+  @override
+  String baota_databaseTables(String count) {
+    return '$count tables';
+  }
+
+  @override
+  String get baota_databaseKeyMetrics => 'Runtime metrics';
+
+  @override
+  String get baota_databaseUptime => 'Uptime';
+
+  @override
+  String get baota_databaseConnections => 'Total connections';
+
+  @override
+  String get baota_databaseThreads => 'Current connections';
+
+  @override
+  String get baota_databaseSlowQueries => 'Slow queries';
+
+  @override
+  String get baota_databaseTraffic => 'Traffic';
+
+  @override
+  String get baota_databaseConfig => 'Memory configuration';
+
+  @override
+  String get baota_databaseMaintenance => 'Logs and maintenance';
+
+  @override
+  String get baota_databaseSlowLog => 'Slow query log';
+
+  @override
+  String get baota_databaseSlowLogSubtitle => 'View the full slow query log';
+
+  @override
+  String get baota_databaseErrorLog => 'Error log';
+
+  @override
+  String get baota_databaseErrorLogSubtitle => 'Read the error log path';
+
+  @override
+  String get baota_databaseClearBinlog => 'Clear binary logs';
+
+  @override
+  String get baota_databaseClearBinlogSubtitle =>
+      'Delete logs older than the chosen number of days';
+
+  @override
+  String get baota_databaseClearBinlogHint =>
+      'Keep recent days of logs; older entries are deleted.';
+
+  @override
+  String get baota_databaseBinlogDays => 'Days to keep';
+
+  @override
+  String baota_databaseClearBinlogConfirm(String days) {
+    return 'Delete binary logs older than $days days? This cannot be undone.';
+  }
+
+  @override
+  String get baota_databaseLogEmpty => 'No log content';
 }

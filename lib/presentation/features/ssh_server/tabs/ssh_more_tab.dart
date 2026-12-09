@@ -26,7 +26,7 @@ class SshMoreTab extends StatelessWidget {
       physics: const AlwaysScrollableScrollPhysics(
         parent: BouncingScrollPhysics(),
       ),
-      padding: const EdgeInsets.fromLTRB(10, 8, 10, 32),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
       children: [
         _MoreGroupLabel(text: l10n.ssh_more_hostGroup),
         _MoreTile(

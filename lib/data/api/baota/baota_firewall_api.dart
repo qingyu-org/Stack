@@ -46,13 +46,73 @@ class BaotaFirewallApi {
     }, true);
   }
 
+  /// 添加 IP / 网段规则。
+  ///
+  /// 面板没有公开的防火墙 API 文档，不同版本分别使用 `AddAcceptIP`、
+  /// `AddAcceptPort`（IP 复用 port 字段）或 `AddIpRule`。这里按顺序尝试，
+  /// 只有明确失败才继续，避免把网络错误当成版本差异。
+  Future<void> addIpRule({
+    required String ip,
+    String remark = '',
+    required bool allow,
+  }) async {
+    final address = ip.trim();
+    if (address.isEmpty) {
+      throw const FormatException('IP 地址不能为空');
+    }
+    final attempts = <Map<String, Object?>>[
+      if (allow) ...[
+        {'action': 'AddAcceptIP', 'ip': address, 'ps': remark},
+        {'action': 'AddAcceptPort', 'port': address, 'ps': remark},
+        {'action': 'AddIpRule', 'ip': address, 'ps': remark, 'type': 'accept'},
+        {'action': 'AddIpRule', 'ip': address, 'ps': remark, 'types': '0'},
+      ] else ...[
+        {'action': 'AddDropIP', 'ip': address, 'ps': remark},
+        {'action': 'AddDropPort', 'port': address, 'ps': remark},
+        {'action': 'AddIpRule', 'ip': address, 'ps': remark, 'type': 'drop'},
+        {'action': 'AddIpRule', 'ip': address, 'ps': remark, 'types': '1'},
+      ],
+    ];
+    await _postFirstSupported(attempts);
+  }
+
   /// 删除规则需要同时提供数据库行 id 和端口。
-  Future<void> deleteRule({required String id, required String port}) async {
-    await _client.post(_route, {
-      'action': 'DelAcceptPort',
-      'id': id,
-      'port': port,
-    }, true);
+  ///
+  /// IP 规则在不同版本里可能由 `DelAcceptIP` / `DelDropIP` / `DelIpRule`
+  /// 管理，按规则类型依次回退；最后再退回端口删除接口。
+  Future<void> deleteRule({
+    required String id,
+    required String port,
+    bool isIp = false,
+    bool allowed = true,
+  }) async {
+    final attempts = <Map<String, Object?>>[
+      if (isIp) ...[
+        {
+          'action': allowed ? 'DelAcceptIP' : 'DelDropIP',
+          'id': id,
+          'ip': port,
+        },
+        {'action': 'DelIpRule', 'id': id, 'ip': port},
+      ],
+      {'action': 'DelAcceptPort', 'id': id, 'port': port},
+      {'action': 'DelAcceptIP', 'id': id, 'ip': port},
+      {'action': 'DelDropIP', 'id': id, 'ip': port},
+    ];
+    await _postFirstSupported(attempts);
+  }
+
+  Future<void> _postFirstSupported(List<Map<String, Object?>> attempts) async {
+    Object? lastError;
+    for (final params in attempts) {
+      try {
+        await _client.post(_route, params, true);
+        return;
+      } catch (error) {
+        lastError = error;
+      }
+    }
+    if (lastError != null) throw lastError;
   }
 
   /// 面板接口是「切换」语义：先读当前状态，只在需要时调用。

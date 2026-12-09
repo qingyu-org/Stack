@@ -9,6 +9,7 @@ import '../../../common/app_toast.dart';
 import '../../../common/components/app_empty_state.dart';
 import '../../../common/components/panel_container_card.dart';
 import '../providers/baota_providers.dart';
+import '../screens/baota_docker_resources_page.dart';
 import '../widgets/baota_docker_form_sheet.dart';
 import '../widgets/baota_state_views.dart';
 
@@ -50,6 +51,14 @@ class _BaotaContainersTabState extends ConsumerState<BaotaContainersTab> {
     } finally {
       if (mounted) setState(() => _busy.remove(key));
     }
+  }
+
+  void _openResources() {
+    Navigator.of(context).push(
+      CupertinoPageRoute<void>(
+        builder: (_) => BaotaDockerResourcesPage(serverId: widget.serverId),
+      ),
+    );
   }
 
   Future<void> _addContainer() async {
@@ -121,6 +130,17 @@ class _BaotaContainersTabState extends ConsumerState<BaotaContainersTab> {
                         ),
                       ),
                     ),
+                    CupertinoButton(
+                      padding: const EdgeInsets.all(8),
+                      minimumSize: Size.zero,
+                      onPressed: _openResources,
+                      child: Icon(
+                        TablerIcons.layout_grid,
+                        size: 18,
+                        color: AppColors.secondaryLabel(context),
+                      ),
+                    ),
+                    const SizedBox(width: 2),
                     CupertinoButton(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 11,

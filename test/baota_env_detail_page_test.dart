@@ -43,4 +43,45 @@ void main() {
     expect(find.text('Reload config'), findsOneWidget);
     expect(find.text('Running'), findsWidgets);
   });
+
+  testWidgets('service detail fits a 320pt screen at 1.3x text scale', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final config = <String, dynamic>{
+      'web': {'type': 'nginx', 'version': '1.24', 'status': true},
+    };
+    final service = BaotaEnvService.parseAll(config).first;
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          baotaEnvironmentProvider.overrideWith((ref, id) async => config),
+        ],
+        child: PerformanceModeScope(
+          enabled: true,
+          child: CupertinoApp(
+            locale: const Locale('en'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: const TextScaler.linear(1.3)),
+              child: child!,
+            ),
+            home: BaotaEnvDetailPage(serverId: 1, service: service),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Reload config'), findsOneWidget);
+  });
 }

@@ -46,6 +46,9 @@ PanelFilesLabels baotaFilesLabels(AppLocalizations l10n) => PanelFilesLabels(
   compressed: l10n.baota_filesCompressed,
   extracted: l10n.baota_filesExtracted,
   permissionSaved: l10n.baota_filesPermissionSaved,
+  move: l10n.files_moveToTitle,
+  batchDeleteConfirmFor: l10n.files_deleteBatchTitle,
+  batchPartial: l10n.files_batchDeletePartialTitle,
 );
 
 /// SSH 文件管理的文案映射。
@@ -79,4 +82,7 @@ PanelFilesLabels sshFilesLabels(AppLocalizations l10n) => PanelFilesLabels(
   operationFailed: l10n.ssh_files_actionFailed,
   parent: l10n.common_back,
   root: l10n.ssh_files_home,
+  move: l10n.files_moveToTitle,
+  batchDeleteConfirmFor: l10n.files_deleteBatchTitle,
+  batchPartial: l10n.files_batchDeletePartialTitle,
 );

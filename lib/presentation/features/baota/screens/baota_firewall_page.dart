@@ -30,6 +30,7 @@ class BaotaFirewallPage extends ConsumerStatefulWidget {
 
 class _BaotaFirewallPageState extends ConsumerState<BaotaFirewallPage> {
   String? _busy;
+  bool _showIpRules = false;
 
   Future<BaotaFirewallApi> _api() async {
     final client = await ref.read(baotaClientProvider(widget.serverId).future);
@@ -78,6 +79,11 @@ class _BaotaFirewallPageState extends ConsumerState<BaotaFirewallPage> {
             action: _addPort,
           ),
           FrostedMenuItem(
+            text: l10n.baota_firewallAddIp,
+            icon: TablerIcons.world,
+            action: _addIpRule,
+          ),
+          FrostedMenuItem(
             text: l10n.common_refresh,
             icon: TablerIcons.refresh,
             action: () =>
@@ -96,7 +102,7 @@ class _BaotaFirewallPageState extends ConsumerState<BaotaFirewallPage> {
             ),
           ),
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(10, 8, 10, 32),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
             sliver: async.when(
               loading: () => const PanelListSkeletonSliver(
                 itemCount: 5,
@@ -135,11 +141,36 @@ class _BaotaFirewallPageState extends ConsumerState<BaotaFirewallPage> {
                     onEditPort: () => _editSshPort(snapshot.status.sshPort),
                   ),
                   const SizedBox(height: 16),
+                  CupertinoSlidingSegmentedControl<bool>(
+                    groupValue: _showIpRules,
+                    onValueChanged: (value) {
+                      if (value == null) return;
+                      setState(() => _showIpRules = value);
+                    },
+                    children: {
+                      false: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
+                        child: Text(l10n.baota_firewallPortRules),
+                      ),
+                      true: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
+                        child: Text(l10n.baota_firewallIpRules),
+                      ),
+                    },
+                  ),
+                  const SizedBox(height: 14),
                   _SectionLabel(
                     text:
-                        '${l10n.baota_firewallRules} · ${snapshot.rules.length}',
+                        '${_showIpRules ? l10n.baota_firewallIpRules : l10n.baota_firewallRules}'
+                        ' · ${_filteredRules(snapshot.rules).length}',
                   ),
-                  if (snapshot.rules.isEmpty)
+                  if (_filteredRules(snapshot.rules).isEmpty)
                     Padding(
                       padding: const EdgeInsets.only(top: 28),
                       child: AppEmptyState(
@@ -152,7 +183,7 @@ class _BaotaFirewallPageState extends ConsumerState<BaotaFirewallPage> {
                       ),
                     )
                   else
-                    for (final rule in snapshot.rules)
+                    for (final rule in _filteredRules(snapshot.rules))
                       _RuleCard(
                         rule: rule,
                         busy: _busy == 'rule-${rule.id}',
@@ -283,6 +314,113 @@ class _BaotaFirewallPageState extends ConsumerState<BaotaFirewallPage> {
     );
   }
 
+  List<BaotaFirewallRule> _filteredRules(List<BaotaFirewallRule> rules) {
+    return rules.where((rule) => rule.isIpRule == _showIpRules).toList();
+  }
+
+  Future<void> _addIpRule() async {
+    final l10n = context.l10n;
+    final ipController = TextEditingController();
+    final remarkController = TextEditingController();
+    var allow = true;
+    bool? result;
+    try {
+      result = await showCupertinoDialog<bool>(
+        context: context,
+        builder: (dialogContext) => StatefulBuilder(
+          builder: (dialogContext, setDialogState) => CupertinoAlertDialog(
+            title: Text(l10n.baota_firewallAddIp),
+            content: Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  CupertinoTextField(
+                    controller: ipController,
+                    autofocus: true,
+                    placeholder: l10n.baota_firewallIpPlaceholder,
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 10,
+                      horizontal: 12,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  CupertinoSlidingSegmentedControl<bool>(
+                    groupValue: allow,
+                    onValueChanged: (value) {
+                      if (value == null) return;
+                      setDialogState(() => allow = value);
+                    },
+                    children: {
+                      true: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 4,
+                        ),
+                        child: Text(l10n.baota_firewallAllow),
+                      ),
+                      false: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 4,
+                        ),
+                        child: Text(l10n.baota_firewallDeny),
+                      ),
+                    },
+                  ),
+                  const SizedBox(height: 10),
+                  CupertinoTextField(
+                    controller: remarkController,
+                    placeholder: l10n.baota_firewallRemark,
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 10,
+                      horizontal: 12,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            actions: [
+              CupertinoDialogAction(
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: Text(l10n.common_cancel),
+              ),
+              CupertinoDialogAction(
+                onPressed: () => Navigator.of(dialogContext).pop(true),
+                child: Text(l10n.common_confirm),
+              ),
+            ],
+          ),
+        ),
+      );
+      if (result != true) return;
+      final ip = ipController.text.trim();
+      if (!_isValidIp(ip)) {
+        if (!mounted) return;
+        showAppErrorToast(l10n.baota_firewallIpInvalid);
+        return;
+      }
+      await _run(
+        'add-ip',
+        (api) => api.addIpRule(
+          ip: ip,
+          remark: remarkController.text.trim(),
+          allow: allow,
+        ),
+        successMessage: l10n.common_saved,
+      );
+    } finally {
+      ipController.dispose();
+      remarkController.dispose();
+    }
+  }
+
+  static bool _isValidIp(String value) {
+    if (value.isEmpty) return false;
+    if (!value.contains('.') && !value.contains(':')) return false;
+    return RegExp(r'^[0-9a-fA-F:./\s]+$').hasMatch(value);
+  }
+
   Future<void> _deleteRule(BaotaFirewallRule rule) async {
     final l10n = context.l10n;
     final confirmed = await showCupertinoDialog<bool>(
@@ -312,7 +450,12 @@ class _BaotaFirewallPageState extends ConsumerState<BaotaFirewallPage> {
     if (confirmed != true) return;
     await _run(
       'rule-${rule.id}',
-      (api) => api.deleteRule(id: rule.id, port: rule.port),
+      (api) => api.deleteRule(
+        id: rule.id,
+        port: rule.port,
+        isIp: rule.isIpRule,
+        allowed: rule.allowed,
+      ),
       successMessage: l10n.common_saved,
     );
   }
@@ -490,7 +633,9 @@ class _RuleCard extends StatelessWidget {
             width: 36,
             height: 36,
             decoration: BoxDecoration(
-              color: CupertinoColors.systemGreen
+              color: (rule.allowed
+                      ? CupertinoColors.systemGreen
+                      : CupertinoColors.systemRed)
                   .resolveFrom(context)
                   .withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(10),
@@ -498,7 +643,10 @@ class _RuleCard extends StatelessWidget {
             child: Icon(
               rule.isIpRule ? TablerIcons.world : TablerIcons.plug_connected,
               size: 18,
-              color: CupertinoColors.systemGreen.resolveFrom(context),
+              color: (rule.allowed
+                      ? CupertinoColors.systemGreen
+                      : CupertinoColors.systemRed)
+                  .resolveFrom(context),
             ),
           ),
           const SizedBox(width: 11),
@@ -506,13 +654,51 @@ class _RuleCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  rule.port,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.label(context),
-                  ),
+                Row(
+                  children: [
+                    Flexible(
+                      child: Text(
+                        rule.port,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.label(context),
+                        ),
+                      ),
+                    ),
+                    if (rule.isIpRule) ...[
+                      const SizedBox(width: 7),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 1,
+                        ),
+                        decoration: BoxDecoration(
+                          color: (rule.allowed
+                                  ? CupertinoColors.systemGreen
+                                  : CupertinoColors.systemRed)
+                              .resolveFrom(context)
+                              .withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(5),
+                        ),
+                        child: Text(
+                          rule.allowed
+                              ? l10n.baota_firewallAllow
+                              : l10n.baota_firewallDeny,
+                          style: TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.w700,
+                            color: (rule.allowed
+                                    ? CupertinoColors.systemGreen
+                                    : CupertinoColors.systemRed)
+                                .resolveFrom(context),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
                 if (rule.remark.isNotEmpty) ...[
                   const SizedBox(height: 2),

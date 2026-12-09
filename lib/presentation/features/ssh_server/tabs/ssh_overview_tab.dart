@@ -54,8 +54,9 @@ class _SshOverviewTabState extends ConsumerState<SshOverviewTab>
   Timer? _timer;
 
   /// 骨架阶段 SpeedChartBinding 需要的时间源；用固定值避免额外动画。
-  final ValueNotifier<DateTime> _skeletonClock =
-      ValueNotifier<DateTime>(DateTime.now());
+  final ValueNotifier<DateTime> _skeletonClock = ValueNotifier<DateTime>(
+    DateTime.now(),
+  );
 
   @override
   void initState() {
@@ -195,7 +196,7 @@ class _SshOverviewTabState extends ConsumerState<SshOverviewTab>
             ),
           ),
         SliverPadding(
-          padding: const EdgeInsets.fromLTRB(10, 8, 10, 132),
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 132),
           sliver: SliverList.list(
             children: [
               DashboardServerHeaderCard(

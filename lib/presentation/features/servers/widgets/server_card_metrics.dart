@@ -12,6 +12,7 @@ import '../../../../domain/entities/dashboard.dart';
 import '../../../../domain/entities/server.dart';
 import '../../../common/components/skeleton_item.dart';
 import '../../../common/components/thin_divider.dart';
+import 'server_card_masking.dart';
 import 'server_card_shared.dart';
 import 'server_ip_visibility.dart';
 
@@ -29,6 +30,7 @@ class MetricsServerCard extends ConsumerWidget {
     this.titleOverride,
     this.subtitleOverride,
     this.titleBadge,
+    this.showIpButton = true,
   });
 
   final Server server;
@@ -40,6 +42,7 @@ class MetricsServerCard extends ConsumerWidget {
   final String? titleOverride;
   final String? subtitleOverride;
   final Widget? titleBadge;
+  final bool showIpButton;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -63,8 +66,7 @@ class MetricsServerCard extends ConsumerWidget {
                 fallback: base.platform,
               ));
     final showIp = ref.watch(serverIpVisibleProvider(server.id));
-    final displayTitle = showIp ? title : maskServerIp(title);
-    final displaySubtitle = showIp ? subtitle : maskServerIp(subtitle);
+    final hasAddress = containsServerAddress('$title $subtitle');
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -121,8 +123,9 @@ class MetricsServerCard extends ConsumerWidget {
                           Row(
                             children: [
                               Flexible(
-                                child: Text(
-                                  displayTitle,
+                                child: MaskedAddressText(
+                                  text: title,
+                                  hidden: !showIp,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
@@ -147,8 +150,9 @@ class MetricsServerCard extends ConsumerWidget {
                           Row(
                             children: [
                               Expanded(
-                                child: Text(
-                                  subtitle.isEmpty ? '--' : displaySubtitle,
+                                child: MaskedAddressText(
+                                  text: subtitle.isEmpty ? '--' : subtitle,
+                                  hidden: !showIp,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
@@ -158,7 +162,7 @@ class MetricsServerCard extends ConsumerWidget {
                                   ),
                                 ),
                               ),
-                              if (maskServerIp(subtitle) != subtitle)
+                              if (showIpButton && hasAddress)
                                 ServerIpVisibilityButton(serverId: server.id),
                             ],
                           ),

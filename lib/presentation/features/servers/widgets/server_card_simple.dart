@@ -12,6 +12,7 @@ import '../../app_store/screens/app_store_page.dart';
 import '../../cronjobs/screens/cronjob_page.dart';
 import '../../databases/screens/database_page.dart';
 import '../../server_detail/screens/server_detail_page.dart';
+import 'server_card_masking.dart';
 import 'server_card_shared.dart';
 import 'server_ip_visibility.dart';
 
@@ -29,6 +30,7 @@ class SimpleServerCard extends ConsumerWidget {
     this.titleBadge,
     this.showCountLinks = true,
     this.showCounts = true,
+    this.showIpButton = true,
   });
 
   final Server server;
@@ -42,6 +44,9 @@ class SimpleServerCard extends ConsumerWidget {
   final Widget? titleBadge;
   final bool showCountLinks;
   final bool showCounts;
+
+  /// 组卡里的节点卡不重复显示眼睛按钮，由组卡标题统一控制。
+  final bool showIpButton;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -68,13 +73,12 @@ class SimpleServerCard extends ConsumerWidget {
         ? baseSubtitle
         : '$baseSubtitle  ·  v${server.panelVersion}';
     final showIp = ref.watch(serverIpVisibleProvider(server.id));
-    final displayTitle = showIp ? title : maskServerIp(title);
-    final displaySubtitle = showIp ? subtitle : maskServerIp(subtitle);
+    final hasAddress = containsServerAddress('$title $subtitle');
 
     return DecoratedBox(
       decoration: BoxDecoration(
         color: _SimpleCardColors.background(context),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: isSelected
               ? _SimpleCardColors.selectedBorder(context)
@@ -91,7 +95,7 @@ class SimpleServerCard extends ConsumerWidget {
       ),
       child: CupertinoButton(
         padding: EdgeInsets.zero,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(16),
         onPressed: loading ? null : onTap,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 15, 16, 14),
@@ -100,10 +104,11 @@ class SimpleServerCard extends ConsumerWidget {
             children: [
               _SimpleHeader(
                 base: base,
-                title: displayTitle,
-                subtitle: displaySubtitle,
+                title: title,
+                subtitle: subtitle,
+                hidden: !showIp,
                 serverId: server.id,
-                showIpButton: maskServerIp(subtitle) != subtitle,
+                showIpButton: showIpButton && hasAddress,
                 status: status,
                 loading: loading,
                 titleBadge: titleBadge,
@@ -248,6 +253,7 @@ class _SimpleHeader extends StatelessWidget {
     required this.base,
     required this.title,
     required this.subtitle,
+    required this.hidden,
     required this.status,
     this.serverId,
     this.showIpButton = false,
@@ -258,6 +264,7 @@ class _SimpleHeader extends StatelessWidget {
   final DashboardBase? base;
   final String title;
   final String subtitle;
+  final bool hidden;
   final ServerCardStatus status;
   final int? serverId;
   final bool showIpButton;
@@ -285,8 +292,9 @@ class _SimpleHeader extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Flexible(
-                      child: Text(
-                        title,
+                      child: MaskedAddressText(
+                        text: title,
+                        hidden: hidden,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -310,8 +318,9 @@ class _SimpleHeader extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                      child: Text(
-                        subtitle.isEmpty ? '--' : subtitle,
+                      child: MaskedAddressText(
+                        text: subtitle.isEmpty ? '--' : subtitle,
+                        hidden: hidden,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -658,36 +667,42 @@ class _SimpleCountRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        _SimpleCountItem(
-          icon: TablerIcons.world,
-          label: context.l10n.servers_websites,
-          value: base?.websiteNumber,
-          loading: loading,
-          onTap: onWebsitesTap,
-        ),
-        _SimpleCountItem(
-          icon: TablerIcons.database,
-          label: context.l10n.servers_databases,
-          value: base?.databaseNumber,
-          loading: loading,
-          onTap: onDatabasesTap,
-        ),
-        _SimpleCountItem(
-          icon: TablerIcons.apps,
-          label: context.l10n.servers_apps,
-          value: base?.appInstalledNumber,
-          loading: loading,
-          onTap: onAppsTap,
-        ),
-        _SimpleCountItem(
-          icon: TablerIcons.calendar_time,
-          label: context.l10n.servers_tasks,
-          value: base?.cronjobNumber,
-          loading: loading,
-          onTap: onTasksTap,
-        ),
+        for (var i = 0; i < 4; i++) ...[
+          if (i > 0) const SizedBox(width: 6),
+          Expanded(
+            child: switch (i) {
+              0 => _SimpleCountItem(
+                icon: TablerIcons.world,
+                label: context.l10n.servers_websites,
+                value: base?.websiteNumber,
+                loading: loading,
+                onTap: onWebsitesTap,
+              ),
+              1 => _SimpleCountItem(
+                icon: TablerIcons.database,
+                label: context.l10n.servers_databases,
+                value: base?.databaseNumber,
+                loading: loading,
+                onTap: onDatabasesTap,
+              ),
+              2 => _SimpleCountItem(
+                icon: TablerIcons.apps,
+                label: context.l10n.servers_apps,
+                value: base?.appInstalledNumber,
+                loading: loading,
+                onTap: onAppsTap,
+              ),
+              _ => _SimpleCountItem(
+                icon: TablerIcons.calendar_time,
+                label: context.l10n.servers_tasks,
+                value: base?.cronjobNumber,
+                loading: loading,
+                onTap: onTasksTap,
+              ),
+            },
+          ),
+        ],
       ],
     );
   }
@@ -719,14 +734,16 @@ class _SimpleCountItem extends StatelessWidget {
         if (loading)
           const SkeletonItem.text(width: 24, height: 11)
         else
-          Text(
-            '$label ${value ?? '--'}',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
-              color: _SimpleCardColors.countText(context),
+          Flexible(
+            child: Text(
+              '$label ${value ?? '--'}',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: _SimpleCardColors.countText(context),
+              ),
             ),
           ),
       ],

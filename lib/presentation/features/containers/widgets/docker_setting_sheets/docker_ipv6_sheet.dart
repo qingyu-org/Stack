@@ -147,14 +147,14 @@ class _Ipv6SheetState extends State<_Ipv6Sheet> {
                 _SheetSwitchRow(
                   icon: TablerIcons.shield,
                   iconColor: CupertinoColors.systemGreen,
-                  label: 'ip6tables',
+                  label: context.l10n.containers_ip6tables,
                   value: _ip6Tables,
                   onChanged: (v) => setState(() => _ip6Tables = v),
                 ),
                 _SheetSwitchRow(
                   icon: TablerIcons.flask,
                   iconColor: CupertinoColors.systemOrange,
-                  label: 'Experimental',
+                  label: context.l10n.containers_experimental,
                   value: _experimental,
                   onChanged: (v) => setState(() => _experimental = v),
                 ),
@@ -178,7 +178,7 @@ class _Ipv6SheetState extends State<_Ipv6Sheet> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Fixed CIDR v6',
+                    context.l10n.containers_fixedCidrV6,
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,

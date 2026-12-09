@@ -50,22 +50,41 @@ class BaotaFirewallRule {
     required this.port,
     required this.remark,
     required this.addTime,
+    this.rawType = '',
+    this.allowed = true,
   });
 
   final String id;
+
+  /// 端口或 IP/网段；面板把两类规则放在同一张表的 `port` 字段里。
   final String port;
   final String remark;
   final String addTime;
 
+  /// 面板原始 `types` / `type` 字段，用于区分放行与拒绝。
+  final String rawType;
+  final bool allowed;
+
   bool get isIpRule =>
-      port.contains('.') || port.contains(':') && !port.contains('-');
+      port.contains('/') ||
+      port.contains('.') ||
+      (port.contains(':') && !port.contains('-'));
 
   factory BaotaFirewallRule.fromJson(Map<String, dynamic> json) {
+    final rawType = '${json['types'] ?? json['type'] ?? ''}'.trim();
+    final normalized = rawType.toLowerCase();
     return BaotaFirewallRule(
       id: '${json['id'] ?? ''}',
-      port: '${json['port'] ?? ''}'.trim(),
-      remark: '${json['ps'] ?? ''}'.trim(),
+      port:
+          '${json['port'] ?? json['address'] ?? json['ip'] ?? ''}'.trim(),
+      remark: '${json['ps'] ?? json['remark'] ?? ''}'.trim(),
       addTime: '${json['addtime'] ?? ''}'.trim(),
+      rawType: rawType,
+      allowed: !(normalized == '1' ||
+          normalized == '3' ||
+          normalized == 'drop' ||
+          normalized == 'deny' ||
+          normalized == 'reject'),
     );
   }
 }

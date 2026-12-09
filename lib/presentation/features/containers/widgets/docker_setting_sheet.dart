@@ -492,7 +492,7 @@ class _DockerSettingSheetState extends ConsumerState<_DockerSettingSheet> {
             AppActionRow(
               icon: TablerIcons.cpu,
               iconColor: CupertinoColors.systemBlue,
-              title: 'Cgroup Driver',
+              title: context.l10n.containers_cgroupDriver,
               subtitle: Text(
                 config.cgroupDriver.isEmpty ? '--' : config.cgroupDriver,
               ),

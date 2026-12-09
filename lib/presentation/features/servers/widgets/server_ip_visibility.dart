@@ -26,26 +26,32 @@ class ServerIpVisibilityButton extends ConsumerWidget {
   const ServerIpVisibilityButton({
     super.key,
     required this.serverId,
-    this.size = 15,
+    this.size = 16,
+    this.semanticLabel,
   });
 
   final int serverId;
   final double size;
+  final String? semanticLabel;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final visible = ref.watch(serverIpVisibleProvider(serverId));
-    return CupertinoButton(
-      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 4),
-      minimumSize: Size.zero,
-      onPressed: () {
-        AppHaptics.selectionClick();
-        ref.read(serverIpVisibleProvider(serverId).notifier).state = !visible;
-      },
-      child: Icon(
-        visible ? TablerIcons.eye : TablerIcons.eye_off,
-        size: size,
-        color: CupertinoColors.tertiaryLabel.resolveFrom(context),
+    return Semantics(
+      button: true,
+      label: semanticLabel,
+      child: CupertinoButton(
+        padding: const EdgeInsets.all(8),
+        minimumSize: Size.zero,
+        onPressed: () {
+          AppHaptics.selectionClick();
+          ref.read(serverIpVisibleProvider(serverId).notifier).state = !visible;
+        },
+        child: Icon(
+          visible ? TablerIcons.eye : TablerIcons.eye_off,
+          size: size,
+          color: CupertinoColors.secondaryLabel.resolveFrom(context),
+        ),
       ),
     );
   }

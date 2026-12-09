@@ -31,6 +31,9 @@ class WebsiteListItem extends ConsumerWidget {
         : AppColors.secondaryBackground(context);
     final isRunning = website.status.toLowerCase() == 'running';
     final isStopped = !loading && !isRunning;
+    final hasDirectory =
+        website.sitePath.isNotEmpty || website.siteDir.isNotEmpty;
+    final hasMeta = website.remark.isNotEmpty || website.expireDate.isNotEmpty;
 
     final card = GestureDetector(
       onTap: () => showWebsiteActionSheet(context, ref, website),
@@ -54,10 +57,14 @@ class WebsiteListItem extends ConsumerWidget {
             _HeaderRow(website: website, ref: ref, loading: loading),
             const SizedBox(height: 8),
             _DomainRow(website: website, loading: loading),
-            const SizedBox(height: 8),
-            _InfoRow(website: website, ref: ref, loading: loading),
-            const SizedBox(height: 8),
-            _FooterRow(website: website, loading: loading),
+            if (loading || hasDirectory) ...[
+              const SizedBox(height: 8),
+              _InfoRow(website: website, ref: ref, loading: loading),
+            ],
+            if (loading || hasMeta) ...[
+              const SizedBox(height: 8),
+              _FooterRow(website: website, loading: loading),
+            ],
           ],
         ),
       ),
@@ -372,6 +379,7 @@ class _InfoRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final hasPath = website.sitePath.isNotEmpty || website.siteDir.isNotEmpty;
     final path = website.sitePath.isNotEmpty
         ? website.sitePath
         : (website.siteDir.isNotEmpty
@@ -392,9 +400,8 @@ class _InfoRow extends StatelessWidget {
               padding: EdgeInsets.zero,
               minimumSize: const Size(0, 20),
               alignment: Alignment.centerLeft,
-              onPressed: path == context.l10n.websites_directoryNotSet
-                  ? null
-                  : () {
+              onPressed: hasPath
+                  ? () {
                       final serverId = ref.read(activeServerIdProvider);
                       Navigator.of(context).push(
                         CupertinoPageRoute(
@@ -408,13 +415,16 @@ class _InfoRow extends StatelessWidget {
                           ),
                         ),
                       );
-                    },
+                    }
+                  : null,
               child: Row(
                 children: [
                   Icon(
                     CupertinoIcons.folder,
                     size: 14,
-                    color: CupertinoColors.systemOrange.resolveFrom(context),
+                    color: hasPath
+                        ? CupertinoColors.systemOrange.resolveFrom(context)
+                        : AppColors.tertiaryLabel(context),
                   ),
                   const SizedBox(width: 6),
                   Expanded(
@@ -428,12 +438,14 @@ class _InfoRow extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 6),
-                  Icon(
-                    CupertinoIcons.chevron_right,
-                    size: 11,
-                    color: AppColors.tertiaryLabel(context),
-                  ),
+                  if (hasPath) ...[
+                    const SizedBox(width: 6),
+                    Icon(
+                      CupertinoIcons.chevron_right,
+                      size: 11,
+                      color: AppColors.tertiaryLabel(context),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -451,9 +463,10 @@ class _FooterRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final remark = website.remark.isEmpty
-        ? context.l10n.websites_noRemark
-        : website.remark;
+    final remark = website.remark.trim();
+    final expiry = website.expireDate.isEmpty
+        ? ''
+        : WebsiteListItem.expireText(context, website.expireDate);
 
     return Row(
       children: [
@@ -466,39 +479,46 @@ class _FooterRow extends StatelessWidget {
           const SizedBox(width: 4),
           const SkeletonItem.text(width: 60, height: 12),
         ] else ...[
-          Icon(
-            CupertinoIcons.text_alignleft,
-            size: 14,
-            color: AppColors.tertiaryLabel(context),
-          ),
-          const SizedBox(width: 6),
-          Expanded(
-            child: Text(
-              remark,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 12,
-                color: AppColors.secondaryLabel(context),
+          if (remark.isNotEmpty) ...[
+            Icon(
+              CupertinoIcons.text_alignleft,
+              size: 14,
+              color: AppColors.tertiaryLabel(context),
+            ),
+            const SizedBox(width: 6),
+            Expanded(
+              child: Text(
+                remark,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 12,
+                  color: AppColors.secondaryLabel(context),
+                ),
               ),
             ),
-          ),
-          const SizedBox(width: 8),
-          Icon(
-            CupertinoIcons.calendar,
-            size: 12,
-            color: AppColors.tertiaryLabel(context),
-          ),
-          const SizedBox(width: 4),
-          Text(
-            WebsiteListItem.expireText(context, website.expireDate),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontSize: 12,
-              color: AppColors.secondaryLabel(context),
+            const SizedBox(width: 8),
+          ] else
+            const Spacer(),
+          if (expiry.isNotEmpty) ...[
+            Icon(
+              CupertinoIcons.calendar,
+              size: 12,
+              color: AppColors.tertiaryLabel(context),
             ),
-          ),
+            const SizedBox(width: 4),
+            Flexible(
+              child: Text(
+                expiry,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 12,
+                  color: AppColors.secondaryLabel(context),
+                ),
+              ),
+            ),
+          ],
         ],
       ],
     );

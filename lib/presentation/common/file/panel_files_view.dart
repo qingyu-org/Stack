@@ -96,6 +96,10 @@ class PanelFilesLabels {
     this.compressed = 'Compression task started',
     this.extracted = 'Extraction started',
     this.permissionSaved = 'Permissions updated',
+    this.move = 'Move',
+    this.batchDeleteConfirmFor = _defaultBatchDeleteConfirm,
+    this.batchDone = 'Done',
+    this.batchPartial = 'Some items failed',
   });
 
   final String empty;
@@ -141,6 +145,10 @@ class PanelFilesLabels {
   final String compressed;
   final String extracted;
   final String permissionSaved;
+  final String move;
+  final String Function(int count) batchDeleteConfirmFor;
+  final String batchDone;
+  final String batchPartial;
 }
 
 class _PanelFilesViewState extends ConsumerState<PanelFilesView>
@@ -150,6 +158,8 @@ class _PanelFilesViewState extends ConsumerState<PanelFilesView>
   Object? _error;
   bool _loading = true;
   bool _uploading = false;
+  bool _selectionMode = false;
+  final Set<String> _selectedPaths = {};
   final Set<String> _busyPaths = {};
   int _loadToken = 0;
 
@@ -708,6 +718,204 @@ class _PanelFilesViewState extends ConsumerState<PanelFilesView>
     }
   }
 
+  void _enterSelection(PanelFileEntry entry) {
+    setState(() {
+      _selectionMode = true;
+      _selectedPaths.add(entry.path);
+    });
+  }
+
+  void _toggleSelection(PanelFileEntry entry) {
+    setState(() {
+      if (!_selectedPaths.add(entry.path)) {
+        _selectedPaths.remove(entry.path);
+      }
+      if (_selectedPaths.isEmpty) _selectionMode = false;
+    });
+  }
+
+  void _exitSelection() {
+    setState(() {
+      _selectionMode = false;
+      _selectedPaths.clear();
+    });
+  }
+
+  List<PanelFileEntry> _selectedEntries() {
+    final entries = _listing?.entries ?? const <PanelFileEntry>[];
+    return [
+      for (final entry in entries)
+        if (_selectedPaths.contains(entry.path)) entry,
+    ];
+  }
+
+  Future<void> _batchDelete() async {
+    final entries = _selectedEntries();
+    if (entries.isEmpty) return;
+    final confirmed = await showCupertinoDialog<bool>(
+      context: context,
+      builder: (dialogContext) => CupertinoAlertDialog(
+        title: Text(_labels.batchDeleteConfirmFor(entries.length)),
+        actions: [
+          CupertinoDialogAction(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(context.l10n.common_cancel),
+          ),
+          CupertinoDialogAction(
+            isDestructiveAction: true,
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(_labels.delete),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    var success = 0;
+    var failed = 0;
+    for (final entry in entries) {
+      try {
+        await widget.source.delete(
+          entry.path,
+          isDirectory: entry.isDirectory,
+        );
+        success++;
+      } catch (_) {
+        failed++;
+      }
+    }
+    if (!mounted) return;
+    _exitSelection();
+    await _load(showLoading: true);
+    if (!mounted) return;
+    if (failed == 0) {
+      showAppSuccessToast(context.l10n.files_batchDeleteSuccess(success));
+    } else {
+      showAppErrorToast(
+        context.l10n.files_batchDeletePartialTitle,
+        description: context.l10n.files_batchDeletePartialDescription(
+          success,
+          failed,
+        ),
+      );
+    }
+  }
+
+  Future<void> _batchCompress() async {
+    final entries = _selectedEntries();
+    if (entries.isEmpty) return;
+    final name = await _promptName(
+      _labels.archiveName,
+      initial: 'archive.zip',
+    );
+    if (name == null || !mounted) return;
+    if (!_isValidName(name)) {
+      showAppErrorToast(_labels.invalidName);
+      return;
+    }
+    final archivePath = _join(_path, name);
+    try {
+      await widget.source.compress(
+        dirPath: _path,
+        names: entries.map((entry) => entry.name).toList(growable: false),
+        archivePath: archivePath,
+      );
+      if (!mounted) return;
+      _exitSelection();
+      showAppSuccessToast(_labels.compressed);
+      await _load(showLoading: true);
+    } catch (error) {
+      _showError(_labels.operationFailed, error);
+    }
+  }
+
+  Future<void> _batchMove({required bool copy}) async {
+    final entries = _selectedEntries();
+    if (entries.isEmpty) return;
+    final targetDir = await _promptName(
+      _labels.targetPath,
+      initial: _path,
+    );
+    if (targetDir == null || !mounted) return;
+    if (!isValidPanelTargetPath(
+      targetDir,
+      absolute: widget.source.requiresAbsolutePaths,
+    )) {
+      showAppErrorToast(_labels.invalidName);
+      return;
+    }
+    var success = 0;
+    var failed = 0;
+    for (final entry in entries) {
+      final target = _join(targetDir, entry.name);
+      try {
+        if (copy) {
+          await widget.source.copy(entry.path, target);
+        } else {
+          await widget.source.rename(entry.path, target);
+        }
+        success++;
+      } catch (_) {
+        failed++;
+      }
+    }
+    if (!mounted) return;
+    _exitSelection();
+    await _load(showLoading: true);
+    if (!mounted) return;
+    if (failed == 0) {
+      showAppSuccessToast(
+        copy ? _labels.copied : context.l10n.files_moveSuccess,
+      );
+    } else {
+      showAppErrorToast(
+        _labels.batchPartial,
+        description: context.l10n.files_batchDeletePartialDescription(
+          success,
+          failed,
+        ),
+      );
+    }
+  }
+
+  Future<void> _batchExtract() async {
+    final entries = _selectedEntries()
+        .where((entry) => !entry.isDirectory && _isArchive(entry.name))
+        .toList(growable: false);
+    if (entries.isEmpty) return;
+    final targetDir = await _promptName(
+      _labels.extractTo,
+      initial: _path,
+    );
+    if (targetDir == null || !mounted) return;
+    if (!isValidPanelTargetPath(
+      targetDir,
+      absolute: widget.source.requiresAbsolutePaths,
+    )) {
+      showAppErrorToast(_labels.invalidName);
+      return;
+    }
+    var success = 0;
+    var failed = 0;
+    for (final entry in entries) {
+      try {
+        await widget.source.extract(
+          archivePath: entry.path,
+          targetDir: targetDir,
+        );
+        success++;
+      } catch (_) {
+        failed++;
+      }
+    }
+    if (!mounted) return;
+    _exitSelection();
+    showAppSuccessToast(
+      failed == 0
+          ? _labels.extracted
+          : context.l10n.files_batchDeletePartialDescription(success, failed),
+    );
+  }
+
   void _setBusy(String path, bool busy) {
     if (!mounted) return;
     setState(() {
@@ -793,7 +1001,29 @@ class _PanelFilesViewState extends ConsumerState<PanelFilesView>
     final segments = _segmentsOf(displayPath);
     return Column(
       children: [
-        PanelFilePathBar(
+        if (_selectionMode)
+          _SelectionHeader(
+            count: _selectedPaths.length,
+            allSelected:
+                _selectedPaths.length == (listing?.entries.length ?? 0) &&
+                (listing?.entries.isNotEmpty ?? false),
+            onToggleAll: () {
+              final entries = listing?.entries ?? const <PanelFileEntry>[];
+              setState(() {
+                if (_selectedPaths.length == entries.length) {
+                  _selectedPaths.clear();
+                  _selectionMode = false;
+                } else {
+                  _selectedPaths
+                    ..clear()
+                    ..addAll(entries.map((entry) => entry.path));
+                }
+              });
+            },
+            onCancel: _exitSelection,
+          )
+        else
+          PanelFilePathBar(
           rootLabel: widget.rootLabel ?? widget.source.rootLabel,
           segments: segments,
           canGoUp: displayPath != widget.source.rootPath,
@@ -831,6 +1061,18 @@ class _PanelFilesViewState extends ConsumerState<PanelFilesView>
           refreshLabel: _labels.refresh,
         ),
         Expanded(child: _buildBody(context, listing)),
+        if (_selectionMode && _selectedPaths.isNotEmpty)
+          _BatchActionBar(
+            selectedCount: _selectedPaths.length,
+            canArchive: widget.source.supportsArchive,
+            canCopy: widget.source.supportsFileCopy,
+            hasArchive: _selectedEntries().any((entry) => _isArchive(entry.name)),
+            onDelete: _batchDelete,
+            onCompress: _batchCompress,
+            onCopy: () => _batchMove(copy: true),
+            onMove: () => _batchMove(copy: false),
+            onExtract: _batchExtract,
+          ),
       ],
     );
   }
@@ -838,7 +1080,7 @@ class _PanelFilesViewState extends ConsumerState<PanelFilesView>
   Widget _buildBody(BuildContext context, PanelFileListing? listing) {
     if (_loading && listing == null) {
       return ListView.builder(
-        padding: const EdgeInsets.fromLTRB(10, 8, 10, 32),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         itemCount: 6,
         itemBuilder: (_, _) => const Padding(
           padding: EdgeInsets.only(bottom: 8),
@@ -891,14 +1133,19 @@ class _PanelFilesViewState extends ConsumerState<PanelFilesView>
       slivers: [
         CupertinoSliverRefreshControl(onRefresh: _load),
         SliverPadding(
-          padding: const EdgeInsets.fromLTRB(10, 8, 10, 32),
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
           sliver: SliverList.list(
             children: [
               for (final entry in entries)
                 _FileTile(
                   entry: entry,
                   busy: _busyPaths.contains(entry.path),
-                  onTap: () => _openEntry(entry),
+                  selectionMode: _selectionMode,
+                  selected: _selectedPaths.contains(entry.path),
+                  onTap: _selectionMode
+                      ? () => _toggleSelection(entry)
+                      : () => _openEntry(entry),
+                  onLongPress: () => _enterSelection(entry),
                   onActions: () => _openEntry(entry, actionsOnly: true),
                 ),
             ],
@@ -913,13 +1160,19 @@ class _FileTile extends StatelessWidget {
   const _FileTile({
     required this.entry,
     required this.busy,
+    required this.selectionMode,
+    required this.selected,
     required this.onTap,
+    required this.onLongPress,
     required this.onActions,
   });
 
   final PanelFileEntry entry;
   final bool busy;
+  final bool selectionMode;
+  final bool selected;
   final VoidCallback onTap;
+  final VoidCallback onLongPress;
   final VoidCallback onActions;
 
   @override
@@ -942,7 +1195,11 @@ class _FileTile extends StatelessWidget {
         ),
       ),
       child: GestureDetector(
-        onLongPress: busy ? null : onActions,
+        onLongPress: busy
+            ? null
+            : selectionMode
+            ? onTap
+            : onLongPress,
         behavior: HitTestBehavior.opaque,
         child: CupertinoButton(
           padding: const EdgeInsets.fromLTRB(11, 9, 5, 9),
@@ -950,6 +1207,19 @@ class _FileTile extends StatelessWidget {
           onPressed: busy ? null : onTap,
           child: Row(
             children: [
+              if (selectionMode)
+                Padding(
+                  padding: const EdgeInsets.only(right: 7),
+                  child: Icon(
+                    selected
+                        ? CupertinoIcons.check_mark_circled_solid
+                        : CupertinoIcons.circle,
+                    size: 20,
+                    color: selected
+                        ? CupertinoColors.activeBlue.resolveFrom(context)
+                        : AppColors.tertiaryLabel(context),
+                  ),
+                ),
               Icon(
                 entry.isDirectory ? TablerIcons.folder : _iconFor(entry.name),
                 size: 19,
@@ -987,7 +1257,7 @@ class _FileTile extends StatelessWidget {
               ),
               if (busy)
                 const CupertinoActivityIndicator(radius: 8)
-              else
+              else if (!selectionMode)
                 CupertinoButton(
                   padding: const EdgeInsets.all(8),
                   minimumSize: Size.zero,
@@ -1022,6 +1292,194 @@ class _FileTile extends StatelessWidget {
 }
 
 String _defaultDeleteConfirm(String name) => 'Delete "$name"?';
+
+String _defaultBatchDeleteConfirm(int count) => 'Delete $count items?';
+
+class _SelectionHeader extends StatelessWidget {
+  const _SelectionHeader({
+    required this.count,
+    required this.allSelected,
+    required this.onToggleAll,
+    required this.onCancel,
+  });
+
+  final int count;
+  final bool allSelected;
+  final VoidCallback onToggleAll;
+  final VoidCallback onCancel;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 6, 8, 6),
+      color: AppColors.background(context),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              context.l10n.files_selectedCount(count),
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: AppColors.label(context),
+              ),
+            ),
+          ),
+          CupertinoButton(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            minimumSize: Size.zero,
+            onPressed: onToggleAll,
+            child: Text(
+              allSelected
+                  ? context.l10n.files_clearSelection
+                  : context.l10n.files_selectAll,
+              style: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: CupertinoColors.activeBlue,
+              ),
+            ),
+          ),
+          CupertinoButton(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            minimumSize: Size.zero,
+            onPressed: onCancel,
+            child: Text(
+              context.l10n.common_cancel,
+              style: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: CupertinoColors.activeBlue,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BatchActionBar extends StatelessWidget {
+  const _BatchActionBar({
+    required this.selectedCount,
+    required this.canArchive,
+    required this.canCopy,
+    required this.hasArchive,
+    required this.onDelete,
+    required this.onCompress,
+    required this.onCopy,
+    required this.onMove,
+    required this.onExtract,
+  });
+
+  final int selectedCount;
+  final bool canArchive;
+  final bool canCopy;
+  final bool hasArchive;
+  final VoidCallback onDelete;
+  final VoidCallback onCompress;
+  final VoidCallback onCopy;
+  final VoidCallback onMove;
+  final VoidCallback onExtract;
+
+  @override
+  Widget build(BuildContext context) {
+    final actions = <Widget>[
+      _BatchAction(
+        icon: TablerIcons.trash,
+        label: context.l10n.common_delete,
+        destructive: true,
+        onTap: onDelete,
+      ),
+      if (canArchive)
+        _BatchAction(
+          icon: TablerIcons.file_zip,
+          label: context.l10n.baota_filesCompress,
+          onTap: onCompress,
+        ),
+      if (canCopy) ...[
+        _BatchAction(
+          icon: TablerIcons.copy,
+          label: context.l10n.baota_filesCopy,
+          onTap: onCopy,
+        ),
+        _BatchAction(
+          icon: TablerIcons.arrows_exchange_2,
+          label: context.l10n.files_moveToTitle,
+          onTap: onMove,
+        ),
+      ],
+      if (canArchive && hasArchive)
+        _BatchAction(
+          icon: TablerIcons.file_export,
+          label: context.l10n.baota_filesExtract,
+          onTap: onExtract,
+        ),
+    ];
+    return SafeArea(
+      top: false,
+      child: Container(
+        margin: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+        decoration: BoxDecoration(
+          color: AppColors.secondaryBackground(context).withValues(alpha: 0.9),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: AppColors.separator(context).withValues(alpha: 0.2),
+          ),
+        ),
+        child: Row(
+          children: [
+            for (final action in actions) Expanded(child: action),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _BatchAction extends StatelessWidget {
+  const _BatchAction({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.destructive = false,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final bool destructive;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = destructive
+        ? CupertinoColors.systemRed.resolveFrom(context)
+        : AppColors.label(context);
+    return CupertinoButton(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      minimumSize: Size.zero,
+      onPressed: onTap,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 19, color: color),
+          const SizedBox(height: 2),
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 10.5,
+              fontWeight: FontWeight.w500,
+              color: color,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
 
 /// 可在应用内打开的文本类扩展名；压缩包、图片等交给下载流程。
 const _textExtensions = {

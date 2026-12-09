@@ -5,12 +5,17 @@ import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import '../../../../core/localization/l10n_x.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../common/components/frosted_scaffold.dart';
+import '../../../common/components/in_app_browser_page.dart';
+import '../screens/baota_backups_page.dart';
 import '../screens/baota_environment_page.dart';
+import '../screens/baota_deploy_page.dart';
 import '../screens/baota_firewall_page.dart';
+import '../screens/baota_ftp_page.dart';
 import '../screens/baota_monitor_page.dart';
 import '../screens/baota_ssh_page.dart';
 import '../tabs/baota_cron_tab.dart';
 import '../tabs/baota_databases_tab.dart';
+import '../../servers/providers/servers_provider.dart';
 import '../providers/baota_plugin_provider.dart';
 import '../providers/baota_providers.dart';
 import '../screens/baota_plugin_center_page.dart';
@@ -36,6 +41,16 @@ class BaotaMoreTab extends ConsumerWidget {
       // 已安装 WAF 时预取概览，打开页面即可看到数据而不是先闪骨架。
       ref.watch(baotaWafProvider(serverId));
     }
+    Uri? panelUrl;
+    final servers = ref.watch(serversNotifierProvider).valueOrNull;
+    if (servers != null) {
+      for (final server in servers) {
+        if (server.id == serverId) {
+          panelUrl = server.baseUrl;
+          break;
+        }
+      }
+    }
     final pluginSubtitle = pluginsAsync.when(
       data: (catalog) =>
           '${catalog.installedCount}/${catalog.entries.length} · '
@@ -47,7 +62,7 @@ class BaotaMoreTab extends ConsumerWidget {
       physics: const AlwaysScrollableScrollPhysics(
         parent: BouncingScrollPhysics(),
       ),
-      padding: const EdgeInsets.fromLTRB(10, 8, 10, 32),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
       children: [
         _MoreGroupLabel(text: l10n.baota_moreResourceGroup),
         _MoreTile(
@@ -72,6 +87,31 @@ class BaotaMoreTab extends ConsumerWidget {
             title: l10n.baota_tabCron,
             child: BaotaCronTab(serverId: serverId),
           ),
+        ),
+        const SizedBox(height: 8),
+        _MoreTile(
+          icon: TablerIcons.rocket,
+          color: CupertinoColors.systemPurple,
+          title: l10n.baota_deployTitle,
+          subtitle: l10n.baota_deploySubtitle,
+          onTap: () => _push(context, BaotaDeployPage(serverId: serverId)),
+        ),
+        const SizedBox(height: 8),
+        _MoreTile(
+          icon: TablerIcons.folder,
+          color: CupertinoColors.systemYellow,
+          title: l10n.baota_ftpTitle,
+          subtitle: l10n.baota_ftpSubtitle,
+          onTap: () => _push(context, BaotaFtpPage(serverId: serverId)),
+        ),
+        const SizedBox(height: 8),
+        _MoreTile(
+          icon: TablerIcons.database_export,
+          color: CupertinoColors.systemPurple,
+          title: l10n.baota_backupTitle,
+          subtitle: l10n.baota_backupMoreSubtitle,
+          onTap: () =>
+              _push(context, BaotaBackupsPage(serverId: serverId)),
         ),
         const SizedBox(height: 20),
         _MoreGroupLabel(text: l10n.baota_moreSecurityGroup),
@@ -126,6 +166,23 @@ class BaotaMoreTab extends ConsumerWidget {
           subtitle: l10n.baota_moreToolsSubtitle,
           onTap: () => _push(context, BaotaToolsPage(serverId: serverId)),
         ),
+        if (panelUrl != null) ...[
+          const SizedBox(height: 20),
+          _MoreGroupLabel(text: l10n.baota_webPanelGroup),
+          _MoreTile(
+            icon: TablerIcons.browser,
+            color: CupertinoColors.systemBlue,
+            title: l10n.baota_webPanel,
+            subtitle: l10n.baota_webPanelSubtitle,
+            onTap: () => _push(
+              context,
+              InAppBrowserPage(
+                title: l10n.baota_webPanel,
+                initialUrl: panelUrl!,
+              ),
+            ),
+          ),
+        ],
       ],
     );
   }

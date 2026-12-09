@@ -167,7 +167,7 @@ class _BaotaWafLogsPageState extends ConsumerState<BaotaWafLogsPage> {
           ),
           if (_loading)
             const SliverPadding(
-              padding: EdgeInsets.fromLTRB(10, 8, 10, 32),
+              padding: EdgeInsets.fromLTRB(16, 8, 16, 32),
               sliver: SliverToBoxAdapter(
                 child: Column(
                   children: [

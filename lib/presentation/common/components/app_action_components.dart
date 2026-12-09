@@ -59,7 +59,7 @@ class AppActionGroup extends StatelessWidget {
             children: [
               child,
               Padding(
-                padding: dividerPadding ?? const EdgeInsets.only(left: 60),
+                padding: dividerPadding ?? const EdgeInsets.only(left: 66),
                 child: Container(
                   height: 0.5,
                   color: AppColors.separator(context).withValues(alpha: 0.3),
