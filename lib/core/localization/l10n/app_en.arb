@@ -19768,10 +19768,6 @@
   "@baota_databaseCopyName": {
     "description": "baota_databaseCopyName"
   },
-  "baota_databaseInfo": "Database info",
-  "@baota_databaseInfo": {
-    "description": "baota_databaseInfo"
-  },
   "baota_databaseActions": "Actions",
   "@baota_databaseActions": {
     "description": "baota_databaseActions"
@@ -20845,5 +20841,379 @@
     "baota_dockerAppInstalling": "Installing; this may take a few minutes",
     "@baota_dockerAppInstalling": {
       "description": "Installing; this may take a few minutes"
+    },
+    "baota_databaseMysqlInfo": "MySQL info",
+    "@baota_databaseMysqlInfo": {
+      "description": "MySQL info"
+    },
+    "baota_databaseDataDir": "Data directory",
+    "@baota_databaseDataDir": {
+      "description": "Data directory"
+    },
+    "baota_databasePort": "Port",
+    "@baota_databasePort": {
+      "description": "Port"
+    },
+    "baota_databaseBinlog": "Binary logs",
+    "@baota_databaseBinlog": {
+      "description": "Binary logs"
+    },
+    "baota_databaseBinlogStatus": "Status",
+    "@baota_databaseBinlogStatus": {
+      "description": "Status"
+    },
+    "baota_databaseBinlogEnabled": "Enabled",
+    "@baota_databaseBinlogEnabled": {
+      "description": "Enabled"
+    },
+    "baota_databaseBinlogDisabled": "Disabled",
+    "@baota_databaseBinlogDisabled": {
+      "description": "Disabled"
+    },
+    "baota_databaseBinlogSize": "Total size",
+    "@baota_databaseBinlogSize": {
+      "description": "Total size"
+    },
+    "baota_databaseBinlogFiles": "View files",
+    "@baota_databaseBinlogFiles": {
+      "description": "View files"
+    },
+    "baota_databaseBinlogFilesSubtitle": "View binlog file names and sizes",
+    "@baota_databaseBinlogFilesSubtitle": {
+      "description": "View binlog file names and sizes"
+    },
+    "baota_databaseBinlogFilesTitle": "Binary log files",
+    "@baota_databaseBinlogFilesTitle": {
+      "description": "Binary log files"
+    },
+    "baota_databaseBinlogCurrent": "current",
+    "@baota_databaseBinlogCurrent": {
+      "description": "current"
+    },
+    "baota_webTerminal": "Web terminal",
+    "@baota_webTerminal": {
+      "description": "Web terminal"
+    },
+    "baota_webTerminalSubtitle": "Run commands in the panel web terminal (panel login required)",
+    "@baota_webTerminalSubtitle": {
+      "description": "Run commands in the panel web terminal (panel login required)"
+    },
+  "baota_containerDetail": "Container details",
+  "@baota_containerDetail": {
+    "description": "Container details"
+  },
+  "baota_containerLogs": "Container logs",
+  "@baota_containerLogs": {
+    "description": "Container logs"
+  },
+  "baota_containerLogsSubtitle": "View recent output with auto refresh",
+  "@baota_containerLogsSubtitle": {
+    "description": "View recent output with auto refresh"
+  },
+  "baota_containerLiveNote": "Live CPU and memory are pushed over WebSocket, which the app does not support yet. The state below comes from container inspect and refreshes automatically.",
+  "@baota_containerLiveNote": {
+    "description": "Live CPU and memory are pushed over WebSocket, which the app does not support yet. The state below comes from container inspect and refreshes automatically."
+  },
+  "baota_containerState": "State",
+  "@baota_containerState": {
+    "description": "State"
+  },
+  "baota_containerUptime": "Uptime",
+  "@baota_containerUptime": {
+    "description": "Uptime"
+  },
+  "baota_containerStartedAt": "Started at",
+  "@baota_containerStartedAt": {
+    "description": "Started at"
+  },
+  "baota_containerCreatedAt": "Created at",
+  "@baota_containerCreatedAt": {
+    "description": "Created at"
+  },
+  "baota_containerRestarts": "Restarts",
+  "@baota_containerRestarts": {
+    "description": "Restarts"
+  },
+  "baota_containerNetwork": "Network",
+  "@baota_containerNetwork": {
+    "description": "Network"
+  },
+  "baota_containerIp": "Container IP",
+  "@baota_containerIp": {
+    "description": "Container IP"
+  },
+  "baota_containerPorts": "Port mappings",
+  "@baota_containerPorts": {
+    "description": "Port mappings"
+  },
+  "baota_containerRestartPolicy": "Restart policy",
+  "@baota_containerRestartPolicy": {
+    "description": "Restart policy"
+  },
+  "baota_containerMemoryLimit": "Memory limit",
+  "@baota_containerMemoryLimit": {
+    "description": "Memory limit"
+  },
+  "baota_containerCpuLimit": "CPU limit",
+  "@baota_containerCpuLimit": {
+    "description": "CPU limit"
+  },
+  "baota_containerNoLimit": "Unlimited",
+  "@baota_containerNoLimit": {
+    "description": "Unlimited"
+  },
+  "baota_containerEnv": "Environment",
+  "@baota_containerEnv": {
+    "description": "Environment"
+  },
+  "baota_containerMounts": "Mounts",
+  "@baota_containerMounts": {
+    "description": "Mounts"
+  },
+  "baota_containerCommand": "Command",
+  "@baota_containerCommand": {
+    "description": "Command"
+  },
+  "baota_containerBasic": "Overview",
+  "@baota_containerBasic": {
+    "description": "Overview"
+  },
+  "baota_containerResources": "Resources",
+  "@baota_containerResources": {
+    "description": "Resources"
+  },
+  "baota_containerConfig": "Configuration",
+  "@baota_containerConfig": {
+    "description": "Configuration"
+  },
+  "baota_dockerLogsSearchHint": "Search logs",
+  "@baota_dockerLogsSearchHint": {
+    "description": "Search logs"
+  },
+  "baota_dockerLogsAutoRefresh": "Auto refresh",
+  "@baota_dockerLogsAutoRefresh": {
+    "description": "Auto refresh"
+  },
+  "baota_dockerLogsEmpty": "No logs",
+  "@baota_dockerLogsEmpty": {
+    "description": "No logs"
+  },
+  "baota_dockerLogsLines": "Lines",
+  "@baota_dockerLogsLines": {
+    "description": "Lines"
+  },
+  "baota_composeTitle": "Compose projects",
+  "@baota_composeTitle": {
+    "description": "Compose projects"
+  },
+  "baota_composeNew": "New compose project",
+  "@baota_composeNew": {
+    "description": "New compose project"
+  },
+  "baota_composeTemplates": "Compose templates",
+  "@baota_composeTemplates": {
+    "description": "Compose templates"
+  },
+  "baota_composeTemplateHint": "Templates store a docker-compose.yaml and can be deployed repeatedly",
+  "@baota_composeTemplateHint": {
+    "description": "Templates store a docker-compose.yaml and can be deployed repeatedly"
+  },
+  "baota_composeTemplateName": "Template name",
+  "@baota_composeTemplateName": {
+    "description": "Template name"
+  },
+  "baota_composeTemplateRemark": "Description",
+  "@baota_composeTemplateRemark": {
+    "description": "Description"
+  },
+  "baota_composeTemplateContent": "YAML content",
+  "@baota_composeTemplateContent": {
+    "description": "YAML content"
+  },
+  "baota_composeAddTemplate": "New template",
+  "@baota_composeAddTemplate": {
+    "description": "New template"
+  },
+  "baota_composeEditTemplate": "Edit template",
+  "@baota_composeEditTemplate": {
+    "description": "Edit template"
+  },
+  "baota_composeDeleteTemplate": "Delete template",
+  "@baota_composeDeleteTemplate": {
+    "description": "Delete template"
+  },
+  "baota_composeDeleteTemplateConfirm": "Delete template \"{name}\"? Projects created from it are removed too.",
+  "@baota_composeDeleteTemplateConfirm": {
+    "description": "Delete template \"{name}\"? Projects created from it are removed too.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
     }
+  },
+  "baota_composeTemplatesEmpty": "No compose templates",
+  "@baota_composeTemplatesEmpty": {
+    "description": "No compose templates"
+  },
+  "baota_composeNoTemplates": "No templates yet. Create one before deploying a project.",
+  "@baota_composeNoTemplates": {
+    "description": "No templates yet. Create one before deploying a project."
+  },
+  "baota_composeProjectName": "Project name",
+  "@baota_composeProjectName": {
+    "description": "Project name"
+  },
+  "baota_composeProjectRemark": "Project description",
+  "@baota_composeProjectRemark": {
+    "description": "Project description"
+  },
+  "baota_composeSelectTemplate": "Select a template",
+  "@baota_composeSelectTemplate": {
+    "description": "Select a template"
+  },
+  "baota_composePreview": "Preview configuration",
+  "@baota_composePreview": {
+    "description": "Preview configuration"
+  },
+  "baota_composeDeploy": "Deploy project",
+  "@baota_composeDeploy": {
+    "description": "Deploy project"
+  },
+  "baota_composeDeploying": "Deploying",
+  "@baota_composeDeploying": {
+    "description": "Deploying"
+  },
+  "baota_composeDeploySuccess": "Deployed successfully",
+  "@baota_composeDeploySuccess": {
+    "description": "Deployed successfully"
+  },
+  "baota_composeDeployFailed": "Deployment failed",
+  "@baota_composeDeployFailed": {
+    "description": "Deployment failed"
+  },
+  "baota_composeTaskLogs": "Deployment logs",
+  "@baota_composeTaskLogs": {
+    "description": "Deployment logs"
+  },
+  "baota_composeContentEmpty": "YAML content cannot be empty",
+  "@baota_composeContentEmpty": {
+    "description": "YAML content cannot be empty"
+  },
+  "baota_composeNameInvalid": "Names may use letters, numbers, underscores, dots and hyphens only",
+  "@baota_composeNameInvalid": {
+    "description": "Names may use letters, numbers, underscores, dots and hyphens only"
+  },
+  "baota_composeDeployNote": "Deployment runs in the background; you can leave this page and come back later",
+  "@baota_composeDeployNote": {
+    "description": "Deployment runs in the background; you can leave this page and come back later"
+  },
+  "baota_composeDeployResult": "Result",
+  "@baota_composeDeployResult": {
+    "description": "Result"
+  },
+  "baota_composeClose": "Close",
+  "@baota_composeClose": {
+    "description": "Close"
+  },
+  "baota_httpsTitle": "Global HTTPS",
+  "@baota_httpsTitle": {
+    "description": "Global HTTPS"
+  },
+  "baota_httpsSubtitle": "Site-wide HTTPS switches",
+  "@baota_httpsSubtitle": {
+    "description": "Site-wide HTTPS switches"
+  },
+  "baota_httpsDescription": "Control forced HTTPS and strict transport security for every site in the panel",
+  "@baota_httpsDescription": {
+    "description": "Control forced HTTPS and strict transport security for every site in the panel"
+  },
+  "baota_httpsMode": "Strict HTTPS",
+  "@baota_httpsMode": {
+    "description": "Strict HTTPS"
+  },
+  "baota_httpsModeHint": "With HSTS enabled, browsers refuse HTTP access to sites",
+  "@baota_httpsModeHint": {
+    "description": "With HSTS enabled, browsers refuse HTTP access to sites"
+  },
+  "baota_httpsRedirect": "Global HTTP → HTTPS",
+  "@baota_httpsRedirect": {
+    "description": "Global HTTP → HTTPS"
+  },
+  "baota_httpsRedirectHint": "Sites without their own setting redirect HTTP to HTTPS automatically",
+  "@baota_httpsRedirectHint": {
+    "description": "Sites without their own setting redirect HTTP to HTTPS automatically"
+  },
+  "baota_httpsLoadFailed": "Failed to load global HTTPS settings",
+  "@baota_httpsLoadFailed": {
+    "description": "Failed to load global HTTPS settings"
+  },
+  "baota_httpsUpdated": "Global HTTPS settings updated",
+  "@baota_httpsUpdated": {
+    "description": "Global HTTPS settings updated"
+  },
+  "baota_httpsState": "Current state",
+  "@baota_httpsState": {
+    "description": "Current state"
+  },
+  "baota_httpsEnabled": "Enabled",
+  "@baota_httpsEnabled": {
+    "description": "Enabled"
+  },
+  "baota_httpsDisabled": "Disabled",
+  "@baota_httpsDisabled": {
+    "description": "Disabled"
+  },
+  "baota_filePreview": "Preview",
+  "@baota_filePreview": {
+    "description": "Preview"
+  },
+  "baota_filePreviewUnsupported": "Unable to preview this image",
+  "@baota_filePreviewUnsupported": {
+    "description": "Unable to preview this image"
+  },
+  "baota_composeProjectInfo": "Project details",
+  "@baota_composeProjectInfo": {
+    "description": "Project details"
+  },
+  "baota_composeRunInBackground": "Run in background",
+  "@baota_composeRunInBackground": {
+    "description": "Run in background"
+  },
+  "baota_composeDeleteProjectConfirm": "Delete project \"{name}\"? Its containers are stopped and removed.",
+  "@baota_composeDeleteProjectConfirm": {
+    "description": "Delete project \"{name}\"? Its containers are stopped and removed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_httpsEffectNote": "Changes reload the web server immediately and may briefly interrupt connections.",
+  "@baota_httpsEffectNote": {
+    "description": "Changes reload the web server immediately and may briefly interrupt connections."
+  },
+  "baota_containerId": "Container ID",
+  "@baota_containerId": {
+    "description": "Container ID"
+  },
+  "baota_composePollFailed": "Could not read deployment progress; the task may still be running in the background.",
+  "@baota_composePollFailed": {
+    "description": "Could not read deployment progress; the task may still be running in the background."
+  },
+  "baota_composeStateUnknown": "State unknown",
+  "@baota_composeStateUnknown": {
+    "description": "State unknown"
+  },
+  "baota_dockerLogsAutoShort": "Auto",
+  "@baota_dockerLogsAutoShort": {
+    "description": "Auto"
+  },
+  "baota_httpsRedirectUnavailable": "This panel version does not expose the global redirect state",
+  "@baota_httpsRedirectUnavailable": {
+    "description": "This panel version does not expose the global redirect state"
+  },
+  "baota_httpsStrictUnavailable": "This panel version did not return the strict HTTPS state",
+  "@baota_httpsStrictUnavailable": {
+    "description": "This panel version did not return the strict HTTPS state"
+  }
 }

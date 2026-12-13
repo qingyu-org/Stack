@@ -9,6 +9,7 @@ import '../../../common/app_toast.dart';
 import '../../../common/components/app_empty_state.dart';
 import '../../../common/components/panel_container_card.dart';
 import '../providers/baota_providers.dart';
+import '../screens/baota_docker_detail_page.dart';
 import '../screens/baota_docker_resources_page.dart';
 import '../widgets/baota_docker_form_sheet.dart';
 import '../widgets/baota_state_views.dart';
@@ -51,6 +52,17 @@ class _BaotaContainersTabState extends ConsumerState<BaotaContainersTab> {
     } finally {
       if (mounted) setState(() => _busy.remove(key));
     }
+  }
+
+  void _openDetail(BaotaDockerContainer container) {
+    Navigator.of(context).push(
+      CupertinoPageRoute<void>(
+        builder: (_) => BaotaDockerDetailPage(
+          serverId: widget.serverId,
+          container: container,
+        ),
+      ),
+    );
   }
 
   void _openResources() {
@@ -209,6 +221,7 @@ class _BaotaContainersTabState extends ConsumerState<BaotaContainersTab> {
                         onOperate: (operation) =>
                             _operate(container, operation),
                         onSettings: () => _openSettings(container),
+                        onOpen: () => _openDetail(container),
                       ),
                   ],
                 ),
@@ -226,12 +239,14 @@ class _ContainerCard extends StatelessWidget {
     required this.busy,
     required this.onOperate,
     required this.onSettings,
+    required this.onOpen,
   });
 
   final BaotaDockerContainer container;
   final bool busy;
   final ValueChanged<String> onOperate;
   final VoidCallback onSettings;
+  final VoidCallback onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -265,6 +280,7 @@ class _ContainerCard extends StatelessWidget {
           ),
       ],
       busy: busy,
+      onTap: onOpen,
       footer: Row(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [

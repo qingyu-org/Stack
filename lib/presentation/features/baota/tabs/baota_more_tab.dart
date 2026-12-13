@@ -21,6 +21,7 @@ import '../../servers/providers/servers_provider.dart';
 import '../providers/baota_plugin_provider.dart';
 import '../providers/baota_providers.dart';
 import '../screens/baota_plugin_center_page.dart';
+import '../screens/baota_https_settings_page.dart';
 import '../screens/baota_tools_page.dart';
 
 /// 宝塔“更多”页：把数据库、计划任务和工具箱从主底栏移到二级入口，
@@ -184,7 +185,32 @@ class BaotaMoreTab extends ConsumerWidget {
           subtitle: l10n.baota_moreToolsSubtitle,
           onTap: () => _push(context, BaotaToolsPage(serverId: serverId)),
         ),
+        const SizedBox(height: 8),
+        _MoreTile(
+          icon: TablerIcons.shield_lock,
+          color: CupertinoColors.systemIndigo,
+          title: l10n.baota_httpsTitle,
+          subtitle: l10n.baota_httpsSubtitle,
+          onTap: () => _push(
+            context,
+            BaotaHttpsSettingsPage(serverId: serverId),
+          ),
+        ),
         if (panelUrl != null) ...[
+          const SizedBox(height: 8),
+          _MoreTile(
+            icon: TablerIcons.terminal_2,
+            color: CupertinoColors.systemOrange,
+            title: l10n.baota_webTerminal,
+            subtitle: l10n.baota_webTerminalSubtitle,
+            onTap: () => _push(
+              context,
+              InAppBrowserPage(
+                title: l10n.baota_webTerminal,
+                initialUrl: panelUrl!.replace(path: '/xterm'),
+              ),
+            ),
+          ),
           const SizedBox(height: 20),
           _MoreGroupLabel(text: l10n.baota_webPanelGroup),
           _MoreTile(

@@ -14181,9 +14181,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get baota_databaseCopyName => '复制库名';
 
   @override
-  String get baota_databaseInfo => '数据库详情';
-
-  @override
   String get baota_databaseActions => '操作';
 
   @override
@@ -14688,6 +14685,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get baota_databaseStatus => '数据库状态';
 
   @override
+  String get baota_databaseInfo => '数据库详情';
+
+  @override
   String get baota_databaseInfoSubtitle => '查看数据大小与表列表';
 
   @override
@@ -14959,4 +14959,282 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get baota_dockerAppInstalling => '正在安装，可能需要几分钟';
+
+  @override
+  String get baota_databaseMysqlInfo => 'MySQL 信息';
+
+  @override
+  String get baota_databaseDataDir => '数据目录';
+
+  @override
+  String get baota_databasePort => '端口';
+
+  @override
+  String get baota_databaseBinlog => '二进制日志';
+
+  @override
+  String get baota_databaseBinlogStatus => '状态';
+
+  @override
+  String get baota_databaseBinlogEnabled => '已开启';
+
+  @override
+  String get baota_databaseBinlogDisabled => '未开启';
+
+  @override
+  String get baota_databaseBinlogSize => '总大小';
+
+  @override
+  String get baota_databaseBinlogFiles => '查看文件';
+
+  @override
+  String get baota_databaseBinlogFilesSubtitle => '查看二进制日志文件名与大小';
+
+  @override
+  String get baota_databaseBinlogFilesTitle => '二进制日志文件';
+
+  @override
+  String get baota_databaseBinlogCurrent => '当前';
+
+  @override
+  String get baota_webTerminal => 'Web 终端';
+
+  @override
+  String get baota_webTerminalSubtitle => '在面板网页终端中执行命令，需登录面板';
+
+  @override
+  String get baota_containerDetail => '容器详情';
+
+  @override
+  String get baota_containerLogs => '容器日志';
+
+  @override
+  String get baota_containerLogsSubtitle => '查看最近输出并自动刷新';
+
+  @override
+  String get baota_containerLiveNote =>
+      '面板的 CPU/内存实时数据通过 WebSocket 推送，App 暂不支持；下方状态来自容器 inspect，会自动刷新。';
+
+  @override
+  String get baota_containerState => '状态';
+
+  @override
+  String get baota_containerUptime => '已运行';
+
+  @override
+  String get baota_containerStartedAt => '启动时间';
+
+  @override
+  String get baota_containerCreatedAt => '创建时间';
+
+  @override
+  String get baota_containerRestarts => '重启次数';
+
+  @override
+  String get baota_containerNetwork => '网络';
+
+  @override
+  String get baota_containerIp => '容器 IP';
+
+  @override
+  String get baota_containerPorts => '端口映射';
+
+  @override
+  String get baota_containerRestartPolicy => '重启策略';
+
+  @override
+  String get baota_containerMemoryLimit => '内存限制';
+
+  @override
+  String get baota_containerCpuLimit => 'CPU 限制';
+
+  @override
+  String get baota_containerNoLimit => '不限制';
+
+  @override
+  String get baota_containerEnv => '环境变量';
+
+  @override
+  String get baota_containerMounts => '挂载';
+
+  @override
+  String get baota_containerCommand => '启动命令';
+
+  @override
+  String get baota_containerBasic => '基本信息';
+
+  @override
+  String get baota_containerResources => '资源';
+
+  @override
+  String get baota_containerConfig => '容器配置';
+
+  @override
+  String get baota_dockerLogsSearchHint => '搜索日志';
+
+  @override
+  String get baota_dockerLogsAutoRefresh => '自动刷新';
+
+  @override
+  String get baota_dockerLogsEmpty => '暂无日志';
+
+  @override
+  String get baota_dockerLogsLines => '行数';
+
+  @override
+  String get baota_composeTitle => '编排项目';
+
+  @override
+  String get baota_composeNew => '新建编排';
+
+  @override
+  String get baota_composeTemplates => '编排模板';
+
+  @override
+  String get baota_composeTemplateHint => '模板保存 docker-compose.yaml，可重复部署';
+
+  @override
+  String get baota_composeTemplateName => '模板名称';
+
+  @override
+  String get baota_composeTemplateRemark => '描述';
+
+  @override
+  String get baota_composeTemplateContent => 'YAML 内容';
+
+  @override
+  String get baota_composeAddTemplate => '新建模板';
+
+  @override
+  String get baota_composeEditTemplate => '编辑模板';
+
+  @override
+  String get baota_composeDeleteTemplate => '删除模板';
+
+  @override
+  String baota_composeDeleteTemplateConfirm(String name) {
+    return '确定删除模板「$name」？与其关联的项目也会被删除。';
+  }
+
+  @override
+  String get baota_composeTemplatesEmpty => '暂无编排模板';
+
+  @override
+  String get baota_composeNoTemplates => '还没有编排模板，先创建一个再部署项目';
+
+  @override
+  String get baota_composeProjectName => '项目名称';
+
+  @override
+  String get baota_composeProjectRemark => '项目描述';
+
+  @override
+  String get baota_composeSelectTemplate => '选择模板';
+
+  @override
+  String get baota_composePreview => '预览配置';
+
+  @override
+  String get baota_composeDeploy => '部署项目';
+
+  @override
+  String get baota_composeDeploying => '正在部署';
+
+  @override
+  String get baota_composeDeploySuccess => '部署成功';
+
+  @override
+  String get baota_composeDeployFailed => '部署失败';
+
+  @override
+  String get baota_composeTaskLogs => '部署日志';
+
+  @override
+  String get baota_composeContentEmpty => 'YAML 内容不能为空';
+
+  @override
+  String get baota_composeNameInvalid => '名称仅支持字母、数字、下划线、点和中划线';
+
+  @override
+  String get baota_composeDeployNote => '部署在后台进行，可以离开此页稍后回来查看';
+
+  @override
+  String get baota_composeDeployResult => '结果';
+
+  @override
+  String get baota_composeClose => '关闭';
+
+  @override
+  String get baota_httpsTitle => '全局 HTTPS';
+
+  @override
+  String get baota_httpsSubtitle => '全站 HTTPS 开关';
+
+  @override
+  String get baota_httpsDescription => '控制面板所有站点的强制 HTTPS 与严格传输安全';
+
+  @override
+  String get baota_httpsMode => '严格 HTTPS';
+
+  @override
+  String get baota_httpsModeHint => '开启 HSTS 后，浏览器会拒绝用 HTTP 访问站点';
+
+  @override
+  String get baota_httpsRedirect => '全局 HTTP → HTTPS';
+
+  @override
+  String get baota_httpsRedirectHint => '所有未单独配置的站点将自动跳转到 HTTPS';
+
+  @override
+  String get baota_httpsLoadFailed => '读取全局 HTTPS 设置失败';
+
+  @override
+  String get baota_httpsUpdated => '全局 HTTPS 设置已更新';
+
+  @override
+  String get baota_httpsState => '当前状态';
+
+  @override
+  String get baota_httpsEnabled => '已开启';
+
+  @override
+  String get baota_httpsDisabled => '未开启';
+
+  @override
+  String get baota_filePreview => '预览';
+
+  @override
+  String get baota_filePreviewUnsupported => '无法预览该图片';
+
+  @override
+  String get baota_composeProjectInfo => '项目信息';
+
+  @override
+  String get baota_composeRunInBackground => '后台运行';
+
+  @override
+  String baota_composeDeleteProjectConfirm(String name) {
+    return '确定删除项目「$name」？相关容器会被停止并删除。';
+  }
+
+  @override
+  String get baota_httpsEffectNote => '修改会立即重载 Web 服务，可能造成短暂连接中断。';
+
+  @override
+  String get baota_containerId => '容器 ID';
+
+  @override
+  String get baota_composePollFailed => '无法读取部署进度，任务可能仍在后台运行。';
+
+  @override
+  String get baota_composeStateUnknown => '状态未知';
+
+  @override
+  String get baota_dockerLogsAutoShort => '自动';
+
+  @override
+  String get baota_httpsRedirectUnavailable => '当前面板版本不支持读取全局跳转状态';
+
+  @override
+  String get baota_httpsStrictUnavailable => '当前面板版本未返回严格 HTTPS 状态';
 }

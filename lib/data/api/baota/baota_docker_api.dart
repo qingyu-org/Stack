@@ -21,6 +21,7 @@ class BaotaDockerApi {
   static const volumePath = '/btdocker/volume';
   static const networkPath = '/btdocker/network';
   static const projectPath = '/btdocker/project';
+  static const composePath = '/btdocker/compose';
 
   Future<List<BaotaDockerContainer>> listContainers() async {
     try {
@@ -142,6 +143,160 @@ class BaotaDockerApi {
     return BaotaDockerProject.listFromJson(data);
   }
 
+  /// 指定容器的日志。面板在日志文件超过 1MB 时只返回最后 [tail] 行。
+  ///
+  /// 返回纯文本；[search] 由面板按关键字过滤，[timeSearch] 形如
+  /// `[开始时间戳, 结束时间戳]`。
+  Future<String> getContainerLogs({
+    required String id,
+    int tail = 300,
+    String search = '',
+    String timeSearch = '',
+  }) async {
+    final data = await _client.getSigned(
+      '$dockerPath/get_logs',
+      query: {
+        'id': id,
+        'tail': tail,
+        if (search.trim().isNotEmpty) 'search': search.trim(),
+        if (timeSearch.trim().isNotEmpty) 'time_search': timeSearch.trim(),
+      },
+    );
+    final value = _messageValue(data);
+    if (value is String) return value;
+    if (value is Map && value['logs'] != null) {
+      return '${value['logs']}';
+    }
+    if (value is List) return value.map((item) => '$item').join('\n');
+    return value?.toString() ?? '';
+  }
+
+  /// 已部署的 Compose 项目列表（含运行状态）。
+  Future<List<BaotaDockerProject>> listComposeProjects() async {
+    final data = await _client.postForm('$composePath/compose_project_list');
+    return BaotaDockerProject.listFromJson(_messageValue(data));
+  }
+
+  /// 停止并删除 Compose 项目，同时删除模板关联记录。
+  Future<void> removeComposeProject(String projectId) async {
+    final result = await _client.postForm(
+      '$composePath/remove',
+      fields: {'project_id': projectId},
+    );
+    _checkResult(result);
+  }
+
+  /// 启停 Compose 项目。[operation] 支持 `start` / `stop` / `restart` /
+  /// `pause` / `unpause` / `kill`。
+  Future<void> operateComposeProject(
+    String projectId,
+    String operation,
+  ) async {
+    assert(
+      const {
+        'start',
+        'stop',
+        'restart',
+        'pause',
+        'unpause',
+        'kill',
+      }.contains(operation),
+      'unsupported compose operation: $operation',
+    );
+    final result = await _client.postForm(
+      '$composePath/set_compose_status',
+      fields: {'project_id': projectId, 'status': operation},
+    );
+    _checkResult(result);
+  }
+
+  /// Compose 编排模板列表。
+  Future<List<BaotaComposeTemplate>> listComposeTemplates() async {
+    final data = await _client.postForm('$composePath/template_list');
+    return BaotaComposeTemplate.listFromJson(_messageValue(data));
+  }
+
+  /// 读取模板 YAML 内容。
+  Future<String> getComposeTemplate(String templateId) async {
+    final data = await _client.postForm(
+      '$composePath/get_template',
+      fields: {'template_id': templateId},
+    );
+    final value = _messageValue(data);
+    return value is String ? value : '';
+  }
+
+  /// 新建编排模板。[data] 是 docker-compose YAML。
+  Future<void> addComposeTemplate({
+    required String name,
+    required String data,
+    String remark = '',
+  }) async {
+    final result = await _client.postForm(
+      '$composePath/add_template',
+      fields: {'name': name, 'remark': remark, 'data': data},
+    );
+    _checkResult(result);
+  }
+
+  /// 修改编排模板名称、描述或 YAML 内容。
+  Future<void> editComposeTemplate({
+    required String id,
+    required String name,
+    required String data,
+    String remark = '',
+  }) async {
+    final result = await _client.postForm(
+      '$composePath/edit_template',
+      fields: {'id': id, 'name': name, 'remark': remark, 'data': data},
+    );
+    _checkResult(result);
+  }
+
+  /// 删除模板。面板会连同由该模板部署的项目一起停止并删除。
+  Future<void> removeComposeTemplate(String templateId) async {
+    final result = await _client.postForm(
+      '$composePath/remove_template',
+      fields: {'template_id': templateId},
+    );
+    _checkResult(result);
+  }
+
+  /// 异步部署项目，返回可轮询的任务。
+  Future<BaotaComposeTask> createComposeProject({
+    required String templateId,
+    required String projectName,
+    String remark = '',
+  }) async {
+    final data = await _client.postForm(
+      '$composePath/create_async',
+      fields: {
+        'template_id': templateId,
+        'project_name': projectName,
+        'remark': remark,
+      },
+    );
+    final value = _messageValue(data);
+    if (value is Map) {
+      final task = BaotaComposeTask.fromJson(Map<String, dynamic>.from(value));
+      if (task.taskId.isNotEmpty) return task;
+    }
+    throw const ApiFormatException('面板未返回部署任务 ID');
+  }
+
+  /// 读取部署任务状态与实时日志。
+  Future<BaotaComposeTaskLog> getComposeTaskLogs(String taskId) async {
+    final data = await _client.postForm(
+      '$composePath/task_logs',
+      fields: {'task_id': taskId},
+    );
+    final value = _messageValue(data);
+    if (value is Map) {
+      return BaotaComposeTaskLog.fromJson(Map<String, dynamic>.from(value));
+    }
+    throw const ApiFormatException('面板未返回部署日志');
+  }
+
   /// 应用商店目录（`/mod/docker/com/get_apps/stype`）。
   Future<List<BaotaDockerApp>> listApps() async {
     final data = await _client.post(
@@ -180,6 +335,23 @@ class BaotaDockerApi {
       throw BaotaException(
         BaotaFailureKind.business,
         message.isEmpty ? '面板未确认安装结果' : message,
+      );
+    }
+  }
+
+  static Object? _messageValue(Object? data) {
+    if (data is Map && data['msg'] != null) return data['msg'];
+    return data;
+  }
+
+  static void _checkResult(Object? data) {
+    if (data is! Map) return;
+    final status = data['status'];
+    if (status == false || status == 0 || status == '0') {
+      final message = '${data['msg'] ?? data['message'] ?? ''}'.trim();
+      throw BaotaException(
+        BaotaFailureKind.business,
+        message.isEmpty ? '面板未确认操作结果' : message,
       );
     }
   }

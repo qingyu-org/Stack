@@ -30,6 +30,10 @@ class BaotaDockerContainerConfig {
     this.remark = '',
     this.fromCompose = false,
     this.hasRestrictedPortBindings = false,
+    this.state = '',
+    this.startedAt = '',
+    this.createdAt = '',
+    this.restartCount = 0,
   });
 
   final String id;
@@ -69,6 +73,30 @@ class BaotaDockerContainerConfig {
   /// 字段，保存会退化成监听所有网卡，因此界面应阻止这类更新。
   final bool hasRestrictedPortBindings;
 
+  /// inspect 中的实时状态：`running` / `exited` / `paused` 等。
+  final String state;
+
+  /// 容器最近一次启动时间（inspect `State.StartedAt`，RFC3339）。
+  final String startedAt;
+
+  /// 容器创建时间（inspect `Created`）。
+  final String createdAt;
+
+  /// Docker 记录的重启次数。
+  final int restartCount;
+
+  /// 启动时间距离现在多久；无法解析时返回空字符串。
+  String get uptimeLabel {
+    final started = DateTime.tryParse(startedAt);
+    if (started == null || state != 'running') return '';
+    final diff = DateTime.now().difference(started.toLocal());
+    if (diff.isNegative) return '';
+    if (diff.inDays > 0) return '${diff.inDays}d ${diff.inHours % 24}h';
+    if (diff.inHours > 0) return '${diff.inHours}h ${diff.inMinutes % 60}m';
+    if (diff.inMinutes > 0) return '${diff.inMinutes}m';
+    return '${diff.inSeconds}s';
+  }
+
   BaotaDockerContainerConfig copyWith({
     String? id,
     String? name,
@@ -93,6 +121,10 @@ class BaotaDockerContainerConfig {
     String? remark,
     bool? fromCompose,
     bool? hasRestrictedPortBindings,
+    String? state,
+    String? startedAt,
+    String? createdAt,
+    int? restartCount,
   }) {
     return BaotaDockerContainerConfig(
       id: id ?? this.id,
@@ -119,6 +151,10 @@ class BaotaDockerContainerConfig {
       fromCompose: fromCompose ?? this.fromCompose,
       hasRestrictedPortBindings:
           hasRestrictedPortBindings ?? this.hasRestrictedPortBindings,
+      state: state ?? this.state,
+      startedAt: startedAt ?? this.startedAt,
+      createdAt: createdAt ?? this.createdAt,
+      restartCount: restartCount ?? this.restartCount,
     );
   }
 
@@ -202,6 +238,10 @@ class BaotaDockerContainerConfig {
     final memoryBytes = baotaInt(host['Memory']) ?? 0;
     final cpuQuota = baotaInt(host['CpuQuota']) ?? 0;
 
+    final state = json['State'] is Map
+        ? Map<String, dynamic>.from(json['State'] as Map)
+        : const <String, dynamic>{};
+
     final labels = config['Labels'] is Map
         ? Map<String, dynamic>.from(config['Labels'] as Map)
         : const <String, dynamic>{};
@@ -240,6 +280,10 @@ class BaotaDockerContainerConfig {
       hasRestrictedPortBindings: detectRestrictedPortBindings(
         networkSettings['Ports'],
       ),
+      state: baotaString(state['Status']),
+      startedAt: baotaString(state['StartedAt']),
+      createdAt: baotaString(json['Created']),
+      restartCount: baotaInt(state['RestartCount']) ?? 0,
     );
   }
 
@@ -529,17 +573,40 @@ class BaotaDockerProject {
     required this.id,
     required this.name,
     this.templateId = '',
+    this.remark = '',
+    this.runStatus = '',
+    this.createdAt = 0,
   });
 
   final String id;
   final String name;
   final String templateId;
+  final String remark;
+
+  /// Compose 项目的运行状态：`running` / `exited` 等。
+  final String runStatus;
+
+  /// 创建时间（秒级时间戳），0 表示未知。
+  final int createdAt;
+
+  bool? get isRunning {
+    final value = runStatus.trim().toLowerCase();
+    if (value.isEmpty) return null;
+    if (value == 'running' || value == 'up') return true;
+    if (value == 'exited' || value == 'stopped' || value == 'down') {
+      return false;
+    }
+    return null;
+  }
 
   factory BaotaDockerProject.fromJson(Map<String, dynamic> json) {
     return BaotaDockerProject(
       id: baotaString(json['id']),
       name: baotaString(json['server_name'] ?? json['name']),
       templateId: baotaString(json['template_id']),
+      remark: baotaString(json['remark'] ?? json['ps']),
+      runStatus: baotaString(json['run_status']),
+      createdAt: baotaInt(json['time']) ?? 0,
     );
   }
 
@@ -698,6 +765,78 @@ class BaotaDockerAppParam {
       defaultValue: rawDefault is bool
           ? (rawDefault ? 'true' : 'false')
           : baotaString(rawDefault).trim(),
+    );
+  }
+}
+
+/// Compose 编排模板（面板 `templates` 表）。
+class BaotaComposeTemplate {
+  const BaotaComposeTemplate({
+    required this.id,
+    required this.name,
+    this.remark = '',
+    this.path = '',
+  });
+
+  final String id;
+  final String name;
+  final String remark;
+  final String path;
+
+  factory BaotaComposeTemplate.fromJson(Map<String, dynamic> json) {
+    return BaotaComposeTemplate(
+      id: baotaString(json['id']),
+      name: baotaString(json['name']),
+      remark: baotaString(json['remark'] ?? json['ps']),
+      path: baotaString(json['path']),
+    );
+  }
+
+  static List<BaotaComposeTemplate> listFromJson(Object? value) => [
+    for (final item in baotaObjectList(value))
+      BaotaComposeTemplate.fromJson(item),
+  ];
+}
+
+/// 异步部署任务（`create_async` 的返回值）。
+class BaotaComposeTask {
+  const BaotaComposeTask({required this.taskId, this.status = 'deploying'});
+
+  final String taskId;
+  final String status;
+
+  factory BaotaComposeTask.fromJson(Map<String, dynamic> json) {
+    return BaotaComposeTask(
+      taskId: baotaString(json['task_id']),
+      status: baotaString(json['status'], 'deploying'),
+    );
+  }
+}
+
+/// 部署任务当前状态与日志。
+class BaotaComposeTaskLog {
+  const BaotaComposeTaskLog({
+    this.status = '',
+    this.logs = '',
+    this.resultMessage = '',
+    this.errorMessage = '',
+  });
+
+  final String status;
+  final String logs;
+  final String resultMessage;
+  final String errorMessage;
+
+  bool get isSuccess => status == 'success' || status == 'successful';
+  bool get isFailed => status == 'failed' || status == 'error';
+  bool get isFinished => isSuccess || isFailed;
+
+  factory BaotaComposeTaskLog.fromJson(Map<String, dynamic> json) {
+    return BaotaComposeTaskLog(
+      status: baotaString(json['status']),
+      logs: baotaString(json['logs']),
+      resultMessage: baotaString(json['result_msg']),
+      errorMessage: baotaString(json['error_msg']),
     );
   }
 }

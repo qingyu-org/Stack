@@ -49,11 +49,8 @@ class PanelContainerCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final content = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    final header = Row(
       children: [
-        Row(
-          children: [
             Container(
               width: 40,
               height: 40,
@@ -98,8 +95,28 @@ class PanelContainerCard extends StatelessWidget {
               activeColor: statusColor,
               inactiveColor: statusColor,
             ),
-          ],
-        ),
+        if (onTap != null) ...[
+          const SizedBox(width: 2),
+          Icon(
+            TablerIcons.chevron_right,
+            size: 16,
+            color: AppColors.tertiaryLabel(context),
+          ),
+        ],
+      ],
+    );
+    final content = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (onTap == null)
+          header
+        else
+          GestureDetector(
+            // 仅头部响应“打开详情”，底部操作按钮不参与手势竞争。
+            behavior: HitTestBehavior.opaque,
+            onTap: onTap,
+            child: header,
+          ),
         if (meta.isNotEmpty) ...[
           const SizedBox(height: 9),
           for (final item in meta) ...[
@@ -147,7 +164,6 @@ class PanelContainerCard extends StatelessWidget {
 
     return PanelListCard(
       padding: const EdgeInsets.all(13),
-      onTap: onTap,
       child: content,
     );
   }

@@ -26995,12 +26995,6 @@ abstract class AppLocalizations {
   /// **'Copy database name'**
   String get baota_databaseCopyName;
 
-  /// Database details
-  ///
-  /// In en, this message translates to:
-  /// **'Database details'**
-  String get baota_databaseInfo;
-
   /// baota_databaseActions
   ///
   /// In en, this message translates to:
@@ -27985,6 +27979,12 @@ abstract class AppLocalizations {
   /// **'Database status'**
   String get baota_databaseStatus;
 
+  /// Database details
+  ///
+  /// In en, this message translates to:
+  /// **'Database details'**
+  String get baota_databaseInfo;
+
   /// View data size and tables
   ///
   /// In en, this message translates to:
@@ -28506,6 +28506,552 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Installing; this may take a few minutes'**
   String get baota_dockerAppInstalling;
+
+  /// MySQL info
+  ///
+  /// In en, this message translates to:
+  /// **'MySQL info'**
+  String get baota_databaseMysqlInfo;
+
+  /// Data directory
+  ///
+  /// In en, this message translates to:
+  /// **'Data directory'**
+  String get baota_databaseDataDir;
+
+  /// Port
+  ///
+  /// In en, this message translates to:
+  /// **'Port'**
+  String get baota_databasePort;
+
+  /// Binary logs
+  ///
+  /// In en, this message translates to:
+  /// **'Binary logs'**
+  String get baota_databaseBinlog;
+
+  /// Status
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get baota_databaseBinlogStatus;
+
+  /// Enabled
+  ///
+  /// In en, this message translates to:
+  /// **'Enabled'**
+  String get baota_databaseBinlogEnabled;
+
+  /// Disabled
+  ///
+  /// In en, this message translates to:
+  /// **'Disabled'**
+  String get baota_databaseBinlogDisabled;
+
+  /// Total size
+  ///
+  /// In en, this message translates to:
+  /// **'Total size'**
+  String get baota_databaseBinlogSize;
+
+  /// View files
+  ///
+  /// In en, this message translates to:
+  /// **'View files'**
+  String get baota_databaseBinlogFiles;
+
+  /// View binlog file names and sizes
+  ///
+  /// In en, this message translates to:
+  /// **'View binlog file names and sizes'**
+  String get baota_databaseBinlogFilesSubtitle;
+
+  /// Binary log files
+  ///
+  /// In en, this message translates to:
+  /// **'Binary log files'**
+  String get baota_databaseBinlogFilesTitle;
+
+  /// current
+  ///
+  /// In en, this message translates to:
+  /// **'current'**
+  String get baota_databaseBinlogCurrent;
+
+  /// Web terminal
+  ///
+  /// In en, this message translates to:
+  /// **'Web terminal'**
+  String get baota_webTerminal;
+
+  /// Run commands in the panel web terminal (panel login required)
+  ///
+  /// In en, this message translates to:
+  /// **'Run commands in the panel web terminal (panel login required)'**
+  String get baota_webTerminalSubtitle;
+
+  /// Container details
+  ///
+  /// In en, this message translates to:
+  /// **'Container details'**
+  String get baota_containerDetail;
+
+  /// Container logs
+  ///
+  /// In en, this message translates to:
+  /// **'Container logs'**
+  String get baota_containerLogs;
+
+  /// View recent output with auto refresh
+  ///
+  /// In en, this message translates to:
+  /// **'View recent output with auto refresh'**
+  String get baota_containerLogsSubtitle;
+
+  /// Live CPU and memory are pushed over WebSocket, which the app does not support yet. The state below comes from container inspect and refreshes automatically.
+  ///
+  /// In en, this message translates to:
+  /// **'Live CPU and memory are pushed over WebSocket, which the app does not support yet. The state below comes from container inspect and refreshes automatically.'**
+  String get baota_containerLiveNote;
+
+  /// State
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get baota_containerState;
+
+  /// Uptime
+  ///
+  /// In en, this message translates to:
+  /// **'Uptime'**
+  String get baota_containerUptime;
+
+  /// Started at
+  ///
+  /// In en, this message translates to:
+  /// **'Started at'**
+  String get baota_containerStartedAt;
+
+  /// Created at
+  ///
+  /// In en, this message translates to:
+  /// **'Created at'**
+  String get baota_containerCreatedAt;
+
+  /// Restarts
+  ///
+  /// In en, this message translates to:
+  /// **'Restarts'**
+  String get baota_containerRestarts;
+
+  /// Network
+  ///
+  /// In en, this message translates to:
+  /// **'Network'**
+  String get baota_containerNetwork;
+
+  /// Container IP
+  ///
+  /// In en, this message translates to:
+  /// **'Container IP'**
+  String get baota_containerIp;
+
+  /// Port mappings
+  ///
+  /// In en, this message translates to:
+  /// **'Port mappings'**
+  String get baota_containerPorts;
+
+  /// Restart policy
+  ///
+  /// In en, this message translates to:
+  /// **'Restart policy'**
+  String get baota_containerRestartPolicy;
+
+  /// Memory limit
+  ///
+  /// In en, this message translates to:
+  /// **'Memory limit'**
+  String get baota_containerMemoryLimit;
+
+  /// CPU limit
+  ///
+  /// In en, this message translates to:
+  /// **'CPU limit'**
+  String get baota_containerCpuLimit;
+
+  /// Unlimited
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited'**
+  String get baota_containerNoLimit;
+
+  /// Environment
+  ///
+  /// In en, this message translates to:
+  /// **'Environment'**
+  String get baota_containerEnv;
+
+  /// Mounts
+  ///
+  /// In en, this message translates to:
+  /// **'Mounts'**
+  String get baota_containerMounts;
+
+  /// Command
+  ///
+  /// In en, this message translates to:
+  /// **'Command'**
+  String get baota_containerCommand;
+
+  /// Overview
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get baota_containerBasic;
+
+  /// Resources
+  ///
+  /// In en, this message translates to:
+  /// **'Resources'**
+  String get baota_containerResources;
+
+  /// Configuration
+  ///
+  /// In en, this message translates to:
+  /// **'Configuration'**
+  String get baota_containerConfig;
+
+  /// Search logs
+  ///
+  /// In en, this message translates to:
+  /// **'Search logs'**
+  String get baota_dockerLogsSearchHint;
+
+  /// Auto refresh
+  ///
+  /// In en, this message translates to:
+  /// **'Auto refresh'**
+  String get baota_dockerLogsAutoRefresh;
+
+  /// No logs
+  ///
+  /// In en, this message translates to:
+  /// **'No logs'**
+  String get baota_dockerLogsEmpty;
+
+  /// Lines
+  ///
+  /// In en, this message translates to:
+  /// **'Lines'**
+  String get baota_dockerLogsLines;
+
+  /// Compose projects
+  ///
+  /// In en, this message translates to:
+  /// **'Compose projects'**
+  String get baota_composeTitle;
+
+  /// New compose project
+  ///
+  /// In en, this message translates to:
+  /// **'New compose project'**
+  String get baota_composeNew;
+
+  /// Compose templates
+  ///
+  /// In en, this message translates to:
+  /// **'Compose templates'**
+  String get baota_composeTemplates;
+
+  /// Templates store a docker-compose.yaml and can be deployed repeatedly
+  ///
+  /// In en, this message translates to:
+  /// **'Templates store a docker-compose.yaml and can be deployed repeatedly'**
+  String get baota_composeTemplateHint;
+
+  /// Template name
+  ///
+  /// In en, this message translates to:
+  /// **'Template name'**
+  String get baota_composeTemplateName;
+
+  /// Description
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get baota_composeTemplateRemark;
+
+  /// YAML content
+  ///
+  /// In en, this message translates to:
+  /// **'YAML content'**
+  String get baota_composeTemplateContent;
+
+  /// New template
+  ///
+  /// In en, this message translates to:
+  /// **'New template'**
+  String get baota_composeAddTemplate;
+
+  /// Edit template
+  ///
+  /// In en, this message translates to:
+  /// **'Edit template'**
+  String get baota_composeEditTemplate;
+
+  /// Delete template
+  ///
+  /// In en, this message translates to:
+  /// **'Delete template'**
+  String get baota_composeDeleteTemplate;
+
+  /// Delete template "{name}"? Projects created from it are removed too.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete template \"{name}\"? Projects created from it are removed too.'**
+  String baota_composeDeleteTemplateConfirm(String name);
+
+  /// No compose templates
+  ///
+  /// In en, this message translates to:
+  /// **'No compose templates'**
+  String get baota_composeTemplatesEmpty;
+
+  /// No templates yet. Create one before deploying a project.
+  ///
+  /// In en, this message translates to:
+  /// **'No templates yet. Create one before deploying a project.'**
+  String get baota_composeNoTemplates;
+
+  /// Project name
+  ///
+  /// In en, this message translates to:
+  /// **'Project name'**
+  String get baota_composeProjectName;
+
+  /// Project description
+  ///
+  /// In en, this message translates to:
+  /// **'Project description'**
+  String get baota_composeProjectRemark;
+
+  /// Select a template
+  ///
+  /// In en, this message translates to:
+  /// **'Select a template'**
+  String get baota_composeSelectTemplate;
+
+  /// Preview configuration
+  ///
+  /// In en, this message translates to:
+  /// **'Preview configuration'**
+  String get baota_composePreview;
+
+  /// Deploy project
+  ///
+  /// In en, this message translates to:
+  /// **'Deploy project'**
+  String get baota_composeDeploy;
+
+  /// Deploying
+  ///
+  /// In en, this message translates to:
+  /// **'Deploying'**
+  String get baota_composeDeploying;
+
+  /// Deployed successfully
+  ///
+  /// In en, this message translates to:
+  /// **'Deployed successfully'**
+  String get baota_composeDeploySuccess;
+
+  /// Deployment failed
+  ///
+  /// In en, this message translates to:
+  /// **'Deployment failed'**
+  String get baota_composeDeployFailed;
+
+  /// Deployment logs
+  ///
+  /// In en, this message translates to:
+  /// **'Deployment logs'**
+  String get baota_composeTaskLogs;
+
+  /// YAML content cannot be empty
+  ///
+  /// In en, this message translates to:
+  /// **'YAML content cannot be empty'**
+  String get baota_composeContentEmpty;
+
+  /// Names may use letters, numbers, underscores, dots and hyphens only
+  ///
+  /// In en, this message translates to:
+  /// **'Names may use letters, numbers, underscores, dots and hyphens only'**
+  String get baota_composeNameInvalid;
+
+  /// Deployment runs in the background; you can leave this page and come back later
+  ///
+  /// In en, this message translates to:
+  /// **'Deployment runs in the background; you can leave this page and come back later'**
+  String get baota_composeDeployNote;
+
+  /// Result
+  ///
+  /// In en, this message translates to:
+  /// **'Result'**
+  String get baota_composeDeployResult;
+
+  /// Close
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get baota_composeClose;
+
+  /// Global HTTPS
+  ///
+  /// In en, this message translates to:
+  /// **'Global HTTPS'**
+  String get baota_httpsTitle;
+
+  /// Site-wide HTTPS switches
+  ///
+  /// In en, this message translates to:
+  /// **'Site-wide HTTPS switches'**
+  String get baota_httpsSubtitle;
+
+  /// Control forced HTTPS and strict transport security for every site in the panel
+  ///
+  /// In en, this message translates to:
+  /// **'Control forced HTTPS and strict transport security for every site in the panel'**
+  String get baota_httpsDescription;
+
+  /// Strict HTTPS
+  ///
+  /// In en, this message translates to:
+  /// **'Strict HTTPS'**
+  String get baota_httpsMode;
+
+  /// With HSTS enabled, browsers refuse HTTP access to sites
+  ///
+  /// In en, this message translates to:
+  /// **'With HSTS enabled, browsers refuse HTTP access to sites'**
+  String get baota_httpsModeHint;
+
+  /// Global HTTP → HTTPS
+  ///
+  /// In en, this message translates to:
+  /// **'Global HTTP → HTTPS'**
+  String get baota_httpsRedirect;
+
+  /// Sites without their own setting redirect HTTP to HTTPS automatically
+  ///
+  /// In en, this message translates to:
+  /// **'Sites without their own setting redirect HTTP to HTTPS automatically'**
+  String get baota_httpsRedirectHint;
+
+  /// Failed to load global HTTPS settings
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load global HTTPS settings'**
+  String get baota_httpsLoadFailed;
+
+  /// Global HTTPS settings updated
+  ///
+  /// In en, this message translates to:
+  /// **'Global HTTPS settings updated'**
+  String get baota_httpsUpdated;
+
+  /// Current state
+  ///
+  /// In en, this message translates to:
+  /// **'Current state'**
+  String get baota_httpsState;
+
+  /// Enabled
+  ///
+  /// In en, this message translates to:
+  /// **'Enabled'**
+  String get baota_httpsEnabled;
+
+  /// Disabled
+  ///
+  /// In en, this message translates to:
+  /// **'Disabled'**
+  String get baota_httpsDisabled;
+
+  /// Preview
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get baota_filePreview;
+
+  /// Unable to preview this image
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to preview this image'**
+  String get baota_filePreviewUnsupported;
+
+  /// Project details
+  ///
+  /// In en, this message translates to:
+  /// **'Project details'**
+  String get baota_composeProjectInfo;
+
+  /// Run in background
+  ///
+  /// In en, this message translates to:
+  /// **'Run in background'**
+  String get baota_composeRunInBackground;
+
+  /// Delete project "{name}"? Its containers are stopped and removed.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete project \"{name}\"? Its containers are stopped and removed.'**
+  String baota_composeDeleteProjectConfirm(String name);
+
+  /// Changes reload the web server immediately and may briefly interrupt connections.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes reload the web server immediately and may briefly interrupt connections.'**
+  String get baota_httpsEffectNote;
+
+  /// Container ID
+  ///
+  /// In en, this message translates to:
+  /// **'Container ID'**
+  String get baota_containerId;
+
+  /// Could not read deployment progress; the task may still be running in the background.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read deployment progress; the task may still be running in the background.'**
+  String get baota_composePollFailed;
+
+  /// State unknown
+  ///
+  /// In en, this message translates to:
+  /// **'State unknown'**
+  String get baota_composeStateUnknown;
+
+  /// Auto
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get baota_dockerLogsAutoShort;
+
+  /// This panel version does not expose the global redirect state
+  ///
+  /// In en, this message translates to:
+  /// **'This panel version does not expose the global redirect state'**
+  String get baota_httpsRedirectUnavailable;
+
+  /// This panel version did not return the strict HTTPS state
+  ///
+  /// In en, this message translates to:
+  /// **'This panel version did not return the strict HTTPS state'**
+  String get baota_httpsStrictUnavailable;
 }
 
 class _AppLocalizationsDelegate

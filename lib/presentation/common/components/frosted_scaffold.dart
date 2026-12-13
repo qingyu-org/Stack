@@ -10,6 +10,9 @@ class FrostedScaffold extends StatefulWidget {
   final String title;
   final Widget body;
   final bool showBackButton;
+
+  /// 自定义返回行为（例如未保存修改确认）；为空时直接 pop。
+  final VoidCallback? onBack;
   final Widget Function(bool isDark, bool isOverlapping)? trailingBuilder;
   final double fadeOutDistance;
   final bool showBlur;
@@ -23,6 +26,7 @@ class FrostedScaffold extends StatefulWidget {
     required this.title,
     required this.body,
     this.showBackButton = true,
+    this.onBack,
     this.trailingBuilder,
     this.fadeOutDistance = 12.0,
     this.showBlur = true,
@@ -101,7 +105,7 @@ class _FrostedScaffoldState extends State<FrostedScaffold> {
               title: widget.title,
               isOverlapping: _isOverlapping,
               onBack: widget.showBackButton
-                  ? () => Navigator.of(context).pop()
+                  ? (widget.onBack ?? () => Navigator.of(context).pop())
                   : null,
               fadeOutDistance: widget.fadeOutDistance,
               trailingBuilder: widget.trailingBuilder,

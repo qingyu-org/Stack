@@ -4,12 +4,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import '../../../../core/localization/l10n_x.dart';
+import '../../../../core/network/baota_client.dart';
 import '../../../../core/network/baota_client_provider.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../data/api/baota/baota_database_api.dart';
+import '../../../../data/dto/baota/baota_dto.dart';
 import '../../../common/app_toast.dart';
 import '../../../common/components/action_sheet_launcher.dart';
 import '../../../common/components/app_confirm_sheet.dart';
+import '../../../common/components/app_notice_sheet.dart';
 import '../../../common/components/frosted_scaffold.dart';
 import '../../../common/components/panel_form_sheet.dart';
 import '../../../common/components/panel_list_card.dart';
@@ -31,6 +34,9 @@ class _BaotaDatabaseStatusPageState
     extends ConsumerState<BaotaDatabaseStatusPage> {
   Map<String, String> _runStatus = const {};
   Map<String, String> _config = const {};
+  Map<String, String> _mysqlInfo = const {};
+  BaotaBinlogStatus _binlog = const BaotaBinlogStatus();
+  List<BaotaBinlogFile> _binlogFiles = const [];
   String _errorLogPath = '';
   bool _loading = true;
   Object? _error;
@@ -47,9 +53,17 @@ class _BaotaDatabaseStatusPageState
       _loading = true;
       _error = null;
     });
-    final client = await ref.read(
-      baotaClientProvider(widget.serverId).future,
-    );
+    final BaotaClient client;
+    try {
+      client = await ref.read(baotaClientProvider(widget.serverId).future);
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _error = error;
+      });
+      return;
+    }
     final api = BaotaDatabaseApi(client);
     Object? firstError;
     Future<Map<String, String>> safeMap(
@@ -72,18 +86,44 @@ class _BaotaDatabaseStatusPageState
       }
     }
 
+    Future<BaotaBinlogStatus> safeBinlog() async {
+      try {
+        return await api.getBinlogStatus();
+      } catch (error) {
+        firstError ??= error;
+        return const BaotaBinlogStatus();
+      }
+    }
+
+    Future<List<BaotaBinlogFile>> safeBinlogFiles() async {
+      try {
+        return await api.getBinlogFiles();
+      } catch (_) {
+        return const [];
+      }
+    }
+
     final results = await Future.wait<Object>([
       safeMap(api.getRunStatus),
       safeMap(api.getConfigStatus),
       safeText(api.getErrorLogPath),
+      safeMap(api.getMysqlInfo),
+      safeBinlog(),
+      safeBinlogFiles(),
     ]);
     final runStatus = results[0] as Map<String, String>;
     final config = results[1] as Map<String, String>;
     final errorLogPath = results[2] as String;
+    final mysqlInfo = results[3] as Map<String, String>;
+    final binlog = results[4] as BaotaBinlogStatus;
+    final binlogFiles = results[5] as List<BaotaBinlogFile>;
     if (!mounted) return;
     setState(() {
       _runStatus = runStatus;
       _config = config;
+      _mysqlInfo = mysqlInfo;
+      _binlog = binlog;
+      _binlogFiles = binlogFiles;
       _errorLogPath = errorLogPath;
       _loading = false;
       _error = runStatus.isEmpty && config.isEmpty ? firstError : null;
@@ -103,6 +143,23 @@ class _BaotaDatabaseStatusPageState
       if (!mounted) return;
       showAppErrorToast(context.l10n.baota_operationFailed, description: '$error');
     }
+  }
+
+  Future<void> _showBinlogFiles() async {
+    final l10n = context.l10n;
+    final lines = [
+      for (final file in _binlogFiles)
+        '${file.name}  ${_formatBytes('${file.sizeBytes}')}'
+            '${file.current ? '  (${l10n.baota_databaseBinlogCurrent})' : ''}',
+    ];
+    await showActionSheet<void>(
+      context: context,
+      builder: (_) => AppNoticeSheet(
+        title: l10n.baota_databaseBinlogFilesTitle,
+        content: lines.join('\n'),
+        icon: TablerIcons.file_text,
+      ),
+    );
   }
 
   Future<void> _clearBinlog() async {
@@ -232,6 +289,46 @@ class _BaotaDatabaseStatusPageState
                 _EmptyLine(text: l10n.baota_loadFailed)
               else
                 for (final row in metricRows) _InfoRow(label: row.$1, value: row.$2),
+            ],
+          ),
+          if (_mysqlInfo.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            _Section(
+              title: l10n.baota_databaseMysqlInfo,
+              children: [
+                if (_mysqlInfo['datadir'] != null)
+                  _InfoRow(
+                    label: l10n.baota_databaseDataDir,
+                    value: _mysqlInfo['datadir']!,
+                  ),
+                if (_mysqlInfo['port'] != null)
+                  _InfoRow(
+                    label: l10n.baota_databasePort,
+                    value: _mysqlInfo['port']!,
+                  ),
+              ],
+            ),
+          ],
+          const SizedBox(height: 12),
+          _Section(
+            title: l10n.baota_databaseBinlog,
+            children: [
+              _InfoRow(
+                label: l10n.baota_databaseBinlogStatus,
+                value: _binlog.enabled
+                    ? l10n.baota_databaseBinlogEnabled
+                    : l10n.baota_databaseBinlogDisabled,
+              ),
+              _InfoRow(
+                label: l10n.baota_databaseBinlogSize,
+                value: _formatBytes('${_binlog.sizeBytes}'),
+              ),
+              _ActionRow(
+                icon: TablerIcons.file_text,
+                title: l10n.baota_databaseBinlogFiles,
+                subtitle: l10n.baota_databaseBinlogFilesSubtitle,
+                onTap: _binlogFiles.isEmpty ? null : _showBinlogFiles,
+              ),
             ],
           ),
           if (configRows.isNotEmpty) ...[

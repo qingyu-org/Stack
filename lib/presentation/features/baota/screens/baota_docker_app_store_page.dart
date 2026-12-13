@@ -46,7 +46,7 @@ class _BaotaDockerAppStorePageState
     );
     if (installed == true && mounted) {
       ref.invalidate(baotaDockerContainersProvider(widget.serverId));
-      ref.invalidate(baotaDockerProjectsProvider(widget.serverId));
+      ref.invalidate(baotaComposeProjectsProvider(widget.serverId));
     }
   }
 

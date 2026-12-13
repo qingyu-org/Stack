@@ -14741,9 +14741,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get baota_databaseCopyName => 'Copy database name';
 
   @override
-  String get baota_databaseInfo => 'Database details';
-
-  @override
   String get baota_databaseActions => 'Actions';
 
   @override
@@ -15264,6 +15261,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get baota_databaseStatus => 'Database status';
 
   @override
+  String get baota_databaseInfo => 'Database details';
+
+  @override
   String get baota_databaseInfoSubtitle => 'View data size and tables';
 
   @override
@@ -15545,4 +15545,296 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get baota_dockerAppInstalling =>
       'Installing; this may take a few minutes';
+
+  @override
+  String get baota_databaseMysqlInfo => 'MySQL info';
+
+  @override
+  String get baota_databaseDataDir => 'Data directory';
+
+  @override
+  String get baota_databasePort => 'Port';
+
+  @override
+  String get baota_databaseBinlog => 'Binary logs';
+
+  @override
+  String get baota_databaseBinlogStatus => 'Status';
+
+  @override
+  String get baota_databaseBinlogEnabled => 'Enabled';
+
+  @override
+  String get baota_databaseBinlogDisabled => 'Disabled';
+
+  @override
+  String get baota_databaseBinlogSize => 'Total size';
+
+  @override
+  String get baota_databaseBinlogFiles => 'View files';
+
+  @override
+  String get baota_databaseBinlogFilesSubtitle =>
+      'View binlog file names and sizes';
+
+  @override
+  String get baota_databaseBinlogFilesTitle => 'Binary log files';
+
+  @override
+  String get baota_databaseBinlogCurrent => 'current';
+
+  @override
+  String get baota_webTerminal => 'Web terminal';
+
+  @override
+  String get baota_webTerminalSubtitle =>
+      'Run commands in the panel web terminal (panel login required)';
+
+  @override
+  String get baota_containerDetail => 'Container details';
+
+  @override
+  String get baota_containerLogs => 'Container logs';
+
+  @override
+  String get baota_containerLogsSubtitle =>
+      'View recent output with auto refresh';
+
+  @override
+  String get baota_containerLiveNote =>
+      'Live CPU and memory are pushed over WebSocket, which the app does not support yet. The state below comes from container inspect and refreshes automatically.';
+
+  @override
+  String get baota_containerState => 'State';
+
+  @override
+  String get baota_containerUptime => 'Uptime';
+
+  @override
+  String get baota_containerStartedAt => 'Started at';
+
+  @override
+  String get baota_containerCreatedAt => 'Created at';
+
+  @override
+  String get baota_containerRestarts => 'Restarts';
+
+  @override
+  String get baota_containerNetwork => 'Network';
+
+  @override
+  String get baota_containerIp => 'Container IP';
+
+  @override
+  String get baota_containerPorts => 'Port mappings';
+
+  @override
+  String get baota_containerRestartPolicy => 'Restart policy';
+
+  @override
+  String get baota_containerMemoryLimit => 'Memory limit';
+
+  @override
+  String get baota_containerCpuLimit => 'CPU limit';
+
+  @override
+  String get baota_containerNoLimit => 'Unlimited';
+
+  @override
+  String get baota_containerEnv => 'Environment';
+
+  @override
+  String get baota_containerMounts => 'Mounts';
+
+  @override
+  String get baota_containerCommand => 'Command';
+
+  @override
+  String get baota_containerBasic => 'Overview';
+
+  @override
+  String get baota_containerResources => 'Resources';
+
+  @override
+  String get baota_containerConfig => 'Configuration';
+
+  @override
+  String get baota_dockerLogsSearchHint => 'Search logs';
+
+  @override
+  String get baota_dockerLogsAutoRefresh => 'Auto refresh';
+
+  @override
+  String get baota_dockerLogsEmpty => 'No logs';
+
+  @override
+  String get baota_dockerLogsLines => 'Lines';
+
+  @override
+  String get baota_composeTitle => 'Compose projects';
+
+  @override
+  String get baota_composeNew => 'New compose project';
+
+  @override
+  String get baota_composeTemplates => 'Compose templates';
+
+  @override
+  String get baota_composeTemplateHint =>
+      'Templates store a docker-compose.yaml and can be deployed repeatedly';
+
+  @override
+  String get baota_composeTemplateName => 'Template name';
+
+  @override
+  String get baota_composeTemplateRemark => 'Description';
+
+  @override
+  String get baota_composeTemplateContent => 'YAML content';
+
+  @override
+  String get baota_composeAddTemplate => 'New template';
+
+  @override
+  String get baota_composeEditTemplate => 'Edit template';
+
+  @override
+  String get baota_composeDeleteTemplate => 'Delete template';
+
+  @override
+  String baota_composeDeleteTemplateConfirm(String name) {
+    return 'Delete template \"$name\"? Projects created from it are removed too.';
+  }
+
+  @override
+  String get baota_composeTemplatesEmpty => 'No compose templates';
+
+  @override
+  String get baota_composeNoTemplates =>
+      'No templates yet. Create one before deploying a project.';
+
+  @override
+  String get baota_composeProjectName => 'Project name';
+
+  @override
+  String get baota_composeProjectRemark => 'Project description';
+
+  @override
+  String get baota_composeSelectTemplate => 'Select a template';
+
+  @override
+  String get baota_composePreview => 'Preview configuration';
+
+  @override
+  String get baota_composeDeploy => 'Deploy project';
+
+  @override
+  String get baota_composeDeploying => 'Deploying';
+
+  @override
+  String get baota_composeDeploySuccess => 'Deployed successfully';
+
+  @override
+  String get baota_composeDeployFailed => 'Deployment failed';
+
+  @override
+  String get baota_composeTaskLogs => 'Deployment logs';
+
+  @override
+  String get baota_composeContentEmpty => 'YAML content cannot be empty';
+
+  @override
+  String get baota_composeNameInvalid =>
+      'Names may use letters, numbers, underscores, dots and hyphens only';
+
+  @override
+  String get baota_composeDeployNote =>
+      'Deployment runs in the background; you can leave this page and come back later';
+
+  @override
+  String get baota_composeDeployResult => 'Result';
+
+  @override
+  String get baota_composeClose => 'Close';
+
+  @override
+  String get baota_httpsTitle => 'Global HTTPS';
+
+  @override
+  String get baota_httpsSubtitle => 'Site-wide HTTPS switches';
+
+  @override
+  String get baota_httpsDescription =>
+      'Control forced HTTPS and strict transport security for every site in the panel';
+
+  @override
+  String get baota_httpsMode => 'Strict HTTPS';
+
+  @override
+  String get baota_httpsModeHint =>
+      'With HSTS enabled, browsers refuse HTTP access to sites';
+
+  @override
+  String get baota_httpsRedirect => 'Global HTTP → HTTPS';
+
+  @override
+  String get baota_httpsRedirectHint =>
+      'Sites without their own setting redirect HTTP to HTTPS automatically';
+
+  @override
+  String get baota_httpsLoadFailed => 'Failed to load global HTTPS settings';
+
+  @override
+  String get baota_httpsUpdated => 'Global HTTPS settings updated';
+
+  @override
+  String get baota_httpsState => 'Current state';
+
+  @override
+  String get baota_httpsEnabled => 'Enabled';
+
+  @override
+  String get baota_httpsDisabled => 'Disabled';
+
+  @override
+  String get baota_filePreview => 'Preview';
+
+  @override
+  String get baota_filePreviewUnsupported => 'Unable to preview this image';
+
+  @override
+  String get baota_composeProjectInfo => 'Project details';
+
+  @override
+  String get baota_composeRunInBackground => 'Run in background';
+
+  @override
+  String baota_composeDeleteProjectConfirm(String name) {
+    return 'Delete project \"$name\"? Its containers are stopped and removed.';
+  }
+
+  @override
+  String get baota_httpsEffectNote =>
+      'Changes reload the web server immediately and may briefly interrupt connections.';
+
+  @override
+  String get baota_containerId => 'Container ID';
+
+  @override
+  String get baota_composePollFailed =>
+      'Could not read deployment progress; the task may still be running in the background.';
+
+  @override
+  String get baota_composeStateUnknown => 'State unknown';
+
+  @override
+  String get baota_dockerLogsAutoShort => 'Auto';
+
+  @override
+  String get baota_httpsRedirectUnavailable =>
+      'This panel version does not expose the global redirect state';
+
+  @override
+  String get baota_httpsStrictUnavailable =>
+      'This panel version did not return the strict HTTPS state';
 }

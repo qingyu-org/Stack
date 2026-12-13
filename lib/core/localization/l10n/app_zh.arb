@@ -5875,10 +5875,6 @@
   "@baota_databaseCopyName": {
     "description": "baota_databaseCopyName"
   },
-  "baota_databaseInfo": "数据库信息",
-  "@baota_databaseInfo": {
-    "description": "baota_databaseInfo"
-  },
   "baota_databaseActions": "操作",
   "@baota_databaseActions": {
     "description": "baota_databaseActions"
@@ -6952,5 +6948,379 @@
     "baota_dockerAppInstalling": "正在安装，可能需要几分钟",
     "@baota_dockerAppInstalling": {
       "description": "正在安装，可能需要几分钟"
+    },
+    "baota_databaseMysqlInfo": "MySQL 信息",
+    "@baota_databaseMysqlInfo": {
+      "description": "MySQL 信息"
+    },
+    "baota_databaseDataDir": "数据目录",
+    "@baota_databaseDataDir": {
+      "description": "数据目录"
+    },
+    "baota_databasePort": "端口",
+    "@baota_databasePort": {
+      "description": "端口"
+    },
+    "baota_databaseBinlog": "二进制日志",
+    "@baota_databaseBinlog": {
+      "description": "二进制日志"
+    },
+    "baota_databaseBinlogStatus": "状态",
+    "@baota_databaseBinlogStatus": {
+      "description": "状态"
+    },
+    "baota_databaseBinlogEnabled": "已开启",
+    "@baota_databaseBinlogEnabled": {
+      "description": "已开启"
+    },
+    "baota_databaseBinlogDisabled": "未开启",
+    "@baota_databaseBinlogDisabled": {
+      "description": "未开启"
+    },
+    "baota_databaseBinlogSize": "总大小",
+    "@baota_databaseBinlogSize": {
+      "description": "总大小"
+    },
+    "baota_databaseBinlogFiles": "查看文件",
+    "@baota_databaseBinlogFiles": {
+      "description": "查看文件"
+    },
+    "baota_databaseBinlogFilesSubtitle": "查看二进制日志文件名与大小",
+    "@baota_databaseBinlogFilesSubtitle": {
+      "description": "查看二进制日志文件名与大小"
+    },
+    "baota_databaseBinlogFilesTitle": "二进制日志文件",
+    "@baota_databaseBinlogFilesTitle": {
+      "description": "二进制日志文件"
+    },
+    "baota_databaseBinlogCurrent": "当前",
+    "@baota_databaseBinlogCurrent": {
+      "description": "当前"
+    },
+    "baota_webTerminal": "Web 终端",
+    "@baota_webTerminal": {
+      "description": "Web 终端"
+    },
+    "baota_webTerminalSubtitle": "在面板网页终端中执行命令，需登录面板",
+    "@baota_webTerminalSubtitle": {
+      "description": "在面板网页终端中执行命令，需登录面板"
+    },
+  "baota_containerDetail": "容器详情",
+  "@baota_containerDetail": {
+    "description": "容器详情"
+  },
+  "baota_containerLogs": "容器日志",
+  "@baota_containerLogs": {
+    "description": "容器日志"
+  },
+  "baota_containerLogsSubtitle": "查看最近输出并自动刷新",
+  "@baota_containerLogsSubtitle": {
+    "description": "查看最近输出并自动刷新"
+  },
+  "baota_containerLiveNote": "面板的 CPU/内存实时数据通过 WebSocket 推送，App 暂不支持；下方状态来自容器 inspect，会自动刷新。",
+  "@baota_containerLiveNote": {
+    "description": "面板的 CPU/内存实时数据通过 WebSocket 推送，App 暂不支持；下方状态来自容器 inspect，会自动刷新。"
+  },
+  "baota_containerState": "状态",
+  "@baota_containerState": {
+    "description": "状态"
+  },
+  "baota_containerUptime": "已运行",
+  "@baota_containerUptime": {
+    "description": "已运行"
+  },
+  "baota_containerStartedAt": "启动时间",
+  "@baota_containerStartedAt": {
+    "description": "启动时间"
+  },
+  "baota_containerCreatedAt": "创建时间",
+  "@baota_containerCreatedAt": {
+    "description": "创建时间"
+  },
+  "baota_containerRestarts": "重启次数",
+  "@baota_containerRestarts": {
+    "description": "重启次数"
+  },
+  "baota_containerNetwork": "网络",
+  "@baota_containerNetwork": {
+    "description": "网络"
+  },
+  "baota_containerIp": "容器 IP",
+  "@baota_containerIp": {
+    "description": "容器 IP"
+  },
+  "baota_containerPorts": "端口映射",
+  "@baota_containerPorts": {
+    "description": "端口映射"
+  },
+  "baota_containerRestartPolicy": "重启策略",
+  "@baota_containerRestartPolicy": {
+    "description": "重启策略"
+  },
+  "baota_containerMemoryLimit": "内存限制",
+  "@baota_containerMemoryLimit": {
+    "description": "内存限制"
+  },
+  "baota_containerCpuLimit": "CPU 限制",
+  "@baota_containerCpuLimit": {
+    "description": "CPU 限制"
+  },
+  "baota_containerNoLimit": "不限制",
+  "@baota_containerNoLimit": {
+    "description": "不限制"
+  },
+  "baota_containerEnv": "环境变量",
+  "@baota_containerEnv": {
+    "description": "环境变量"
+  },
+  "baota_containerMounts": "挂载",
+  "@baota_containerMounts": {
+    "description": "挂载"
+  },
+  "baota_containerCommand": "启动命令",
+  "@baota_containerCommand": {
+    "description": "启动命令"
+  },
+  "baota_containerBasic": "基本信息",
+  "@baota_containerBasic": {
+    "description": "基本信息"
+  },
+  "baota_containerResources": "资源",
+  "@baota_containerResources": {
+    "description": "资源"
+  },
+  "baota_containerConfig": "容器配置",
+  "@baota_containerConfig": {
+    "description": "容器配置"
+  },
+  "baota_dockerLogsSearchHint": "搜索日志",
+  "@baota_dockerLogsSearchHint": {
+    "description": "搜索日志"
+  },
+  "baota_dockerLogsAutoRefresh": "自动刷新",
+  "@baota_dockerLogsAutoRefresh": {
+    "description": "自动刷新"
+  },
+  "baota_dockerLogsEmpty": "暂无日志",
+  "@baota_dockerLogsEmpty": {
+    "description": "暂无日志"
+  },
+  "baota_dockerLogsLines": "行数",
+  "@baota_dockerLogsLines": {
+    "description": "行数"
+  },
+  "baota_composeTitle": "编排项目",
+  "@baota_composeTitle": {
+    "description": "编排项目"
+  },
+  "baota_composeNew": "新建编排",
+  "@baota_composeNew": {
+    "description": "新建编排"
+  },
+  "baota_composeTemplates": "编排模板",
+  "@baota_composeTemplates": {
+    "description": "编排模板"
+  },
+  "baota_composeTemplateHint": "模板保存 docker-compose.yaml，可重复部署",
+  "@baota_composeTemplateHint": {
+    "description": "模板保存 docker-compose.yaml，可重复部署"
+  },
+  "baota_composeTemplateName": "模板名称",
+  "@baota_composeTemplateName": {
+    "description": "模板名称"
+  },
+  "baota_composeTemplateRemark": "描述",
+  "@baota_composeTemplateRemark": {
+    "description": "描述"
+  },
+  "baota_composeTemplateContent": "YAML 内容",
+  "@baota_composeTemplateContent": {
+    "description": "YAML 内容"
+  },
+  "baota_composeAddTemplate": "新建模板",
+  "@baota_composeAddTemplate": {
+    "description": "新建模板"
+  },
+  "baota_composeEditTemplate": "编辑模板",
+  "@baota_composeEditTemplate": {
+    "description": "编辑模板"
+  },
+  "baota_composeDeleteTemplate": "删除模板",
+  "@baota_composeDeleteTemplate": {
+    "description": "删除模板"
+  },
+  "baota_composeDeleteTemplateConfirm": "确定删除模板「{name}」？与其关联的项目也会被删除。",
+  "@baota_composeDeleteTemplateConfirm": {
+    "description": "确定删除模板「{name}」？与其关联的项目也会被删除。",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
     }
+  },
+  "baota_composeTemplatesEmpty": "暂无编排模板",
+  "@baota_composeTemplatesEmpty": {
+    "description": "暂无编排模板"
+  },
+  "baota_composeNoTemplates": "还没有编排模板，先创建一个再部署项目",
+  "@baota_composeNoTemplates": {
+    "description": "还没有编排模板，先创建一个再部署项目"
+  },
+  "baota_composeProjectName": "项目名称",
+  "@baota_composeProjectName": {
+    "description": "项目名称"
+  },
+  "baota_composeProjectRemark": "项目描述",
+  "@baota_composeProjectRemark": {
+    "description": "项目描述"
+  },
+  "baota_composeSelectTemplate": "选择模板",
+  "@baota_composeSelectTemplate": {
+    "description": "选择模板"
+  },
+  "baota_composePreview": "预览配置",
+  "@baota_composePreview": {
+    "description": "预览配置"
+  },
+  "baota_composeDeploy": "部署项目",
+  "@baota_composeDeploy": {
+    "description": "部署项目"
+  },
+  "baota_composeDeploying": "正在部署",
+  "@baota_composeDeploying": {
+    "description": "正在部署"
+  },
+  "baota_composeDeploySuccess": "部署成功",
+  "@baota_composeDeploySuccess": {
+    "description": "部署成功"
+  },
+  "baota_composeDeployFailed": "部署失败",
+  "@baota_composeDeployFailed": {
+    "description": "部署失败"
+  },
+  "baota_composeTaskLogs": "部署日志",
+  "@baota_composeTaskLogs": {
+    "description": "部署日志"
+  },
+  "baota_composeContentEmpty": "YAML 内容不能为空",
+  "@baota_composeContentEmpty": {
+    "description": "YAML 内容不能为空"
+  },
+  "baota_composeNameInvalid": "名称仅支持字母、数字、下划线、点和中划线",
+  "@baota_composeNameInvalid": {
+    "description": "名称仅支持字母、数字、下划线、点和中划线"
+  },
+  "baota_composeDeployNote": "部署在后台进行，可以离开此页稍后回来查看",
+  "@baota_composeDeployNote": {
+    "description": "部署在后台进行，可以离开此页稍后回来查看"
+  },
+  "baota_composeDeployResult": "结果",
+  "@baota_composeDeployResult": {
+    "description": "结果"
+  },
+  "baota_composeClose": "关闭",
+  "@baota_composeClose": {
+    "description": "关闭"
+  },
+  "baota_httpsTitle": "全局 HTTPS",
+  "@baota_httpsTitle": {
+    "description": "全局 HTTPS"
+  },
+  "baota_httpsSubtitle": "全站 HTTPS 开关",
+  "@baota_httpsSubtitle": {
+    "description": "全站 HTTPS 开关"
+  },
+  "baota_httpsDescription": "控制面板所有站点的强制 HTTPS 与严格传输安全",
+  "@baota_httpsDescription": {
+    "description": "控制面板所有站点的强制 HTTPS 与严格传输安全"
+  },
+  "baota_httpsMode": "严格 HTTPS",
+  "@baota_httpsMode": {
+    "description": "严格 HTTPS"
+  },
+  "baota_httpsModeHint": "开启 HSTS 后，浏览器会拒绝用 HTTP 访问站点",
+  "@baota_httpsModeHint": {
+    "description": "开启 HSTS 后，浏览器会拒绝用 HTTP 访问站点"
+  },
+  "baota_httpsRedirect": "全局 HTTP → HTTPS",
+  "@baota_httpsRedirect": {
+    "description": "全局 HTTP → HTTPS"
+  },
+  "baota_httpsRedirectHint": "所有未单独配置的站点将自动跳转到 HTTPS",
+  "@baota_httpsRedirectHint": {
+    "description": "所有未单独配置的站点将自动跳转到 HTTPS"
+  },
+  "baota_httpsLoadFailed": "读取全局 HTTPS 设置失败",
+  "@baota_httpsLoadFailed": {
+    "description": "读取全局 HTTPS 设置失败"
+  },
+  "baota_httpsUpdated": "全局 HTTPS 设置已更新",
+  "@baota_httpsUpdated": {
+    "description": "全局 HTTPS 设置已更新"
+  },
+  "baota_httpsState": "当前状态",
+  "@baota_httpsState": {
+    "description": "当前状态"
+  },
+  "baota_httpsEnabled": "已开启",
+  "@baota_httpsEnabled": {
+    "description": "已开启"
+  },
+  "baota_httpsDisabled": "未开启",
+  "@baota_httpsDisabled": {
+    "description": "未开启"
+  },
+  "baota_filePreview": "预览",
+  "@baota_filePreview": {
+    "description": "预览"
+  },
+  "baota_filePreviewUnsupported": "无法预览该图片",
+  "@baota_filePreviewUnsupported": {
+    "description": "无法预览该图片"
+  },
+  "baota_composeProjectInfo": "项目信息",
+  "@baota_composeProjectInfo": {
+    "description": "项目信息"
+  },
+  "baota_composeRunInBackground": "后台运行",
+  "@baota_composeRunInBackground": {
+    "description": "后台运行"
+  },
+  "baota_composeDeleteProjectConfirm": "确定删除项目「{name}」？相关容器会被停止并删除。",
+  "@baota_composeDeleteProjectConfirm": {
+    "description": "确定删除项目「{name}」？相关容器会被停止并删除。",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_httpsEffectNote": "修改会立即重载 Web 服务，可能造成短暂连接中断。",
+  "@baota_httpsEffectNote": {
+    "description": "修改会立即重载 Web 服务，可能造成短暂连接中断。"
+  },
+  "baota_containerId": "容器 ID",
+  "@baota_containerId": {
+    "description": "容器 ID"
+  },
+  "baota_composePollFailed": "无法读取部署进度，任务可能仍在后台运行。",
+  "@baota_composePollFailed": {
+    "description": "无法读取部署进度，任务可能仍在后台运行。"
+  },
+  "baota_composeStateUnknown": "状态未知",
+  "@baota_composeStateUnknown": {
+    "description": "状态未知"
+  },
+  "baota_dockerLogsAutoShort": "自动",
+  "@baota_dockerLogsAutoShort": {
+    "description": "自动"
+  },
+  "baota_httpsRedirectUnavailable": "当前面板版本不支持读取全局跳转状态",
+  "@baota_httpsRedirectUnavailable": {
+    "description": "当前面板版本不支持读取全局跳转状态"
+  },
+  "baota_httpsStrictUnavailable": "当前面板版本未返回严格 HTTPS 状态",
+  "@baota_httpsStrictUnavailable": {
+    "description": "当前面板版本未返回严格 HTTPS 状态"
+  }
 }

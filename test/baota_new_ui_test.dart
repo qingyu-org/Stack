@@ -1,0 +1,513 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math' as math;
+
+import 'package:featherstack/core/localization/generated/app_localizations.dart';
+import 'package:featherstack/core/network/baota_client.dart';
+import 'package:featherstack/core/network/baota_client_provider.dart';
+import 'package:featherstack/core/performance/performance_mode.dart';
+import 'package:featherstack/data/dto/baota/baota_docker_dtos.dart';
+import 'package:featherstack/data/dto/baota/baota_dto.dart';
+import 'package:featherstack/presentation/features/baota/screens/baota_compose_deploy_page.dart';
+import 'package:featherstack/presentation/features/baota/screens/baota_compose_templates_page.dart';
+import 'package:featherstack/presentation/features/baota/screens/baota_database_status_page.dart';
+import 'package:featherstack/presentation/features/baota/screens/baota_docker_detail_page.dart';
+import 'package:featherstack/presentation/features/baota/screens/baota_docker_logs_page.dart';
+import 'package:featherstack/presentation/features/baota/screens/baota_https_settings_page.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:toastification/toastification.dart';
+
+Widget _app(
+  Widget child, {
+  required List<Override> overrides,
+  Locale locale = const Locale('zh'),
+}) {
+  return ProviderScope(
+    overrides: overrides,
+    child: ToastificationWrapper(
+      child: PerformanceModeScope(
+        enabled: true,
+        child: CupertinoApp(
+          locale: locale,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: child,
+        ),
+      ),
+    ),
+  );
+}
+
+Widget _host(
+  Widget child, {
+  required BaotaClient client,
+  Locale locale = const Locale('zh'),
+}) {
+  return _app(
+    child,
+    overrides: [baotaClientProvider.overrideWith((ref, id) async => client)],
+    locale: locale,
+  );
+}
+
+/// 真实 HTTP 需要在 runAsync 内推进，否则页面永远停在加载骨架。
+Future<void> _pumpPage(
+  WidgetTester tester,
+  Widget page, {
+  required BaotaClient client,
+  Locale locale = const Locale('zh'),
+}) async {
+  await tester.runAsync(() async {
+    await tester.pumpWidget(_host(page, client: client, locale: locale));
+    await tester.pump();
+    await Future<void>.delayed(const Duration(milliseconds: 450));
+    await tester.pump();
+  });
+  await tester.pump();
+}
+
+void _size(WidgetTester tester, Size size) {
+  tester.view.devicePixelRatio = 1;
+  tester.view.physicalSize = size;
+  addTearDown(tester.view.reset);
+}
+
+void main() {
+  late HttpServer server;
+  late BaotaClient client;
+  late bool taskLogsFail;
+  late bool httpsUnavailable;
+  late bool httpsPartial;
+  late int detailActive;
+  late int detailMaxActive;
+
+  setUp(() async {
+    // Widget 测试默认拦截所有 HTTP；这些页面检查依赖真实请求与布局。
+    HttpOverrides.global = null;
+    taskLogsFail = false;
+    httpsUnavailable = false;
+    httpsPartial = false;
+    detailActive = 0;
+    detailMaxActive = 0;
+    server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    server.listen((request) async {
+      final bodyText = await utf8.decoder.bind(request).join();
+      final body = bodyText.isEmpty
+          ? <String, String>{}
+          : Uri.splitQueryString(bodyText);
+      final action = request.uri.queryParameters['action'] ?? body['action'];
+      final path = request.uri.path;
+      request.response.headers.contentType = ContentType.json;
+      if (path == '/btdocker/container/get_logs') {
+        final lines = List.generate(
+          200,
+          (index) => '2026-12-12 21:00:00 INFO request $index handled '
+              'with a fairly long message to exercise wrapping',
+        ).join('\n');
+        request.response.write(
+          jsonEncode({
+            'status': true,
+            'msg': {'logs': lines},
+          }),
+        );
+      } else if (path == '/btdocker/container/get_container_info') {
+        detailActive++;
+        detailMaxActive = math.max(detailMaxActive, detailActive);
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+        detailActive--;
+        request.response.write(
+          jsonEncode({
+            'status': true,
+            'msg': {
+              'Id': '0123456789abcdef0123456789abcdef0123456789abcdef',
+              'Name': '/demo-app',
+              'Created': '2026-12-01T10:00:00Z',
+              'State': {
+                'Status': 'running',
+                'StartedAt': '2026-12-11T08:00:00Z',
+                'RestartCount': 3,
+              },
+              'Config': {
+                'Image': 'nginx:latest',
+                'Cmd': ['nginx', '-g', 'daemon off;'],
+                'Env': [
+                  'PATH=/usr/local/bin',
+                  'A_VERY_LONG_ENVIRONMENT_VARIABLE=some-long-value-that-wraps',
+                ],
+                'Labels': {},
+              },
+              'HostConfig': {
+                'Memory': 536870912,
+                'CpuQuota': 50000,
+                'RestartPolicy': {'Name': 'unless-stopped'},
+                'Binds': ['/srv/demo:/usr/share/nginx/html'],
+              },
+              'NetworkSettings': {
+                'Networks': {
+                  'bridge': {'IPAddress': '172.17.0.2'},
+                },
+                'Ports': {
+                  '80/tcp': [
+                    {'HostIp': '0.0.0.0', 'HostPort': '8080'},
+                  ],
+                },
+              },
+            },
+          }),
+        );
+      } else if (path == '/btdocker/compose/template_list') {
+        request.response.write(
+          jsonEncode({
+            'status': true,
+            'msg': [
+              {'id': 3, 'name': 'web-stack', 'remark': '生产环境 Web 服务'},
+              {'id': 4, 'name': 'monitoring', 'remark': 'Prometheus 与 Grafana'},
+            ],
+          }),
+        );
+      } else if (path == '/btdocker/compose/get_template') {
+        request.response.write(
+          jsonEncode({
+            'status': true,
+            'msg': 'services:\n  web:\n    image: nginx',
+          }),
+        );
+      } else if (path == '/btdocker/compose/task_logs') {
+        if (taskLogsFail) {
+          request.response.statusCode = 500;
+          request.response.write(jsonEncode({'status': false, 'msg': 'boom'}));
+        } else {
+          request.response.write(
+            jsonEncode({
+              'status': true,
+              'msg': {
+                'status': 'deploying',
+                'logs': '[INFO] pulling image\n[INFO] creating container',
+              },
+            }),
+          );
+        }
+      } else if (action == 'get_https_settings') {
+        if (httpsUnavailable) {
+          request.response.write(
+            jsonEncode({'status': false, 'msg': '接口不存在'}),
+          );
+        } else if (httpsPartial) {
+          request.response.write(
+            jsonEncode({
+              'status': true,
+              'data': {'https_mode': 1},
+            }),
+          );
+        } else {
+          request.response.write(
+            jsonEncode({
+              'status': true,
+              'data': {'https_mode': 1, 'http2https': 0},
+            }),
+          );
+        }
+      } else if (action == 'get_https_mode') {
+        request.response.write(jsonEncode({'status': true, 'msg': true}));
+      } else {
+        request.response.write(jsonEncode({'status': true, 'msg': 'ok'}));
+      }
+      await request.response.close();
+    });
+    client = BaotaClient(
+      baseUrl: 'http://127.0.0.1:${server.port}',
+      apiKey: 'test-api-key',
+      userAgent: 'FeatherStack-Test',
+    );
+  });
+
+  tearDown(() async {
+    client.dispose();
+    await server.close(force: true);
+  });
+
+  const container = BaotaDockerContainer(
+    id: '0123456789abcdef',
+    name: 'demo-app',
+    image: 'nginx:latest',
+    state: 'running',
+    status: 'Up 2 hours',
+  );
+
+  testWidgets('container logs and detail render on a narrow screen', (
+    tester,
+  ) async {
+    _size(tester, const Size(320, 640));
+
+    await _pumpPage(
+      tester,
+      BaotaDockerLogsPage(serverId: 7, container: container),
+      client: client,
+    );
+    expect(find.text('自动'), findsOneWidget);
+    expect(find.textContaining('request 199 handled'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+
+    await _pumpPage(
+      tester,
+      BaotaDockerDetailPage(serverId: 7, container: container),
+      client: client,
+    );
+    expect(find.text('demo-app'), findsOneWidget);
+    expect(find.text('容器 ID'), findsOneWidget);
+    expect(find.text('172.17.0.2'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('compose and https pages render on a narrow screen', (
+    tester,
+  ) async {
+    _size(tester, const Size(320, 640));
+
+    await _pumpPage(
+      tester,
+      BaotaComposeTemplatesPage(serverId: 7),
+      client: client,
+    );
+    expect(find.text('web-stack'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+
+    await _pumpPage(
+      tester,
+      BaotaComposeDeployPage(serverId: 7),
+      client: client,
+    );
+    expect(find.text('web-stack'), findsWidgets);
+    await tester.pumpWidget(const SizedBox());
+
+    await _pumpPage(
+      tester,
+      BaotaComposeTaskPage(
+        serverId: 7,
+        task: const BaotaComposeTask(taskId: 'dc_1'),
+        projectName: 'web-stack',
+      ),
+      client: client,
+    );
+    expect(find.text('后台运行'), findsOneWidget);
+    expect(find.textContaining('pulling image'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+
+    await _pumpPage(
+      tester,
+      BaotaHttpsSettingsPage(serverId: 7),
+      client: client,
+    );
+    expect(find.text('全局 HTTPS'), findsWidgets);
+    expect(find.text('严格 HTTPS'), findsWidgets);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('new pages keep English labels inside the layout', (
+    tester,
+  ) async {
+    _size(tester, const Size(340, 720));
+    const en = Locale('en');
+
+    await _pumpPage(
+      tester,
+      BaotaDockerLogsPage(serverId: 7, container: container),
+      client: client,
+      locale: en,
+    );
+    expect(find.text('Auto'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+
+    await _pumpPage(
+      tester,
+      BaotaDockerDetailPage(serverId: 7, container: container),
+      client: client,
+      locale: en,
+    );
+    expect(find.text('Container ID'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+
+    await _pumpPage(
+      tester,
+      BaotaComposeTemplatesPage(serverId: 7),
+      client: client,
+      locale: en,
+    );
+    expect(find.text('Compose templates'), findsWidgets);
+    await tester.pumpWidget(const SizedBox());
+
+    await _pumpPage(
+      tester,
+      BaotaComposeDeployPage(serverId: 7),
+      client: client,
+      locale: en,
+    );
+    expect(find.text('Deploy project'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+
+    await _pumpPage(
+      tester,
+      BaotaHttpsSettingsPage(serverId: 7),
+      client: client,
+      locale: en,
+    );
+    expect(find.text('Global HTTPS'), findsWidgets);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('compose editor asks before discarding unsaved YAML', (
+    tester,
+  ) async {
+    _size(tester, const Size(360, 720));
+    await _pumpPage(
+      tester,
+      BaotaComposeTemplateEditorPage(serverId: 7),
+      client: client,
+    );
+
+    await tester.enterText(
+      find.byType(CupertinoTextField).last,
+      'services:\n  web:\n    image: nginx',
+    );
+    await tester.pump();
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+
+    expect(find.text('放弃修改？'), findsOneWidget);
+    expect(find.text('放弃'), findsOneWidget);
+
+    await tester.tap(find.text('放弃'));
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('database status page ends loading when client init fails', (
+    tester,
+  ) async {
+    _size(tester, const Size(360, 720));
+    await tester.pumpWidget(
+      _app(
+        BaotaDatabaseStatusPage(serverId: 7),
+        overrides: [
+          baotaClientProvider.overrideWith(
+            (ref, id) async => throw StateError('client unavailable'),
+          ),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('加载宝塔数据失败'), findsOneWidget);
+    expect(find.text('重试'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('container detail polling never overlaps requests', (
+    tester,
+  ) async {
+    _size(tester, const Size(360, 720));
+    detailMaxActive = 0;
+
+    await tester.runAsync(() async {
+      await tester.pumpWidget(
+        _host(
+          BaotaDockerDetailPage(
+            serverId: 7,
+            container: container,
+            refreshInterval: const Duration(milliseconds: 40),
+          ),
+          client: client,
+        ),
+      );
+      await tester.pump();
+      await Future<void>.delayed(const Duration(milliseconds: 750));
+      await tester.pump();
+    });
+    await tester.pump();
+
+    expect(detailMaxActive, 1);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('compose task page reports persistent polling failures', (
+    tester,
+  ) async {
+    _size(tester, const Size(360, 720));
+    taskLogsFail = true;
+
+    await tester.runAsync(() async {
+      await tester.pumpWidget(
+        _host(
+          BaotaComposeTaskPage(
+            serverId: 7,
+            task: const BaotaComposeTask(taskId: 'dc_1'),
+            projectName: 'web-stack',
+            pollInterval: const Duration(milliseconds: 40),
+          ),
+          client: client,
+        ),
+      );
+      await tester.pump();
+      await Future<void>.delayed(const Duration(milliseconds: 600));
+      await tester.pump();
+    });
+    await tester.pump();
+
+    expect(find.text('无法读取部署进度，任务可能仍在后台运行。'), findsOneWidget);
+    expect(find.text('重试'), findsOneWidget);
+    expect(find.text('状态未知'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('legacy panels keep the redirect switch disabled', (
+    tester,
+  ) async {
+    _size(tester, const Size(360, 720));
+    httpsUnavailable = true;
+
+    await _pumpPage(
+      tester,
+      BaotaHttpsSettingsPage(serverId: 7),
+      client: client,
+    );
+
+    expect(
+      find.text('当前面板版本不支持读取全局跳转状态'),
+      findsOneWidget,
+    );
+    final switches = tester
+        .widgetList<CupertinoSwitch>(find.byType(CupertinoSwitch))
+        .toList();
+    expect(switches, hasLength(2));
+    expect(switches.first.onChanged, isNotNull);
+    expect(switches.last.onChanged, isNull);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('partial https responses keep the redirect switch disabled', (
+    tester,
+  ) async {
+    _size(tester, const Size(360, 720));
+    httpsPartial = true;
+
+    await _pumpPage(
+      tester,
+      BaotaHttpsSettingsPage(serverId: 7),
+      client: client,
+    );
+
+    expect(
+      find.text('当前面板版本不支持读取全局跳转状态'),
+      findsOneWidget,
+    );
+    final switches = tester
+        .widgetList<CupertinoSwitch>(find.byType(CupertinoSwitch))
+        .toList();
+    expect(switches, hasLength(2));
+    expect(switches.first.onChanged, isNotNull);
+    expect(switches.last.onChanged, isNull);
+    await tester.pumpWidget(const SizedBox());
+  });
+}

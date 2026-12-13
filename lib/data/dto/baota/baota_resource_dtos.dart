@@ -101,6 +101,62 @@ class BaotaDatabase {
   }
 }
 
+/// MySQL 二进制日志状态（`BinLog&status=1`）。
+class BaotaBinlogStatus {
+  const BaotaBinlogStatus({
+    this.enabled = false,
+    this.sizeBytes = 0,
+  });
+
+  final bool enabled;
+  final int sizeBytes;
+
+  factory BaotaBinlogStatus.fromJson(Object? value) {
+    if (value is! Map) return const BaotaBinlogStatus();
+    final rawEnabled = value['binlog_status'];
+    final rawSize = value['size'];
+    return BaotaBinlogStatus(
+      enabled:
+          rawEnabled == true ||
+          rawEnabled == 1 ||
+          '$rawEnabled'.toLowerCase() == 'true',
+      sizeBytes: baotaInt(rawSize) ?? 0,
+    );
+  }
+}
+
+/// 单个二进制日志文件。
+class BaotaBinlogFile {
+  const BaotaBinlogFile({
+    required this.name,
+    this.path = '',
+    this.sizeBytes = 0,
+    this.current = false,
+  });
+
+  final String name;
+  final String path;
+  final int sizeBytes;
+  final bool current;
+
+  factory BaotaBinlogFile.fromJson(Map<String, dynamic> json) {
+    final rawCurrent = json['current'];
+    return BaotaBinlogFile(
+      name: baotaString(json['name']),
+      path: baotaString(json['path']),
+      sizeBytes: baotaInt(json['size']) ?? 0,
+      current:
+          rawCurrent == true ||
+          rawCurrent == 1 ||
+          '$rawCurrent'.toLowerCase() == 'true',
+    );
+  }
+
+  static List<BaotaBinlogFile> listFromJson(Object? value) => [
+    for (final item in baotaObjectList(value)) BaotaBinlogFile.fromJson(item),
+  ];
+}
+
 /// 面板数据库详情（`GetInfo`）。
 class BaotaDatabaseInfo {
   const BaotaDatabaseInfo({

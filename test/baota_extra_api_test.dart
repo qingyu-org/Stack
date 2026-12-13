@@ -9,6 +9,8 @@ import 'package:featherstack/data/api/baota/baota_deployment_api.dart';
 import 'package:featherstack/data/api/baota/baota_docker_api.dart';
 import 'package:featherstack/data/api/baota/baota_firewall_api.dart';
 import 'package:featherstack/data/api/baota/baota_ftp_api.dart';
+import 'package:featherstack/data/api/baota/baota_https_api.dart';
+import 'package:featherstack/data/dto/baota/baota_https_dtos.dart';
 import 'package:featherstack/data/api/baota/baota_java_api.dart';
 import 'package:featherstack/data/api/baota/baota_task_api.dart';
 import 'package:featherstack/data/api/baota/baota_site_extra_api.dart';
@@ -29,9 +31,19 @@ void main() {
   late HttpServer server;
   late BaotaClient client;
   late List<_Record> requests;
+  late bool httpsSettingsFail;
+  late bool httpsSettingsError;
+  late bool httpsSettingsNotFound;
+  late bool httpsPartial;
+  late bool httpsModeFail;
 
   setUp(() async {
     requests = [];
+    httpsSettingsFail = false;
+    httpsSettingsError = false;
+    httpsSettingsNotFound = false;
+    httpsPartial = false;
+    httpsModeFail = false;
     server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     server.listen((request) async {
       final bodyText = await utf8.decoder.bind(request).join();
@@ -223,6 +235,85 @@ void main() {
         await request.response.close();
         return;
       }
+      if (path == '/btdocker/container/get_logs') {
+        request.response.write(
+          jsonEncode({
+            'status': true,
+            'msg': {'logs': 'line one\nline two'},
+          }),
+        );
+        await request.response.close();
+        return;
+      }
+      if (path == '/btdocker/compose/template_list') {
+        request.response.write(
+          jsonEncode({
+            'status': true,
+            'msg': [
+              {
+                'id': 3,
+                'name': 'web',
+                'remark': 'web stack',
+                'path': '/www/server/panel/data/compose/web',
+              },
+            ],
+          }),
+        );
+        await request.response.close();
+        return;
+      }
+      if (path == '/btdocker/compose/get_template') {
+        request.response.write(
+          jsonEncode({'status': true, 'msg': 'services:\n  web:\n    image: nginx'}),
+        );
+        await request.response.close();
+        return;
+      }
+      if (path == '/btdocker/compose/create_async') {
+        request.response.write(
+          jsonEncode({
+            'status': true,
+            'msg': {'task_id': 'dc_1', 'status': 'deploying'},
+          }),
+        );
+        await request.response.close();
+        return;
+      }
+      if (path == '/btdocker/compose/task_logs') {
+        request.response.write(
+          jsonEncode({
+            'status': true,
+            'msg': {
+              'task_id': 'dc_1',
+              'status': 'success',
+              'logs': 'deploy done',
+              'result_msg': 'ok',
+              'error_msg': '',
+            },
+          }),
+        );
+        await request.response.close();
+        return;
+      }
+      if (path == '/btdocker/compose/compose_project_list') {
+        request.response.write(
+          jsonEncode({
+            'status': true,
+            'msg': [
+              {
+                'id': 5,
+                'name': 'web',
+                'remark': 'web stack',
+                'run_status': 'running',
+                'template_id': 3,
+                'time': 1765000000,
+              },
+            ],
+          }),
+        );
+        await request.response.close();
+        return;
+      }
       if (path.startsWith('/btdocker/')) {
         request.response.write(jsonEncode({'status': true, 'msg': 'ok'}));
         await request.response.close();
@@ -242,6 +333,49 @@ void main() {
               },
             ]),
           );
+        case 'get_https_settings':
+          if (httpsSettingsNotFound) {
+            request.response.statusCode = 404;
+            request.response.write(
+              jsonEncode({'status': false, 'msg': 'Not Found'}),
+            );
+          } else if (httpsSettingsFail) {
+            request.response.write(
+              jsonEncode({'status': false, 'msg': '接口不存在'}),
+            );
+          } else if (httpsPartial) {
+            request.response.write(
+              jsonEncode({
+                'status': true,
+                'data': {'https_mode': 1},
+              }),
+            );
+          } else if (httpsSettingsError) {
+            request.response.write(
+              jsonEncode({'status': false, 'msg': '权限不足'}),
+            );
+          } else {
+            request.response.write(
+              jsonEncode({
+                'status': true,
+                'data': {'https_mode': 1, 'http2https': 0},
+              }),
+            );
+          }
+        case 'get_https_mode':
+          if (httpsModeFail) {
+            request.response.write(
+              jsonEncode({'status': false, 'msg': '读取失败'}),
+            );
+          } else {
+            request.response.write(
+              jsonEncode({'status': true, 'msg': true}),
+            );
+          }
+        case 'set_https_mode':
+          request.response.write(jsonEncode({'status': true, 'msg': 'ok'}));
+        case 'set_global_http2https':
+          request.response.write(jsonEncode({'status': true, 'msg': 'ok'}));
         case 'GetInfo':
           request.response.write(
             jsonEncode({
@@ -256,6 +390,34 @@ void main() {
               ['users'],
               ['orders'],
             ]),
+          );
+        case 'GetMySQLInfo':
+          request.response.write(
+            jsonEncode({
+              'status': true,
+              'msg': {'datadir': '/www/server/data', 'port': '3306'},
+            }),
+          );
+        case 'BinLog':
+          request.response.write(
+            jsonEncode({
+              'status': true,
+              'msg': {'binlog_status': true, 'size': 123456},
+            }),
+          );
+        case 'GetMySQLBinlogs':
+          request.response.write(
+            jsonEncode({
+              'status': true,
+              'msg': [
+                {
+                  'name': 'mysql-bin.000001',
+                  'path': '/www/server/data/mysql-bin.000001',
+                  'size': 1024,
+                  'current': true,
+                },
+              ],
+            }),
           );
         case 'GetRunStatus':
           request.response.write(
@@ -800,5 +962,174 @@ void main() {
     expect(requests.last.body['disable_domain'], '1');
     expect(requests.last.body['wordpress_port'], '8080');
     expect(requests.last.body['memory_limit'], '512');
+  });
+
+  test('database info exposes binlog status and files', () async {
+    final api = BaotaDatabaseApi(client);
+
+    final info = await api.getMysqlInfo();
+    expect(info['datadir'], '/www/server/data');
+    expect(info['port'], '3306');
+
+    final status = await api.getBinlogStatus();
+    expect(status.enabled, isTrue);
+    expect(status.sizeBytes, 123456);
+
+    final files = await api.getBinlogFiles();
+    expect(files.single.name, 'mysql-bin.000001');
+    expect(files.single.sizeBytes, 1024);
+    expect(files.single.current, isTrue);
+  });
+
+  test('docker container logs and compose templates parse responses', () async {
+    final api = BaotaDockerApi(client);
+
+    final logs = await api.getContainerLogs(id: 'abc', tail: 100, search: 'err');
+    expect(logs, 'line one\nline two');
+    expect(requests.last.query['id'], 'abc');
+    expect(requests.last.query['tail'], '100');
+    expect(requests.last.query['search'], 'err');
+
+    final templates = await api.listComposeTemplates();
+    expect(templates.single.id, '3');
+    expect(templates.single.name, 'web');
+    expect(templates.single.remark, 'web stack');
+
+    final content = await api.getComposeTemplate('3');
+    expect(content, contains('nginx'));
+
+    await api.addComposeTemplate(
+      name: 'cache',
+      data: 'services: {}',
+      remark: 'cache stack',
+    );
+    expect(requests.last.body['name'], 'cache');
+    expect(requests.last.body['remark'], 'cache stack');
+
+    await api.editComposeTemplate(
+      id: '3',
+      name: 'web',
+      data: 'services: {}',
+      remark: 'updated',
+    );
+    expect(requests.last.body['id'], '3');
+
+    await api.removeComposeTemplate('3');
+    expect(requests.last.body['template_id'], '3');
+
+    final task = await api.createComposeProject(
+      templateId: '3',
+      projectName: 'web',
+      remark: 'demo',
+    );
+    expect(task.taskId, 'dc_1');
+
+    final state = await api.getComposeTaskLogs(task.taskId);
+    expect(state.isSuccess, isTrue);
+    expect(state.logs, 'deploy done');
+  });
+
+  test('compose projects expose status and lifecycle actions', () async {
+    final api = BaotaDockerApi(client);
+    final projects = await api.listComposeProjects();
+    expect(projects.single.name, 'web');
+    expect(projects.single.remark, 'web stack');
+    expect(projects.single.isRunning, isTrue);
+    expect(projects.single.templateId, '3');
+
+    await api.operateComposeProject('5', 'stop');
+    expect(requests.last.body['project_id'], '5');
+    expect(requests.last.body['status'], 'stop');
+
+    await api.removeComposeProject('5');
+    expect(requests.last.body['project_id'], '5');
+  });
+
+  test('global https settings parse and toggle', () async {
+    final api = BaotaHttpsApi(client);
+    final settings = await api.getSettings();
+    expect(settings.strictMode, isTrue);
+    expect(settings.globalRedirect, isFalse);
+
+    await api.setStrictMode(false);
+    expect(requests.last.action, 'set_https_mode');
+    expect(requests.last.body['status'], '0');
+
+    await api.setGlobalRedirect(true);
+    expect(requests.last.action, 'set_global_http2https');
+    expect(requests.last.body['status'], '1');
+  });
+
+  test('global https falls back only when the settings endpoint is missing', () async {
+    final api = BaotaHttpsApi(client);
+
+    httpsSettingsFail = true;
+    final fallback = await api.getSettings();
+    expect(fallback.strictMode, isTrue);
+    expect(fallback.globalRedirectKnown, isFalse);
+    expect(
+      requests.map((request) => request.action),
+      contains('get_https_mode'),
+    );
+
+    requests.clear();
+    httpsSettingsFail = false;
+    httpsSettingsNotFound = true;
+    final notFoundFallback = await api.getSettings();
+    expect(notFoundFallback.strictMode, isTrue);
+    expect(notFoundFallback.globalRedirectKnown, isFalse);
+    expect(
+      requests.map((request) => request.action),
+      contains('get_https_mode'),
+    );
+    httpsSettingsNotFound = false;
+
+    httpsPartial = true;
+    final partial = await api.getSettings();
+    expect(partial.strictMode, isTrue);
+    expect(partial.strictModeKnown, isTrue);
+    expect(partial.globalRedirectKnown, isFalse);
+    httpsPartial = false;
+
+    final missingStrict = BaotaHttpsSettings.fromJson({'http2https': 1});
+    expect(missingStrict.strictModeKnown, isFalse);
+    expect(missingStrict.globalRedirect, isTrue);
+
+    final nullRedirect = BaotaHttpsSettings.fromJson({
+      'https_mode': 1,
+      'http2https': null,
+    });
+    expect(nullRedirect.strictModeKnown, isTrue);
+    expect(nullRedirect.globalRedirectKnown, isFalse);
+
+    final invalid = BaotaHttpsSettings.fromJson({
+      'https_mode': '',
+      'http2https': <String, Object?>{},
+    });
+    expect(invalid.strictModeKnown, isFalse);
+    expect(invalid.globalRedirectKnown, isFalse);
+
+    final stringFlags = BaotaHttpsSettings.fromJson({
+      'https_mode': 'true',
+      'http2https': 'off',
+    });
+    expect(stringFlags.strictMode, isTrue);
+    expect(stringFlags.globalRedirect, isFalse);
+    expect(stringFlags.strictModeKnown, isTrue);
+    expect(stringFlags.globalRedirectKnown, isTrue);
+
+    requests.clear();
+    httpsSettingsFail = false;
+    httpsSettingsError = true;
+    await expectLater(api.getSettings(), throwsA(anything));
+    expect(
+      requests.map((request) => request.action),
+      isNot(contains('get_https_mode')),
+    );
+
+    httpsSettingsError = false;
+    httpsModeFail = true;
+    httpsSettingsFail = true;
+    await expectLater(api.getSettings(), throwsA(anything));
   });
 }

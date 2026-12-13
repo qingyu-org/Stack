@@ -197,6 +197,32 @@ class BaotaDatabaseApi {
     return _messageValue(data)?.toString() ?? '';
   }
 
+  /// MySQL 数据目录与端口。
+  Future<Map<String, String>> getMysqlInfo() async {
+    final data = await _client.post(databasePath, {
+      'action': 'GetMySQLInfo',
+    }, false);
+    return _stringMap(_messageMap(data) ?? data);
+  }
+
+  /// 二进制日志开关与总大小。
+  Future<BaotaBinlogStatus> getBinlogStatus() async {
+    final data = await _client.post(databasePath, {
+      'action': 'BinLog',
+      'status': 1,
+    }, false);
+    return BaotaBinlogStatus.fromJson(_messageMap(data) ?? data);
+  }
+
+  /// 二进制日志文件列表。
+  Future<List<BaotaBinlogFile>> getBinlogFiles() async {
+    final data = await _client.post(databasePath, {
+      'action': 'GetMySQLBinlogs',
+    }, false);
+    final raw = _messageValue(data) ?? data;
+    return BaotaBinlogFile.listFromJson(raw);
+  }
+
   /// 清理 [days] 天之前的二进制日志。
   Future<void> clearBinlog(int days) async {
     await _client.post(databasePath, {

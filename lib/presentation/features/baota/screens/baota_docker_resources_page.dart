@@ -18,6 +18,8 @@ import '../../../common/components/panel_list_skeleton.dart';
 import '../../../common/components/status_pill.dart';
 import '../providers/baota_providers.dart';
 import '../widgets/baota_state_views.dart';
+import 'baota_compose_deploy_page.dart';
+import 'baota_compose_templates_page.dart';
 import 'baota_docker_app_store_page.dart';
 
 enum _ResourceTab { images, volumes, networks, projects }
@@ -50,7 +52,7 @@ class _BaotaDockerResourcesPageState
       case _ResourceTab.networks:
         ref.invalidate(baotaDockerNetworksProvider(widget.serverId));
       case _ResourceTab.projects:
-        ref.invalidate(baotaDockerProjectsProvider(widget.serverId));
+        ref.invalidate(baotaComposeProjectsProvider(widget.serverId));
     }
   }
 
@@ -73,7 +75,7 @@ class _BaotaDockerResourcesPageState
         case _ResourceTab.networks:
           await ref.read(baotaDockerNetworksProvider(widget.serverId).future);
         case _ResourceTab.projects:
-          await ref.read(baotaDockerProjectsProvider(widget.serverId).future);
+          await ref.read(baotaComposeProjectsProvider(widget.serverId).future);
       }
     } catch (_) {
       // 错误状态由列表自身展示。
@@ -101,6 +103,47 @@ class _BaotaDockerResourcesPageState
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  Future<void> _openComposeDeploy() async {
+    final deployed = await Navigator.of(context).push<bool>(
+      CupertinoPageRoute<bool>(
+        builder: (_) => BaotaComposeDeployPage(serverId: widget.serverId),
+      ),
+    );
+    if (deployed == true && mounted) _refresh();
+  }
+
+  Future<void> _openComposeTemplates() async {
+    await Navigator.of(context).push(
+      CupertinoPageRoute<void>(
+        builder: (_) => BaotaComposeTemplatesPage(serverId: widget.serverId),
+      ),
+    );
+    if (mounted) _refresh();
+  }
+
+  Future<void> _operateProject(
+    BaotaDockerProject project,
+    String operation,
+  ) async {
+    await _runAction(
+      (api) => api.operateComposeProject(project.id, operation),
+    );
+  }
+
+  Future<void> _removeProject(BaotaDockerProject project) async {
+    final l10n = context.l10n;
+    final confirmed = await showAppConfirmSheet(
+      context,
+      title: l10n.common_delete,
+      content: l10n.baota_composeDeleteProjectConfirm(project.name),
+      icon: TablerIcons.trash,
+      destructive: true,
+      confirmText: l10n.common_delete,
+    );
+    if (!confirmed) return;
+    await _runAction((api) => api.removeComposeProject(project.id));
   }
 
   Future<void> _pruneImages() async {
@@ -364,17 +407,33 @@ class _BaotaDockerResourcesPageState
         ),
       ),
       _ResourceTab.projects => _AsyncList<BaotaDockerProject>(
-        provider: ref.watch(baotaDockerProjectsProvider(widget.serverId)),
+        provider: ref.watch(baotaComposeProjectsProvider(widget.serverId)),
         onRetry: _invalidateCurrent,
         emptyIcon: TablerIcons.stack_2,
         emptyTitle: context.l10n.baota_dockerProjectsEmpty,
-        itemBuilder: (project) => _ResourceCard(
-          icon: TablerIcons.stack_2,
-          title: project.name,
-          subtitle: project.templateId.isEmpty
-              ? ''
-              : context.l10n.baota_dockerProjectTemplate(project.templateId),
-          trailing: '#${project.id}',
+        header: Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            _SectionAction(
+              icon: TablerIcons.file_code,
+              label: context.l10n.baota_composeTemplates,
+              color: CupertinoColors.systemIndigo.resolveFrom(context),
+              onTap: _busy ? null : _openComposeTemplates,
+            ),
+            const SizedBox(width: 8),
+            _SectionAction(
+              icon: TablerIcons.plus,
+              label: context.l10n.baota_composeNew,
+              color: CupertinoColors.activeBlue.resolveFrom(context),
+              onTap: _busy ? null : _openComposeDeploy,
+            ),
+          ],
+        ),
+        itemBuilder: (project) => _ComposeProjectCard(
+          project: project,
+          busy: _busy,
+          onOperate: (operation) => _operateProject(project, operation),
+          onRemove: () => _removeProject(project),
         ),
       ),
     };
@@ -410,8 +469,12 @@ class _AsyncList<T> extends StatelessWidget {
         if (items.isEmpty) {
           return ListView(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(16, 40, 16, 32),
-            children: [AppEmptyState(icon: emptyIcon, title: emptyTitle)],
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+            children: [
+              if (header != null) ...[header!, const SizedBox(height: 8)],
+              const SizedBox(height: 32),
+              AppEmptyState(icon: emptyIcon, title: emptyTitle),
+            ],
           );
         }
         return ListView(
@@ -610,4 +673,175 @@ String _formatBytes(int bytes) {
   }
   final digits = value >= 100 || unit == 0 ? 0 : 1;
   return '${value.toStringAsFixed(digits)} ${units[unit]}';
+}
+
+class _ComposeProjectCard extends StatelessWidget {
+  const _ComposeProjectCard({
+    required this.project,
+    required this.busy,
+    required this.onOperate,
+    required this.onRemove,
+  });
+
+  final BaotaDockerProject project;
+  final bool busy;
+  final ValueChanged<String> onOperate;
+  final VoidCallback onRemove;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final running = project.isRunning;
+    final color = running == true
+        ? CupertinoColors.systemGreen.resolveFrom(context)
+        : running == false
+        ? AppColors.secondaryLabel(context)
+        : AppColors.tertiaryLabel(context);
+    return PanelListCard(
+      margin: const EdgeInsets.only(bottom: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Icon(TablerIcons.stack_2, size: 19, color: color),
+              ),
+              const SizedBox(width: 11),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      project.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.label(context),
+                      ),
+                    ),
+                    if (project.remark.isNotEmpty) ...[
+                      const SizedBox(height: 3),
+                      Text(
+                        project.remark,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          color: AppColors.secondaryLabel(context),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              StatusPill(
+                label: running == true
+                    ? l10n.baota_statusRunning
+                    : running == false
+                    ? l10n.baota_statusStopped
+                    : l10n.common_unknown,
+                active: running,
+                activeColor: color,
+                inactiveColor: color,
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(
+                child: _ProjectAction(
+                  icon: running == true
+                      ? TablerIcons.player_stop
+                      : TablerIcons.player_play,
+                  label: running == true
+                      ? l10n.containers_stop
+                      : l10n.containers_start,
+                  color: running == true
+                      ? CupertinoColors.systemRed.resolveFrom(context)
+                      : CupertinoColors.systemGreen.resolveFrom(context),
+                  onTap: busy || running == null
+                      ? null
+                      : () => onOperate(running ? 'stop' : 'start'),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _ProjectAction(
+                  icon: TablerIcons.refresh,
+                  label: l10n.containers_restart,
+                  color: CupertinoColors.activeBlue.resolveFrom(context),
+                  onTap: busy ? null : () => onOperate('restart'),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _ProjectAction(
+                  icon: TablerIcons.trash,
+                  label: l10n.common_delete,
+                  color: CupertinoColors.systemRed.resolveFrom(context),
+                  onTap: busy ? null : onRemove,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ProjectAction extends StatelessWidget {
+  const _ProjectAction({
+    required this.icon,
+    required this.label,
+    required this.color,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final Color color;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final effective = onTap == null ? AppColors.tertiaryLabel(context) : color;
+    return CupertinoButton(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      minimumSize: Size.zero,
+      color: effective.withValues(alpha: 0.1),
+      disabledColor: CupertinoColors.systemGrey.withValues(alpha: 0.08),
+      borderRadius: BorderRadius.circular(9),
+      onPressed: onTap,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(icon, size: 13, color: effective),
+          const SizedBox(width: 4),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: effective,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

@@ -21,6 +21,7 @@ import '../../common/components/panel_file_path_bar.dart';
 import '../../common/components/skeleton_item.dart';
 import '../../common/file/panel_file_source.dart';
 import '../../common/file/panel_files_controller.dart';
+import '../../common/file/file_image_preview_page.dart';
 
 /// 宝塔与 SSH 共用的文件管理界面。
 ///
@@ -56,6 +57,7 @@ class PanelFilesLabels {
     this.empty = 'Empty directory',
     this.loadFailed = 'Failed to load directory',
     this.edit = 'Edit',
+    this.preview = 'Preview',
     this.download = 'Download',
     this.rename = 'Rename',
     this.delete = 'Delete',
@@ -105,6 +107,7 @@ class PanelFilesLabels {
   final String empty;
   final String loadFailed;
   final String edit;
+  final String preview;
   final String download;
   final String rename;
   final String delete;
@@ -318,6 +321,12 @@ class _PanelFilesViewState extends ConsumerState<PanelFilesView>
       title: entry.name,
       subtitle: entry.path,
       actions: [
+        if (editable || _isImage(entry.name))
+          AppChoiceAction(
+            label: _labels.preview,
+            icon: TablerIcons.eye,
+            value: 'preview',
+          ),
         if (editable)
           AppChoiceAction(
             label: _labels.edit,
@@ -371,6 +380,8 @@ class _PanelFilesViewState extends ConsumerState<PanelFilesView>
     );
     if (!mounted || action == null) return;
     switch (action) {
+      case 'preview':
+        await _preview(entry);
       case 'edit':
         await _edit(entry);
       case 'download':
@@ -388,6 +399,76 @@ class _PanelFilesViewState extends ConsumerState<PanelFilesView>
       case 'delete':
         await _delete(entry);
     }
+  }
+
+  Future<void> _preview(PanelFileEntry entry) async {
+    if (_isImage(entry.name)) {
+      if (entry.size > 30 * 1024 * 1024) {
+        showAppErrorToast(_labels.tooLarge);
+        return;
+      }
+      _setBusy(entry.path, true);
+      try {
+        final tempDir = await getTemporaryDirectory();
+        final safeName = entry.name.replaceAll(RegExp(r'[/\\]'), '_');
+        final localPath =
+            '${tempDir.path}/panel_preview_'
+            '${DateTime.now().microsecondsSinceEpoch}_$safeName';
+        await widget.source.download(entry.path, localPath);
+        if (!mounted) return;
+        await Navigator.of(context).push(
+          CupertinoPageRoute<void>(
+            builder: (_) => FileImagePreviewPage(
+              title: entry.name,
+              localPath: localPath,
+            ),
+          ),
+        );
+      } catch (error) {
+        _showError(_labels.openFailed, error);
+      } finally {
+        _setBusy(entry.path, false);
+      }
+      return;
+    }
+    if (entry.size > widget.source.maxEditBytes) {
+      showAppErrorToast(_labels.tooLarge);
+      return;
+    }
+    _setBusy(entry.path, true);
+    try {
+      final body = await widget.source.read(entry.path);
+      if (!mounted) return;
+      final extension = entry.name.contains('.')
+          ? entry.name.split('.').last.toLowerCase()
+          : null;
+      await showAppCodeEditorSheet(
+        context,
+        title: entry.name,
+        subtitle: entry.path,
+        initialContent: body.text,
+        language: extension,
+        readOnly: true,
+      );
+    } catch (error) {
+      _showError(_labels.openFailed, error);
+    } finally {
+      _setBusy(entry.path, false);
+    }
+  }
+
+  static bool _isImage(String name) {
+    final extension = name.contains('.')
+        ? name.split('.').last.toLowerCase()
+        : '';
+    return const {
+      'jpg',
+      'jpeg',
+      'png',
+      'gif',
+      'webp',
+      'bmp',
+    }.contains(extension);
   }
 
   Future<void> _edit(PanelFileEntry entry) async {
