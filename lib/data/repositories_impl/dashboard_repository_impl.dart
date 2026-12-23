@@ -56,8 +56,12 @@ class DashboardRepositoryImpl implements DashboardRepository {
 @Riverpod(dependencies: [activeServerId])
 Future<DashboardRepository> dashboardRepository(Ref ref) async {
   final serverId = ref.watch(activeServerIdProvider);
+  final overrideType = ref.watch(activePanelTypeProvider);
   final server = await ref.watch(serverRepositoryProvider).find(serverId);
-  if (server != null && server.panelType == PanelType.baota) {
+  final useBaota =
+      overrideType == PanelType.baota ||
+      (overrideType == null && server?.panelType == PanelType.baota);
+  if (server != null && useBaota) {
     final client = await ref.watch(baotaClientProvider(serverId).future);
     return BaotaDashboardRepository(
       BaotaApi(client),

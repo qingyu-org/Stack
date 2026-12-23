@@ -30,7 +30,7 @@ class MetricsServerCard extends ConsumerWidget {
     this.titleOverride,
     this.subtitleOverride,
     this.titleBadge,
-    this.showIpButton = true,
+    this.showIpButton = false,
   });
 
   final Server server;
@@ -65,7 +65,7 @@ class MetricsServerCard extends ConsumerWidget {
                 ip: base.ipV4Addr,
                 fallback: base.platform,
               ));
-    final showIp = ref.watch(serverIpVisibleProvider(server.id));
+    final showIp = ref.watch(serverIpVisibleAllProvider);
     final hasAddress = containsServerAddress('$title $subtitle');
 
     return DecoratedBox(

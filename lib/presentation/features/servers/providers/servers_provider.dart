@@ -23,6 +23,7 @@ import '../../../../domain/entities/panel_node.dart';
 import '../../../../domain/entities/panel_probe_result.dart';
 import '../../../../domain/entities/panel_type.dart';
 import '../../../../domain/entities/server.dart';
+import '../../../../domain/entities/server_connection_config.dart';
 import '../../../../domain/repositories/server_repository.dart';
 import '../../settings/providers/app_settings_provider.dart';
 import 'node_selection_provider.dart';
@@ -73,9 +74,7 @@ class ServersNotifier extends _$ServersNotifier {
     ref.onDispose(() => disposed = true);
     try {
       final targets = servers
-          .where(
-            (server) => server.panelType == PanelType.baota && server.id > 0,
-          )
+          .where((server) => server.baotaEnabled && server.id > 0)
           .toList(growable: false);
       if (targets.isEmpty) {
         await storage.setString(markerKey, markerValue);
@@ -87,37 +86,55 @@ class ServersNotifier extends _$ServersNotifier {
       var succeeded = 0;
       var changed = false;
       for (final server in targets) {
-        final apiKey = await storage.getApiKey(server.id);
+        final apiKey = await storage.getPanelApiKey(
+          server.id,
+          PanelType.baota,
+        );
         if (apiKey == null || apiKey.isEmpty) continue;
         attempted++;
         BaotaClient? client;
         try {
           client = await createBaotaProbeClient(
             host: server.host,
-            port: server.port,
+            port: server.baotaPort,
             apiKey: apiKey,
-            isHttps: server.isHttps,
+            isHttps: server.baotaIsHttps,
             requestTimeoutSeconds: settings.requestTimeoutSeconds,
             customHeaders: settings.customHeaders,
-            allowInsecureConnections: server.allowInsecureConnections,
+            allowInsecureConnections: server.baotaAllowInsecureConnections,
           );
           final probe = await BaotaProbeService.detect(BaotaApi(client));
           succeeded++;
-          if (probe.edition == PanelEdition.unknown &&
-              server.panelEdition != PanelEdition.unknown) {
-            continue;
+          if (server.panelType == PanelType.baota) {
+            if (probe.edition == PanelEdition.unknown &&
+                server.panelEdition != PanelEdition.unknown) {
+              continue;
+            }
+            if (probe.edition == server.panelEdition &&
+                probe.panelVersion == server.panelVersion) {
+              continue;
+            }
+            server
+              ..isPro = probe.isPro
+              ..nodes = probe.nodes
+              ..proCheckedAt = DateTime.now()
+              ..panelVersion = probe.panelVersion
+              ..panelProductName = probe.panelProductName
+              ..panelEdition = probe.edition;
+          } else {
+            if (probe.edition == PanelEdition.unknown &&
+                server.baotaPanelEdition != PanelEdition.unknown) {
+              continue;
+            }
+            if (probe.edition == server.baotaPanelEdition &&
+                probe.panelVersion == server.baotaPanelVersion) {
+              continue;
+            }
+            server
+              ..baotaIsPro = probe.isPro
+              ..baotaPanelVersion = probe.panelVersion
+              ..baotaPanelEdition = probe.edition;
           }
-          if (probe.edition == server.panelEdition &&
-              probe.panelVersion == server.panelVersion) {
-            continue;
-          }
-          server
-            ..isPro = probe.isPro
-            ..nodes = probe.nodes
-            ..proCheckedAt = DateTime.now()
-            ..panelVersion = probe.panelVersion
-            ..panelProductName = probe.panelProductName
-            ..panelEdition = probe.edition;
           await repo.update(server);
           changed = true;
         } catch (_) {
@@ -220,6 +237,210 @@ class ServersNotifier extends _$ServersNotifier {
       unawaited(_syncServerWidgetData(repo, servers));
       return servers;
     });
+  }
+
+  /// 新增或更新一台启用了任意 1～3 种连接方式的服务器。
+  ///
+  /// 所有启用的连接方式都会先由调用方完成连通性测试，并在这里一起写入
+  /// 服务器元数据与安全存储中的凭据。
+  Future<int> saveServerWithConnections({
+    required int? serverId,
+    required ServerConnectionConfig config,
+  }) async {
+    final repo = ref.read(serverRepositoryProvider);
+    final primaryType = config.onePanelEnabled
+        ? PanelType.onePanel
+        : (config.baotaEnabled ? PanelType.baota : PanelType.bareMetal);
+    final primaryPort = switch (primaryType) {
+      PanelType.onePanel => config.onePanelPort,
+      PanelType.baota => config.baotaPort,
+      PanelType.bareMetal => config.sshPort,
+    };
+    final primaryHttps = switch (primaryType) {
+      PanelType.onePanel => config.onePanelIsHttps,
+      PanelType.baota => config.baotaIsHttps,
+      PanelType.bareMetal => false,
+    };
+    final primaryInsecure = switch (primaryType) {
+      PanelType.onePanel => config.onePanelAllowInsecureConnections,
+      PanelType.baota => config.baotaAllowInsecureConnections,
+      PanelType.bareMetal => false,
+    };
+
+    List<PanelNode> oldNodes = const [];
+    late Server server;
+    PanelType? previousPrimaryType;
+    var previousSshEnabled = false;
+    if (serverId == null) {
+      server = Server();
+    } else {
+      final existing = await repo.find(serverId);
+      if (existing == null) {
+        throw StateError(
+          ref.read(appLocalizationsProvider).common_serverNotFound,
+        );
+      }
+      oldNodes = [for (final node in existing.nodes) node];
+      previousPrimaryType = existing.panelType;
+      previousSshEnabled = existing.sshEnabled;
+      server = existing;
+    }
+
+    server
+      ..name = config.name.isEmpty ? null : config.name
+      ..host = config.host
+      ..panelType = primaryType
+      ..port = primaryPort
+      ..isHttps = primaryHttps
+      ..allowInsecureConnections = primaryInsecure
+      ..sshEnabled = config.sshEnabled
+      ..sshPort = config.sshPort
+      ..sshUsername = config.sshUsername
+      ..sshAuthType = config.sshAuthType
+      ..onePanelEnabled = config.onePanelEnabled
+      ..onePanelPort = config.onePanelPort
+      ..onePanelIsHttps = config.onePanelIsHttps
+      ..onePanelAllowInsecureConnections =
+          config.onePanelAllowInsecureConnections
+      ..baotaEnabled = config.baotaEnabled
+      ..baotaPort = config.baotaPort
+      ..baotaIsHttps = config.baotaIsHttps
+      ..baotaAllowInsecureConnections = config.baotaAllowInsecureConnections
+      ..onePanelEditionOverride = config.onePanelEditionOverride
+      ..baotaEditionOverride = config.baotaEditionOverride;
+    server.editionOverride = switch (primaryType) {
+      PanelType.onePanel => config.onePanelEditionOverride,
+      PanelType.baota => config.baotaEditionOverride,
+      PanelType.bareMetal => PanelEditionOverride.auto,
+    };
+    server.sshHostKey = config.sshEnabled ? config.sshHostKey : '';
+
+    final now = DateTime.now();
+    final onePanelProbe = config.onePanelProbe;
+    if (onePanelProbe != null) {
+      server
+        ..onePanelPanelEdition = onePanelProbe.edition
+        ..onePanelPanelVersion = onePanelProbe.panelVersion
+        ..onePanelIsPro = onePanelProbe.isPro;
+    }
+    final baotaProbe = config.baotaProbe;
+    if (baotaProbe != null) {
+      server
+        ..baotaPanelEdition = baotaProbe.edition
+        ..baotaPanelVersion = baotaProbe.panelVersion
+        ..baotaIsPro = baotaProbe.isPro;
+    }
+
+    if (primaryType == PanelType.onePanel) {
+      if (onePanelProbe != null) {
+        server
+          ..isPro = onePanelProbe.isPro
+          ..nodes = onePanelProbe.nodes
+          ..proCheckedAt = now
+          ..panelVersion = onePanelProbe.panelVersion
+          ..panelProductName = onePanelProbe.panelProductName
+          ..panelEdition = onePanelProbe.edition;
+      } else if (serverId == null) {
+        server
+          ..isPro = false
+          ..nodes = [PanelNode.local()]
+          ..panelEdition = PanelEdition.community
+          ..panelProductName = '1Panel';
+      } else if (previousPrimaryType != PanelType.onePanel) {
+        server
+          ..isPro = server.onePanelIsPro
+          ..nodes = [PanelNode.local()]
+          ..panelVersion = server.onePanelPanelVersion
+          ..panelProductName = '1Panel'
+          ..panelEdition = server.onePanelPanelEdition;
+      }
+    } else if (primaryType == PanelType.baota) {
+      if (baotaProbe != null) {
+        server
+          ..isPro = baotaProbe.isPro
+          ..nodes = baotaProbe.nodes
+          ..proCheckedAt = now
+          ..panelVersion = baotaProbe.panelVersion
+          ..panelProductName = baotaProbe.panelProductName
+          ..panelEdition = baotaProbe.edition;
+      } else if (serverId == null) {
+        server
+          ..isPro = false
+          ..nodes = [PanelNode.local()]
+          ..panelEdition = PanelEdition.basic
+          ..panelProductName = '宝塔面板';
+      } else if (previousPrimaryType != PanelType.baota) {
+        server
+          ..isPro = server.baotaIsPro
+          ..nodes = [PanelNode.local()]
+          ..panelVersion = server.baotaPanelVersion
+          ..panelProductName = '宝塔面板'
+          ..panelEdition = server.baotaPanelEdition;
+      }
+    }
+
+    if (!config.onePanelEnabled) {
+      server
+        ..onePanelPanelEdition = PanelEdition.unknown
+        ..onePanelPanelVersion = ''
+        ..onePanelIsPro = false;
+    }
+    if (!config.baotaEnabled) {
+      server
+        ..baotaPanelEdition = PanelEdition.unknown
+        ..baotaPanelVersion = ''
+        ..baotaIsPro = false;
+    }
+
+    if (serverId == null) {
+      server = await repo.addConfigured(
+        server,
+        sshCredentials: config.sshCredentials,
+        onePanelApiKey: config.onePanelApiKey,
+        baotaApiKey: config.baotaApiKey,
+      );
+    } else {
+      await repo.update(server);
+      if (config.sshEnabled) {
+        if (config.sshCredentials != null) {
+          await repo.saveSshCredentials(server.id, config.sshCredentials!);
+        }
+      } else {
+        await repo.deleteSshCredentials(server.id);
+      }
+      if (config.onePanelEnabled) {
+        if (config.onePanelApiKey.isNotEmpty) {
+          await repo.savePanelApiKey(
+            server.id,
+            PanelType.onePanel,
+            config.onePanelApiKey,
+          );
+        }
+      } else {
+        await repo.deletePanelApiKey(server.id, PanelType.onePanel);
+      }
+      if (config.baotaEnabled) {
+        if (config.baotaApiKey.isNotEmpty) {
+          await repo.savePanelApiKey(
+            server.id,
+            PanelType.baota,
+            config.baotaApiKey,
+          );
+        }
+      } else {
+        await repo.deletePanelApiKey(server.id, PanelType.baota);
+      }
+    }
+
+    _invalidateNodeClients(server.id, [...oldNodes, ...server.nodes]);
+    ref.invalidate(activeNodeControllerProvider(server.id));
+    if (config.sshEnabled || previousSshEnabled) {
+      ref.read(sshConnectionManagerProvider).invalidate(server.id);
+    }
+    final servers = await repo.list();
+    state = AsyncValue.data(servers);
+    unawaited(_syncServerWidgetData(repo, servers));
+    return server.id;
   }
 
   Future<void> removeServer(int id) async {
@@ -333,7 +554,11 @@ class ServersNotifier extends _$ServersNotifier {
     final settings = await ref.read(appSettingsControllerProvider.future);
     final apiKeys = <int, String>{};
     for (final server in servers) {
-      final apiKey = await repo.getApiKey(server.id);
+      final apiKey = server.onePanelEnabled
+          ? await repo.getApiKey(server.id)
+          : (server.baotaEnabled
+                ? await repo.getPanelApiKey(server.id, PanelType.baota)
+                : null);
       if (apiKey != null && apiKey.isNotEmpty) {
         apiKeys[server.id] = apiKey;
       }
@@ -365,7 +590,9 @@ final serverDashboardSnapshotProvider = FutureProvider.autoDispose
       final server = await ref.read(serverRepositoryProvider).find(serverId);
       final stopWatch = Stopwatch()..start();
       final Dashboard dashboard;
-      if (server != null && server.panelType == PanelType.baota) {
+      if (server != null &&
+          server.baotaEnabled &&
+          !server.onePanelEnabled) {
         final client = await ref.watch(baotaClientProvider(serverId).future);
         dashboard = await BaotaDashboardRepository(
           BaotaApi(client),

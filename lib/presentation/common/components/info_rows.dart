@@ -167,6 +167,7 @@ class ConfigRow extends StatelessWidget {
   final Widget? valueWidget;
   final TextStyle? valueStyle;
   final bool loading;
+  final bool compact;
 
   const ConfigRow({
     super.key,
@@ -179,12 +180,13 @@ class ConfigRow extends StatelessWidget {
     this.valueWidget,
     this.valueStyle,
     this.loading = false,
+    this.compact = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final content = Padding(
-      padding: const EdgeInsets.symmetric(vertical: 9),
+      padding: EdgeInsets.symmetric(vertical: compact ? 6 : 9),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -194,7 +196,7 @@ class ConfigRow extends StatelessWidget {
               label,
               textAlign: TextAlign.start,
               style: TextStyle(
-                fontSize: 13,
+                fontSize: compact ? 12 : 13,
                 color: AppColors.secondaryLabel(context),
               ),
             ),
@@ -213,7 +215,7 @@ class ConfigRow extends StatelessWidget {
                         style:
                             valueStyle ??
                             TextStyle(
-                              fontSize: 13,
+                              fontSize: compact ? 12 : 13,
                               fontWeight: FontWeight.w700,
                               color: AppColors.label(context),
                             ),

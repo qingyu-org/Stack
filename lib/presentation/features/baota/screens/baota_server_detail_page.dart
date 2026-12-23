@@ -8,6 +8,7 @@ import '../../../common/components/floating_tab_bar.dart';
 import '../../../common/components/frosted_header.dart';
 import '../../../common/components/frosted_scaffold.dart';
 import '../../servers/providers/servers_provider.dart';
+import '../../servers/widgets/server_ip_visibility.dart';
 import '../../../common/file/panel_files_controller.dart';
 import '../widgets/baota_detail_menus.dart';
 import '../tabs/baota_containers_tab.dart';
@@ -43,6 +44,7 @@ class _BaotaServerDetailPageState extends ConsumerState<BaotaServerDetailPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final showIp = ref.watch(serverIpVisibleAllProvider);
     final servers = ref.watch(serversNotifierProvider).valueOrNull;
     var title = 'Baota';
     if (servers != null) {
@@ -149,11 +151,15 @@ class _BaotaServerDetailPageState extends ConsumerState<BaotaServerDetailPage> {
             left: 0,
             right: 0,
             child: FrostedHeader(
-              title: title,
+              title: showIp ? title : maskServerAddress(title),
               onBack: () => Navigator.of(context).maybePop(),
               rightAvoidance: 92,
               trailingBuilder: (isDark, isOverlapping) {
                 return switch (_selectedIndex) {
+                  0 => ServerIpVisibilityHeaderButton(
+                    isDark: isDark,
+                    isOverlapping: isOverlapping,
+                  ),
                   1 => BaotaSitesOverlayMenu(
                     serverId: widget.serverId,
                     isDark: isDark,

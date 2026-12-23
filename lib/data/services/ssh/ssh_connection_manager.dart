@@ -55,7 +55,7 @@ class SshConnectionManager {
     if (server == null) {
       throw const SshConnectionException('服务器不存在');
     }
-    if (!server.isSshServer) {
+    if (!server.sshEnabled) {
       throw const SshConnectionException('该服务器不是 SSH 服务器');
     }
     final credentials = await _repository.getSshCredentials(serverId);

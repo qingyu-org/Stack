@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import '../../../../core/localization/l10n_x.dart';
+import '../../../../data/api/baota/baota_plugin_call.dart';
 import '../../../common/components/app_empty_state.dart';
 import '../../../common/components/panel_list_skeleton.dart';
 
@@ -16,8 +17,12 @@ class BaotaErrorView extends StatelessWidget {
   Widget build(BuildContext context) {
     final message = error.toString();
     final normalized = message.toLowerCase();
+    // 插件未安装 / 面板不支持该接口 / 返回空响应：都属于“能力不可用”，
+    // 用插件图标展示，不当成面板故障。
     final isUnsupported =
+        error is BaotaPluginUnavailable ||
         normalized.contains('不支持') ||
+        normalized.contains('返回空响应') ||
         normalized.contains('not support') ||
         normalized.contains('unsupported');
 

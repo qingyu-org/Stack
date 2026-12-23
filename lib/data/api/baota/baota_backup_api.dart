@@ -1,4 +1,5 @@
 import '../../../core/network/baota_client.dart';
+import '../../../core/network/network_exceptions.dart';
 import '../../dto/baota/baota_extra_dtos.dart';
 import 'baota_file_api.dart';
 
@@ -33,6 +34,9 @@ class BaotaBackupApi {
 
   /// 下载备份文件到本地路径。
   Future<void> downloadBackup(BaotaBackup backup, String savePath) {
+    if (backup.path.trim().isEmpty) {
+      throw const ApiFormatException('备份文件路径为空，无法下载');
+    }
     return BaotaFileApi(_client).download(backup.path, savePath);
   }
 

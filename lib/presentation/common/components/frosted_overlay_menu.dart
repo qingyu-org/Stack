@@ -391,8 +391,8 @@ class _FrostedOverlayMenuButtonState extends State<FrostedOverlayMenuButton>
 
 /// 一层菜单内的折叠子菜单。
 ///
-/// 子项不再另开浮层，而是在父项下方平滑展开；缩进和一条短引导线让层级
-/// 清楚，但视觉上仍然属于同一个面板。高度由外层面板的滚动区域接管。
+/// 子项不再另开浮层，而是在父项下方平滑展开；仅用缩进区分层级，
+/// 视觉上仍然属于同一个面板。高度由外层面板的滚动区域接管。
 class _InlineSubmenu extends StatelessWidget {
   const _InlineSubmenu({
     super.key,
@@ -409,10 +409,6 @@ class _InlineSubmenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final line = isDark
-        ? CupertinoColors.white.withValues(alpha: 0.16)
-        : CupertinoColors.black.withValues(alpha: 0.1);
-
     return AnimatedSize(
       duration: const Duration(milliseconds: 220),
       curve: Curves.easeOutCubic,
@@ -422,15 +418,7 @@ class _InlineSubmenu extends StatelessWidget {
           ? const SizedBox(width: double.infinity)
           : Padding(
               padding: const EdgeInsets.fromLTRB(14, 2, 10, 8),
-              child: Container(
-                decoration: BoxDecoration(
-                  border: Border(
-                    left: BorderSide(
-                      color: line.withValues(alpha: 0.35),
-                      width: 2,
-                    ),
-                  ),
-                ),
+              child: Padding(
                 padding: const EdgeInsets.only(left: 6),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,

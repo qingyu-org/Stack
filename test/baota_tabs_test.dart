@@ -83,6 +83,9 @@ class _TabRepository implements BaotaRepository {
   }
 
   @override
+  Future<void> deleteDockerContainer(BaotaDockerContainer container) async {}
+
+  @override
   Future<BaotaOverview> getOverview({String fallbackHostname = ''}) async =>
       const BaotaOverview();
 

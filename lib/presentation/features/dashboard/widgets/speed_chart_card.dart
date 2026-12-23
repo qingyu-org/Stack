@@ -58,10 +58,11 @@ class SpeedChartCard extends StatelessWidget {
       title: context.l10n.dashboard_realtimeSpeedTitle,
       icon: TablerIcons.chart_area_line,
       iconColor: CupertinoColors.activeBlue.resolveFrom(context),
+      compact: true,
       trailing: Wrap(
         alignment: WrapAlignment.end,
-        spacing: 12,
-        runSpacing: 6,
+        spacing: 10,
+        runSpacing: 4,
         children: [
           _LegendItem(
             color: CupertinoColors.systemBlue.resolveFrom(context),
@@ -78,12 +79,12 @@ class SpeedChartCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SizedBox(height: 8),
+          const SizedBox(height: 4),
           SizedBox(
-            height: 160,
+            height: 88,
             child: loading
                 ? const Center(
-                    child: SkeletonItem(width: double.infinity, height: 160),
+                    child: SkeletonItem(width: double.infinity, height: 88),
                   )
                 : ClipRect(
                     child: CustomPaint(
@@ -130,11 +131,11 @@ class _LegendItem extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Icon(icon, size: 13, color: color, semanticLabel: label),
-        const SizedBox(width: 4),
+        const SizedBox(width: 3),
         Text(
           label,
           style: TextStyle(
-            fontSize: 11,
+            fontSize: 10.5,
             fontWeight: FontWeight.w600,
             color: AppColors.secondaryLabel(context),
           ),

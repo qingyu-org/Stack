@@ -403,7 +403,7 @@ class _FileShareItem extends ConsumerWidget {
     final server = servers.where((s) => s.id == serverId).firstOrNull;
 
     if (server != null) {
-      final baseUrl = server.baseUrl.toString();
+      final baseUrl = server.onePanelBaseUrl.toString();
       final link = "$baseUrl/s/${share.code}";
       Clipboard.setData(ClipboardData(text: link));
       showAppSuccessToast(context.l10n.files_shareLinkCopied);

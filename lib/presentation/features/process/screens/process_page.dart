@@ -96,9 +96,9 @@ class _ProcessContentState extends ConsumerState<_ProcessContent> {
       }
 
       _channel = await ProcessApi.connectProcessWebSocket(
-        baseUrl: server.baseUrl.toString(),
+        baseUrl: server.onePanelBaseUrl.toString(),
         apiKey: apiKey,
-        allowInsecureConnections: server.allowInsecureConnections,
+        allowInsecureConnections: server.onePanelAllowInsecureConnections,
         operateNode: await ref.read(
           activeNodeControllerProvider(serverId).future,
         ),

@@ -5,7 +5,6 @@ import 'package:featherstack/core/network/baota_client.dart';
 import 'package:featherstack/data/api/baota/baota_acme_api.dart';
 import 'package:featherstack/data/api/baota/baota_backup_api.dart';
 import 'package:featherstack/data/api/baota/baota_database_api.dart';
-import 'package:featherstack/data/api/baota/baota_deployment_api.dart';
 import 'package:featherstack/data/api/baota/baota_docker_api.dart';
 import 'package:featherstack/data/api/baota/baota_firewall_api.dart';
 import 'package:featherstack/data/api/baota/baota_ftp_api.dart';
@@ -16,6 +15,7 @@ import 'package:featherstack/data/api/baota/baota_task_api.dart';
 import 'package:featherstack/data/api/baota/baota_site_extra_api.dart';
 import 'package:featherstack/data/api/baota/baota_ssl_dns_api.dart';
 import 'package:featherstack/data/dto/baota/baota_extra_dtos.dart';
+import 'package:featherstack/data/dto/baota/baota_resource_dtos.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _Record {
@@ -97,40 +97,6 @@ void main() {
           jsonEncode([
             {'id': 1, 'server_name': 'nextcloud', 'template_id': 2},
           ]),
-        );
-        await request.response.close();
-        return;
-      }
-      if (path == '/mod/docker/com/get_apps/stype') {
-        request.response.write(
-          jsonEncode({
-            'data': [
-              {
-                'appname': 'wordpress',
-                'apptitle': 'WordPress',
-                'apptype': 'BuildWebsite',
-                'appversion': [
-                  {
-                    'm_version': '6',
-                    's_version': ['7.2', '7.1'],
-                  },
-                ],
-                'depend': [
-                  {
-                    'appname': ['mysql'],
-                    'apptype': 'Database',
-                  },
-                ],
-                'env': [
-                  {'key': 'wordpress_port', 'type': 'port', 'desc': '端口'},
-                ],
-                'field': [
-                  {'attr': 'domain', 'name': '域名', 'type': 'textarea'},
-                  {'attr': 'allow_access', 'name': '允许访问', 'type': 'checkbox', 'default': true},
-                ],
-              },
-            ],
-          }),
         );
         await request.response.close();
         return;
@@ -331,6 +297,14 @@ void main() {
                 'msg': '正在打包',
                 'addtime': '2026-12-09 00:30:00',
               },
+              {
+                'id': 10,
+                'name': '安装[mysql-8.0]',
+                'status': 'error',
+                'progress': 30,
+                'msg': '编译失败',
+                'addtime': '2026-12-09 00:40:00',
+              },
             ]),
           );
         case 'get_https_settings':
@@ -528,7 +502,7 @@ void main() {
                 {
                   'id': 1,
                   'name': 'demo.example.com_2026-12-01.tar.gz',
-                  'path': '/www/backup/site/demo.example.com_2026-12-01.tar.gz',
+                  'filename': '/www/backup/site/demo.example.com_2026-12-01.tar.gz',
                   'size': '1.2 MB',
                   'addtime': '2026-12-01 10:00:00',
                   'type': 0,
@@ -640,6 +614,10 @@ void main() {
     expect(backups, hasLength(2));
     expect(backups.first.kind, BaotaBackupKind.site);
     expect(backups.first.targetName, 'demo.example.com');
+    expect(
+      backups.first.path,
+      '/www/backup/site/demo.example.com_2026-12-01.tar.gz',
+    );
     expect(backups.last.kind, BaotaBackupKind.database);
     expect(backups.last.targetName, 'demo');
   });
@@ -771,31 +749,6 @@ void main() {
     expect(requests.last.body['port'], '2121');
   });
 
-  test('deployment lists packages and installs into a site', () async {
-    final api = BaotaDeploymentApi(client);
-
-    final packages = await api.listPackages();
-    expect(packages.single.name, 'ThinkPHP-5.0');
-    expect(packages.single.displayTitle, 'ThinkPHP 5.0');
-    expect(packages.single.projectType, 'php');
-
-    final result = await api.setup(
-      packageName: 'ThinkPHP-5.0',
-      siteName: 'demo.example.com',
-    );
-    expect(result.successUrl, '/index.php');
-    expect(requests.last.action, 'SetupPackage');
-    expect(requests.last.body['dname'], 'ThinkPHP-5.0');
-    expect(requests.last.body['site_name'], 'demo.example.com');
-    expect(requests.last.body['project_type'], 'php');
-
-    await api.delete(
-      packageName: 'ThinkPHP-5.0',
-      siteName: 'demo.example.com',
-    );
-    expect(requests.last.action, 'DelPackage');
-  });
-
   test('database diagnostics parse info, tables, status and logs', () async {
     final api = BaotaDatabaseApi(client);
 
@@ -855,11 +808,21 @@ void main() {
     final api = BaotaTaskApi(client);
     final tasks = await api.listTasks();
 
-    expect(tasks, hasLength(1));
-    expect(tasks.single.name, '备份数据库');
-    expect(tasks.single.progress, 42);
-    expect(tasks.single.isRunning, isTrue);
-    expect(tasks.single.message, '正在打包');
+    expect(tasks, hasLength(2));
+    final backup = tasks.first;
+    expect(backup.name, '备份数据库');
+    expect(backup.progress, 42);
+    expect(backup.isRunning, isTrue);
+    expect(backup.isFailed, isFalse);
+    expect(backup.isFinished, isFalse);
+    expect(backup.message, '正在打包');
+
+    final install = tasks.last;
+    expect(install.name, '安装[mysql-8.0]');
+    expect(install.searchableText, contains('mysql'));
+    expect(install.isFailed, isTrue);
+    expect(install.isRunning, isFalse);
+    expect(install.isFinished, isTrue);
     expect(requests.last.action, 'get_task_lists');
   });
 
@@ -929,41 +892,6 @@ void main() {
     expect(payload['port'], 8080);
   });
 
-  test('docker app store parses definitions and builds install params', () async {
-    final api = BaotaDockerApi(client);
-
-    final apps = await api.listApps();
-    final app = apps.single;
-    expect(app.name, 'wordpress');
-    expect(app.displayTitle, 'WordPress');
-    expect(app.versions.single.major, '6');
-    expect(app.versions.single.minors, ['7.2', '7.1']);
-    expect(app.env.single.key, 'wordpress_port');
-    expect(app.env.single.isPort, isTrue);
-    expect(app.fields, hasLength(2));
-    expect(app.fields.first.key, 'domain');
-    expect(app.fields.last.isCheckbox, isTrue);
-    expect(app.depends, ['mysql']);
-
-    await api.createApp(
-      appName: 'wordpress',
-      serviceName: 'wp',
-      majorVersion: '6',
-      minorVersion: '7.2',
-      allowAccess: true,
-      disableDomain: true,
-      memoryLimit: '512',
-      params: {'wordpress_port': '8080', 'allow_access': '1'},
-    );
-    expect(requests.last.body['app_name'], 'wordpress');
-    expect(requests.last.body['service_name'], 'wp');
-    expect(requests.last.body['m_version'], '6');
-    expect(requests.last.body['s_version'], '7.2');
-    expect(requests.last.body['disable_domain'], '1');
-    expect(requests.last.body['wordpress_port'], '8080');
-    expect(requests.last.body['memory_limit'], '512');
-  });
-
   test('database info exposes binlog status and files', () async {
     final api = BaotaDatabaseApi(client);
 
@@ -989,6 +917,12 @@ void main() {
     expect(requests.last.query['id'], 'abc');
     expect(requests.last.query['tail'], '100');
     expect(requests.last.query['search'], 'err');
+
+    await api.deleteContainer(
+      const BaotaDockerContainer(id: 'abc', name: 'web'),
+    );
+    expect(requests.last.query['id'], 'abc');
+    expect(requests.last.query['name'], 'web');
 
     final templates = await api.listComposeTemplates();
     expect(templates.single.id, '3');

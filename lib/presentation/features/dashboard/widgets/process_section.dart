@@ -41,6 +41,7 @@ class DashboardProcessSection extends StatelessWidget {
       title: l10n.dashboard_processes,
       rows: rows,
       loading: loading,
+      compact: true,
     );
   }
 }

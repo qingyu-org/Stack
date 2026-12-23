@@ -15,13 +15,16 @@ import '../models/download_task.dart';
 import '../providers/download_manager_provider.dart';
 
 class DownloadManagerPage extends ConsumerWidget {
-  const DownloadManagerPage({super.key});
+  const DownloadManagerPage({super.key, this.serverId});
+
+  final int? serverId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final serverId = ref.watch(activeServerIdProvider);
+    final int resolvedServerId =
+        serverId ?? ref.watch(activeServerIdProvider);
     final allTasks = ref.watch(downloadManagerProvider);
-    final tasks = allTasks.where((t) => t.serverId == serverId).toList()
+    final tasks = allTasks.where((t) => t.serverId == resolvedServerId).toList()
       ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
 
     final active = tasks.where((t) => !t.isDone).toList();
@@ -42,13 +45,14 @@ class DownloadManagerPage extends ConsumerWidget {
                     icon: TablerIcons.circle_check,
                     action: () => ref
                         .read(downloadManagerProvider.notifier)
-                        .clearCompleted(serverId),
+                        .clearCompleted(resolvedServerId),
                   ),
                 FrostedMenuItem(
                   text: context.l10n.download_deleteAllFiles,
                   icon: TablerIcons.trash,
                   iconColor: CupertinoColors.destructiveRed,
-                  action: () => _confirmDeleteAll(context, ref, serverId),
+                  action: () =>
+                      _confirmDeleteAll(context, ref, resolvedServerId),
                 ),
               ],
             )

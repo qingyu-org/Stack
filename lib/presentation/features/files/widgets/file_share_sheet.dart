@@ -148,7 +148,7 @@ class _FileShareSheetState extends ConsumerState<FileShareSheet> {
       return;
     }
 
-    final baseUrl = server.baseUrl.toString();
+    final baseUrl = server.onePanelBaseUrl.toString();
     final link = "$baseUrl/s/${_shareResult!.code}";
     final password = _shareResult!.password ?? _passwordController.text.trim();
 

@@ -111,7 +111,7 @@ class WgetTaskTrackerState extends ConsumerState<WgetTaskTracker> {
 
       if (server == null) return;
 
-      final baseUrl = server.baseUrl.toString();
+      final baseUrl = server.onePanelBaseUrl.toString();
       final uri = Uri.parse(baseUrl);
       final wsScheme = uri.scheme == 'https' ? 'wss' : 'ws';
       final headers = await OnePanelAuth.signedHeaders(
@@ -130,13 +130,13 @@ class WgetTaskTrackerState extends ConsumerState<WgetTaskTracker> {
       await checkAppWebSocketAuth(
         wsUrl,
         headers: headers,
-        allowInsecureConnections: server.allowInsecureConnections,
+        allowInsecureConnections: server.onePanelAllowInsecureConnections,
         currentNode: nodeName,
       );
       final channel = connectAppWebSocket(
         wsUrl,
         headers: headers,
-        allowInsecureConnections: server.allowInsecureConnections,
+        allowInsecureConnections: server.onePanelAllowInsecureConnections,
       );
 
       _channel = channel;

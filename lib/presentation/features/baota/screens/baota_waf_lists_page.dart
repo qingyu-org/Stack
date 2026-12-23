@@ -9,7 +9,7 @@ import '../../../../data/api/baota/baota_waf_api.dart';
 import '../../../../data/api/baota_api.dart';
 import '../../../../data/dto/baota/baota_parsing.dart';
 import '../../../common/components/app_empty_state.dart';
-import '../../../common/components/frosted_overlay_menu.dart';
+import '../../../common/components/frosted_action_button.dart';
 import '../../../common/components/frosted_scaffold.dart';
 import '../../../common/components/panel_list_skeleton.dart';
 import '../widgets/baota_waf_row_card.dart';
@@ -84,17 +84,16 @@ class _BaotaWafListsPageState extends ConsumerState<BaotaWafListsPage> {
     final l10n = context.l10n;
     return FrostedScaffold(
       title: l10n.baota_wafLists,
-      trailingBuilder: (isDark, isOverlapping) => FrostedOverlayMenuButton(
-        label: l10n.serverDetail_menu,
-        isDark: isDark,
-        isOverlapping: isOverlapping,
-        items: [
-          FrostedMenuItem(
-            text: l10n.common_refresh,
-            icon: TablerIcons.refresh,
-            action: () => setState(() => _future = _load(_selected)),
-          ),
-        ],
+      trailingBuilder: (isDark, isOverlapping) => Semantics(
+        button: true,
+        label: l10n.common_refresh,
+        child: FrostedActionButton(
+          text: '',
+          icon: TablerIcons.refresh,
+          isDark: isDark,
+          isOverlapping: isOverlapping,
+          onTap: () => setState(() => _future = _load(_selected)),
+        ),
       ),
       body: ListView(
         physics: const AlwaysScrollableScrollPhysics(

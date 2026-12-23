@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
@@ -9,9 +10,12 @@ import '../../../../domain/entities/server.dart';
 import '../../../common/components/panel_badge.dart';
 import '../../../common/components/skeleton_item.dart';
 import '../../../common/components/thin_divider.dart';
+import '../../server_detail/providers/active_server_provider.dart';
+import '../../servers/widgets/server_card_masking.dart';
+import '../../servers/widgets/server_ip_visibility.dart';
 import '../utils/dashboard_display_helpers.dart';
 
-class DashboardServerHeaderCard extends StatelessWidget {
+class DashboardServerHeaderCard extends ConsumerWidget {
   const DashboardServerHeaderCard({
     super.key,
     required this.base,
@@ -32,12 +36,15 @@ class DashboardServerHeaderCard extends StatelessWidget {
   final bool loading;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final distro = firstNotEmpty(base.prettyDistro, base.os);
+    final overrideType = ref.watch(activePanelTypeProvider);
+    final badgePanelType = overrideType ?? server?.panelType;
+    final showIp = ref.watch(serverIpVisibleAllProvider);
 
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(12, 9, 12, 9),
       decoration: BoxDecoration(
         color: AppColors.secondaryBackground(context).withValues(alpha: 0.6),
         borderRadius: BorderRadius.circular(16),
@@ -51,35 +58,37 @@ class DashboardServerHeaderCard extends StatelessWidget {
           Row(
             children: [
               if (loading)
-                const SkeletonItem(width: 44, height: 44, isCircle: true)
+                const SkeletonItem(width: 34, height: 34, isCircle: true)
               else
                 _OsBadge(base: base),
-              const SizedBox(width: 14),
+              const SizedBox(width: 10),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     if (loading)
-                      const SkeletonItem.text(width: 120, height: 17)
+                      const SkeletonItem.text(width: 110, height: 15)
                     else
-                      Text(
-                        (displayName != null && displayName!.isNotEmpty)
+                      MaskedAddressText(
+                        text: (displayName != null && displayName!.isNotEmpty)
                             ? displayName!
                             : (base.hostname.isEmpty
                                   ? l10n.dashboard_serverFallback
                                   : base.hostname),
+                        hidden: !showIp,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 17,
+                          fontSize: 15,
                           fontWeight: FontWeight.w700,
                           color: AppColors.label(context),
                           letterSpacing: -0.3,
+                          height: 1.15,
                         ),
                       ),
-                    const SizedBox(height: 5),
+                    const SizedBox(height: 2),
                     if (loading)
-                      const SkeletonItem.text(width: 80, height: 12)
+                      const SkeletonItem.text(width: 76, height: 11)
                     else
                       Row(
                         children: [
@@ -89,17 +98,21 @@ class DashboardServerHeaderCard extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 12,
+                                fontSize: 11,
                                 fontWeight: FontWeight.w400,
                                 color: AppColors.secondaryLabel(context),
+                                height: 1.15,
                               ),
                             ),
                           ),
-                          if (server != null) ...[
-                            const SizedBox(width: 8),
+                          if (server != null && badgePanelType != null) ...[
+                            const SizedBox(width: 6),
                             PanelBadge(
-                              panelType: server!.panelType,
-                              edition: server!.effectivePanelEdition,
+                              panelType: badgePanelType!,
+                              edition: server!.effectiveEditionFor(
+                                badgePanelType!,
+                              ),
+                              compact: true,
                             ),
                           ],
                         ],
@@ -107,16 +120,16 @@ class DashboardServerHeaderCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: 6),
               if (loading)
-                const SkeletonItem(width: 68, height: 24, borderRadius: 6)
+                const SkeletonItem(width: 58, height: 20, borderRadius: 6)
               else
                 _StatusPill(ms: lastFetchMs),
             ],
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 8),
           const ThinDivider(),
-          const SizedBox(height: 14),
+          const SizedBox(height: 8),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -154,13 +167,16 @@ class DashboardServerHeaderCard extends StatelessWidget {
               (server?.panelVersion.isNotEmpty == true ||
                   base.ipV4Addr.isNotEmpty ||
                   updatedAt != null)) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: 7),
             Row(
               children: [
                 if (base.ipV4Addr.isNotEmpty)
-                  _MetaText(icon: TablerIcons.network, text: base.ipV4Addr),
+                  _MetaText(
+                    icon: TablerIcons.network,
+                    text: showIp ? base.ipV4Addr : '•••.•••.•••.•••',
+                  ),
                 if (server?.panelVersion.isNotEmpty == true) ...[
-                  if (base.ipV4Addr.isNotEmpty) const SizedBox(width: 12),
+                  if (base.ipV4Addr.isNotEmpty) const SizedBox(width: 8),
                   _MetaText(
                     icon: TablerIcons.tag,
                     text: 'v${server!.panelVersion}',
@@ -171,7 +187,7 @@ class DashboardServerHeaderCard extends StatelessWidget {
                   Text(
                     l10n.dashboard_lastUpdated(_timeText(updatedAt!)),
                     style: TextStyle(
-                      fontSize: 10,
+                      fontSize: 9.5,
                       fontWeight: FontWeight.w500,
                       color: AppColors.tertiaryLabel(context),
                     ),
@@ -204,12 +220,12 @@ class _MetaText extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 11, color: AppColors.tertiaryLabel(context)),
-        const SizedBox(width: 4),
+        Icon(icon, size: 10, color: AppColors.tertiaryLabel(context)),
+        const SizedBox(width: 3),
         Text(
           text,
           style: TextStyle(
-            fontSize: 10.5,
+            fontSize: 10,
             fontWeight: FontWeight.w500,
             color: AppColors.tertiaryLabel(context),
           ),
@@ -244,30 +260,30 @@ class _HeaderMetric extends StatelessWidget {
           children: [
             Icon(
               icon,
-              size: 10,
+              size: 9,
               color: AppColors.secondaryLabel(context).withValues(alpha: 0.6),
             ),
-            const SizedBox(width: 4),
+            const SizedBox(width: 3),
             Text(
               label,
               style: TextStyle(
-                fontSize: 10,
+                fontSize: 9.5,
                 fontWeight: FontWeight.w500,
                 color: AppColors.secondaryLabel(context),
               ),
             ),
           ],
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 3),
         if (loading)
-          const SkeletonItem.text(width: 50, height: 13)
+          const SkeletonItem.text(width: 46, height: 12)
         else
           Text(
             value,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontSize: 13,
+              fontSize: 12.5,
               fontWeight: FontWeight.w600,
               color: AppColors.label(context),
               height: 1.2,
@@ -286,9 +302,9 @@ class _OsBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 44,
-      height: 44,
-      padding: const EdgeInsets.all(4),
+      width: 34,
+      height: 34,
+      padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
         color: AppColors.background(context),
         shape: BoxShape.circle,
@@ -318,8 +334,8 @@ class _StatusPill extends StatelessWidget {
         : CupertinoColors.systemGreen.resolveFrom(context);
 
     return Container(
-      width: 68,
-      height: 24,
+      width: 58,
+      height: 20,
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(6),
@@ -328,12 +344,12 @@ class _StatusPill extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(TablerIcons.activity_heartbeat, size: 11, color: color),
-          const SizedBox(width: 3),
+          Icon(TablerIcons.activity_heartbeat, size: 10, color: color),
+          const SizedBox(width: 2),
           Text(
             '${ms}ms',
             style: TextStyle(
-              fontSize: 10,
+              fontSize: 9.5,
               fontWeight: FontWeight.w700,
               color: color,
               height: 1,

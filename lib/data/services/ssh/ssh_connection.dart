@@ -133,7 +133,7 @@ class SshConnection {
     try {
       socket = await SSHSocket.connect(
         server.host,
-        server.port,
+        server.sshPort,
         timeout: timeout,
       ).timeout(timeout);
       client = SSHClient(

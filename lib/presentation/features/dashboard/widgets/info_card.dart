@@ -15,6 +15,7 @@ class InfoCard extends StatelessWidget {
     this.labelFlex = 2,
     this.valueFlex = 5,
     this.loading = false,
+    this.compact = false,
   });
 
   final String title;
@@ -24,6 +25,7 @@ class InfoCard extends StatelessWidget {
   final int labelFlex;
   final int valueFlex;
   final bool loading;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +33,7 @@ class InfoCard extends StatelessWidget {
       title: title,
       icon: icon,
       iconColor: iconColor,
+      compact: compact,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -42,6 +45,7 @@ class InfoCard extends StatelessWidget {
               labelFlex: labelFlex,
               valueFlex: valueFlex,
               loading: loading,
+              compact: compact,
             ),
             if (i != rows.length - 1) const ThinDivider(),
           ],

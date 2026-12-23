@@ -26,6 +26,9 @@ abstract interface class BaotaRepository {
     String operation,
   );
 
+  /// 删除容器。
+  Future<void> deleteDockerContainer(BaotaDockerContainer container);
+
   /// 读取容器 inspect，用于编辑表单预填。
   Future<BaotaDockerContainerConfig> getDockerContainerConfig(String id);
 

@@ -54,26 +54,34 @@ class BaotaCronApi {
     required String where1,
     required String shellType,
     required String command,
+    String hour = '',
+    String minute = '',
+    String week = '',
     String target = '',
     String note = '',
     int save = 3,
     String backupTo = 'localhost',
+    String dbType = 'mysql',
+    String exclusion = '',
   }) async {
-    final isBackup = shellType == 'site' || shellType == 'database';
     await _client.post(cronPath, {
       'action': 'AddCrontab',
-      'name': name,
-      'type': type,
-      'where1': where1,
-      'sType': shellType,
-      'sBody': isBackup ? target.trim() : command,
-      'sName': isBackup
-          ? target.trim()
-          : (note.trim().isNotEmpty ? note.trim() : name),
-      if (note.trim().isNotEmpty) 'rname': note.trim(),
-      'save': isBackup ? save : 0,
-      'backupTo': backupTo,
-      if (shellType == 'database') 'db_type': 'mysql',
+      ..._cronPayload(
+        name: name,
+        type: type,
+        where1: where1,
+        hour: hour,
+        minute: minute,
+        week: week,
+        shellType: shellType,
+        command: command,
+        target: target,
+        note: note,
+        save: save,
+        backupTo: backupTo,
+        dbType: dbType,
+        exclusion: exclusion,
+      ),
     }, true);
   }
 
@@ -85,32 +93,98 @@ class BaotaCronApi {
     required String where1,
     required String shellType,
     required String command,
+    String hour = '',
+    String minute = '',
+    String week = '',
     String target = '',
     String note = '',
     int save = 3,
     String backupTo = 'localhost',
+    String dbType = 'mysql',
+    String exclusion = '',
   }) async {
-    final isBackup = shellType == 'site' || shellType == 'database';
     await _client.post(cronPath, {
       'action': 'modify_crond',
       'id': id,
-      'name': name,
+      ..._cronPayload(
+        name: name,
+        type: type,
+        where1: where1,
+        hour: hour,
+        minute: minute,
+        week: week,
+        shellType: shellType,
+        command: command,
+        target: target,
+        note: note,
+        save: save,
+        backupTo: backupTo,
+        dbType: dbType,
+        exclusion: exclusion,
+      ),
+    }, true);
+  }
+
+  /// 宝塔 AddCrontab / modify_crond 共用的表单字段。
+  ///
+  /// 面板要求 `hour`、`minute`、`where1`、`week` 等键始终存在（可以为空
+  /// 字符串）；备份任务的 `sName` 是目标名称（多个用逗号连接，`ALL` 表示
+  /// 全部），`sBody` 是排除规则而不是目标名称；请求 URL 任务地址放在
+  /// `urladdress`。
+  Map<String, Object?> _cronPayload({
+    required String name,
+    required String type,
+    required String where1,
+    required String hour,
+    required String minute,
+    required String week,
+    required String shellType,
+    required String command,
+    required String target,
+    required String note,
+    required int save,
+    required String backupTo,
+    required String dbType,
+    required String exclusion,
+  }) {
+    final normalizedShellType = shellType == 'toBackup' ? 'site' : shellType;
+    final isBackup =
+        normalizedShellType == 'site' || normalizedShellType == 'database';
+    final isUrl = normalizedShellType == 'toUrl';
+    final trimmedName = name.trim();
+    final trimmedNote = note.trim();
+    final trimmedTarget = target.trim();
+    return {
+      'name': trimmedName,
       'type': type,
       'where1': where1,
-      'sType': shellType,
-      'sBody': isBackup ? target.trim() : command,
+      'hour': hour,
+      'minute': minute,
+      'week': week,
+      'sType': normalizedShellType,
+      'sBody': isBackup
+          ? exclusion.trim()
+          : (isUrl ? '' : command.trim()),
       'sName': isBackup
-          ? target.trim()
-          : (note.trim().isNotEmpty ? note.trim() : name),
-      if (note.trim().isNotEmpty) 'rname': note.trim(),
-      'save': isBackup ? save : 0,
-      'backupTo': backupTo,
-      if (shellType == 'database') 'db_type': 'mysql',
-    }, true);
+          ? trimmedTarget
+          : (trimmedNote.isNotEmpty ? trimmedNote : trimmedName),
+      'urladdress': isUrl ? command.trim() : '',
+      'rname': trimmedNote,
+      'save': save,
+      'backupTo': backupTo.trim().isEmpty ? 'localhost' : backupTo.trim(),
+      if (normalizedShellType == 'database')
+        'db_type': dbType.trim().isEmpty ? 'mysql' : dbType.trim(),
+    };
   }
 
   Future<void> deleteCronJob(String id) async {
     await _client.post(cronPath, {'action': 'DelCrontab', 'id': id}, true);
+  }
+
+  /// 立即执行一次计划任务。
+  Future<void> runCronJob(String id) async {
+    if (id.isEmpty) return;
+    await _client.post(cronPath, {'action': 'StartTask', 'id': id}, true);
   }
 
   /// 清除任务日志。

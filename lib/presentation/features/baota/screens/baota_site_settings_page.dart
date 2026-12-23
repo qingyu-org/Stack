@@ -11,7 +11,7 @@ import '../../../../data/dto/baota/baota_site_settings_dto.dart';
 import '../../../common/app_toast.dart';
 import '../../../common/components/action_sheet_launcher.dart';
 import '../../../common/components/app_empty_state.dart';
-import '../../../common/components/frosted_overlay_menu.dart';
+import '../../../common/components/frosted_action_button.dart';
 import '../../../common/components/frosted_scaffold.dart';
 import '../../../common/components/panel_list_card.dart';
 import '../../../common/components/panel_form_sheet.dart';
@@ -44,17 +44,16 @@ class BaotaSiteSettingsPage extends ConsumerWidget {
     final async = ref.watch(baotaSiteSettingsProvider(key));
     return FrostedScaffold(
       title: l10n.baota_siteSettingsTitle,
-      trailingBuilder: (isDark, isOverlapping) => FrostedOverlayMenuButton(
-        label: l10n.serverDetail_menu,
-        isDark: isDark,
-        isOverlapping: isOverlapping,
-        items: [
-          FrostedMenuItem(
-            text: l10n.common_refresh,
-            icon: TablerIcons.refresh,
-            action: () => ref.invalidate(baotaSiteSettingsProvider(key)),
-          ),
-        ],
+      trailingBuilder: (isDark, isOverlapping) => Semantics(
+        button: true,
+        label: l10n.common_refresh,
+        child: FrostedActionButton(
+          text: '',
+          icon: TablerIcons.refresh,
+          isDark: isDark,
+          isOverlapping: isOverlapping,
+          onTap: () => ref.invalidate(baotaSiteSettingsProvider(key)),
+        ),
       ),
       body: CustomScrollView(
         physics: const AlwaysScrollableScrollPhysics(

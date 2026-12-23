@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import '../../../../core/localization/l10n_x.dart';
+import '../../../../core/localization/generated/app_localizations.dart';
 import '../../../../core/network/baota_client_provider.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../data/api/baota/baota_cron_api.dart';
@@ -63,11 +64,23 @@ class _BaotaCronTabState extends ConsumerState<BaotaCronTab> {
 
   Future<void> _openActions(BaotaCronJob job) async {
     final l10n = context.l10n;
+    final schedule = baotaCronJobScheduleLabel(l10n, job);
+    final kind = job.shellType.isNotEmpty
+        ? baotaCronKindLabel(l10n, job.shellType)
+        : '';
     final action = await showAppChoiceSheet<String>(
       context,
       title: job.name,
-      subtitle: [job.type, job.period].where((e) => e.isNotEmpty).join(' · '),
+      subtitle: [
+        if (schedule.isNotEmpty) schedule,
+        if (kind.isNotEmpty) kind,
+      ].join(' · '),
       actions: [
+        AppChoiceAction(
+          label: l10n.baota_cronRunOnce,
+          icon: TablerIcons.player_play,
+          value: 'run',
+        ),
         AppChoiceAction(
           label: l10n.baota_cronLogs,
           icon: TablerIcons.file_text,
@@ -88,12 +101,31 @@ class _BaotaCronTabState extends ConsumerState<BaotaCronTab> {
     );
     if (!mounted || action == null) return;
     switch (action) {
+      case 'run':
+        await _runOnce(job);
       case 'logs':
         await _showLogs(job);
       case 'edit':
         await _openForm(job);
       case 'delete':
         await _delete(job);
+    }
+  }
+
+  Future<void> _runOnce(BaotaCronJob job) async {
+    if (job.id.isEmpty) return;
+    final l10n = context.l10n;
+    final key = _key(job);
+    setState(() => _busy.add(key));
+    try {
+      await (await _api()).runCronJob(job.id);
+      if (!mounted) return;
+      showAppSuccessToast(l10n.baota_cronRunStarted);
+    } catch (error) {
+      if (!mounted) return;
+      showAppErrorToast(l10n.baota_operationFailed, description: '$error');
+    } finally {
+      if (mounted) setState(() => _busy.remove(key));
     }
   }
 
@@ -196,17 +228,9 @@ class _BaotaCronTabState extends ConsumerState<BaotaCronTab> {
 
   Future<void> _openForm([BaotaCronJob? job]) async {
     final l10n = context.l10n;
-    if (job != null &&
-        job.shellType.isNotEmpty &&
-        job.shellType != 'toShell' &&
-        job.shellType != 'toUrl') {
-      // 备份任务的 save/backupTo/db_type 由面板维护，本表单没有完整回显，
-      // 编辑会静默覆盖原设置；保留创建能力，编辑仍引导到面板。
-      showAppErrorToast(l10n.baota_cronEditUnsupported);
-      return;
-    }
     final saved = await BaotaCronFormSheet.show(
       context,
+      serverId: widget.serverId,
       job: job,
       onSubmit: (draft) async {
         final api = await _api();
@@ -215,11 +239,17 @@ class _BaotaCronTabState extends ConsumerState<BaotaCronTab> {
             name: draft.name,
             type: draft.cycle,
             where1: draft.where1,
+            hour: draft.hour,
+            minute: draft.minute,
+            week: draft.week,
             shellType: draft.kind,
             command: draft.command,
             target: draft.target,
             note: draft.note,
             save: draft.save,
+            backupTo: draft.backupTo,
+            dbType: draft.dbType,
+            exclusion: draft.exclusion,
           );
         } else {
           await api.updateCronJob(
@@ -227,11 +257,17 @@ class _BaotaCronTabState extends ConsumerState<BaotaCronTab> {
             name: draft.name,
             type: draft.cycle,
             where1: draft.where1,
+            hour: draft.hour,
+            minute: draft.minute,
+            week: draft.week,
             shellType: draft.kind,
             command: draft.command,
             target: draft.target,
             note: draft.note,
             save: draft.save,
+            backupTo: draft.backupTo,
+            dbType: draft.dbType,
+            exclusion: draft.exclusion,
           );
         }
       },
@@ -296,18 +332,6 @@ class _BaotaCronTabState extends ConsumerState<BaotaCronTab> {
       },
     );
   }
-}
-
-bool baotaCronWhereValid(String cycle, int? value) {
-  if (value == null) return false;
-  return switch (cycle) {
-    'minute-n' || 'day-n' => value >= 1,
-    'hour' => value >= 0 && value <= 59,
-    'day' => value >= 0 && value <= 23,
-    'week' => value >= 1 && value <= 7,
-    'month' => value >= 1 && value <= 31,
-    _ => false,
-  };
 }
 
 class _AddTile extends StatelessWidget {
@@ -406,13 +430,7 @@ class _CronCard extends StatelessWidget {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          [
-                            if (job.type.isNotEmpty)
-                              baotaCronCycleLabel(l10n, job.type),
-                            if (job.shellType.isNotEmpty)
-                              baotaCronKindLabel(l10n, job.shellType),
-                            if (job.period.isNotEmpty) job.period,
-                          ].join(' · '),
+                          _cronSubtitle(l10n, job),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
@@ -461,4 +479,15 @@ class _CronCard extends StatelessWidget {
       ),
     );
   }
+}
+
+String _cronSubtitle(AppLocalizations l10n, BaotaCronJob job) {
+  final schedule = baotaCronJobScheduleLabel(l10n, job);
+  final kind = job.shellType.isNotEmpty
+      ? baotaCronKindLabel(l10n, job.shellType)
+      : '';
+  return [
+    if (schedule.isNotEmpty) schedule,
+    if (kind.isNotEmpty) kind,
+  ].join(' · ');
 }

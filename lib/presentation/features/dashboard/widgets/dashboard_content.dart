@@ -44,7 +44,7 @@ class DashboardContent extends StatelessWidget {
         ? 0.0
         : state.uploadHistory.last.value;
     return SliverPadding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 132),
+      padding: const EdgeInsets.fromLTRB(12, 4, 12, 116),
       sliver: SliverList.list(
         children: [
           DashboardServerHeaderCard(
@@ -56,7 +56,7 @@ class DashboardContent extends StatelessWidget {
             updatedAt: state.now,
             loading: loading,
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
           DashboardMetricGrid(
             base: base,
             current: cur,
@@ -67,35 +67,35 @@ class DashboardContent extends StatelessWidget {
             uploadSpeed: uploadSpeed,
             loading: loading,
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
           DashboardNetworkTrafficCard(current: cur, loading: loading),
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
           SpeedChartBinding(
             downloadHistory: state.downloadHistory,
             uploadHistory: state.uploadHistory,
             nowNotifier: nowNotifier,
             loading: loading,
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
           DashboardDiskIoRateCard(rate: state.ioRate, loading: loading),
           if (loading || disks.isNotEmpty) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: 8),
             DashboardDiskUsageListCard(disks: disks, loading: loading),
           ],
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
           DashboardHostDetailsCard(base: base, loading: loading),
           if (loading ||
               cur.topCpuItems.isNotEmpty ||
               cur.topMemItems.isNotEmpty) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: 8),
             DashboardProcessSection(current: cur, loading: loading),
           ],
           if (loading || cur.gpus.isNotEmpty) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: 8),
             DashboardGpuCard(items: cur.gpus, loading: loading),
           ],
           if (loading || cur.xpus.isNotEmpty) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: 8),
             DashboardXpuCard(items: cur.xpus, loading: loading),
           ],
         ],

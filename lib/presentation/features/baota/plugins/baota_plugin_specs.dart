@@ -36,7 +36,9 @@ const baotaPluginSpecs = <BaotaPluginSpec>[
   ),
   BaotaPluginSpec(
     id: 'tamper_proof',
-    candidates: ['tamper_proof', 'tamper_proof_refactored', 'tamper_core'],
+    // 插件中心页面按 tamper_proof 的方法集适配；tamper_core/重构版是另一套
+    // 企业版接口，不能复用本页的读写方法。
+    candidates: ['tamper_proof'],
     icon: TablerIcons.shield_check,
     accent: 0xFF34A853,
   ),
@@ -47,9 +49,9 @@ const baotaPluginSpecs = <BaotaPluginSpec>[
     accent: 0xFFE08A1E,
   ),
   BaotaPluginSpec(
-    id: 'openclaw',
-    candidates: ['openclaw', 'btclaw'],
-    icon: TablerIcons.robot,
-    accent: 0xFF8E6CEF,
+    id: 'fail2ban',
+    candidates: ['fail2ban'],
+    icon: TablerIcons.ban,
+    accent: 0xFFE5484D,
   ),
 ];

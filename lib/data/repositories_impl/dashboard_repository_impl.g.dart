@@ -20,10 +20,15 @@ final dashboardRepositoryProvider =
       debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
           ? null
           : _$dashboardRepositoryHash,
-      dependencies: <ProviderOrFamily>[activeServerIdProvider],
+      dependencies: <ProviderOrFamily>[
+        activeServerIdProvider,
+        activePanelTypeProvider,
+      ],
       allTransitiveDependencies: <ProviderOrFamily>{
         activeServerIdProvider,
         ...?activeServerIdProvider.allTransitiveDependencies,
+        activePanelTypeProvider,
+        ...?activePanelTypeProvider.allTransitiveDependencies,
       },
     );
 

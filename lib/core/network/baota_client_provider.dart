@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../presentation/features/settings/providers/app_settings_provider.dart';
+import '../../domain/entities/panel_type.dart';
 import '../storage/storage_service.dart';
 import '../utils/server_host_normalizer.dart';
 import 'baota_client.dart';
@@ -18,7 +19,8 @@ final baotaClientProvider = FutureProvider.family<BaotaClient, int>((
   if (server == null) {
     throw StateError('服务器不存在: $serverId');
   }
-  final apiKey = await storage.getApiKey(serverId) ?? '';
+  final apiKey =
+      await storage.getPanelApiKey(serverId, PanelType.baota) ?? '';
   if (apiKey.isEmpty) {
     throw StateError('宝塔 API 密钥为空');
   }
@@ -26,12 +28,12 @@ final baotaClientProvider = FutureProvider.family<BaotaClient, int>((
   final userAgent = await DioClient.defaultUserAgent();
 
   final client = BaotaClient(
-    baseUrl: server.baseUrl.toString(),
+    baseUrl: server.baotaBaseUrl.toString(),
     apiKey: apiKey,
     requestTimeout: Duration(seconds: settings.requestTimeoutSeconds),
     customHeaders: settings.customHeaders,
     userAgent: userAgent,
-    allowInsecureConnections: server.allowInsecureConnections,
+    allowInsecureConnections: server.baotaAllowInsecureConnections,
   );
   ref.onDispose(client.dispose);
   return client;

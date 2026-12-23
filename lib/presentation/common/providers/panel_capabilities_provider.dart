@@ -28,12 +28,16 @@ final panelCapabilitiesProvider = Provider.family<PanelCapabilities, int>((
 /// 本 Provider 初始化在父容器中（release 下没有断言），读到未覆盖的
 /// activeServerId 就会抛 UnimplementedError，整页变成灰屏。
 final activePanelCapabilitiesProvider = Provider<PanelCapabilities>((ref) {
+  final overrideType = ref.watch(activePanelTypeProvider);
+  if (overrideType != null) return PanelCapabilities.forPanel(overrideType);
   final serverId = ref.watch(activeServerIdProvider);
   return ref.watch(panelCapabilitiesProvider(serverId));
-}, dependencies: [activeServerIdProvider]);
+}, dependencies: [activeServerIdProvider, activePanelTypeProvider]);
 
 /// 面板是否为宝塔；用于少量产品级文案/入口。
 final activePanelIsBaotaProvider = Provider<bool>((ref) {
+  final overrideType = ref.watch(activePanelTypeProvider);
+  if (overrideType != null) return overrideType == PanelType.baota;
   final serverId = ref.watch(activeServerIdProvider);
   final servers = ref.watch(serversNotifierProvider).valueOrNull;
   if (servers != null) {
@@ -44,4 +48,4 @@ final activePanelIsBaotaProvider = Provider<bool>((ref) {
     }
   }
   return false;
-}, dependencies: [activeServerIdProvider]);
+}, dependencies: [activeServerIdProvider, activePanelTypeProvider]);

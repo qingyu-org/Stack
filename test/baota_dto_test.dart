@@ -238,7 +238,32 @@ void main() {
       expect(jobs[0].isEnabled, isTrue);
       expect(jobs[1].isEnabled, isFalse);
       expect(jobs[1].period, '3:30');
+      expect(jobs[1].whereHour, '3');
+      expect(jobs[1].whereMinute, '30');
       expect(jobs[2].isEnabled, isNull);
+
+      final backup = BaotaCronJob.fromJson({
+        'id': 8,
+        'name': 'site backup',
+        'type': 'day',
+        'where1': '',
+        'where_hour': '2',
+        'where_minute': '15',
+        'sType': 'site',
+        'sName': 'xrbk.cn,example.com',
+        'sBody': '*.log',
+        'save': '5',
+        'backupTo': 'localhost',
+        'rname': 'nightly',
+      });
+      expect(backup.type, 'day');
+      expect(backup.whereHour, '2');
+      expect(backup.whereMinute, '15');
+      expect(backup.target, 'xrbk.cn,example.com');
+      expect(backup.exclusion, '*.log');
+      expect(backup.command, '');
+      expect(backup.save, 5);
+      expect(backup.note, 'nightly');
     });
 
     test('parses docker containers and ports', () {

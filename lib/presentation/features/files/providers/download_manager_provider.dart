@@ -126,6 +126,38 @@ class DownloadManager extends _$DownloadManager {
     _persistToDisk();
   }
 
+  /// 为已由其他接口下载的文件准备持久化路径（与文件下载管理共用目录）。
+  Future<String> prepareLocalDownloadPath({
+    required int serverId,
+    required String fileName,
+  }) async {
+    final baseDir = await _ensureServerDir(serverId);
+    return _resolveLocalPath(baseDir, fileName);
+  }
+
+  /// 把已经落盘的本地文件登记为已完成下载任务。
+  Future<void> addCompletedLocalDownload({
+    required int serverId,
+    required String remotePath,
+    required String fileName,
+    required String localPath,
+    required int fileSize,
+  }) async {
+    final task = DownloadTask(
+      id: _uuid.v4(),
+      serverId: serverId,
+      remotePath: remotePath,
+      fileName: fileName,
+      localPath: localPath,
+      fileSize: fileSize,
+      createdAt: DateTime.now(),
+      status: DownloadStatus.completed,
+      progress: 1.0,
+    );
+    state = [...state, task];
+    _persistToDisk();
+  }
+
   Future<void> retryDownload(String taskId) async {
     final task = _findTask(taskId);
     if (task == null) return;

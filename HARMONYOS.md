@@ -27,7 +27,8 @@ Flutter 官方尚未支持鸿蒙。当前可行路线是使用 OpenHarmony SIG �
 工作流会：
 
 - 安装 JDK 21 与 HarmonyOS Command Line Tools 26.0.0；
-- 克隆 OpenHarmony Flutter SDK，并为浅克隆补一个本地版本 tag；
+- 克隆 OpenHarmony Flutter SDK，并为浅克隆补一个本地版本 tag；按 `flutter_ref`
+  对应 commit 缓存 Flutter SDK（含 Dart SDK 与工具快照），命中缓存时跳过克隆和初始化；
 - 为 `modal_bottom_sheet`、`xterm` 补 `TargetPlatform.ohos` 分支（仅构建期）；
 - 用 `flutter create --platforms ohos` 生成 `ohos/` 工程；
 - 用 `scripts/harmonyos/brand_ohos.py` 写入 FeatherStack / 羽栈名称、品牌图标、
@@ -35,7 +36,7 @@ Flutter 官方尚未支持鸿蒙。当前可行路线是使用 OpenHarmony SIG �
   使用 `1000000 + pubspec build number`，保证覆盖安装时递增；
 - 用 OHOS 专用 fork 覆盖 `file_picker`、`flutter_secure_storage`（仅构建期）；
 - 写入 `INTERNET` 与 `ACCESS_BIOMETRIC` 权限；
-- 执行 `flutter build hap`，再由 `hvigorw assembleHap` 打包；
+- 执行一次 `flutter build hap --no-codesign` 产出 unsigned HAP（避免重复执行 hvigor 打包）；
 - 上传 HAP 与构建日志，并校验 HAP 确实存在。
 
 ## 功能打通状态
@@ -51,7 +52,7 @@ Flutter 官方尚未支持鸿蒙。当前可行路线是使用 OpenHarmony SIG �
 | 系统分享 | `share_plus_ohos` |
 | 应用版本 / User-Agent | `package_info_plus_harmonyos` |
 | 生物识别 / 应用锁 | `local_auth_ohos` + `ACCESS_BIOMETRIC` |
-| 应用内 WebView | OHOS 无实现，MySQL 管理页改为打开系统浏览器 |
+| 应用内 WebView | OHOS 无实现，MySQL 管理页改为打开系统浏览器；宝塔 Web 终端通过面板 `/webssh` 在应用内置终端中打开 |
 | 动态 App 图标 | 仅 iOS 启用，OHOS 不调用 |
 
 这些实现目前只完成了编译验证；网络、文件、安全存储、生物识别等需要在模拟器或真机上
@@ -182,8 +183,10 @@ hdc shell aa start -a EntryAbility -b cc.boring_lab.monodash -m entry
   `hap-sign-tool.jar` 生成 `entry-default-signed.hap`；模拟器安装不需要签名，
   真机安装需要 Profile 中包含设备 UDID。
 - **插件**：核心插件已接入 OHOS 实现，但 `flutter_inappwebview` 仍没有 OHOS 版本，
-  MySQL 管理页在 OHOS 上改为打开系统浏览器；`dynamic_app_icon_flutter_plus` 仅 iOS
-  使用。若其他插件在运行时抛出 `MissingPluginException`，会走代码里的降级路径。
+  MySQL 管理页在 OHOS 上改为打开系统浏览器；宝塔 Web 终端通过面板自身的
+  `/webssh` 通道在应用内置 xterm 终端中打开（使用已保存的宝塔 API 密钥鉴权，
+  不依赖 SSH 密码）；`dynamic_app_icon_flutter_plus` 仅 iOS 使用。若其他插件在运行时
+  抛出 `MissingPluginException`，会走代码里的降级路径。
 - **安全存储**：OHOS 使用 `flutter_secure_storage` fork；如果插件注册失败，
   `StorageService` 会回退到 SharedPreferences，并在调试日志中明确提示（API Key 此时
   不是加密存储）。

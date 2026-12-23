@@ -16,10 +16,10 @@ class DashboardLinearMeter extends StatelessWidget {
   Widget build(BuildContext context) {
     final value = percent.clamp(0.0, 100.0) / 100;
     final bar = Container(
-      height: 6,
+      height: 5,
       decoration: BoxDecoration(
         color: color,
-        borderRadius: BorderRadius.circular(3),
+        borderRadius: BorderRadius.circular(2.5),
       ),
     );
 

@@ -26,7 +26,7 @@ class BaotaPluginCatalog {
       entries.where((entry) => entry.info?.installed ?? false).length;
 }
 
-/// 五个目标插件的安装/版本状态。
+/// 已适配插件的安装/版本状态。
 ///
 /// 每个插件独立探测；单个插件失败不会让整个插件中心变成错误页。
 final baotaPluginCatalogProvider = FutureProvider.autoDispose

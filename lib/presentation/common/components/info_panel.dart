@@ -9,6 +9,7 @@ class InfoPanel extends StatelessWidget {
     this.icon,
     this.iconColor,
     this.trailing,
+    this.compact = false,
     required this.child,
   });
 
@@ -16,12 +17,14 @@ class InfoPanel extends StatelessWidget {
   final IconData? icon;
   final Color? iconColor;
   final Widget? trailing;
+  /// 紧凑模式：收紧内边距、标题字号与间距，供概览页一屏展示更多卡片。
+  final bool compact;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: EdgeInsets.all(compact ? 10 : 12),
       decoration: BoxDecoration(
         color: AppColors.secondaryBackground(context).withValues(alpha: 0.58),
         borderRadius: BorderRadius.circular(12),
@@ -39,15 +42,15 @@ class InfoPanel extends StatelessWidget {
                 if (icon != null) ...[
                   Icon(
                     icon,
-                    size: 16,
+                    size: compact ? 14 : 16,
                     color: iconColor ?? AppColors.label(context),
                   ),
-                  const SizedBox(width: 8),
+                  SizedBox(width: compact ? 6 : 8),
                 ],
                 Text(
                   title!,
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: compact ? 13 : 14,
                     fontWeight: FontWeight.w700,
                     color: AppColors.label(context),
                     letterSpacing: -0.2,
@@ -56,7 +59,7 @@ class InfoPanel extends StatelessWidget {
                 if (trailing != null) ...[const Spacer(), trailing!],
               ],
             ),
-            const SizedBox(height: 14),
+            SizedBox(height: compact ? 8 : 14),
           ],
           child,
         ],

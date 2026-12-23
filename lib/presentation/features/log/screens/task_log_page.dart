@@ -11,7 +11,7 @@ import '../../../../data/api/file_api.dart';
 import '../../../../data/dto/common/task_log_dto.dart' as common;
 import '../../../common/components/app_empty_state.dart';
 import '../../../common/components/app_meta_chip.dart';
-import '../../../common/components/frosted_overlay_menu.dart';
+import '../../../common/components/frosted_action_button.dart';
 import '../../../common/components/frosted_refresh_control.dart';
 import '../../../common/components/frosted_scaffold.dart';
 import '../../../common/components/skeleton_item.dart';
@@ -66,20 +66,17 @@ class _TaskLogContentState extends ConsumerState<_TaskLogContent> {
 
     return FrostedScaffold(
       title: l10n.log_taskLog,
-      trailingBuilder: (isDark, isOverlapping) {
-        return FrostedOverlayMenuButton(
-          label: l10n.log_actions,
+      trailingBuilder: (isDark, isOverlapping) => Semantics(
+        button: true,
+        label: l10n.common_refresh,
+        child: FrostedActionButton(
+          text: '',
+          icon: TablerIcons.refresh,
           isDark: isDark,
           isOverlapping: isOverlapping,
-          items: [
-            FrostedMenuItem(
-              text: l10n.common_refresh,
-              icon: TablerIcons.refresh,
-              action: notifier.refresh,
-            ),
-          ],
-        );
-      },
+          onTap: notifier.refresh,
+        ),
+      ),
       body: stateAsync.when(
         loading: () => ListView.builder(
           physics: const AlwaysScrollableScrollPhysics(

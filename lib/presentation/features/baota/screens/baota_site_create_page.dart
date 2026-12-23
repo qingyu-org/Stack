@@ -41,6 +41,13 @@ class _BaotaSiteCreatePageState extends ConsumerState<BaotaSiteCreatePage> {
   bool _createDatabase = false;
   bool _submitting = false;
 
+  bool get _canCreateDatabase {
+    final state = ref
+        .read(baotaDatabaseServiceProvider(widget.serverId))
+        .valueOrNull;
+    return state == null || state.running;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -94,6 +101,17 @@ class _BaotaSiteCreatePageState extends ConsumerState<BaotaSiteCreatePage> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final mysqlState = ref
+        .watch(baotaDatabaseServiceProvider(widget.serverId))
+        .valueOrNull;
+    final canCreateDatabase = mysqlState == null || mysqlState.running;
+    if (!canCreateDatabase && _createDatabase) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _createDatabase) {
+          setState(() => _createDatabase = false);
+        }
+      });
+    }
     return FrostedScaffold(
       title: l10n.baota_siteCreateTitle,
       body: ListView(
@@ -111,7 +129,11 @@ class _BaotaSiteCreatePageState extends ConsumerState<BaotaSiteCreatePage> {
             groupValue: _type,
             onValueChanged: (value) {
               if (value == null) return;
-              setState(() => _type = value);
+              setState(() {
+                _type = value;
+                // 静态站点不支持同时创建数据库，切到静态时清掉该选项。
+                if (value == 'static') _createDatabase = false;
+              });
             },
             children: {
               'static': Padding(
@@ -239,13 +261,18 @@ class _BaotaSiteCreatePageState extends ConsumerState<BaotaSiteCreatePage> {
                   value: _createFtp,
                   onChanged: (value) => setState(() => _createFtp = value),
                 ),
-                const SizedBox(height: 6),
-                _SwitchLine(
-                  label: l10n.baota_siteCreateDatabase,
-                  value: _createDatabase,
-                  onChanged: (value) =>
-                      setState(() => _createDatabase = value),
-                ),
+                if (_type == 'php') ...[
+                  const SizedBox(height: 6),
+                  _SwitchLine(
+                    label: canCreateDatabase
+                        ? l10n.baota_siteCreateDatabase
+                        : l10n.baota_siteCreateDatabaseUnavailable,
+                    value: canCreateDatabase && _createDatabase,
+                    enabled: canCreateDatabase,
+                    onChanged: (value) =>
+                        setState(() => _createDatabase = value),
+                  ),
+                ],
               ],
             ),
           ],
@@ -315,7 +342,8 @@ class _BaotaSiteCreatePageState extends ConsumerState<BaotaSiteCreatePage> {
             port: port <= 0 ? 80 : port,
             remark: _remarkController.text.trim(),
             createFtp: _createFtp,
-            createDatabase: _createDatabase,
+            createDatabase:
+                _type == 'php' && _canCreateDatabase && _createDatabase,
           );
         } catch (error) {
           // 部分宝塔版本创建成功仍返回 404/空响应；以站点列表回查为准。
@@ -429,11 +457,13 @@ class _SwitchLine extends StatelessWidget {
     required this.label,
     required this.value,
     required this.onChanged,
+    this.enabled = true,
   });
 
   final String label;
   final bool value;
   final ValueChanged<bool> onChanged;
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
@@ -442,10 +472,18 @@ class _SwitchLine extends StatelessWidget {
         Expanded(
           child: Text(
             label,
-            style: TextStyle(fontSize: 14, color: AppColors.label(context)),
+            style: TextStyle(
+              fontSize: 14,
+              color: enabled
+                  ? AppColors.label(context)
+                  : AppColors.tertiaryLabel(context),
+            ),
           ),
         ),
-        CupertinoSwitch(value: value, onChanged: onChanged),
+        CupertinoSwitch(
+          value: value,
+          onChanged: enabled ? onChanged : null,
+        ),
       ],
     );
   }

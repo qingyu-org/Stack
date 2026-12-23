@@ -13,6 +13,7 @@ class BaotaDatabaseApi {
 
   static const databasePath = '/database';
   static const dataPath = '/data';
+  static const systemPath = '/system';
 
   Future<List<BaotaDatabase>> listDatabases({
     int page = 1,
@@ -90,6 +91,18 @@ class BaotaDatabaseApi {
       'action': 'ToBackup',
       'id': id,
       'sid': 0,
+    }, true);
+  }
+
+  /// 启动/停止/重启本地 MySQL 服务（`ServiceAdmin`，服务名 `mysqld`）。
+  Future<void> operateMysql(String type) async {
+    if (type != 'start' && type != 'stop' && type != 'restart') {
+      throw ArgumentError.value(type, 'type', 'unsupported MySQL operation');
+    }
+    await _client.post(systemPath, {
+      'action': 'ServiceAdmin',
+      'name': 'mysqld',
+      'type': type,
     }, true);
   }
 

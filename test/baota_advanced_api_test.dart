@@ -9,7 +9,7 @@ import 'package:featherstack/data/api/baota/baota_file_api.dart';
 import 'package:featherstack/data/api/baota_api.dart';
 import 'package:featherstack/data/dto/baota/baota_dto.dart';
 import 'package:featherstack/data/dto/baota/baota_site_advanced_dtos.dart';
-import 'package:featherstack/presentation/features/baota/tabs/baota_cron_tab.dart';
+import 'package:featherstack/presentation/features/baota/widgets/baota_cron_form_sheet.dart';
 
 class _Record {
   _Record(this.query, this.body);
@@ -241,7 +241,9 @@ void main() {
     await api.createCronJob(
       name: 'backup',
       type: 'day',
-      where1: '1',
+      where1: '',
+      hour: '7',
+      minute: '9',
       shellType: 'toShell',
       command: 'echo hi',
       note: 'nightly',
@@ -251,8 +253,18 @@ void main() {
       name: 'backup2',
       type: 'hour',
       where1: '',
+      minute: '30',
       shellType: 'toShell',
       command: 'echo bye',
+    );
+    await api.createCronJob(
+      name: 'hook',
+      type: 'day',
+      where1: '',
+      hour: '1',
+      minute: '2',
+      shellType: 'toUrl',
+      command: 'https://example.com/hook',
     );
     await api.deleteCronJob('10');
     await api.clearCronLogs('10');
@@ -260,38 +272,56 @@ void main() {
 
     expect(requests[0].action, 'AddCrontab');
     expect(requests[0].body['type'], 'day');
-    expect(requests[0].body['where1'], '1');
+    expect(requests[0].body['where1'], '');
+    expect(requests[0].body['hour'], '7');
+    expect(requests[0].body['minute'], '9');
+    expect(requests[0].body['week'], '');
     expect(requests[0].body['sType'], 'toShell');
     expect(requests[0].body['sBody'], 'echo hi');
     expect(requests[0].body['sName'], 'nightly');
+    expect(requests[0].body['urladdress'], '');
 
     expect(requests[1].action, 'modify_crond');
     expect(requests[1].body['id'], '10');
     expect(requests[1].body['type'], 'hour');
+    expect(requests[1].body['minute'], '30');
+    expect(requests[1].body['hour'], '');
 
-    expect(requests[2].action, 'DelCrontab');
-    expect(requests[3].action, 'DelLogs');
-    expect(requests[3].body['id'], '10');
-    expect(requests[4].action, 'GetLogs');
+    expect(requests[2].action, 'AddCrontab');
+    expect(requests[2].body['sType'], 'toUrl');
+    expect(requests[2].body['sBody'], '');
+    expect(requests[2].body['urladdress'], 'https://example.com/hook');
+
+    expect(requests[3].action, 'DelCrontab');
+    expect(requests[4].action, 'DelLogs');
+    expect(requests[4].body['id'], '10');
+    expect(requests[5].action, 'GetLogs');
     expect(logs, 'log ok');
 
     await api.createCronJob(
       name: 'site backup',
       type: 'day',
-      where1: '1',
+      where1: '',
+      hour: '3',
+      minute: '30',
       shellType: 'site',
       command: '',
-      target: 'example.com',
+      target: 'example.com,xrbk.cn',
       note: 'keep 5',
       save: 5,
+      exclusion: '*.log',
+      backupTo: 'alioss',
     );
     final backup = requests.last;
     expect(backup.action, 'AddCrontab');
     expect(backup.body['sType'], 'site');
-    expect(backup.body['sBody'], 'example.com');
-    expect(backup.body['sName'], 'example.com');
+    expect(backup.body['hour'], '3');
+    expect(backup.body['minute'], '30');
+    expect(backup.body['sBody'], '*.log');
+    expect(backup.body['sName'], 'example.com,xrbk.cn');
     expect(backup.body['rname'], 'keep 5');
     expect(backup.body['save'], '5');
+    expect(backup.body['backupTo'], 'alioss');
   });
 
   test('recycle bin list, restore and toggle use documented fields', () async {
@@ -331,23 +361,57 @@ void main() {
     expect(bin.items, isEmpty);
   });
 
-  test('cron where1 ranges follow the selected cycle', () {
-    expect(baotaCronWhereValid('minute-n', 1), isTrue);
-    expect(baotaCronWhereValid('minute-n', 0), isFalse);
-    expect(baotaCronWhereValid('day-n', 1), isTrue);
-    expect(baotaCronWhereValid('day-n', 0), isFalse);
-    expect(baotaCronWhereValid('hour', 0), isTrue);
-    expect(baotaCronWhereValid('hour', 59), isTrue);
-    expect(baotaCronWhereValid('hour', 60), isFalse);
-    expect(baotaCronWhereValid('day', 0), isTrue);
-    expect(baotaCronWhereValid('day', 23), isTrue);
-    expect(baotaCronWhereValid('day', 24), isFalse);
-    expect(baotaCronWhereValid('week', 1), isTrue);
-    expect(baotaCronWhereValid('week', 7), isTrue);
-    expect(baotaCronWhereValid('week', 8), isFalse);
-    expect(baotaCronWhereValid('month', 1), isTrue);
-    expect(baotaCronWhereValid('month', 31), isTrue);
-    expect(baotaCronWhereValid('month', 0), isFalse);
-    expect(baotaCronWhereValid('unknown', 1), isFalse);
+  test('cron schedule validation follows the selected cycle', () {
+    expect(baotaCronScheduleValid(cycle: 'minute-n', where1: 5), isTrue);
+    expect(baotaCronScheduleValid(cycle: 'minute-n', where1: 0), isFalse);
+    expect(baotaCronScheduleValid(cycle: 'minute-n', where1: 60), isFalse);
+    expect(baotaCronScheduleValid(cycle: 'hour', minute: 30), isTrue);
+    expect(baotaCronScheduleValid(cycle: 'hour', minute: 60), isFalse);
+    expect(
+      baotaCronScheduleValid(cycle: 'hour-n', where1: 2, minute: 30),
+      isTrue,
+    );
+    expect(
+      baotaCronScheduleValid(cycle: 'hour-n', where1: 0, minute: 0),
+      isFalse,
+    );
+    expect(
+      baotaCronScheduleValid(cycle: 'day', hour: 7, minute: 9),
+      isTrue,
+    );
+    expect(
+      baotaCronScheduleValid(cycle: 'day', hour: 24, minute: 9),
+      isFalse,
+    );
+    expect(
+      baotaCronScheduleValid(
+        cycle: 'day-n',
+        where1: 2,
+        hour: 7,
+        minute: 9,
+      ),
+      isTrue,
+    );
+    expect(
+      baotaCronScheduleValid(cycle: 'day-n', where1: 0, hour: 7, minute: 9),
+      isFalse,
+    );
+    expect(
+      baotaCronScheduleValid(cycle: 'week', week: 7, hour: 7, minute: 9),
+      isTrue,
+    );
+    expect(
+      baotaCronScheduleValid(cycle: 'week', week: 8, hour: 7, minute: 9),
+      isFalse,
+    );
+    expect(
+      baotaCronScheduleValid(cycle: 'month', where1: 31, hour: 0, minute: 0),
+      isTrue,
+    );
+    expect(
+      baotaCronScheduleValid(cycle: 'month', where1: 0, hour: 0, minute: 0),
+      isFalse,
+    );
+    expect(baotaCronScheduleValid(cycle: 'unknown', where1: 1), isFalse);
   });
 }

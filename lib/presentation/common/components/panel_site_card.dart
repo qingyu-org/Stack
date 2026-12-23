@@ -70,34 +70,47 @@ class PanelSiteCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (onNameTap == null)
-                  Text(
-                    name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.label(context),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: onNameTap == null
+                          ? Text(
+                              name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.label(context),
+                              ),
+                            )
+                          : CupertinoButton(
+                              padding: EdgeInsets.zero,
+                              minimumSize: const Size(0, 20),
+                              alignment: Alignment.centerLeft,
+                              onPressed: onNameTap,
+                              child: Text(
+                                name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.label(context),
+                                ),
+                              ),
+                            ),
                     ),
-                  )
-                else
-                  CupertinoButton(
-                    padding: EdgeInsets.zero,
-                    minimumSize: const Size(0, 20),
-                    alignment: Alignment.centerLeft,
-                    onPressed: onNameTap,
-                    child: Text(
-                      name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.label(context),
-                      ),
+                    const SizedBox(width: 6),
+                    StatusPill(
+                      label: statusLabel,
+                      active: active,
+                      activeColor: statusColor,
+                      inactiveColor: statusColor,
                     ),
-                  ),
+                  ],
+                ),
                 const SizedBox(height: 2),
                 if (onSubtitleTap == null)
                   Text(
@@ -139,21 +152,15 @@ class PanelSiteCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                const SizedBox(height: 4),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 3,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    StatusPill(
-                      label: statusLabel,
-                      active: active,
-                      activeColor: statusColor,
-                      inactiveColor: statusColor,
-                    ),
-                    for (final tag in tags) _SiteTag(text: tag),
-                  ],
-                ),
+                if (tags.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 3,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [for (final tag in tags) _SiteTag(text: tag)],
+                  ),
+                ],
                 if (remark.isNotEmpty) ...[
                   const SizedBox(height: 3),
                   Text(

@@ -55,6 +55,24 @@ class BaotaDockerApi {
     );
   }
 
+  /// 删除容器。面板会强制移除容器及其关联的统计/反代记录。
+  Future<void> deleteContainer(BaotaDockerContainer container) async {
+    final identifier = container.id.isNotEmpty ? container.id : container.name;
+    try {
+      await _client.getSigned(
+        '$dockerPath/del_container',
+        query: {'id': identifier, 'name': container.name},
+      );
+      return;
+    } on BaotaException catch (error) {
+      if (error.kind != BaotaFailureKind.unsupported) rethrow;
+    }
+    await _client.postForm(
+      '$legacyDockerPath/del_container/stype',
+      fields: {'id': identifier, 'name': container.name},
+    );
+  }
+
   /// 读取容器 inspect，用于“设置容器”表单预填。
   Future<BaotaDockerContainerConfig> getContainerConfig(String id) async {
     final data = await _client.getSigned(
@@ -76,9 +94,12 @@ class BaotaDockerApi {
 
   /// 新建容器。`data` 是面板前端使用的 JSON 字符串。
   Future<void> createContainer(BaotaDockerContainerConfig config) async {
-    await _client.post('$dockerPath/run', {
-      'data': jsonEncode(config.toCreatePayload()),
-    }, true);
+    await _client.postWithTimeout(
+      '$dockerPath/run',
+      {'data': jsonEncode(config.toCreatePayload())},
+      failOnStatusFalse: true,
+      timeout: const Duration(minutes: 15),
+    );
   }
 
   /// 编辑容器。宝塔会先创建同名临时容器验证配置，再替换旧容器。
@@ -86,9 +107,12 @@ class BaotaDockerApi {
     if (config.id.isEmpty) {
       throw const ApiFormatException('容器 ID 为空，无法保存设置');
     }
-    await _client.post('$dockerPath/upgrade_container', {
-      'data': jsonEncode(config.toUpdatePayload()),
-    }, true);
+    await _client.postWithTimeout(
+      '$dockerPath/upgrade_container',
+      {'data': jsonEncode(config.toUpdatePayload())},
+      failOnStatusFalse: true,
+      timeout: const Duration(minutes: 15),
+    );
   }
 
   /// 本地镜像列表。
@@ -295,48 +319,6 @@ class BaotaDockerApi {
       return BaotaComposeTaskLog.fromJson(Map<String, dynamic>.from(value));
     }
     throw const ApiFormatException('面板未返回部署日志');
-  }
-
-  /// 应用商店目录（`/mod/docker/com/get_apps/stype`）。
-  Future<List<BaotaDockerApp>> listApps() async {
-    final data = await _client.post(
-      '/mod/docker/com/get_apps/stype',
-      const {},
-      true,
-    );
-    return BaotaDockerApp.listFromJson(data);
-  }
-
-  /// 从应用商店安装应用。
-  Future<void> createApp({
-    required String appName,
-    required String serviceName,
-    required String majorVersion,
-    required String minorVersion,
-    bool allowAccess = true,
-    bool disableDomain = false,
-    String cpus = '',
-    String memoryLimit = '',
-    Map<String, String> params = const {},
-  }) async {
-    final data = await _client.post('/mod/docker/com/create_app/stype', {
-      'app_name': appName,
-      'service_name': serviceName,
-      'm_version': majorVersion,
-      's_version': minorVersion,
-      'allow_access': allowAccess ? '1' : '0',
-      if (disableDomain) 'disable_domain': '1',
-      if (cpus.trim().isNotEmpty) 'cpus': cpus.trim(),
-      if (memoryLimit.trim().isNotEmpty) 'memory_limit': memoryLimit.trim(),
-      ...params,
-    }, true);
-    if (data is Map && data['status'] == false) {
-      final message = '${data['msg'] ?? data['message'] ?? ''}'.trim();
-      throw BaotaException(
-        BaotaFailureKind.business,
-        message.isEmpty ? '面板未确认安装结果' : message,
-      );
-    }
   }
 
   static Object? _messageValue(Object? data) {

@@ -945,8 +945,8 @@
   "settings_appearance_pinTabBarTitle": "固定底部菜单",
   "settings_appearance_pinTabBarSubtitleOn": "滚动页面时保持底部菜单可见",
   "settings_appearance_pinTabBarSubtitleOff": "滚动页面时自动隐藏底部菜单",
-  "settings_appearance_performanceTitle": "关闭高级材质",
-  "settings_appearance_performanceSubtitle": "关闭高斯模糊等高级特效，提升性能",
+  "settings_appearance_performanceTitle": "开启高级材质",
+  "settings_appearance_performanceSubtitle": "开启高斯模糊等高级特效，提升视觉体验",
   "settings_appearance_hapticsTitle": "触感反馈",
   "settings_appearance_hapticsSubtitle": "操作时提供轻微震动反馈",
   "settings_language_title": "语言",
@@ -4272,6 +4272,126 @@
   "@baota_databaseServiceUnavailable": {
     "description": "宝塔数据库服务不可用时的提示。"
   },
+  "baota_databaseServiceStopped": "MySQL 未启动",
+  "@baota_databaseServiceStopped": {
+    "description": "宝塔 MySQL 已安装但未启动时的提示。"
+  },
+  "baota_mysqlInstall": "安装 MySQL",
+  "@baota_mysqlInstall": {
+    "description": "安装 MySQL 按钮。"
+  },
+  "baota_mysqlInstallHint": "安装任务会在面板后台执行，可能需要几分钟。",
+  "@baota_mysqlInstallHint": {
+    "description": "安装 MySQL 的说明。"
+  },
+  "baota_mysqlInstallConfirm": "确认安装 MySQL？安装任务会在面板后台执行，可能需要几分钟。",
+  "@baota_mysqlInstallConfirm": {
+    "description": "安装 MySQL 前的确认提示。"
+  },
+  "baota_mysqlInstallStarted": "已开始安装 MySQL",
+  "@baota_mysqlInstallStarted": {
+    "description": "MySQL 安装任务提交成功后的提示。"
+  },
+  "baota_mysqlInstallSubmitted": "已提交 MySQL 安装请求",
+  "@baota_mysqlInstallSubmitted": {
+    "description": "面板接受 MySQL 安装请求后的提示；后台任务是否已排队仍待确认。"
+  },
+  "baota_mysqlInstallCheckingHint": "正在确认面板后台任务，状态每 2 秒自动刷新。",
+  "@baota_mysqlInstallCheckingHint": {
+    "description": "等待面板返回 MySQL 安装任务时的说明。"
+  },
+  "baota_mysqlVersion": "安装版本",
+  "@baota_mysqlVersion": {
+    "description": "MySQL 安装版本选择行的标题。"
+  },
+  "baota_mysqlVersionDefault": "面板默认版本",
+  "@baota_mysqlVersionDefault": {
+    "description": "面板未返回版本列表时显示的版本占位。"
+  },
+  "baota_mysqlVersionFailed": "版本获取失败，重试",
+  "@baota_mysqlVersionFailed": {
+    "description": "读取 MySQL 可安装版本失败时的重试按钮。"
+  },
+  "baota_mysqlVersionConfirm": "确认安装 MySQL {version}？安装任务会在面板后台执行，可在安装进度或后台任务中查看进度。",
+  "@baota_mysqlVersionConfirm": {
+    "description": "选定版本后安装 MySQL 的确认提示。",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "8.0"
+      }
+    }
+  },
+  "baota_mysqlInstallVersion": "安装 MySQL {version}",
+  "@baota_mysqlInstallVersion": {
+    "description": "带版本号的安装按钮。",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "8.0"
+      }
+    }
+  },
+  "baota_mysqlInstallQueued": "任务已加入面板后台队列，这里会实时显示进度。",
+  "@baota_mysqlInstallQueued": {
+    "description": "MySQL 安装任务排队后的提示说明。"
+  },
+  "baota_mysqlInstallQueuedVersion": "{version} 安装任务已加入面板后台队列，这里会实时显示进度。",
+  "@baota_mysqlInstallQueuedVersion": {
+    "description": "带版本号的安装任务排队提示。",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "8.0"
+      }
+    }
+  },
+  "baota_mysqlAlreadyInstalled": "MySQL 已安装，无需重复安装",
+  "@baota_mysqlAlreadyInstalled": {
+    "description": "面板读取状态滞后、实际已安装时的提示。"
+  },
+  "baota_mysqlInstalling": "正在安装 MySQL",
+  "@baota_mysqlInstalling": {
+    "description": "MySQL 安装任务进行中的标题。"
+  },
+  "baota_mysqlInstallingVersion": "正在安装 MySQL {version}",
+  "@baota_mysqlInstallingVersion": {
+    "description": "带版本号的安装中标题。",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "8.0"
+      }
+    }
+  },
+  "baota_mysqlInstallRunningHint": "安装任务在面板后台执行，进度每 2 秒自动刷新。",
+  "@baota_mysqlInstallRunningHint": {
+    "description": "安装进行中的说明文字。"
+  },
+  "baota_mysqlInstallFailed": "MySQL 安装失败",
+  "@baota_mysqlInstallFailed": {
+    "description": "MySQL 安装任务失败时的状态与提示。"
+  },
+  "baota_mysqlInstallSucceeded": "MySQL 安装完成",
+  "@baota_mysqlInstallSucceeded": {
+    "description": "MySQL 安装任务完成时的提示。"
+  },
+  "baota_mysqlViewTasks": "查看后台任务",
+  "@baota_mysqlViewTasks": {
+    "description": "从安装进度跳转到后台任务队列的按钮。"
+  },
+  "baota_mysqlInstallNotQueued": "面板未返回安装任务",
+  "@baota_mysqlInstallNotQueued": {
+    "description": "面板接受安装请求但没有返回后台任务时的标题。"
+  },
+  "baota_mysqlInstallNotQueuedHint": "面板已经接受了安装请求，但没有加入后台任务队列，可能已经安装或面板直接拒绝了该版本。请几秒后点击刷新，如果仍然没有进度，请到面板软件商店查看。",
+  "@baota_mysqlInstallNotQueuedHint": {
+    "description": "安装请求未进入后台队列时的说明。"
+  },
+  "baota_mysqlInstallMaybeFinished": "可能已经安装完成，正在刷新服务状态…",
+  "@baota_mysqlInstallMaybeFinished": {
+    "description": "等待一段时间仍无任务时，提示面板可能已经自行完成安装。"
+  },
   "baota_containersEmpty": "没有 Docker 容器",
   "@baota_containersEmpty": {
     "description": "宝塔容器列表的空状态。"
@@ -4554,22 +4674,6 @@
   "@baota_sshLoadFailed": {
     "description": "SSH load error."
   },
-  "baota_envTitle": "环境管理",
-  "@baota_envTitle": {
-    "description": "Environment page title."
-  },
-  "baota_envSubtitle": "Nginx / MySQL / Redis / PHP",
-  "@baota_envSubtitle": {
-    "description": "Environment page subtitle."
-  },
-  "baota_envLoadFailed": "加载环境信息失败",
-  "@baota_envLoadFailed": {
-    "description": "Environment load error."
-  },
-  "baota_envEmpty": "面板未返回已安装的软件",
-  "@baota_envEmpty": {
-    "description": "Empty environment."
-  },
   "baota_envRestart": "重启",
   "@baota_envRestart": {
     "description": "Restart service action."
@@ -4659,10 +4763,6 @@
   "baota_moreSshSubtitle": "登录方式与安全基线检测",
   "@baota_moreSshSubtitle": {
     "description": "Baota SSH tile subtitle."
-  },
-  "baota_moreEnvSubtitle": "查看并启停 Nginx、MySQL、Redis、PHP",
-  "@baota_moreEnvSubtitle": {
-    "description": "Baota environment tile subtitle."
   },
   "baota_moreMonitorSubtitle": "实时 CPU、内存、磁盘与网络",
   "@baota_moreMonitorSubtitle": {
@@ -4910,16 +5010,183 @@
   "baota_cronCycle": "执行周期",
   "baota_cronCycleMinute": "每 N 分钟",
   "baota_cronCycleHour": "每小时",
+  "baota_cronCycleHourN": "每 N 小时",
+  "@baota_cronCycleHourN": {
+    "description": "Every N hours cycle label."
+  },
   "baota_cronCycleDay": "每天",
   "baota_cronCycleDayN": "每 N 天",
   "baota_cronCycleWeek": "每周",
   "baota_cronCycleMonth": "每月",
   "baota_cronKind": "任务类型",
-  "baota_cronInvalid": "请填写任务名称和命令，并填写符合当前周期的时间值",
+  "baota_cronInvalid": "请填写任务名称和对应内容，并检查执行时间或备份对象是否正确",
+  "baota_cronHour": "小时",
+  "@baota_cronHour": {
+    "description": "Hour field label for cron schedule."
+  },
+  "baota_cronMinute": "分钟",
+  "@baota_cronMinute": {
+    "description": "Minute field label for cron schedule."
+  },
+  "baota_cronIntervalMinutes": "间隔分钟",
+  "@baota_cronIntervalMinutes": {
+    "description": "Minutes interval label for cron schedule."
+  },
+  "baota_cronIntervalHours": "间隔小时",
+  "@baota_cronIntervalHours": {
+    "description": "Hours interval label for cron schedule."
+  },
+  "baota_cronIntervalDays": "间隔天数",
+  "@baota_cronIntervalDays": {
+    "description": "Days interval label for cron schedule."
+  },
+  "baota_cronMonthDay": "日期",
+  "@baota_cronMonthDay": {
+    "description": "Day of month label for monthly cron schedule."
+  },
+  "baota_cronWeekday": "星期",
+  "@baota_cronWeekday": {
+    "description": "Weekday selector label for weekly cron schedule."
+  },
+  "baota_cronWeekdayMon": "周一",
+  "@baota_cronWeekdayMon": {
+    "description": "Monday short label."
+  },
+  "baota_cronWeekdayTue": "周二",
+  "@baota_cronWeekdayTue": {
+    "description": "Tuesday short label."
+  },
+  "baota_cronWeekdayWed": "周三",
+  "@baota_cronWeekdayWed": {
+    "description": "Wednesday short label."
+  },
+  "baota_cronWeekdayThu": "周四",
+  "@baota_cronWeekdayThu": {
+    "description": "Thursday short label."
+  },
+  "baota_cronWeekdayFri": "周五",
+  "@baota_cronWeekdayFri": {
+    "description": "Friday short label."
+  },
+  "baota_cronWeekdaySat": "周六",
+  "@baota_cronWeekdaySat": {
+    "description": "Saturday short label."
+  },
+  "baota_cronWeekdaySun": "周日",
+  "@baota_cronWeekdaySun": {
+    "description": "Sunday short label."
+  },
+  "baota_cronBackupAllSites": "所有网站",
+  "@baota_cronBackupAllSites": {
+    "description": "Back up all sites option."
+  },
+  "baota_cronBackupAllDatabases": "所有数据库",
+  "@baota_cronBackupAllDatabases": {
+    "description": "Back up all databases option."
+  },
+  "baota_cronSiteEmpty": "暂无可备份的网站",
+  "@baota_cronSiteEmpty": {
+    "description": "Empty state when no sites can be backed up."
+  },
+  "baota_cronDatabaseEmpty": "暂无可备份的数据库",
+  "@baota_cronDatabaseEmpty": {
+    "description": "Empty state when no databases can be backed up."
+  },
+  "baota_cronSiteSelectHint": "选择网站（可多选）",
+  "@baota_cronSiteSelectHint": {
+    "description": "Site multi-select dropdown placeholder."
+  },
+  "baota_cronDatabaseSelectHint": "选择数据库（可多选）",
+  "@baota_cronDatabaseSelectHint": {
+    "description": "Database multi-select dropdown placeholder."
+  },
+  "baota_cronScheduleDay": "每天 {time} 执行一次",
+  "@baota_cronScheduleDay": {
+    "description": "Schedule summary for daily tasks.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_cronScheduleDayN": "每 {n} 天 {time} 执行一次",
+  "@baota_cronScheduleDayN": {
+    "description": "Schedule summary for every N days tasks.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_cronScheduleHour": "每小时第 {minute} 分钟执行一次",
+  "@baota_cronScheduleHour": {
+    "description": "Schedule summary for hourly tasks.",
+    "placeholders": {
+      "minute": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_cronScheduleHourN": "每 {n} 小时第 {minute} 分钟执行一次",
+  "@baota_cronScheduleHourN": {
+    "description": "Schedule summary for every N hours tasks.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "minute": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_cronScheduleMinuteN": "每 {n} 分钟执行一次",
+  "@baota_cronScheduleMinuteN": {
+    "description": "Schedule summary for every N minutes tasks.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_cronScheduleWeek": "每周{week} {time} 执行一次",
+  "@baota_cronScheduleWeek": {
+    "description": "Schedule summary for weekly tasks.",
+    "placeholders": {
+      "week": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_cronScheduleMonth": "每月 {day} 日 {time} 执行一次",
+  "@baota_cronScheduleMonth": {
+    "description": "Schedule summary for monthly tasks.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "baota_cronCreated": "计划任务已创建",
   "baota_cronUpdated": "计划任务已更新",
   "baota_cronDeleted": "计划任务已删除",
   "baota_cronLogs": "执行日志",
+  "baota_cronRunOnce": "执行一次",
+  "@baota_cronRunOnce": {
+    "description": "执行一次"
+  },
+  "baota_cronRunStarted": "已触发执行一次",
+  "@baota_cronRunStarted": {
+    "description": "已触发执行一次"
+  },
   "baota_cronLogsEmpty": "暂无日志",
   "baota_cronDeleteConfirm": "确定删除计划任务 {name} 吗？",
   "baota_recycleBin": "回收站",
@@ -5109,6 +5376,64 @@
   "baota_dockerCreateSuccess": "容器已创建",
   "@baota_dockerCreateSuccess": {
     "description": "baota_dockerCreateSuccess"
+  },
+  "baota_dockerInProgress": "正在处理中…",
+  "@baota_dockerInProgress": {
+    "description": "正在处理中…"
+  },
+  "baota_dockerProgressElapsed": "已等待 {seconds} 秒",
+  "@baota_dockerProgressElapsed": {
+    "description": "已等待 {seconds} 秒",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "baota_dockerProgressHint": "面板可能需要先拉取镜像，耗时取决于镜像大小和服务器网速。",
+  "@baota_dockerProgressHint": {
+    "description": "面板可能需要先拉取镜像，耗时取决于镜像大小和服务器网速。"
+  },
+  "baota_dockerViewLog": "查看日志",
+  "@baota_dockerViewLog": {
+    "description": "查看日志"
+  },
+  "baota_dockerHideLog": "收起日志",
+  "@baota_dockerHideLog": {
+    "description": "收起日志"
+  },
+  "baota_dockerLogPreparing": "开始：{name}（镜像 {image}）",
+  "@baota_dockerLogPreparing": {
+    "description": "开始：{name}（镜像 {image}）",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "image": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_dockerLogSubmitted": "已提交到宝塔面板，等待创建结果…",
+  "@baota_dockerLogSubmitted": {
+    "description": "已提交到宝塔面板，等待创建结果…"
+  },
+  "baota_dockerLogStillWorking": "仍在处理中，已等待 {seconds} 秒…",
+  "@baota_dockerLogStillWorking": {
+    "description": "仍在处理中，已等待 {seconds} 秒…",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "baota_dockerLogTimeoutHint": "如果面板仍在拉取镜像，可稍后刷新容器列表查看结果。",
+  "@baota_dockerLogTimeoutHint": {
+    "description": "如果面板仍在拉取镜像，可稍后刷新容器列表查看结果。"
+  },
+  "baota_dockerLogConnectionAbortedHint": "面板连接已中断，可能是拉取镜像耗时过长被面板代理断开。镜像可能仍在后台拉取，请稍后刷新容器列表确认，或先在宝塔面板手动拉取镜像后再添加容器。",
+  "@baota_dockerLogConnectionAbortedHint": {
+    "description": "面板连接已中断，可能是拉取镜像耗时过长被面板代理断开。镜像可能仍在后台拉取，请稍后刷新容器列表确认，或先在宝塔面板手动拉取镜像后再添加容器。"
   },
   "baota_dockerUpdateSuccess": "容器设置已更新",
   "@baota_dockerUpdateSuccess": {
@@ -5566,6 +5891,64 @@
   "@baota_pluginInstallFailed": {
     "description": "baota_pluginInstallFailed"
   },
+  "baota_pluginRetryInstall": "重试安装",
+  "@baota_pluginRetryInstall": {
+    "description": "插件安装任务失败后卡片上的重试按钮。"
+  },
+  "baota_pluginInstallFailedOf": "{title} 安装失败",
+  "@baota_pluginInstallFailedOf": {
+    "description": "插件（带名称）安装任务失败时的提示标题。",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Nginx 防火墙"
+      }
+    }
+  },
+  "baota_pluginInstallSucceeded": "{title} 安装完成",
+  "@baota_pluginInstallSucceeded": {
+    "description": "插件（带名称）安装任务完成时的提示标题。",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Nginx 防火墙"
+      }
+    }
+  },
+  "baota_pluginAlreadyInstalled": "{title} 已安装，无需重复安装",
+  "@baota_pluginAlreadyInstalled": {
+    "description": "插件读取状态滞后、实际已安装时的提示。",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Nginx 防火墙"
+      }
+    }
+  },
+  "baota_pluginInstallQueued": "安装任务已加入面板后台队列，这里会实时显示进度。",
+  "@baota_pluginInstallQueued": {
+    "description": "插件安装任务排队后的提示说明。"
+  },
+  "baota_pluginInstallQueuedVersion": "{version} 安装任务已加入面板后台队列，这里会实时显示进度。",
+  "@baota_pluginInstallQueuedVersion": {
+    "description": "带版本号的插件安装任务排队提示。",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "9.6"
+      }
+    }
+  },
+  "baota_pluginInstallConfirmVersion": "将从软件商店下载并安装该插件的 {version} 版本，安装任务在面板后台执行，可在卡片上查看进度。",
+  "@baota_pluginInstallConfirmVersion": {
+    "description": "选定版本后安装插件的确认提示。",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "9.6"
+      }
+    }
+  },
   "baota_pluginOpen": "打开",
   "@baota_pluginOpen": {
     "description": "baota_pluginOpen"
@@ -5626,7 +6009,7 @@
   "@baota_morePluginsGroup": {
     "description": "baota_morePluginsGroup"
   },
-  "baota_morePluginsSubtitle": "监控、防火墙、防篡改、系统加固与 OpenClaw",
+  "baota_morePluginsSubtitle": "监控、防火墙、防篡改、系统加固与 Fail2ban",
   "@baota_morePluginsSubtitle": {
     "description": "baota_morePluginsSubtitle"
   },
@@ -5677,54 +6060,6 @@
   "baota_wafPartialMetrics": "部分指标由插件版本提供",
   "@baota_wafPartialMetrics": {
     "description": "baota_wafPartialMetrics"
-  },
-  "baota_envDetailConfig": "配置文件",
-  "@baota_envDetailConfig": {
-    "description": "baota_envDetailConfig"
-  },
-  "baota_envDetailErrorLog": "错误日志",
-  "@baota_envDetailErrorLog": {
-    "description": "baota_envDetailErrorLog"
-  },
-  "baota_envDetailService": "服务",
-  "@baota_envDetailService": {
-    "description": "baota_envDetailService"
-  },
-  "baota_envDetailVersion": "版本",
-  "@baota_envDetailVersion": {
-    "description": "baota_envDetailVersion"
-  },
-  "baota_envDetailStatus": "状态",
-  "@baota_envDetailStatus": {
-    "description": "baota_envDetailStatus"
-  },
-  "baota_envDetailReload": "重载配置",
-  "@baota_envDetailReload": {
-    "description": "baota_envDetailReload"
-  },
-  "baota_envDetailReloaded": "配置已重载",
-  "@baota_envDetailReloaded": {
-    "description": "baota_envDetailReloaded"
-  },
-  "baota_envDetailView": "查看",
-  "@baota_envDetailView": {
-    "description": "baota_envDetailView"
-  },
-  "baota_envDetailNoConfig": "该服务没有已知的配置文件",
-  "@baota_envDetailNoConfig": {
-    "description": "baota_envDetailNoConfig"
-  },
-  "baota_envDetailNoLog": "面板未返回该服务的日志路径",
-  "@baota_envDetailNoLog": {
-    "description": "baota_envDetailNoLog"
-  },
-  "baota_envDetailReadOnly": "只读预览；修改请在面板中操作",
-  "@baota_envDetailReadOnly": {
-    "description": "baota_envDetailReadOnly"
-  },
-  "baota_envDetailOpenFailed": "读取失败",
-  "@baota_envDetailOpenFailed": {
-    "description": "baota_envDetailOpenFailed"
   },
   "baota_wafFeatures": "防护功能",
   "@baota_wafFeatures": {
@@ -5955,42 +6290,6 @@
   "@servers_addServer": {
     "description": "servers_addServer"
   },
-  "baota_envDetailAccessLog": "访问日志",
-  "@baota_envDetailAccessLog": {
-    "description": "baota_envDetailAccessLog"
-  },
-  "baota_envDetailSlowLog": "慢查询日志",
-  "@baota_envDetailSlowLog": {
-    "description": "baota_envDetailSlowLog"
-  },
-  "baota_envDetailFpmPool": "PHP-FPM 池配置",
-  "@baota_envDetailFpmPool": {
-    "description": "baota_envDetailFpmPool"
-  },
-  "baota_envDetailDataDir": "数据目录",
-  "@baota_envDetailDataDir": {
-    "description": "baota_envDetailDataDir"
-  },
-  "baota_envDetailConfigSaved": "配置已保存",
-  "@baota_envDetailConfigSaved": {
-    "description": "baota_envDetailConfigSaved"
-  },
-  "baota_envDetailReloadConfirm": "配置已保存，是否立即重载服务使改动生效？",
-  "@baota_envDetailReloadConfirm": {
-    "description": "baota_envDetailReloadConfirm"
-  },
-  "baota_envDetailRestart": "重启",
-  "@baota_envDetailRestart": {
-    "description": "baota_envDetailRestart"
-  },
-  "baota_envDetailSiteConfigDir": "站点配置目录",
-  "@baota_envDetailSiteConfigDir": {
-    "description": "baota_envDetailSiteConfigDir"
-  },
-  "baota_envDetailRuntimeParams": "运行参数",
-  "@baota_envDetailRuntimeParams": {
-    "description": "baota_envDetailRuntimeParams"
-  },
   "baota_siteCreateTitle": "新建站点",
   "@baota_siteCreateTitle": {
     "description": "新建站点"
@@ -6038,6 +6337,10 @@
   "baota_siteCreateDatabase": "同时创建数据库",
   "@baota_siteCreateDatabase": {
     "description": "同时创建数据库"
+  },
+  "baota_siteCreateDatabaseUnavailable": "同时创建数据库（MySQL 未安装或未启动）",
+  "@baota_siteCreateDatabaseUnavailable": {
+    "description": "MySQL 不可用时同时创建数据库的禁用标签"
   },
   "baota_siteCreateSubmit": "创建站点",
   "@baota_siteCreateSubmit": {
@@ -6118,6 +6421,14 @@
   "baota_backupRestoreStarted": "恢复任务已开始",
   "@baota_backupRestoreStarted": {
     "description": "恢复任务已开始"
+  },
+  "baota_backupDownloaded": "备份已下载",
+  "@baota_backupDownloaded": {
+    "description": "备份已下载"
+  },
+  "baota_backupSavedToDownloads": "已保存到手机所选位置",
+  "@baota_backupSavedToDownloads": {
+    "description": "已保存到手机所选位置"
   },
   "baota_backupTargetDatabase": "目标数据库",
   "@baota_backupTargetDatabase": {
@@ -6303,18 +6614,6 @@
         "type": "String"
       }
     }
-  },
-  "baota_webPanelGroup": "网页版",
-  "@baota_webPanelGroup": {
-    "description": "网页版"
-  },
-  "baota_webPanel": "打开面板网页版",
-  "@baota_webPanel": {
-    "description": "打开面板网页版"
-  },
-  "baota_webPanelSubtitle": "在 App 内使用完整面板功能",
-  "@baota_webPanelSubtitle": {
-    "description": "在 App 内使用完整面板功能"
   },
     "baota_dockerResources": "Docker 资源",
     "@baota_dockerResources": {
@@ -6513,55 +6812,6 @@
     "baota_ftpSetPort": "设置 FTP 端口",
     "@baota_ftpSetPort": {
       "description": "设置 FTP 端口"
-    },
-    "baota_deployTitle": "一键部署",
-    "@baota_deployTitle": {
-      "description": "一键部署"
-    },
-    "baota_deploySubtitle": "把 WordPress、ThinkPHP 等软件包安装到站点",
-    "@baota_deploySubtitle": {
-      "description": "把 WordPress、ThinkPHP 等软件包安装到站点"
-    },
-    "baota_deployEmpty": "没有可用的部署包",
-    "@baota_deployEmpty": {
-      "description": "没有可用的部署包"
-    },
-    "baota_deployChooseSite": "选择部署站点",
-    "@baota_deployChooseSite": {
-      "description": "选择部署站点"
-    },
-    "baota_deployNoSite": "请先创建一个网站",
-    "@baota_deployNoSite": {
-      "description": "请先创建一个网站"
-    },
-    "baota_deployConfirmTitle": "部署 {name}",
-    "@baota_deployConfirmTitle": {
-      "description": "部署 {name}",
-      "placeholders": {
-        "name": {
-          "type": "String"
-        }
-      }
-    },
-    "baota_deployConfirmContent": "将「{name}」部署到「{site}」？站点中已有的文件可能被覆盖。",
-    "@baota_deployConfirmContent": {
-      "description": "将「{name}」部署到「{site}」？站点中已有的文件可能被覆盖。",
-      "placeholders": {
-        "name": {
-          "type": "String"
-        },
-        "site": {
-          "type": "String"
-        }
-      }
-    },
-    "baota_deployProgress": "正在部署，请稍候…",
-    "@baota_deployProgress": {
-      "description": "正在部署，请稍候…"
-    },
-    "baota_deploySuccess": "部署完成",
-    "@baota_deploySuccess": {
-      "description": "部署完成"
     },
     "baota_databaseStatus": "数据库状态",
     "@baota_databaseStatus": {
@@ -6888,67 +7138,6 @@
     "@baota_javaInvalid": {
       "description": "请填写项目名称、JAR 与 JDK 路径"
     },
-    "baota_dockerApps": "应用商店",
-    "@baota_dockerApps": {
-      "description": "应用商店"
-    },
-    "baota_dockerAppsSubtitle": "从应用商店安装 Docker 应用",
-    "@baota_dockerAppsSubtitle": {
-      "description": "从应用商店安装 Docker 应用"
-    },
-    "baota_dockerAppsSearch": "搜索应用",
-    "@baota_dockerAppsSearch": {
-      "description": "搜索应用"
-    },
-    "baota_dockerAppsEmpty": "没有可安装的应用",
-    "@baota_dockerAppsEmpty": {
-      "description": "没有可安装的应用"
-    },
-    "baota_dockerAppInstall": "安装应用",
-    "@baota_dockerAppInstall": {
-      "description": "安装应用"
-    },
-    "baota_dockerAppVersion": "版本",
-    "@baota_dockerAppVersion": {
-      "description": "版本"
-    },
-    "baota_dockerAppServiceName": "服务名称",
-    "@baota_dockerAppServiceName": {
-      "description": "服务名称"
-    },
-    "baota_dockerAppAllowAccess": "允许外网访问",
-    "@baota_dockerAppAllowAccess": {
-      "description": "允许外网访问"
-    },
-    "baota_dockerAppParams": "安装参数",
-    "@baota_dockerAppParams": {
-      "description": "安装参数"
-    },
-    "baota_dockerAppDepends": "依赖：{names}",
-    "@baota_dockerAppDepends": {
-      "description": "依赖：{names}",
-      "placeholders": {
-        "names": {
-          "type": "String"
-        }
-      }
-    },
-    "baota_dockerAppInstallSuccess": "已提交安装，请等待初始化完成",
-    "@baota_dockerAppInstallSuccess": {
-      "description": "已提交安装，请等待初始化完成"
-    },
-    "baota_dockerAppNoVersion": "该应用没有可用版本",
-    "@baota_dockerAppNoVersion": {
-      "description": "该应用没有可用版本"
-    },
-    "baota_dockerAppRequired": "请填写服务名称",
-    "@baota_dockerAppRequired": {
-      "description": "请填写服务名称"
-    },
-    "baota_dockerAppInstalling": "正在安装，可能需要几分钟",
-    "@baota_dockerAppInstalling": {
-      "description": "正在安装，可能需要几分钟"
-    },
     "baota_databaseMysqlInfo": "MySQL 信息",
     "@baota_databaseMysqlInfo": {
       "description": "MySQL 信息"
@@ -7001,13 +7190,34 @@
     "@baota_webTerminal": {
       "description": "Web 终端"
     },
-    "baota_webTerminalSubtitle": "在面板网页终端中执行命令，需登录面板",
+    "baota_webTerminalSubtitle": "在 App 内置终端中执行命令，需配置 SSH",
     "@baota_webTerminalSubtitle": {
-      "description": "在面板网页终端中执行命令，需登录面板"
+      "description": "在 App 内置终端中执行命令，需配置 SSH"
+    },
+    "baota_terminalSshRequiredTitle": "需要配置 SSH 连接",
+    "@baota_terminalSshRequiredTitle": {
+      "description": "需要配置 SSH 连接"
+    },
+    "baota_terminalSshRequiredSubtitle": "内置终端通过 SSH 连接服务器。请先为这台服务器开启 SSH 并填写登录凭据。",
+    "@baota_terminalSshRequiredSubtitle": {
+      "description": "内置终端通过 SSH 连接服务器。请先为这台服务器开启 SSH 并填写登录凭据。"
+    },
+    "baota_terminalConfigureSsh": "配置 SSH",
+    "@baota_terminalConfigureSsh": {
+      "description": "配置 SSH"
     },
   "baota_containerDetail": "容器详情",
   "@baota_containerDetail": {
     "description": "容器详情"
+  },
+  "baota_dockerDeleteContainerConfirm": "确定删除容器「{name}」吗？容器会被强制移除，该操作不可撤销。",
+  "@baota_dockerDeleteContainerConfirm": {
+    "description": "确定删除容器「{name}」吗？容器会被强制移除，该操作不可撤销。",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "baota_containerLogs": "容器日志",
   "@baota_containerLogs": {
@@ -7322,5 +7532,154 @@
   "baota_httpsStrictUnavailable": "当前面板版本未返回严格 HTTPS 状态",
   "@baota_httpsStrictUnavailable": {
     "description": "当前面板版本未返回严格 HTTPS 状态"
-  }
+  },
+  "servers_connectionProtocols": "连接方式",
+  "@servers_connectionProtocols": {
+    "description": "服务器可同时启用的连接方式分组标题"
+  },
+  "servers_selectAtLeastOneProtocol": "必须选择一个启动",
+  "@servers_selectAtLeastOneProtocol": {
+    "description": "添加服务器时未启用任何连接方式的提示"
+  },
+  "servers_protocolEnableLabel": "是否启用",
+  "@servers_protocolEnableLabel": {
+    "description": "添加服务器时连接方式启用开关左侧的标签"
+  },
+  "servers_apiKeyRequired": "请填写 API Key",
+  "@servers_apiKeyRequired": {
+    "description": "未填写面板 API Key 时的提示"
+  },
+  "baota_pluginUninstall": "卸载",
+  "baota_pluginUninstalling": "卸载中",
+  "baota_pluginUninstallConfirmContent": "将执行该插件的卸载脚本并移除插件目录，相关配置与数据可能一并删除。",
+  "baota_pluginUninstalledToast": "卸载任务已提交",
+  "baota_pluginUninstallFailed": "卸载失败",
+  "baota_pluginAdd": "添加",
+  "baota_pluginDelete": "删除",
+  "baota_pluginEnabled": "已开启",
+  "baota_pluginDisabled": "已关闭",
+  "baota_pluginFail2banTitle": "Fail2ban 防暴力破解",
+  "baota_pluginFail2banSubtitle": "SSH 与站点登录防暴力破解",
+  "baota_totalTitle": "网站监控报表",
+  "baota_totalMonitoring": "监控统计",
+  "baota_totalPv": "PV",
+  "baota_totalUv": "UV",
+  "baota_totalIp": "IP",
+  "baota_totalTraffic": "流量",
+  "baota_totalRequest": "请求",
+  "baota_totalSpider": "蜘蛛",
+  "baota_totalSites": "站点统计",
+  "baota_totalNoSites": "暂无站点数据",
+  "baota_totalSiteDetail": "站点监控详情",
+  "baota_totalOverview": "当日概览",
+  "baota_totalToday": "今日",
+  "baota_totalYesterday": "昨日",
+  "baota_totalSpiders": "蜘蛛统计",
+  "baota_totalRegions": "访问地区",
+  "baota_totalNoTraffic": "暂无流量数据",
+  "baota_totalNoSpiders": "暂无蜘蛛数据",
+  "baota_totalNoRegions": "暂无地区数据",
+  "baota_totalTotal": "合计",
+  "baota_totalError5xx": "5xx 错误",
+  "baota_totalDate": "日期",
+  "baota_totalBaidu": "百度",
+  "baota_totalGoogle": "Google",
+  "baota_totalOther": "其它",
+  "baota_totalRegion": "地区",
+  "baota_totalRatio": "占比",
+  "baota_tamperTitle": "网站防篡改",
+  "baota_tamperService": "防篡改服务",
+  "baota_tamperSites": "站点防护",
+  "baota_tamperNoSites": "暂无站点",
+  "baota_tamperProtectedCount": "已保护站点",
+  "baota_tamperChanges": "变更统计",
+  "baota_tamperTotalChanges": "总变更",
+  "baota_tamperCreate": "新建",
+  "baota_tamperModify": "修改",
+  "baota_tamperDelete": "删除",
+  "baota_tamperMove": "移动",
+  "baota_tamperExcludes": "排除目录",
+  "baota_tamperProtectExts": "受保护扩展名",
+  "baota_tamperNoExcludes": "暂无排除目录",
+  "baota_tamperNoProtectExts": "暂无受保护扩展名",
+  "baota_tamperAddExcludeHint": "例如 cache 或 uploads",
+  "baota_tamperAddExtHint": "例如 php 或 js",
+  "baota_tamperLogs": "变更日志",
+  "baota_tamperNoLogs": "暂无变更日志",
+  "baota_tamperOperationLogs": "操作日志",
+  "baota_tamperNoOperationLogs": "暂无操作日志",
+  "baota_tamperSiteDetail": "站点防篡改",
+  "baota_tamperPath": "路径",
+  "baota_syssafeTitle": "系统加固",
+  "baota_syssafeMasterSwitch": "系统加固总开关",
+  "baota_syssafeItems": "加固项目",
+  "baota_syssafeNoItems": "暂无加固项目",
+  "baota_syssafeEnabledCount": "已开启",
+  "baota_syssafeConfig": "加固配置",
+  "baota_syssafeNoPaths": "暂无受保护路径",
+  "baota_syssafeAddPath": "添加保护路径",
+  "baota_syssafePathHint": "文件或目录完整路径",
+  "baota_syssafeMode": "模式",
+  "baota_syssafeReadOnly": "只读",
+  "baota_syssafeAppend": "追加",
+  "baota_syssafePermissions": "权限",
+  "baota_syssafePermissionsHint": "如 644、755，留空保持原权限",
+  "baota_syssafeProtected": "已保护",
+  "baota_syssafeUnprotected": "未保护",
+  "baota_syssafeSshConfig": "SSH 加固策略",
+  "baota_syssafeSshCycle": "检测周期（秒）",
+  "baota_syssafeSshLimit": "封禁时长（秒）",
+  "baota_syssafeSshLimitCount": "最大失败次数",
+  "baota_syssafeSshBlocked": "SSH 封锁 IP",
+  "baota_syssafeNoBlockedIps": "暂无封锁 IP",
+  "baota_syssafeBlockIpHint": "输入要封锁的 IP 地址",
+  "baota_syssafeBlockIp": "封锁",
+  "baota_syssafeUnblock": "解封",
+  "baota_syssafeManualUnblock": "手动解封",
+  "baota_syssafeProcessWhite": "进程白名单",
+  "baota_syssafeNoProcessWhite": "暂无白名单进程",
+  "baota_syssafeAddProcessHint": "输入进程名",
+  "baota_fail2banTitle": "Fail2ban 防暴力破解",
+  "baota_fail2banService": "Fail2ban 服务",
+  "baota_fail2banReload": "重载配置",
+  "baota_fail2banServerRules": "服务防护规则",
+  "baota_fail2banSiteRules": "站点防护规则",
+  "baota_fail2banNoRules": "暂无规则",
+  "baota_fail2banAddSshd": "添加 SSH 防护",
+  "baota_fail2banWhitelist": "IP 白名单",
+  "baota_fail2banBlacklist": "IP 黑名单",
+  "baota_fail2banIpListHint": "每行一个 IP 或 CIDR",
+  "baota_fail2banEmptyList": "暂无记录",
+  "baota_fail2banBannedIps": "当前封锁 IP",
+  "baota_fail2banNoBanned": "暂无封锁 IP",
+  "baota_fail2banCurrentlyFailed": "当前失败",
+  "baota_fail2banTotalFailed": "累计失败",
+  "baota_fail2banCurrentlyBanned": "当前封锁",
+  "baota_fail2banTotalBanned": "累计封锁",
+  "baota_fail2banRuleOff": "该规则防护已关闭",
+  "baota_fail2banDeleteRule": "删除规则",
+  "baota_fail2banDeleteConfirm": "删除后该防护规则及其配置会被移除，确定继续吗？",
+  "baota_fail2banAddRule": "添加规则",
+  "baota_fail2banEditRule": "编辑规则",
+  "baota_fail2banServiceLabel": "防护服务",
+  "baota_fail2banPort": "端口",
+  "baota_fail2banPortPlaceholder": "例如 22 或 22,2222",
+  "baota_fail2banMaxRetry": "最大重试次数",
+  "baota_fail2banFindTime": "检测周期（秒）",
+  "baota_fail2banBanTime": "封锁时长（秒）",
+  "baota_fail2banEnableRule": "启用规则",
+  "baota_fail2banPositiveInt": "请输入大于 0 的整数",
+  "baota_fail2banPortInvalid": "端口需为 1-65535 的整数，多个端口用英文逗号分隔",
+  "baota_fail2banAllModesAdded": "所有支持的服务都已添加规则",
+  "baota_fail2banAddSiteRule": "添加站点防护",
+  "baota_fail2banSiteLabel": "站点",
+  "baota_fail2banSiteModeLabel": "防护类型",
+  "baota_fail2banSiteCc": "CC 防护",
+  "baota_fail2banSiteScan": "扫描防护",
+  "baota_fail2banSiteDir": "防护目录/文件",
+  "baota_fail2banSiteDirHint": "每行一个路径，如 /www/wwwroot/site；仅扫描防护需要",
+  "baota_fail2banSiteDirRequired": "请输入要防护的目录或文件",
+  "baota_fail2banSiteRuleExists": "该站点已添加此防护规则",
+  "baota_fail2banNoSites": "暂无可用站点",
+  "baota_fail2banAllSitesAdded": "所有站点都已添加防护规则"
 }

@@ -13,6 +13,12 @@ abstract class ServerRepository {
 
   Future<String?> getApiKey(int id);
 
+  Future<String?> getPanelApiKey(int id, PanelType panelType);
+
+  Future<void> savePanelApiKey(int id, PanelType panelType, String apiKey);
+
+  Future<void> deletePanelApiKey(int id, PanelType panelType);
+
   /// 新增一个面板（写入元数据 + 安全存储 API Key）。
   Future<Server> add({
     String? name,
@@ -37,6 +43,16 @@ abstract class ServerRepository {
     required SshAuthType authType,
     required SshCredentials credentials,
     String hostKey = '',
+  });
+
+  /// 新增一台可同时启用多种连接方式的服务器。
+  ///
+  /// [server] 已包含公共信息、各协议端点及探测元数据；凭据通过安全存储保存。
+  Future<Server> addConfigured(
+    Server server, {
+    SshCredentials? sshCredentials,
+    String onePanelApiKey = '',
+    String baotaApiKey = '',
   });
 
   Future<SshCredentials?> getSshCredentials(int id);

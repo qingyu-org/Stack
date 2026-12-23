@@ -4,24 +4,19 @@ import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import '../../../../core/localization/l10n_x.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../domain/entities/server.dart';
 import '../../../common/components/frosted_scaffold.dart';
-import '../../../common/components/in_app_browser_page.dart';
 import '../screens/baota_backups_page.dart';
-import '../screens/baota_environment_page.dart';
-import '../screens/baota_deploy_page.dart';
 import '../screens/baota_firewall_page.dart';
-import '../screens/baota_java_page.dart';
 import '../screens/baota_ftp_page.dart';
-import '../screens/baota_monitor_page.dart';
 import '../screens/baota_ssh_page.dart';
-import '../screens/baota_tasks_page.dart';
+import '../screens/baota_terminal_page.dart';
 import '../tabs/baota_cron_tab.dart';
 import '../tabs/baota_databases_tab.dart';
 import '../../servers/providers/servers_provider.dart';
 import '../providers/baota_plugin_provider.dart';
 import '../providers/baota_providers.dart';
 import '../screens/baota_plugin_center_page.dart';
-import '../screens/baota_https_settings_page.dart';
 import '../screens/baota_tools_page.dart';
 
 /// 宝塔“更多”页：把数据库、计划任务和工具箱从主底栏移到二级入口，
@@ -44,12 +39,12 @@ class BaotaMoreTab extends ConsumerWidget {
       // 已安装 WAF 时预取概览，打开页面即可看到数据而不是先闪骨架。
       ref.watch(baotaWafProvider(serverId));
     }
-    Uri? panelUrl;
+    Server? server;
     final servers = ref.watch(serversNotifierProvider).valueOrNull;
     if (servers != null) {
-      for (final server in servers) {
-        if (server.id == serverId) {
-          panelUrl = server.baseUrl;
+      for (final candidate in servers) {
+        if (candidate.id == serverId) {
+          server = candidate;
           break;
         }
       }
@@ -90,22 +85,6 @@ class BaotaMoreTab extends ConsumerWidget {
             title: l10n.baota_tabCron,
             child: BaotaCronTab(serverId: serverId),
           ),
-        ),
-        const SizedBox(height: 8),
-        _MoreTile(
-          icon: TablerIcons.rocket,
-          color: CupertinoColors.systemPurple,
-          title: l10n.baota_deployTitle,
-          subtitle: l10n.baota_deploySubtitle,
-          onTap: () => _push(context, BaotaDeployPage(serverId: serverId)),
-        ),
-        const SizedBox(height: 8),
-        _MoreTile(
-          icon: TablerIcons.coffee,
-          color: CupertinoColors.systemOrange,
-          title: l10n.baota_javaTitle,
-          subtitle: l10n.baota_javaSubtitle,
-          onTap: () => _push(context, BaotaJavaPage(serverId: serverId)),
         ),
         const SizedBox(height: 8),
         _MoreTile(
@@ -152,31 +131,6 @@ class BaotaMoreTab extends ConsumerWidget {
               _push(context, BaotaPluginCenterPage(serverId: serverId)),
         ),
         const SizedBox(height: 20),
-        _MoreGroupLabel(text: l10n.baota_moreSystemGroup),
-        _MoreTile(
-          icon: TablerIcons.packages,
-          color: CupertinoColors.systemTeal,
-          title: l10n.baota_envTitle,
-          subtitle: l10n.baota_moreEnvSubtitle,
-          onTap: () => _push(context, BaotaEnvironmentPage(serverId: serverId)),
-        ),
-        const SizedBox(height: 8),
-        _MoreTile(
-          icon: TablerIcons.gauge,
-          color: CupertinoColors.systemPurple,
-          title: l10n.baota_monitorTitle,
-          subtitle: l10n.baota_moreMonitorSubtitle,
-          onTap: () => _push(context, BaotaMonitorPage(serverId: serverId)),
-        ),
-        const SizedBox(height: 8),
-        _MoreTile(
-          icon: TablerIcons.list_check,
-          color: CupertinoColors.systemTeal,
-          title: l10n.baota_tasksTitle,
-          subtitle: l10n.baota_tasksSubtitle,
-          onTap: () => _push(context, BaotaTasksPage(serverId: serverId)),
-        ),
-        const SizedBox(height: 20),
         _MoreGroupLabel(text: l10n.baota_moreToolsGroup),
         _MoreTile(
           icon: TablerIcons.tool,
@@ -185,46 +139,15 @@ class BaotaMoreTab extends ConsumerWidget {
           subtitle: l10n.baota_moreToolsSubtitle,
           onTap: () => _push(context, BaotaToolsPage(serverId: serverId)),
         ),
-        const SizedBox(height: 8),
-        _MoreTile(
-          icon: TablerIcons.shield_lock,
-          color: CupertinoColors.systemIndigo,
-          title: l10n.baota_httpsTitle,
-          subtitle: l10n.baota_httpsSubtitle,
-          onTap: () => _push(
-            context,
-            BaotaHttpsSettingsPage(serverId: serverId),
-          ),
-        ),
-        if (panelUrl != null) ...[
+        if (server != null) ...[
           const SizedBox(height: 8),
           _MoreTile(
             icon: TablerIcons.terminal_2,
             color: CupertinoColors.systemOrange,
             title: l10n.baota_webTerminal,
-            subtitle: l10n.baota_webTerminalSubtitle,
-            onTap: () => _push(
-              context,
-              InAppBrowserPage(
-                title: l10n.baota_webTerminal,
-                initialUrl: panelUrl!.replace(path: '/xterm'),
-              ),
-            ),
-          ),
-          const SizedBox(height: 20),
-          _MoreGroupLabel(text: l10n.baota_webPanelGroup),
-          _MoreTile(
-            icon: TablerIcons.browser,
-            color: CupertinoColors.systemBlue,
-            title: l10n.baota_webPanel,
-            subtitle: l10n.baota_webPanelSubtitle,
-            onTap: () => _push(
-              context,
-              InAppBrowserPage(
-                title: l10n.baota_webPanel,
-                initialUrl: panelUrl!,
-              ),
-            ),
+            subtitle: l10n.more_terminalSubtitle,
+            onTap: () =>
+                _push(context, BaotaTerminalPage(serverId: serverId)),
           ),
         ],
       ],

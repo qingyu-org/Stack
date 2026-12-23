@@ -158,7 +158,7 @@ class _AppTerminalScreenState extends ConsumerState<_AppTerminalScreen> {
         return;
       }
 
-      final baseUrl = server.baseUrl.toString();
+      final baseUrl = server.onePanelBaseUrl.toString();
       final uri = Uri.parse(baseUrl);
       final wsScheme = uri.scheme == 'https' ? 'wss' : 'ws';
 
@@ -205,13 +205,15 @@ class _AppTerminalScreenState extends ConsumerState<_AppTerminalScreen> {
                   await checkAppWebSocketAuth(
                     wsUrl,
                     headers: headers,
-                    allowInsecureConnections: server.allowInsecureConnections,
+                    allowInsecureConnections:
+                        server.onePanelAllowInsecureConnections,
                     currentNode: nodeName,
                   );
                   return connectAppWebSocket(
                     wsUrl,
                     headers: headers,
-                    allowInsecureConnections: server.allowInsecureConnections,
+                    allowInsecureConnections:
+                        server.onePanelAllowInsecureConnections,
                   );
                 },
               );

@@ -4,16 +4,13 @@ import '../../../../core/network/baota_client.dart';
 import '../../../../core/network/baota_client_provider.dart';
 import '../../../../core/storage/storage_service.dart';
 import '../../../../data/api/baota/baota_database_api.dart';
-import '../../../../data/api/baota/baota_deployment_api.dart';
 import '../../../../data/api/baota/baota_docker_api.dart';
 import '../../../../data/api/baota/baota_file_api.dart';
 import '../../../../data/api/baota/baota_ftp_api.dart';
-import '../../../../data/api/baota/baota_java_api.dart';
 import '../../../../data/api/baota/baota_firewall_api.dart';
 import '../../../../data/api/baota/baota_plugin_api.dart';
 import '../../../../data/api/baota/baota_ssh_security_api.dart';
 import '../../../../data/api/baota/baota_task_api.dart';
-import '../../../../data/api/baota/baota_system_api.dart';
 import '../../../../data/api/baota/baota_waf_api.dart';
 import '../../../../data/api/baota_api.dart';
 import '../../../../data/dto/baota/baota_extra_dtos.dart';
@@ -22,8 +19,10 @@ import '../../../../data/dto/baota/baota_site_advanced_dtos.dart';
 import '../../../../data/dto/baota/baota_site_settings_dto.dart';
 import '../../../../data/dto/baota/baota_dto.dart';
 import '../../../../data/dto/baota/baota_plugin_dto.dart';
+import '../../../../data/dto/baota/baota_parsing.dart';
 import '../../../../data/repositories_impl/baota_repository_impl.dart';
 import '../../../../domain/repositories/baota_repository.dart';
+import '../../../../domain/entities/panel_type.dart';
 import '../../settings/providers/app_settings_provider.dart';
 
 /// 按服务器 id 构建宝塔仓库。
@@ -37,18 +36,19 @@ final baotaRepositoryProvider = FutureProvider.autoDispose
       if (server == null) {
         throw StateError('服务器不存在: $serverId');
       }
-      final apiKey = await storage.getApiKey(serverId) ?? '';
+      final apiKey =
+          await storage.getPanelApiKey(serverId, PanelType.baota) ?? '';
       if (apiKey.isEmpty) {
         throw const BaotaException(BaotaFailureKind.auth, '该服务器没有保存宝塔 API 密钥');
       }
       final settings = await ref.watch(appSettingsControllerProvider.future);
       final client = await createBaotaClient(
         host: server.host,
-        port: server.port,
+        port: server.baotaPort,
         apiKey: apiKey,
-        isHttps: server.isHttps,
+        isHttps: server.baotaIsHttps,
         requestTimeout: Duration(seconds: settings.requestTimeoutSeconds),
-        allowInsecureConnections: server.allowInsecureConnections,
+        allowInsecureConnections: server.baotaAllowInsecureConnections,
       );
       ref.onDispose(client.dispose);
       return BaotaRepositoryImpl(client, fallbackHostname: server.displayName);
@@ -73,20 +73,39 @@ final baotaDatabasesProvider = FutureProvider.autoDispose
       return repo.listDatabases();
     });
 
-/// 数据库服务是否可用；`null` 表示面板没有返回该信息。
+/// 宝塔 MySQL 服务的安装与运行状态。
+class BaotaMysqlServiceState {
+  const BaotaMysqlServiceState({
+    required this.installed,
+    required this.running,
+  });
+
+  final bool installed;
+  final bool running;
+}
+
+/// 数据库服务状态；`null` 表示面板没有返回该信息。
 ///
 /// 宝塔在 MySQL 未安装/未启动时也会返回空数据库列表，单看列表无法区分
 /// “还没有建库”和“服务没跑”，这里用环境配置补充说明。
 final baotaDatabaseServiceProvider = FutureProvider.autoDispose
-    .family<bool?, int>((ref, serverId) async {
+    .family<BaotaMysqlServiceState?, int>((ref, serverId) async {
       try {
         final client = await ref.watch(baotaClientProvider(serverId).future);
         final config = await BaotaApi(client).getConcifInfo();
         final mysql = config['mysql'];
-        if (mysql is! Map) return null;
-        final setup = mysql['setup'] == true || mysql['setup'] == 1;
-        final status = mysql['status'] == true || mysql['status'] == 1;
-        return setup && status;
+        if (mysql is! Map) {
+          return const BaotaMysqlServiceState(
+            installed: false,
+            running: false,
+          );
+        }
+        final installed = baotaBool(mysql['setup']) ?? false;
+        final running = baotaBool(mysql['status']) ?? false;
+        return BaotaMysqlServiceState(
+          installed: installed,
+          running: installed && running,
+        );
       } catch (_) {
         return null;
       }
@@ -103,20 +122,6 @@ final baotaBackgroundTasksProvider = FutureProvider.autoDispose
     .family<List<BaotaBackgroundTask>, int>((ref, serverId) async {
       final client = await ref.watch(baotaClientProvider(serverId).future);
       return BaotaTaskApi(client).listTasks();
-    });
-
-/// Java（Spring Boot / Tomcat）项目。
-final baotaJavaProjectsProvider = FutureProvider.autoDispose
-    .family<List<BaotaJavaProject>, int>((ref, serverId) async {
-      final client = await ref.watch(baotaClientProvider(serverId).future);
-      return BaotaJavaApi(client).listProjects();
-    });
-
-/// 一键部署软件包。
-final baotaDeployPackagesProvider = FutureProvider.autoDispose
-    .family<List<BaotaDeployPackage>, int>((ref, serverId) async {
-      final client = await ref.watch(baotaClientProvider(serverId).future);
-      return BaotaDeploymentApi(client).listPackages();
     });
 
 /// FTP 账户列表。
@@ -162,13 +167,6 @@ final baotaComposeProjectsProvider = FutureProvider.autoDispose
     .family<List<BaotaDockerProject>, int>((ref, serverId) async {
       final client = await ref.watch(baotaClientProvider(serverId).future);
       return BaotaDockerApi(client).listComposeProjects();
-    });
-
-/// Docker 应用商店目录。
-final baotaDockerAppsProvider = FutureProvider.autoDispose
-    .family<List<BaotaDockerApp>, int>((ref, serverId) async {
-      final client = await ref.watch(baotaClientProvider(serverId).future);
-      return BaotaDockerApi(client).listApps();
     });
 
 typedef BaotaFilesKey = ({int serverId, String path});
@@ -227,20 +225,6 @@ final baotaSshScanProvider = FutureProvider.autoDispose
     .family<List<BaotaSshScanItem>, int>((ref, serverId) async {
       final client = await ref.watch(baotaClientProvider(serverId).future);
       return BaotaSshSecurityApi(client).scan();
-    });
-
-/// 已安装环境（Nginx / PHP / MySQL / Redis / Memcached / FTP）的版本与状态。
-final baotaEnvironmentProvider = FutureProvider.autoDispose
-    .family<Map<String, dynamic>, int>((ref, serverId) async {
-      final client = await ref.watch(baotaClientProvider(serverId).future);
-      return BaotaApi(client).getConcifInfo();
-    });
-
-/// 系统监控的实时网络/负载明细。
-final baotaNetworkDetailProvider = FutureProvider.autoDispose
-    .family<Map<String, dynamic>, int>((ref, serverId) async {
-      final client = await ref.watch(baotaClientProvider(serverId).future);
-      return BaotaSystemApi(client).getNetworkDetail();
     });
 
 /// 站点高级设置（PHP 版本、默认文档、运行目录、限流、密码访问）。

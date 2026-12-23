@@ -30,7 +30,7 @@ class SimpleServerCard extends ConsumerWidget {
     this.titleBadge,
     this.showCountLinks = true,
     this.showCounts = true,
-    this.showIpButton = true,
+    this.showIpButton = false,
   });
 
   final Server server;
@@ -72,7 +72,7 @@ class SimpleServerCard extends ConsumerWidget {
     final subtitle = server.panelVersion.isEmpty
         ? baseSubtitle
         : '$baseSubtitle  ·  v${server.panelVersion}';
-    final showIp = ref.watch(serverIpVisibleProvider(server.id));
+    final showIp = ref.watch(serverIpVisibleAllProvider);
     final hasAddress = containsServerAddress('$title $subtitle');
 
     return DecoratedBox(
@@ -124,11 +124,11 @@ class SimpleServerCard extends ConsumerWidget {
                 const SizedBox(height: 16),
                 const _SimpleDivider(),
                 const SizedBox(height: 13),
-                if (server.isSshServer)
+                if (server.sshEnabled)
                   _SimpleStatRow(
                     items: _sshStats(context, base, current, loading: loading),
                   )
-                else if (server.isBaota)
+                else if (server.baotaEnabled && !server.onePanelEnabled)
                   _SimpleStatRow(
                     items: _baotaStats(context, base, loading: loading),
                   )
@@ -288,28 +288,36 @@ class _SimpleHeader extends StatelessWidget {
               if (loading)
                 const SkeletonItem.text(width: 120, height: 17)
               else
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Flexible(
-                      child: MaskedAddressText(
-                        text: title,
-                        hidden: hidden,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w800,
-                          color: _SimpleCardColors.title(context),
-                          height: 1.14,
-                        ),
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final titleText = MaskedAddressText(
+                      text: title,
+                      hidden: hidden,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
+                        color: _SimpleCardColors.title(context),
+                        height: 1.14,
                       ),
-                    ),
-                    if (titleBadge != null) ...[
-                      const SizedBox(width: 6),
-                      titleBadge!,
-                    ],
-                  ],
+                    );
+                    if (titleBadge == null) return titleText;
+                    return Wrap(
+                      spacing: 6,
+                      runSpacing: 2,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxWidth: constraints.maxWidth,
+                          ),
+                          child: titleText,
+                        ),
+                        titleBadge!,
+                      ],
+                    );
+                  },
                 ),
               const SizedBox(height: 4),
               if (loading)

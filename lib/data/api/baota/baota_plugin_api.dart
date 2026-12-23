@@ -17,40 +17,49 @@ class BaotaPluginApi {
       'action': 'get_soft_find',
       'sName': name,
     });
+    // 未找到插件时面板直接返回 false；部分版本返回空对象。
+    if (data == null || data == false) return null;
     if (data is! Map) return null;
     final map = Map<String, dynamic>.from(data);
-    final status = map['status'];
-    if (status == false || status == 'false' || status == 0) return null;
     final payload = map['msg'] is Map
         ? Map<String, dynamic>.from(map['msg'] as Map)
         : map;
-    // 未找到时面板可能返回空对象或 false；没有插件特征字段就当作不存在。
-    if (!payload.containsKey('name') &&
-        !payload.containsKey('setup') &&
-        !payload.containsKey('versions')) {
-      return null;
+    final hasPluginFields =
+        payload.containsKey('name') ||
+        payload.containsKey('setup') ||
+        payload.containsKey('versions');
+    if (!hasPluginFields) {
+      // 这里才是接口层失败：例如面板未绑定账号导致云端插件列表不可用。
+      // 注意不能把插件自身的 `status`（运行状态）当成失败——未安装的插件
+      // 也会带 `status: false` 和完整的 `name/setup/versions` 字段。
+      final status = map['status'];
+      final failed = status == false || status == 'false' || status == 0;
+      if (!failed) return null;
+      final message = map['msg']?.toString().trim() ?? '';
+      if (message.isEmpty || _isMissingMessage(message)) return null;
+      throw BaotaPluginException(message);
     }
     return BaotaPluginInfo.fromJson(name, payload);
   }
 
-  /// 安装插件。已安装时直接返回，避免重复调用安装脚本。
-  Future<void> install(String name) async {
-    final info = await find(name);
-    if (info == null) {
-      throw const BaotaPluginException('插件不存在或当前账号无权限');
-    }
-    if (info.installed) return;
-    if (info.availableVersion.isEmpty) {
-      throw const BaotaPluginException('未找到可安装的插件版本');
-    }
+  /// 卸载插件。面板会执行插件的卸载脚本并删除插件目录。
+  Future<void> uninstall(String name) async {
     await _client.post(pluginPath, {
-      'action': 'install_plugin',
+      'action': 'uninstall_plugin',
       'sName': name,
-      'version': info.availableVersion,
-      if (info.availableMinVersion.isNotEmpty)
-        'min_version': info.availableMinVersion,
     }, true);
   }
+
+  static bool _isMissingMessage(String message) {
+    final text = message.toLowerCase();
+    return text.contains('不存在') ||
+        text.contains('找不到') ||
+        text.contains('未安装') ||
+        text.contains('not found') ||
+        text.contains('no such') ||
+        text.contains('not exist');
+  }
+
 }
 
 class BaotaPluginException implements Exception {

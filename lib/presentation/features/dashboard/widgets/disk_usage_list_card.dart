@@ -27,16 +27,17 @@ class DashboardDiskUsageListCard extends StatelessWidget {
       title: context.l10n.dashboard_diskPartitionsTitle,
       icon: TablerIcons.database,
       iconColor: CupertinoColors.systemIndigo.resolveFrom(context),
+      compact: true,
       child: Column(
         children: [
           if (loading) ...[
             const _DiskUsageLine(loading: true),
-            const ThinDivider(indent: 44),
+            const ThinDivider(indent: 36),
             const _DiskUsageLine(loading: true),
           ] else
             for (var i = 0; i < disks.length; i++) ...[
               _DiskUsageLine(disk: disks[i]),
-              if (i != disks.length - 1) const ThinDivider(indent: 44),
+              if (i != disks.length - 1) const ThinDivider(indent: 36),
             ],
         ],
       ),
@@ -59,19 +60,19 @@ class _DiskUsageLine extends StatelessWidget {
         : dashboardUsageColor(context, percent);
 
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 12),
+      padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         children: [
           Container(
-            width: 32,
-            height: 32,
+            width: 26,
+            height: 26,
             decoration: BoxDecoration(
               color: color.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(7),
             ),
-            child: Icon(TablerIcons.database, size: 18, color: color),
+            child: Icon(TablerIcons.database, size: 14, color: color),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 10),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -79,14 +80,14 @@ class _DiskUsageLine extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                      child: loading
-                          ? const SkeletonItem.text(width: 80, height: 14)
+                        child: loading
+                          ? const SkeletonItem.text(width: 72, height: 13)
                           : Text(
                               disk!.path.isEmpty ? disk!.device : disk!.path,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 14,
+                                fontSize: 12.5,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.label(context),
                               ),
@@ -99,14 +100,14 @@ class _DiskUsageLine extends StatelessWidget {
                       Text(
                         Formatter.percent(percent),
                         style: TextStyle(
-                          fontSize: 13,
+                          fontSize: 12,
                           fontWeight: FontWeight.w700,
                           color: AppColors.label(context),
                         ),
                       ),
                   ],
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 5),
                 if (loading)
                   const SkeletonItem(width: double.infinity, height: 8)
                 else
@@ -121,24 +122,24 @@ class _DiskUsageLine extends StatelessWidget {
                       DashboardLinearMeter(percent: percent, color: color),
                     ],
                   ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 5),
                 if (loading)
                   const SkeletonItem.text(width: 120, height: 12)
                 else ...[
                   Text(
                     '${Formatter.adaptiveBytes(disk!.used)} / ${Formatter.adaptiveBytes(disk!.total)}',
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: 11,
                       color: AppColors.secondaryLabel(context),
                     ),
                   ),
                   if (disk!.inodesTotal > 0) ...[
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 2),
                     Text(
                       '${l10n.dashboard_inodes} ${Formatter.percent(disk!.inodesUsedPercent)} · '
                       '${disk!.inodesUsed}/${disk!.inodesTotal}',
                       style: TextStyle(
-                        fontSize: 11.5,
+                        fontSize: 10.5,
                         color: AppColors.tertiaryLabel(context),
                       ),
                     ),

@@ -11,9 +11,11 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../data/api/baota/baota_docker_api.dart';
 import '../../../../data/dto/baota/baota_dto.dart';
 import '../../../common/app_toast.dart';
+import '../../../common/components/app_confirm_sheet.dart';
 import '../../../common/components/frosted_scaffold.dart';
 import '../../../common/components/panel_list_card.dart';
 import '../../../common/components/status_pill.dart';
+import '../providers/baota_providers.dart';
 import '../widgets/baota_state_views.dart';
 import 'baota_docker_logs_page.dart';
 
@@ -111,6 +113,39 @@ class _BaotaDockerDetailPageState extends ConsumerState<BaotaDockerDetailPage> {
     }
   }
 
+  Future<void> _delete() async {
+    final l10n = context.l10n;
+    final confirmed = await showAppConfirmSheet(
+      context,
+      title: l10n.containers_deleteContainer,
+      content: l10n.baota_dockerDeleteContainerConfirm(widget.container.name),
+      icon: TablerIcons.trash,
+      destructive: true,
+      confirmText: l10n.common_delete,
+    );
+    if (confirmed != true || !mounted) return;
+    setState(() => _busy = true);
+    try {
+      final client = await ref.read(
+        baotaClientProvider(widget.serverId).future,
+      );
+      await BaotaDockerApi(client).deleteContainer(widget.container);
+      if (!mounted) return;
+      showAppSuccessToast(l10n.containers_deleteSuccess);
+      ref.invalidate(baotaDockerContainersProvider(widget.serverId));
+      _timer?.cancel();
+      Navigator.of(context).pop();
+    } catch (error) {
+      if (!mounted) return;
+      showAppErrorToast(
+        l10n.containers_deleteFailed,
+        description: '$error',
+      );
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   void _openLogs() {
     Navigator.of(context).push(
       CupertinoPageRoute<void>(
@@ -161,11 +196,26 @@ class _BaotaDockerDetailPageState extends ConsumerState<BaotaDockerDetailPage> {
 
     return FrostedScaffold(
       title: l10n.baota_containerDetail,
-      trailingBuilder: (isDark, isOverlapping) => CupertinoButton(
-        padding: const EdgeInsets.all(6),
-        minimumSize: Size.zero,
-        onPressed: () => _load(),
-        child: const Icon(TablerIcons.refresh, size: 20),
+      trailingBuilder: (isDark, isOverlapping) => Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          CupertinoButton(
+            padding: const EdgeInsets.all(6),
+            minimumSize: Size.zero,
+            onPressed: () => _load(),
+            child: const Icon(TablerIcons.refresh, size: 20),
+          ),
+          CupertinoButton(
+            padding: const EdgeInsets.all(6),
+            minimumSize: Size.zero,
+            onPressed: _busy ? null : _delete,
+            child: Icon(
+              TablerIcons.trash,
+              size: 19,
+              color: CupertinoColors.systemRed.resolveFrom(context),
+            ),
+          ),
+        ],
       ),
       body: ListView(
         physics: const AlwaysScrollableScrollPhysics(

@@ -5,6 +5,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/localization/l10n_x.dart';
+import '../../../../core/platform/app_platform.dart';
 import '../../../../core/storage/storage_service.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../data/services/app_update_service.dart';
@@ -42,6 +43,10 @@ Future<void> _runCheck(
   WidgetRef ref, {
   required bool manual,
 }) async {
+  // HarmonyOS 的包版本号与 GitHub Releases 的语义化版本不一致，
+  // 且 Release 产物不包含 HAP，因此鸿蒙端不参与更新检查。
+  if (AppPlatform.isOhos) return;
+
   final storage = ref.read(storageServiceProvider);
   final now = DateTime.now();
   if (!manual) {

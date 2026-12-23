@@ -25,6 +25,7 @@ class DashboardDiskIoRateCard extends StatelessWidget {
       icon: TablerIcons.arrows_down_up,
       iconColor: CupertinoColors.systemOrange.resolveFrom(context),
       loading: loading,
+      compact: true,
       rows: [
         (l10n.dashboard_read, Formatter.speed(rate.readBytesPerSecond)),
         (l10n.dashboard_write, Formatter.speed(rate.writeBytesPerSecond)),

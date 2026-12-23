@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../dashboard/screens/dashboard_page.dart';
 import '../../server_detail/providers/active_server_provider.dart';
+import '../../../../domain/entities/panel_type.dart';
 
 /// 宝塔概览。
 ///
@@ -22,7 +23,10 @@ class BaotaOverviewTab extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return ProviderScope(
-      overrides: [activeServerIdProvider.overrideWithValue(serverId)],
+      overrides: [
+        activeServerIdProvider.overrideWithValue(serverId),
+        activePanelTypeProvider.overrideWithValue(PanelType.baota),
+      ],
       child: TickerMode(
         enabled: isActive,
         child: DashboardPage(isActive: isActive, includeTopSpacing: false),

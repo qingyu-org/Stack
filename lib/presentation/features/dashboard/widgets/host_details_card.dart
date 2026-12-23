@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import '../../../../core/localization/l10n_x.dart';
@@ -7,10 +8,11 @@ import '../../../../domain/entities/dashboard.dart';
 import '../../../common/components/info_panel.dart';
 import '../../../common/components/skeleton_item.dart';
 import '../../../common/components/thin_divider.dart';
+import '../../servers/widgets/server_ip_visibility.dart';
 import '../utils/dashboard_display_helpers.dart';
 import '../utils/virtualization_info.dart';
 
-class DashboardHostDetailsCard extends StatelessWidget {
+class DashboardHostDetailsCard extends ConsumerWidget {
   const DashboardHostDetailsCard({
     super.key,
     required this.base,
@@ -21,8 +23,9 @@ class DashboardHostDetailsCard extends StatelessWidget {
   final bool loading;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final showIp = ref.watch(serverIpVisibleAllProvider);
     final system = firstNotEmpty(base.prettyDistro, base.os);
     final cpuClock = base.cpuMhz > 0
         ? '${(base.cpuMhz / 1000).toStringAsFixed(2)} GHz'
@@ -45,11 +48,11 @@ class DashboardHostDetailsCard extends StatelessWidget {
           label: 'IPv4',
           loading: loading,
           child: Text(
-            base.ipV4Addr,
+            showIp ? base.ipV4Addr : '•••.•••.•••.•••',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontSize: 13,
+              fontSize: 12,
               fontWeight: FontWeight.w600,
               color: AppColors.label(context),
             ),
@@ -85,13 +88,13 @@ class DashboardHostDetailsCard extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 12,
                     fontWeight: FontWeight.w600,
                     height: 1.25,
                     color: AppColors.label(context),
                   ),
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: 4),
               ],
               _tags(context, [
                 coreSummary,
@@ -112,7 +115,9 @@ class DashboardHostDetailsCard extends StatelessWidget {
         const ThinDivider(),
         _HostDetailRow(
           label: l10n.dashboard_systemProxy,
-          child: _tags(context, [proxy], CupertinoColors.systemOrange),
+          child: _tags(context, [
+            showIp ? proxy : maskServerAddress(proxy),
+          ], CupertinoColors.systemOrange),
         ),
       ],
     ];
@@ -121,6 +126,7 @@ class DashboardHostDetailsCard extends StatelessWidget {
       title: l10n.dashboard_hostDetailsTitle,
       icon: TablerIcons.server,
       iconColor: CupertinoColors.systemGrey.resolveFrom(context),
+      compact: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: rows,
@@ -152,8 +158,8 @@ class DashboardHostDetailsCard extends StatelessWidget {
     };
 
     return Wrap(
-      spacing: 6,
-      runSpacing: 6,
+      spacing: 4,
+      runSpacing: 4,
       children: [
         if (info.system != null)
           _InfoTag(
@@ -187,7 +193,7 @@ class DashboardHostDetailsCard extends StatelessWidget {
       return Text(
         '-',
         style: TextStyle(
-          fontSize: 13,
+          fontSize: 12,
           fontWeight: FontWeight.w600,
           color: AppColors.secondaryLabel(context),
         ),
@@ -195,8 +201,8 @@ class DashboardHostDetailsCard extends StatelessWidget {
     }
 
     return Wrap(
-      spacing: 6,
-      runSpacing: 6,
+      spacing: 4,
+      runSpacing: 4,
       children: [
         for (final value in visible)
           _InfoTag(text: value, color: color.resolveFrom(context)),
@@ -219,18 +225,18 @@ class _HostDetailRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 9),
+      padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
-            width: 88,
+            width: 72,
             child: Padding(
-              padding: const EdgeInsets.only(top: 3),
+              padding: const EdgeInsets.only(top: 2),
               child: Text(
                 label,
                 style: TextStyle(
-                  fontSize: 13,
+                  fontSize: 12,
                   color: AppColors.secondaryLabel(context),
                 ),
               ),
@@ -261,10 +267,10 @@ class _InfoTag extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       constraints: const BoxConstraints(maxWidth: 220),
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(5),
         border: Border.all(color: color.withValues(alpha: 0.14), width: 0.5),
       ),
       child: Text(
@@ -272,7 +278,7 @@ class _InfoTag extends StatelessWidget {
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-          fontSize: 11.5,
+          fontSize: 11,
           fontWeight: FontWeight.w600,
           color: color,
           height: 1.2,

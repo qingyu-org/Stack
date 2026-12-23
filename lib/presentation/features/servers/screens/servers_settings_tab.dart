@@ -12,6 +12,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/localization/generated/app_localizations.dart';
 import '../../../../core/localization/l10n_x.dart';
 import '../../../../core/localization/locale_controller.dart';
+import '../../../../core/platform/app_platform.dart';
 import '../../../../core/storage/storage_service.dart';
 import '../../../../core/storage/webdav_sync_client.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -259,12 +260,12 @@ class ServersSettingsTab extends ConsumerWidget {
                       iconColor: CupertinoColors.systemOrange,
                       title: l10n.settings_appearance_performanceTitle,
                       subtitle: l10n.settings_appearance_performanceSubtitle,
-                      value: performanceMode,
+                      value: !performanceMode,
                       onChanged: settingsAsync.isLoading
                           ? null
                           : (value) => ref
                                 .read(appSettingsControllerProvider.notifier)
-                                .setPerformanceMode(value),
+                                .setPerformanceMode(!value),
                     ),
                     _SettingsSwitchRow(
                       icon: TablerIcons.device_mobile_vibration,
@@ -398,14 +399,15 @@ class ServersSettingsTab extends ConsumerWidget {
                       subtitle: l10n.settings_help_licensesSubtitle,
                       onTap: () => _showOpenSourceLicenses(context),
                     ),
-                    _SettingsRow(
-                      icon: CupertinoIcons.arrow_down,
-                      iconColor: CupertinoColors.systemGreen,
-                      title: l10n.settings_update_title,
-                      subtitle: l10n.settings_update_subtitle,
-                      onTap: () =>
-                          runAppUpdateCheck(context, ref, manual: true),
-                    ),
+                    if (!AppPlatform.isOhos)
+                      _SettingsRow(
+                        icon: CupertinoIcons.arrow_down,
+                        iconColor: CupertinoColors.systemGreen,
+                        title: l10n.settings_update_title,
+                        subtitle: l10n.settings_update_subtitle,
+                        onTap: () =>
+                            runAppUpdateCheck(context, ref, manual: true),
+                      ),
                     _SettingsRow(
                       icon: CupertinoIcons.info_circle_fill,
                       iconColor: CupertinoColors.systemGrey,

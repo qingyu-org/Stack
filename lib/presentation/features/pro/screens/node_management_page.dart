@@ -218,7 +218,7 @@ class _ClusterHero extends StatelessWidget {
                 ),
                 const SizedBox(height: 3),
                 Text(
-                  server.baseUrl.toString(),
+                  server.onePanelBaseUrl.toString(),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(

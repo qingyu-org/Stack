@@ -147,9 +147,11 @@ class _SwipeActionCellState extends State<SwipeActionCell>
                           final perSlot = available.isFinite
                               ? (available - gap * (count - 1)) / count
                               : 56.0;
-                          final showLabel = perSlot >= 42;
+                          // 卡片较矮时仍尽量保留文字标签，并同步缩小圆形按钮
+                          // 与字号，避免竖向排布溢出。
+                          final showLabel = perSlot >= 29;
                           final size = showLabel
-                              ? (perSlot - 14).clamp(24.0, 40.0)
+                              ? (perSlot - 13).clamp(16.0, 40.0)
                               : (perSlot - 2).clamp(0.0, 40.0);
 
                           return Column(

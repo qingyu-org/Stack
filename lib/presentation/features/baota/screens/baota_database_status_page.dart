@@ -17,6 +17,8 @@ import '../../../common/components/frosted_scaffold.dart';
 import '../../../common/components/panel_form_sheet.dart';
 import '../../../common/components/panel_list_card.dart';
 import '../../../common/components/panel_list_skeleton.dart';
+import '../providers/baota_providers.dart';
+import '../widgets/baota_mysql_service_panel.dart';
 import '../widgets/baota_state_views.dart';
 
 /// MySQL 运行状态、内存配置、日志与二进制日志清理。
@@ -227,6 +229,9 @@ class _BaotaDatabaseStatusPageState
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final serviceState = ref
+        .watch(baotaDatabaseServiceProvider(widget.serverId))
+        .valueOrNull;
     if (_loading) {
       return FrostedScaffold(
         title: l10n.baota_databaseStatus,
@@ -239,7 +244,26 @@ class _BaotaDatabaseStatusPageState
     if (_error != null) {
       return FrostedScaffold(
         title: l10n.baota_databaseStatus,
-        body: BaotaErrorView(error: _error!, onRetry: _load),
+        body: Column(
+          children: [
+            if (serviceState != null)
+              Padding(
+                padding: EdgeInsets.fromLTRB(
+                  16,
+                  FrostedScaffold.contentTopPadding(context) + 6,
+                  16,
+                  0,
+                ),
+                child: BaotaMysqlServicePanel(
+                  serverId: widget.serverId,
+                  onChanged: _load,
+                ),
+              ),
+            Expanded(
+              child: BaotaErrorView(error: _error!, onRetry: _load),
+            ),
+          ],
+        ),
       );
     }
     final metricRows = [
@@ -282,6 +306,13 @@ class _BaotaDatabaseStatusPageState
           32,
         ),
         children: [
+          if (serviceState != null) ...[
+            BaotaMysqlServicePanel(
+              serverId: widget.serverId,
+              onChanged: _load,
+            ),
+            const SizedBox(height: 12),
+          ],
           _Section(
             title: l10n.baota_databaseKeyMetrics,
             children: [

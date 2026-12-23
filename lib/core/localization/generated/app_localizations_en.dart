@@ -2883,11 +2883,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settings_appearance_performanceTitle =>
-      'Disable Advanced Materials';
+      'Enable Advanced Materials';
 
   @override
   String get settings_appearance_performanceSubtitle =>
-      'Turn off blur and other advanced effects for better performance';
+      'Enable blur and other advanced effects for a richer visual experience';
 
   @override
   String get settings_appearance_hapticsTitle => 'Haptic Feedback';
@@ -13319,6 +13319,94 @@ class AppLocalizationsEn extends AppLocalizations {
       'MySQL is not installed or not running';
 
   @override
+  String get baota_databaseServiceStopped => 'MySQL is not running';
+
+  @override
+  String get baota_mysqlInstall => 'Install MySQL';
+
+  @override
+  String get baota_mysqlInstallHint =>
+      'The installation runs in the background and may take a few minutes.';
+
+  @override
+  String get baota_mysqlInstallConfirm =>
+      'Install MySQL? The installation runs in the background and may take a few minutes.';
+
+  @override
+  String get baota_mysqlInstallStarted => 'MySQL installation started';
+
+  @override
+  String get baota_mysqlInstallSubmitted => 'MySQL install request submitted';
+
+  @override
+  String get baota_mysqlInstallCheckingHint =>
+      'Checking the panel background task; status refreshes every 2 seconds.';
+
+  @override
+  String get baota_mysqlVersion => 'Version';
+
+  @override
+  String get baota_mysqlVersionDefault => 'Panel default';
+
+  @override
+  String get baota_mysqlVersionFailed => 'Versions unavailable, retry';
+
+  @override
+  String baota_mysqlVersionConfirm(String version) {
+    return 'Install MySQL $version? The task runs in the background; progress is shown on the install card and in Background tasks.';
+  }
+
+  @override
+  String baota_mysqlInstallVersion(String version) {
+    return 'Install MySQL $version';
+  }
+
+  @override
+  String get baota_mysqlInstallQueued =>
+      'Task queued on the panel; progress is shown here.';
+
+  @override
+  String baota_mysqlInstallQueuedVersion(String version) {
+    return 'MySQL $version install task queued on the panel; progress is shown here.';
+  }
+
+  @override
+  String get baota_mysqlAlreadyInstalled => 'MySQL is already installed';
+
+  @override
+  String get baota_mysqlInstalling => 'Installing MySQL';
+
+  @override
+  String baota_mysqlInstallingVersion(String version) {
+    return 'Installing MySQL $version';
+  }
+
+  @override
+  String get baota_mysqlInstallRunningHint =>
+      'The install task runs on the panel; progress refreshes every 2 seconds.';
+
+  @override
+  String get baota_mysqlInstallFailed => 'MySQL installation failed';
+
+  @override
+  String get baota_mysqlInstallSucceeded => 'MySQL installed';
+
+  @override
+  String get baota_mysqlViewTasks => 'View background tasks';
+
+  @override
+  String get baota_mysqlInstallNotQueued =>
+      'The panel did not report an install task';
+
+  @override
+  String get baota_mysqlInstallNotQueuedHint =>
+      'The panel accepted the install request but did not queue a background task. It may already be installed, or the panel rejected this version. Refresh in a few seconds; if no progress appears, check the panel software store.';
+
+  @override
+  String get baota_mysqlInstallMaybeFinished =>
+      'It may already be installed — refreshing the service status…';
+
+  @override
   String get baota_containersEmpty => 'No Docker containers found';
 
   @override
@@ -13518,18 +13606,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get baota_sshLoadFailed => 'Failed to load SSH settings';
 
   @override
-  String get baota_envTitle => 'Environment';
-
-  @override
-  String get baota_envSubtitle => 'Nginx / MySQL / Redis / PHP';
-
-  @override
-  String get baota_envLoadFailed => 'Failed to load environment';
-
-  @override
-  String get baota_envEmpty => 'No installed software reported';
-
-  @override
   String get baota_envRestart => 'Restart';
 
   @override
@@ -13592,10 +13668,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get baota_moreSshSubtitle => 'Login methods and security baseline';
-
-  @override
-  String get baota_moreEnvSubtitle =>
-      'View and control Nginx, MySQL, Redis, PHP';
 
   @override
   String get baota_moreMonitorSubtitle => 'Live CPU, memory, disk and network';
@@ -13903,6 +13975,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get baota_cronCycleHour => 'Hourly';
 
   @override
+  String get baota_cronCycleHourN => 'Every N hours';
+
+  @override
   String get baota_cronCycleDay => 'Daily';
 
   @override
@@ -13919,7 +13994,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get baota_cronInvalid =>
-      'Enter a task name and command; the value must fit the selected cycle';
+      'Enter the task name and required content, and check the schedule values or backup targets';
 
   @override
   String get baota_cronCreated => 'Scheduled task created';
@@ -13934,11 +14009,112 @@ class AppLocalizationsEn extends AppLocalizations {
   String get baota_cronLogs => 'Execution log';
 
   @override
+  String get baota_cronRunOnce => 'Run once';
+
+  @override
+  String get baota_cronRunStarted => 'Run triggered';
+
+  @override
   String get baota_cronLogsEmpty => 'No log entries yet';
 
   @override
   String baota_cronDeleteConfirm(String name) {
     return 'Delete scheduled task $name?';
+  }
+
+  @override
+  String get baota_cronHour => 'Hour';
+
+  @override
+  String get baota_cronMinute => 'Minute';
+
+  @override
+  String get baota_cronIntervalMinutes => 'Interval (minutes)';
+
+  @override
+  String get baota_cronIntervalHours => 'Interval (hours)';
+
+  @override
+  String get baota_cronIntervalDays => 'Interval (days)';
+
+  @override
+  String get baota_cronMonthDay => 'Day of month';
+
+  @override
+  String get baota_cronWeekday => 'Weekday';
+
+  @override
+  String get baota_cronWeekdayMon => 'Mon';
+
+  @override
+  String get baota_cronWeekdayTue => 'Tue';
+
+  @override
+  String get baota_cronWeekdayWed => 'Wed';
+
+  @override
+  String get baota_cronWeekdayThu => 'Thu';
+
+  @override
+  String get baota_cronWeekdayFri => 'Fri';
+
+  @override
+  String get baota_cronWeekdaySat => 'Sat';
+
+  @override
+  String get baota_cronWeekdaySun => 'Sun';
+
+  @override
+  String get baota_cronBackupAllSites => 'All sites';
+
+  @override
+  String get baota_cronBackupAllDatabases => 'All databases';
+
+  @override
+  String get baota_cronSiteEmpty => 'No sites available';
+
+  @override
+  String get baota_cronDatabaseEmpty => 'No databases available';
+
+  @override
+  String get baota_cronSiteSelectHint => 'Select sites (multiple)';
+
+  @override
+  String get baota_cronDatabaseSelectHint => 'Select databases (multiple)';
+
+  @override
+  String baota_cronScheduleDay(String time) {
+    return 'Runs every day at $time';
+  }
+
+  @override
+  String baota_cronScheduleDayN(String n, String time) {
+    return 'Runs every $n days at $time';
+  }
+
+  @override
+  String baota_cronScheduleHour(String minute) {
+    return 'Runs every hour at minute $minute';
+  }
+
+  @override
+  String baota_cronScheduleHourN(String n, String minute) {
+    return 'Runs every $n hours at minute $minute';
+  }
+
+  @override
+  String baota_cronScheduleMinuteN(String n) {
+    return 'Runs every $n minutes';
+  }
+
+  @override
+  String baota_cronScheduleWeek(String week, String time) {
+    return 'Runs every $week at $time';
+  }
+
+  @override
+  String baota_cronScheduleMonth(String day, String time) {
+    return 'Runs monthly on day $day at $time';
   }
 
   @override
@@ -14153,6 +14329,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get baota_dockerCreateSuccess => 'Container created';
+
+  @override
+  String get baota_dockerInProgress => 'Working…';
+
+  @override
+  String baota_dockerProgressElapsed(int seconds) {
+    return 'Elapsed ${seconds}s';
+  }
+
+  @override
+  String get baota_dockerProgressHint =>
+      'The panel may need to pull the image first; this depends on image size and server network speed.';
+
+  @override
+  String get baota_dockerViewLog => 'View log';
+
+  @override
+  String get baota_dockerHideLog => 'Hide log';
+
+  @override
+  String baota_dockerLogPreparing(String name, String image) {
+    return 'Start: $name (image $image)';
+  }
+
+  @override
+  String get baota_dockerLogSubmitted =>
+      'Submitted to Baota panel; waiting for result…';
+
+  @override
+  String baota_dockerLogStillWorking(int seconds) {
+    return 'Still working, elapsed ${seconds}s…';
+  }
+
+  @override
+  String get baota_dockerLogTimeoutHint =>
+      'If the panel is still pulling the image, refresh the container list later to see the result.';
+
+  @override
+  String get baota_dockerLogConnectionAbortedHint =>
+      'The panel connection was aborted, likely because pulling the image exceeded the panel proxy timeout. The image may still be pulling in the background; refresh the container list later, or pull the image manually in Baota first.';
 
   @override
   String get baota_dockerUpdateSuccess => 'Container settings updated';
@@ -14502,6 +14718,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get baota_pluginInstallFailed => 'Installation failed';
 
   @override
+  String get baota_pluginRetryInstall => 'Retry install';
+
+  @override
+  String baota_pluginInstallFailedOf(String title) {
+    return '$title installation failed';
+  }
+
+  @override
+  String baota_pluginInstallSucceeded(String title) {
+    return '$title installed';
+  }
+
+  @override
+  String baota_pluginAlreadyInstalled(String title) {
+    return '$title is already installed';
+  }
+
+  @override
+  String get baota_pluginInstallQueued =>
+      'Install task queued on the panel; progress is shown here.';
+
+  @override
+  String baota_pluginInstallQueuedVersion(String version) {
+    return '$version install task queued on the panel; progress is shown here.';
+  }
+
+  @override
+  String baota_pluginInstallConfirmVersion(String version) {
+    return 'The plugin will be installed from the panel software store with version $version. The task runs in the background; progress is shown on the card.';
+  }
+
+  @override
   String get baota_pluginOpen => 'Open';
 
   @override
@@ -14552,7 +14800,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get baota_morePluginsSubtitle =>
-      'Monitoring, firewall, tamper protection, hardening and OpenClaw';
+      'Monitoring, firewall, tamper protection, hardening and Fail2ban';
 
   @override
   String get baota_wafTodayRequests => 'Requests today';
@@ -14590,44 +14838,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get baota_wafPartialMetrics =>
       'Some metrics depend on the plugin version';
-
-  @override
-  String get baota_envDetailConfig => 'Configuration file';
-
-  @override
-  String get baota_envDetailErrorLog => 'Error log';
-
-  @override
-  String get baota_envDetailService => 'Service';
-
-  @override
-  String get baota_envDetailVersion => 'Version';
-
-  @override
-  String get baota_envDetailStatus => 'Status';
-
-  @override
-  String get baota_envDetailReload => 'Reload config';
-
-  @override
-  String get baota_envDetailReloaded => 'Configuration reloaded';
-
-  @override
-  String get baota_envDetailView => 'View';
-
-  @override
-  String get baota_envDetailNoConfig =>
-      'No known configuration file for this service';
-
-  @override
-  String get baota_envDetailNoLog =>
-      'The panel did not return a log path for this service';
-
-  @override
-  String get baota_envDetailReadOnly => 'Read-only preview; edit in the panel';
-
-  @override
-  String get baota_envDetailOpenFailed => 'Failed to read';
 
   @override
   String get baota_wafFeatures => 'Protection';
@@ -14803,34 +15013,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get servers_addServer => 'Add server';
 
   @override
-  String get baota_envDetailAccessLog => 'Access log';
-
-  @override
-  String get baota_envDetailSlowLog => 'Slow query log';
-
-  @override
-  String get baota_envDetailFpmPool => 'PHP-FPM pool config';
-
-  @override
-  String get baota_envDetailDataDir => 'Data directory';
-
-  @override
-  String get baota_envDetailConfigSaved => 'Configuration saved';
-
-  @override
-  String get baota_envDetailReloadConfirm =>
-      'The configuration was saved. Reload the service now to apply it?';
-
-  @override
-  String get baota_envDetailRestart => 'Restart';
-
-  @override
-  String get baota_envDetailSiteConfigDir => 'Site config directory';
-
-  @override
-  String get baota_envDetailRuntimeParams => 'Runtime parameters';
-
-  @override
   String get baota_siteCreateTitle => 'Create site';
 
   @override
@@ -14866,6 +15048,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get baota_siteCreateDatabase => 'Create database';
+
+  @override
+  String get baota_siteCreateDatabaseUnavailable =>
+      'Create database (MySQL is not installed or not running)';
 
   @override
   String get baota_siteCreateSubmit => 'Create site';
@@ -14927,6 +15113,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get baota_backupRestoreStarted => 'Restore started';
+
+  @override
+  String get baota_backupDownloaded => 'Backup downloaded';
+
+  @override
+  String get baota_backupSavedToDownloads =>
+      'Saved to the selected location on your phone';
 
   @override
   String get baota_backupTargetDatabase => 'Target database';
@@ -15064,15 +15257,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String baota_backupRestoreConfirm(String name, String target) {
     return 'Restore backup \"$name\" to \"$target\"? Existing data will be overwritten.';
   }
-
-  @override
-  String get baota_webPanelGroup => 'Web panel';
-
-  @override
-  String get baota_webPanel => 'Open web panel';
-
-  @override
-  String get baota_webPanelSubtitle => 'Use the full panel inside the app';
 
   @override
   String get baota_dockerResources => 'Docker resources';
@@ -15224,38 +15408,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get baota_ftpSetPort => 'Set FTP port';
-
-  @override
-  String get baota_deployTitle => 'One-click deploy';
-
-  @override
-  String get baota_deploySubtitle =>
-      'Install WordPress, ThinkPHP and other packages into a site';
-
-  @override
-  String get baota_deployEmpty => 'No deployment packages available';
-
-  @override
-  String get baota_deployChooseSite => 'Choose a site';
-
-  @override
-  String get baota_deployNoSite => 'Create a site first';
-
-  @override
-  String baota_deployConfirmTitle(String name) {
-    return 'Deploy $name';
-  }
-
-  @override
-  String baota_deployConfirmContent(String name, String site) {
-    return 'Deploy \"$name\" to \"$site\"? Existing files may be overwritten.';
-  }
-
-  @override
-  String get baota_deployProgress => 'Deploying, please wait…';
-
-  @override
-  String get baota_deploySuccess => 'Deployment complete';
 
   @override
   String get baota_databaseStatus => 'Database status';
@@ -15501,52 +15653,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get baota_javaInvalid => 'Enter the project name, JAR and JDK path';
 
   @override
-  String get baota_dockerApps => 'App store';
-
-  @override
-  String get baota_dockerAppsSubtitle => 'Install Docker apps from the store';
-
-  @override
-  String get baota_dockerAppsSearch => 'Search apps';
-
-  @override
-  String get baota_dockerAppsEmpty => 'No apps available';
-
-  @override
-  String get baota_dockerAppInstall => 'Install app';
-
-  @override
-  String get baota_dockerAppVersion => 'Version';
-
-  @override
-  String get baota_dockerAppServiceName => 'Service name';
-
-  @override
-  String get baota_dockerAppAllowAccess => 'Allow external access';
-
-  @override
-  String get baota_dockerAppParams => 'Install parameters';
-
-  @override
-  String baota_dockerAppDepends(String names) {
-    return 'Depends on: $names';
-  }
-
-  @override
-  String get baota_dockerAppInstallSuccess =>
-      'Install submitted; wait for initialization';
-
-  @override
-  String get baota_dockerAppNoVersion => 'No versions available';
-
-  @override
-  String get baota_dockerAppRequired => 'Enter a service name';
-
-  @override
-  String get baota_dockerAppInstalling =>
-      'Installing; this may take a few minutes';
-
-  @override
   String get baota_databaseMysqlInfo => 'MySQL info';
 
   @override
@@ -15588,10 +15694,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get baota_webTerminalSubtitle =>
-      'Run commands in the panel web terminal (panel login required)';
+      'Run commands in the app\'s built-in terminal (SSH required)';
+
+  @override
+  String get baota_terminalSshRequiredTitle => 'SSH connection required';
+
+  @override
+  String get baota_terminalSshRequiredSubtitle =>
+      'The built-in terminal connects over SSH. Enable SSH and enter the login credentials for this server first.';
+
+  @override
+  String get baota_terminalConfigureSsh => 'Configure SSH';
 
   @override
   String get baota_containerDetail => 'Container details';
+
+  @override
+  String baota_dockerDeleteContainerConfirm(String name) {
+    return 'Delete container \"$name\"? It will be force removed and this cannot be undone.';
+  }
 
   @override
   String get baota_containerLogs => 'Container logs';
@@ -15837,4 +15958,426 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get baota_httpsStrictUnavailable =>
       'This panel version did not return the strict HTTPS state';
+
+  @override
+  String get servers_connectionProtocols => 'Connection Types';
+
+  @override
+  String get servers_selectAtLeastOneProtocol =>
+      'Select at least one connection to enable';
+
+  @override
+  String get servers_protocolEnableLabel => 'Enable';
+
+  @override
+  String get servers_apiKeyRequired => 'Enter the API Key';
+
+  @override
+  String get baota_pluginUninstall => 'Uninstall';
+
+  @override
+  String get baota_pluginUninstalling => 'Uninstalling';
+
+  @override
+  String get baota_pluginUninstallConfirmContent =>
+      'This will run the plugin\'s uninstall script and remove its directory; related configuration and data may be deleted.';
+
+  @override
+  String get baota_pluginUninstalledToast => 'Uninstall submitted';
+
+  @override
+  String get baota_pluginUninstallFailed => 'Uninstall failed';
+
+  @override
+  String get baota_pluginAdd => 'Add';
+
+  @override
+  String get baota_pluginDelete => 'Delete';
+
+  @override
+  String get baota_pluginEnabled => 'Enabled';
+
+  @override
+  String get baota_pluginDisabled => 'Disabled';
+
+  @override
+  String get baota_pluginFail2banTitle => 'Fail2ban';
+
+  @override
+  String get baota_pluginFail2banSubtitle =>
+      'SSH and login brute-force protection';
+
+  @override
+  String get baota_totalTitle => 'Site monitoring';
+
+  @override
+  String get baota_totalMonitoring => 'Monitoring';
+
+  @override
+  String get baota_totalPv => 'PV';
+
+  @override
+  String get baota_totalUv => 'UV';
+
+  @override
+  String get baota_totalIp => 'IP';
+
+  @override
+  String get baota_totalTraffic => 'Traffic';
+
+  @override
+  String get baota_totalRequest => 'Requests';
+
+  @override
+  String get baota_totalSpider => 'Crawlers';
+
+  @override
+  String get baota_totalSites => 'Sites';
+
+  @override
+  String get baota_totalNoSites => 'No site data';
+
+  @override
+  String get baota_totalSiteDetail => 'Site monitoring details';
+
+  @override
+  String get baota_totalOverview => 'Daily overview';
+
+  @override
+  String get baota_totalToday => 'Today';
+
+  @override
+  String get baota_totalYesterday => 'Yesterday';
+
+  @override
+  String get baota_totalSpiders => 'Crawlers';
+
+  @override
+  String get baota_totalRegions => 'Regions';
+
+  @override
+  String get baota_totalNoTraffic => 'No traffic data';
+
+  @override
+  String get baota_totalNoSpiders => 'No crawler data';
+
+  @override
+  String get baota_totalNoRegions => 'No region data';
+
+  @override
+  String get baota_totalTotal => 'Total';
+
+  @override
+  String get baota_totalError5xx => '5xx errors';
+
+  @override
+  String get baota_totalDate => 'Date';
+
+  @override
+  String get baota_totalBaidu => 'Baidu';
+
+  @override
+  String get baota_totalGoogle => 'Google';
+
+  @override
+  String get baota_totalOther => 'Other';
+
+  @override
+  String get baota_totalRegion => 'Region';
+
+  @override
+  String get baota_totalRatio => 'Share';
+
+  @override
+  String get baota_tamperTitle => 'Tamper protection';
+
+  @override
+  String get baota_tamperService => 'Protection service';
+
+  @override
+  String get baota_tamperSites => 'Protected sites';
+
+  @override
+  String get baota_tamperNoSites => 'No sites';
+
+  @override
+  String get baota_tamperProtectedCount => 'Protected sites';
+
+  @override
+  String get baota_tamperChanges => 'Changes';
+
+  @override
+  String get baota_tamperTotalChanges => 'Total changes';
+
+  @override
+  String get baota_tamperCreate => 'Created';
+
+  @override
+  String get baota_tamperModify => 'Modified';
+
+  @override
+  String get baota_tamperDelete => 'Deleted';
+
+  @override
+  String get baota_tamperMove => 'Moved';
+
+  @override
+  String get baota_tamperExcludes => 'Excluded paths';
+
+  @override
+  String get baota_tamperProtectExts => 'Protected extensions';
+
+  @override
+  String get baota_tamperNoExcludes => 'No excluded paths';
+
+  @override
+  String get baota_tamperNoProtectExts => 'No protected extensions';
+
+  @override
+  String get baota_tamperAddExcludeHint => 'e.g. cache or uploads';
+
+  @override
+  String get baota_tamperAddExtHint => 'e.g. php or js';
+
+  @override
+  String get baota_tamperLogs => 'Change logs';
+
+  @override
+  String get baota_tamperNoLogs => 'No change logs';
+
+  @override
+  String get baota_tamperOperationLogs => 'Operation logs';
+
+  @override
+  String get baota_tamperNoOperationLogs => 'No operation logs';
+
+  @override
+  String get baota_tamperSiteDetail => 'Site tamper protection';
+
+  @override
+  String get baota_tamperPath => 'Path';
+
+  @override
+  String get baota_syssafeTitle => 'System hardening';
+
+  @override
+  String get baota_syssafeMasterSwitch => 'System hardening';
+
+  @override
+  String get baota_syssafeItems => 'Hardening items';
+
+  @override
+  String get baota_syssafeNoItems => 'No hardening items';
+
+  @override
+  String get baota_syssafeEnabledCount => 'Enabled';
+
+  @override
+  String get baota_syssafeConfig => 'Hardening configuration';
+
+  @override
+  String get baota_syssafeNoPaths => 'No protected paths';
+
+  @override
+  String get baota_syssafeAddPath => 'Add protected path';
+
+  @override
+  String get baota_syssafePathHint => 'Full file or directory path';
+
+  @override
+  String get baota_syssafeMode => 'Mode';
+
+  @override
+  String get baota_syssafeReadOnly => 'Read-only';
+
+  @override
+  String get baota_syssafeAppend => 'Append';
+
+  @override
+  String get baota_syssafePermissions => 'Permissions';
+
+  @override
+  String get baota_syssafePermissionsHint =>
+      'e.g. 644, 755 (empty keeps current)';
+
+  @override
+  String get baota_syssafeProtected => 'Protected';
+
+  @override
+  String get baota_syssafeUnprotected => 'Unprotected';
+
+  @override
+  String get baota_syssafeSshConfig => 'SSH hardening';
+
+  @override
+  String get baota_syssafeSshCycle => 'Check window (seconds)';
+
+  @override
+  String get baota_syssafeSshLimit => 'Ban duration (seconds)';
+
+  @override
+  String get baota_syssafeSshLimitCount => 'Max failures';
+
+  @override
+  String get baota_syssafeSshBlocked => 'Blocked SSH IPs';
+
+  @override
+  String get baota_syssafeNoBlockedIps => 'No blocked IPs';
+
+  @override
+  String get baota_syssafeBlockIpHint => 'Enter an IP to block';
+
+  @override
+  String get baota_syssafeBlockIp => 'Block';
+
+  @override
+  String get baota_syssafeUnblock => 'Unblock';
+
+  @override
+  String get baota_syssafeManualUnblock => 'Manual unblock';
+
+  @override
+  String get baota_syssafeProcessWhite => 'Process allowlist';
+
+  @override
+  String get baota_syssafeNoProcessWhite => 'No allowlisted processes';
+
+  @override
+  String get baota_syssafeAddProcessHint => 'Enter process name';
+
+  @override
+  String get baota_fail2banTitle => 'Fail2ban';
+
+  @override
+  String get baota_fail2banService => 'Fail2ban service';
+
+  @override
+  String get baota_fail2banReload => 'Reload';
+
+  @override
+  String get baota_fail2banServerRules => 'Server rules';
+
+  @override
+  String get baota_fail2banSiteRules => 'Site rules';
+
+  @override
+  String get baota_fail2banNoRules => 'No rules';
+
+  @override
+  String get baota_fail2banAddSshd => 'Add SSH protection';
+
+  @override
+  String get baota_fail2banWhitelist => 'IP allowlist';
+
+  @override
+  String get baota_fail2banBlacklist => 'IP blocklist';
+
+  @override
+  String get baota_fail2banIpListHint => 'One IP or CIDR per line';
+
+  @override
+  String get baota_fail2banEmptyList => 'No records';
+
+  @override
+  String get baota_fail2banBannedIps => 'Banned IPs';
+
+  @override
+  String get baota_fail2banNoBanned => 'No banned IPs';
+
+  @override
+  String get baota_fail2banCurrentlyFailed => 'Currently failed';
+
+  @override
+  String get baota_fail2banTotalFailed => 'Total failed';
+
+  @override
+  String get baota_fail2banCurrentlyBanned => 'Currently banned';
+
+  @override
+  String get baota_fail2banTotalBanned => 'Total banned';
+
+  @override
+  String get baota_fail2banRuleOff => 'Protection is turned off';
+
+  @override
+  String get baota_fail2banDeleteRule => 'Delete rule';
+
+  @override
+  String get baota_fail2banDeleteConfirm =>
+      'The rule and its configuration will be removed. Continue?';
+
+  @override
+  String get baota_fail2banAddRule => 'Add rule';
+
+  @override
+  String get baota_fail2banEditRule => 'Edit rule';
+
+  @override
+  String get baota_fail2banServiceLabel => 'Service';
+
+  @override
+  String get baota_fail2banPort => 'Port';
+
+  @override
+  String get baota_fail2banPortPlaceholder => 'e.g. 22 or 22,2222';
+
+  @override
+  String get baota_fail2banMaxRetry => 'Max retries';
+
+  @override
+  String get baota_fail2banFindTime => 'Find time (seconds)';
+
+  @override
+  String get baota_fail2banBanTime => 'Ban time (seconds)';
+
+  @override
+  String get baota_fail2banEnableRule => 'Enable rule';
+
+  @override
+  String get baota_fail2banPositiveInt => 'Enter an integer greater than 0';
+
+  @override
+  String get baota_fail2banPortInvalid =>
+      'Ports must be integers from 1 to 65535, separated by commas';
+
+  @override
+  String get baota_fail2banAllModesAdded =>
+      'All supported services already have rules';
+
+  @override
+  String get baota_fail2banAddSiteRule => 'Add site rule';
+
+  @override
+  String get baota_fail2banSiteLabel => 'Site';
+
+  @override
+  String get baota_fail2banSiteModeLabel => 'Protection type';
+
+  @override
+  String get baota_fail2banSiteCc => 'CC protection';
+
+  @override
+  String get baota_fail2banSiteScan => 'Scan protection';
+
+  @override
+  String get baota_fail2banSiteDir => 'Protected directories/files';
+
+  @override
+  String get baota_fail2banSiteDirHint =>
+      'One path per line, e.g. /www/wwwroot/site; required for scan protection';
+
+  @override
+  String get baota_fail2banSiteDirRequired =>
+      'Enter directories or files to protect';
+
+  @override
+  String get baota_fail2banSiteRuleExists =>
+      'This protection rule already exists for the site';
+
+  @override
+  String get baota_fail2banNoSites => 'No sites available';
+
+  @override
+  String get baota_fail2banAllSitesAdded =>
+      'All sites already have protection rules';
 }

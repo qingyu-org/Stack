@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import '../../../../domain/entities/server.dart';
+import '../../../../domain/entities/panel_type.dart';
 import '../../settings/providers/app_settings_provider.dart';
 import '../../../common/components/app_meta_chip.dart';
 import '../../../common/components/panel_badge.dart';
@@ -30,7 +31,7 @@ class ServerCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final snapshot = server.isSshServer
+    final snapshot = server.sshEnabled
         ? ref.watch(sshDashboardSnapshotProvider(server.id))
         : ref.watch(serverDashboardSnapshotProvider(server.id));
     final snapshotData = snapshot.valueOrNull;
@@ -41,21 +42,7 @@ class ServerCard extends ConsumerWidget {
       hasError: snapshot.hasError,
       latencyMs: snapshotData?.fetchMs,
     );
-    final titleBadge = server.isSshServer
-        ? AppMetaChip(
-            icon: TablerIcons.terminal_2,
-            label: 'SSH',
-            color: CupertinoColors.systemTeal.resolveFrom(context),
-            height: 18,
-            fontSize: 9,
-            iconSize: 10,
-            horizontalPadding: 5,
-          )
-        : PanelBadge(
-            panelType: server.panelType,
-            edition: server.effectivePanelEdition,
-            compact: true,
-          );
+    final titleBadge = _ServerProtocolBadges(server: server);
 
     return switch (style) {
       ServerCardStyle.simple => SimpleServerCard(
@@ -67,6 +54,7 @@ class ServerCard extends ConsumerWidget {
         loading: status.isLoading && !status.hasData,
         showCounts: true,
         titleBadge: titleBadge,
+        showIpButton: false,
       ),
       ServerCardStyle.terminal => TerminalServerCard(
         server: server,
@@ -76,6 +64,7 @@ class ServerCard extends ConsumerWidget {
         isSelected: isSelected,
         loading: status.isLoading && !status.hasData,
         titleBadge: titleBadge,
+        showIpButton: false,
       ),
       ServerCardStyle.compact => CompactServerCard(
         server: server,
@@ -85,6 +74,7 @@ class ServerCard extends ConsumerWidget {
         isSelected: isSelected,
         loading: status.isLoading && !status.hasData,
         titleBadge: titleBadge,
+        showIpButton: false,
       ),
       ServerCardStyle.metrics => MetricsServerCard(
         server: server,
@@ -94,7 +84,43 @@ class ServerCard extends ConsumerWidget {
         isSelected: isSelected,
         loading: status.isLoading && !status.hasData,
         titleBadge: titleBadge,
+        showIpButton: false,
       ),
     };
+  }
+}
+
+class _ServerProtocolBadges extends StatelessWidget {
+  const _ServerProtocolBadges({required this.server});
+
+  final Server server;
+
+  @override
+  Widget build(BuildContext context) {
+    final types = server.enabledPanelTypes;
+    return Wrap(
+      spacing: 4,
+      runSpacing: 2,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        for (final type in types)
+          if (type == PanelType.bareMetal)
+            AppMetaChip(
+              icon: TablerIcons.terminal_2,
+              label: 'SSH',
+              color: CupertinoColors.systemTeal.resolveFrom(context),
+              height: 18,
+              fontSize: 9,
+              iconSize: 10,
+              horizontalPadding: 5,
+            )
+          else
+            PanelBadge(
+              panelType: type,
+              edition: server.effectiveEditionFor(type),
+              compact: true,
+            ),
+      ],
+    );
   }
 }

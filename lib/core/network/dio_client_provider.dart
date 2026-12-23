@@ -59,12 +59,12 @@ Future<DioClient> nodeDioClient(Ref ref, NodeClientKey key) async {
   final userAgent = await DioClient.defaultUserAgent();
 
   final client = DioClient(
-    baseUrl: server.baseUrl.toString(),
+    baseUrl: server.onePanelBaseUrl.toString(),
     apiKey: apiKey,
     requestTimeout: Duration(seconds: settings.requestTimeoutSeconds),
     customHeaders: settings.customHeaders,
     userAgent: userAgent,
-    allowInsecureConnections: server.allowInsecureConnections,
+    allowInsecureConnections: server.onePanelAllowInsecureConnections,
     currentNodeName: key.nodeName,
   );
   ref.onDispose(client.dispose);

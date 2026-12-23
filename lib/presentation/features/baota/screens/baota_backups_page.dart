@@ -1,14 +1,15 @@
-import 'dart:async';
 import 'dart:io';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/localization/l10n_x.dart';
+import '../../../../core/network/baota_client.dart';
 import '../../../../core/network/baota_client_provider.dart';
+import '../../../../core/network/network_exceptions.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../data/api/baota/baota_backup_api.dart';
 import '../../../../data/dto/baota/baota_extra_dtos.dart';
@@ -16,7 +17,7 @@ import '../../../common/app_toast.dart';
 import '../../../common/components/app_choice_sheet.dart';
 import '../../../common/components/app_confirm_sheet.dart';
 import '../../../common/components/app_empty_state.dart';
-import '../../../common/components/frosted_overlay_menu.dart';
+import '../../../common/components/frosted_action_button.dart';
 import '../../../common/components/frosted_scaffold.dart';
 import '../../../common/components/panel_list_card.dart';
 import '../../../common/components/panel_list_skeleton.dart';
@@ -38,6 +39,12 @@ class _BaotaBackupsPageState extends ConsumerState<BaotaBackupsPage> {
   Object? _error;
   int _filter = 0; // 0 全部, 1 网站, 2 数据库
   String? _busyId;
+
+  String _errorDescription(Object error) {
+    if (error is BaotaException) return error.message;
+    if (error is AppNetworkException) return error.message;
+    return '$error';
+  }
 
   @override
   void initState() {
@@ -86,17 +93,16 @@ class _BaotaBackupsPageState extends ConsumerState<BaotaBackupsPage> {
     final l10n = context.l10n;
     return FrostedScaffold(
       title: l10n.baota_backupTitle,
-      trailingBuilder: (isDark, isOverlapping) => FrostedOverlayMenuButton(
-        label: l10n.serverDetail_menu,
-        isDark: isDark,
-        isOverlapping: isOverlapping,
-        items: [
-          FrostedMenuItem(
-            text: l10n.common_refresh,
-            icon: TablerIcons.refresh,
-            action: _load,
-          ),
-        ],
+      trailingBuilder: (isDark, isOverlapping) => Semantics(
+        button: true,
+        label: l10n.common_refresh,
+        child: FrostedActionButton(
+          text: '',
+          icon: TablerIcons.refresh,
+          isDark: isDark,
+          isOverlapping: isOverlapping,
+          onTap: _load,
+        ),
       ),
       body: Column(
         children: [
@@ -194,33 +200,35 @@ class _BaotaBackupsPageState extends ConsumerState<BaotaBackupsPage> {
       );
       final tempDir = await getTemporaryDirectory();
       final safeName = backup.name.replaceAll(RegExp(r'[/\\]'), '_');
-      final localPath =
+      final fileName = safeName.isEmpty ? 'baota_backup.bin' : safeName;
+      final tempPath =
           '${tempDir.path}/bt_backup_'
           '${DateTime.now().microsecondsSinceEpoch}_$safeName';
-      await BaotaBackupApi(client).downloadBackup(backup, localPath);
-      if (!mounted) return;
-      unawaited(
-        Future<void>.delayed(const Duration(minutes: 1), () async {
-          try {
-            await File(localPath).delete();
-          } catch (_) {
-            // 临时文件可能已被系统清理。
-          }
-        }),
-      );
-      await SharePlus.instance.share(
-        ShareParams(
-          title: backup.name,
-          subject: backup.name,
-          files: [XFile(localPath)],
-          fileNameOverrides: [backup.name],
-        ),
-      );
+      await BaotaBackupApi(client).downloadBackup(backup, tempPath);
+      final file = File(tempPath);
+      try {
+        final bytes = await file.readAsBytes();
+        final savedUri = await FilePicker.saveFile(
+          fileName: fileName,
+          bytes: bytes,
+          mimeType: 'application/octet-stream',
+        );
+        if (!mounted) return;
+        if (savedUri == null) return;
+        showAppSuccessToast(
+          context.l10n.baota_backupDownloaded,
+          description: context.l10n.baota_backupSavedToDownloads,
+        );
+      } finally {
+        try {
+          if (await file.exists()) await file.delete();
+        } catch (_) {}
+      }
     } catch (error) {
       if (!mounted) return;
       showAppErrorToast(
         context.l10n.baota_operationFailed,
-        description: '$error',
+        description: _errorDescription(error),
       );
     } finally {
       if (mounted) setState(() => _busyId = null);
@@ -265,7 +273,7 @@ class _BaotaBackupsPageState extends ConsumerState<BaotaBackupsPage> {
       if (!mounted) return;
       showAppErrorToast(
         l10n.baota_operationFailed,
-        description: '$error',
+        description: _errorDescription(error),
       );
     } finally {
       if (mounted) setState(() => _busyId = null);

@@ -10,6 +10,8 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 import '../../domain/entities/panel_node.dart';
+import '../../domain/entities/panel_edition.dart';
+import '../../domain/entities/panel_type.dart';
 import '../../domain/entities/server.dart';
 import '../../domain/entities/ssh_credentials.dart';
 import '../platform/app_platform.dart';
@@ -120,9 +122,242 @@ class StorageService {
     for (final server in servers) {
       changed = _ensureServerSyncMetadata(server) || changed;
     }
+    await _migrateLegacyBaotaApiKeys(servers);
+    if (await _mergeSameHostServers(servers)) {
+      changed = true;
+    }
     if (changed) {
       await _writeServers(servers, syncToCloud: false, notify: false);
     }
+  }
+
+  Future<void> _migrateLegacyBaotaApiKeys(List<Server> servers) async {
+    for (final server in servers) {
+      if (server.panelType != PanelType.baota ||
+          !server.baotaEnabled ||
+          server.onePanelEnabled) {
+        continue;
+      }
+      final existing = await _secureRead(key: _baotaApiKeyKey(server.id));
+      if (existing != null && existing.isNotEmpty) continue;
+      final legacy = await _secureRead(key: _apiKeyKey(server.id));
+      if (legacy == null || legacy.isEmpty) continue;
+      await _secureWrite(key: _baotaApiKeyKey(server.id), value: legacy);
+      await _secureDelete(key: _apiKeyKey(server.id));
+    }
+  }
+
+  /// 把旧版本里同一台服务器拆成的多张记录合并成一条。
+  ///
+  /// 仅当两台记录的连接方式完全不重叠时才合并（例如一条 SSH + 一条宝塔），
+  /// 同一主机上存在两个同类面板时保持原样，避免误合并不同实例。
+  Future<bool> _mergeSameHostServers(List<Server> servers) async {
+    final buckets = <String, List<Server>>{};
+    for (final server in servers) {
+      final key = server.host.trim().toLowerCase();
+      if (key.isEmpty) continue;
+      buckets.putIfAbsent(key, () => []).add(server);
+    }
+    final removed = <Server>[];
+    for (final group in buckets.values) {
+      if (group.length < 2) continue;
+      group.sort((a, b) => a.sortIndex.compareTo(b.sortIndex));
+      final merged = <Server>[];
+      for (final server in group) {
+        final types = server.enabledPanelTypes.toSet();
+        if (types.isEmpty) {
+          merged.add(server);
+          continue;
+        }
+        Server? target;
+        for (final candidate in merged) {
+          final candidateTypes = candidate.enabledPanelTypes.toSet();
+          if (candidateTypes.isNotEmpty &&
+              candidateTypes.intersection(types).isEmpty) {
+            target = candidate;
+            break;
+          }
+        }
+        if (target == null) {
+          merged.add(server);
+          continue;
+        }
+        await _mergeServerIntoSameHost(target, server);
+        removed.add(server);
+      }
+    }
+    if (removed.isEmpty) return false;
+    servers.removeWhere((server) => removed.contains(server));
+    for (var i = 0; i < servers.length; i++) {
+      servers[i].sortIndex = i;
+    }
+    return true;
+  }
+
+  Future<void> _mergeServerIntoSameHost(Server target, Server source) async {
+    // 先把目标记录的历史单协议字段实体化为显式多协议字段，避免修改
+    // panelType 后旧字段的 fallback 语义发生变化。
+    target
+      ..sshEnabled = target.sshEnabled
+      ..sshPort = target.sshPort
+      ..onePanelEnabled = target.onePanelEnabled
+      ..onePanelPort = target.onePanelPort
+      ..onePanelIsHttps = target.onePanelIsHttps
+      ..onePanelAllowInsecureConnections =
+          target.onePanelAllowInsecureConnections
+      ..baotaEnabled = target.baotaEnabled
+      ..baotaPort = target.baotaPort
+      ..baotaIsHttps = target.baotaIsHttps
+      ..baotaAllowInsecureConnections = target.baotaAllowInsecureConnections;
+    if (target.panelType == PanelType.onePanel) {
+      target
+        ..onePanelPanelEdition = target.panelEdition
+        ..onePanelPanelVersion = target.panelVersion
+        ..onePanelIsPro = target.isPro
+        ..onePanelEditionOverride = target.editionOverride;
+    } else if (target.panelType == PanelType.baota) {
+      target
+        ..baotaPanelEdition = target.panelEdition
+        ..baotaPanelVersion = target.panelVersion
+        ..baotaIsPro = target.isPro
+        ..baotaEditionOverride = target.editionOverride;
+    }
+    if (target.name == null || target.name!.isEmpty) {
+      target.name = source.name;
+    }
+    if (target.baotaEnabled && target.panelType == PanelType.baota) {
+      final existingBaotaKey = await _secureRead(
+        key: _baotaApiKeyKey(target.id),
+      );
+      if (existingBaotaKey == null || existingBaotaKey.isEmpty) {
+        final legacyKey = await _secureRead(key: _apiKeyKey(target.id));
+        if (legacyKey != null && legacyKey.isNotEmpty) {
+          await _secureWrite(
+            key: _baotaApiKeyKey(target.id),
+            value: legacyKey,
+          );
+        }
+      }
+    }
+
+    if (source.sshEnabled) {
+      final credentials = await getSshCredentials(source.id);
+      if (credentials != null) {
+        await saveSshCredentials(target.id, credentials);
+      }
+      target
+        ..sshEnabled = true
+        ..sshPort = source.sshPort
+        ..sshUsername = source.sshUsername
+        ..sshAuthType = source.sshAuthType
+        ..sshHostKey = source.sshHostKey;
+      await deleteSshCredentials(source.id);
+    }
+    if (source.onePanelEnabled) {
+      final key = await getPanelApiKey(source.id, PanelType.onePanel);
+      if (key != null && key.isNotEmpty) {
+        await _secureWrite(key: _apiKeyKey(target.id), value: key);
+      }
+      target
+        ..onePanelEnabled = true
+        ..onePanelPort = source.onePanelPort
+        ..onePanelIsHttps = source.onePanelIsHttps
+        ..onePanelAllowInsecureConnections =
+            source.onePanelAllowInsecureConnections
+        ..onePanelPanelEdition = _editionForSource(source, PanelType.onePanel)
+        ..onePanelPanelVersion = source.panelType == PanelType.onePanel
+            ? source.panelVersion
+            : source.onePanelPanelVersion
+        ..onePanelIsPro = source.panelType == PanelType.onePanel
+            ? source.isPro
+            : source.onePanelIsPro
+        ..onePanelEditionOverride = source.onePanelEditionOverride;
+      if (source.panelType == PanelType.onePanel &&
+          source.nodes.isNotEmpty) {
+        target.nodes = source.nodes;
+      }
+    }
+    if (source.baotaEnabled) {
+      final key = await getPanelApiKey(source.id, PanelType.baota);
+      if (key != null && key.isNotEmpty) {
+        await _secureWrite(key: _baotaApiKeyKey(target.id), value: key);
+      }
+      target
+        ..baotaEnabled = true
+        ..baotaPort = source.baotaPort
+        ..baotaIsHttps = source.baotaIsHttps
+        ..baotaAllowInsecureConnections =
+            source.baotaAllowInsecureConnections
+        ..baotaPanelEdition = _editionForSource(source, PanelType.baota)
+        ..baotaPanelVersion = source.panelType == PanelType.baota
+            ? source.panelVersion
+            : source.baotaPanelVersion
+        ..baotaIsPro = source.panelType == PanelType.baota
+            ? source.isPro
+            : source.baotaIsPro
+        ..baotaEditionOverride = source.baotaEditionOverride;
+    }
+    await deleteSshCredentials(source.id);
+    await _secureDelete(key: _apiKeyKey(source.id));
+    await _secureDelete(key: _baotaApiKeyKey(source.id));
+
+    final primaryType = target.primaryPanelType;
+    target
+      ..panelType = primaryType
+      ..port = target.primaryPort
+      ..isHttps = target.primaryIsHttps
+      ..allowInsecureConnections = target.primaryAllowInsecureConnections;
+    if (primaryType == PanelType.onePanel) {
+      target
+        ..isPro = target.onePanelIsPro
+        ..panelVersion = target.onePanelPanelVersion
+        ..panelProductName = '1Panel'
+        ..panelEdition = _resolveMergedEdition(
+          target.onePanelPanelEdition,
+          target.onePanelEditionOverride,
+          isBaota: false,
+        )
+        ..editionOverride = target.onePanelEditionOverride;
+    } else if (primaryType == PanelType.baota) {
+      target
+        ..isPro = target.baotaIsPro
+        ..panelVersion = target.baotaPanelVersion
+        ..panelProductName = '宝塔面板'
+        ..panelEdition = _resolveMergedEdition(
+          target.baotaPanelEdition,
+          target.baotaEditionOverride,
+          isBaota: true,
+        )
+        ..editionOverride = target.baotaEditionOverride;
+      if (target.nodes.isEmpty) target.nodes = [PanelNode.local()];
+    }
+    _touchServerSyncMetadata(target);
+    await _recordServerTombstone(source.syncId);
+  }
+
+  PanelEdition _editionForSource(Server source, PanelType type) {
+    if (source.panelType == type) return source.effectivePanelEdition;
+    return type == PanelType.baota
+        ? source.baotaPanelEdition
+        : source.onePanelPanelEdition;
+  }
+
+  PanelEdition _resolveMergedEdition(
+    PanelEdition stored,
+    PanelEditionOverride override, {
+    required bool isBaota,
+  }) {
+    return switch (override) {
+      PanelEditionOverride.pro => PanelEdition.pro,
+      PanelEditionOverride.enterprise =>
+        isBaota ? PanelEdition.enterprise : PanelEdition.pro,
+      PanelEditionOverride.community =>
+        isBaota ? PanelEdition.basic : PanelEdition.community,
+      PanelEditionOverride.auto =>
+        stored != PanelEdition.unknown
+            ? stored
+            : (isBaota ? PanelEdition.basic : PanelEdition.community),
+    };
   }
 
   // --- UI State (Shared Preferences) ---
@@ -650,6 +885,7 @@ class StorageService {
   // --- API Keys (Secure Storage) ---
 
   String _apiKeyKey(int id) => 'api_key_$id';
+  String _baotaApiKeyKey(int id) => 'baota_api_key_$id';
 
   Future<void> saveApiKey(int id, String apiKey) async {
     await _secureWrite(key: _apiKeyKey(id), value: apiKey);
@@ -657,6 +893,44 @@ class StorageService {
   }
 
   Future<String?> getApiKey(int id) => _secureRead(key: _apiKeyKey(id));
+
+  /// 按连接方式读取 API Key。
+  ///
+  /// 1Panel 继续使用历史 `api_key_$id` 槽位；宝塔使用独立槽位，避免同一台
+  /// 服务器同时启用两个面板时互相覆盖。旧版本只保存了单一面板密钥的宝塔
+  /// 服务器仍从历史槽位兜底读取。
+  Future<String?> getPanelApiKey(int id, PanelType panelType) async {
+    if (panelType == PanelType.baota) {
+      final key = await _secureRead(key: _baotaApiKeyKey(id));
+      if (key != null && key.isNotEmpty) return key;
+      final server = await getServer(id);
+      if (server != null && !server.onePanelEnabled) {
+        return _secureRead(key: _apiKeyKey(id));
+      }
+      return key;
+    }
+    return _secureRead(key: _apiKeyKey(id));
+  }
+
+  Future<void> savePanelApiKey(
+    int id,
+    PanelType panelType,
+    String apiKey,
+  ) async {
+    final key = panelType == PanelType.baota
+        ? _baotaApiKeyKey(id)
+        : _apiKeyKey(id);
+    await _secureWrite(key: key, value: apiKey);
+    await _pushServerSyncSnapshot();
+  }
+
+  Future<void> deletePanelApiKey(int id, PanelType panelType) async {
+    final key = panelType == PanelType.baota
+        ? _baotaApiKeyKey(id)
+        : _apiKeyKey(id);
+    await _secureDelete(key: key);
+    await _pushServerSyncSnapshot();
+  }
 
   // --- SSH credentials (local secure storage only) ---
 
@@ -696,6 +970,7 @@ class StorageService {
 
   Future<void> _deleteApiKeyForServer(Server server) async {
     await _secureDelete(key: _apiKeyKey(server.id));
+    await _secureDelete(key: _baotaApiKeyKey(server.id));
   }
 
   bool _ensureServerSyncMetadata(Server server) {
@@ -836,7 +1111,11 @@ class StorageService {
     final apiKeys = <String, String>{};
     if (includeApiKeys) {
       for (final server in servers) {
-        final apiKey = await getApiKey(server.id);
+        final apiKey = server.onePanelEnabled
+            ? await getApiKey(server.id)
+            : (server.baotaEnabled
+                  ? await getPanelApiKey(server.id, PanelType.baota)
+                  : null);
         if (apiKey != null && apiKey.isNotEmpty) {
           apiKeys[server.syncId] = apiKey;
         }
@@ -862,7 +1141,10 @@ class StorageService {
       final server = serversBySyncId[entry.key];
       final apiKey = entry.value;
       if (server == null || apiKey.isEmpty) continue;
-      await _secureWrite(key: _apiKeyKey(server.id), value: apiKey);
+      final targetKey = !server.onePanelEnabled && server.baotaEnabled
+          ? _baotaApiKeyKey(server.id)
+          : _apiKeyKey(server.id);
+      await _secureWrite(key: targetKey, value: apiKey);
     }
   }
 

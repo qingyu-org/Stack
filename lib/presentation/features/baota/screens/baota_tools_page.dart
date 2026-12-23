@@ -6,7 +6,10 @@ import '../../../../core/localization/l10n_x.dart';
 import '../../../../core/network/baota_client_provider.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../data/api/baota_api.dart';
+import '../../../../data/api/baota/baota_https_api.dart';
+import '../../../../data/dto/baota/baota_https_dtos.dart';
 import '../../../common/app_toast.dart';
+import '../../../common/components/app_confirm_sheet.dart';
 import '../../../common/components/frosted_scaffold.dart';
 
 class BaotaToolsSnapshot {
@@ -106,6 +109,8 @@ class _BaotaToolsPageState extends ConsumerState<BaotaToolsPage> {
 
   List<Widget> _buildContent(BuildContext context, BaotaToolsSnapshot data) {
     return [
+      _HttpsSettingsSection(serverId: widget.serverId),
+      const SizedBox(height: 12),
       _SectionCard(
         title: context.l10n.baotaTools_services,
         icon: TablerIcons.server_cog,
@@ -204,6 +209,257 @@ class _SectionCard extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           child,
+        ],
+      ),
+    );
+  }
+}
+
+/// 面板的严格 HTTPS（HSTS）与全站 HTTP → HTTPS 跳转开关。
+///
+/// 功能直接内嵌在工具箱里，不再保留单独的全局 HTTPS 页面入口。
+class _HttpsSettingsSection extends ConsumerStatefulWidget {
+  const _HttpsSettingsSection({required this.serverId});
+
+  final int serverId;
+
+  @override
+  ConsumerState<_HttpsSettingsSection> createState() =>
+      _HttpsSettingsSectionState();
+}
+
+class _HttpsSettingsSectionState
+    extends ConsumerState<_HttpsSettingsSection> {
+  BaotaHttpsSettings _settings = const BaotaHttpsSettings();
+  bool _loading = true;
+  bool _busy = false;
+  Object? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final client = await ref.read(
+        baotaClientProvider(widget.serverId).future,
+      );
+      final settings = await BaotaHttpsApi(client).getSettings();
+      if (!mounted) return;
+      setState(() {
+        _settings = settings;
+        _loading = false;
+      });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _error = error;
+      });
+    }
+  }
+
+  Future<void> _toggleStrict(bool value) async {
+    if (!_settings.strictModeKnown || _busy) return;
+    final l10n = context.l10n;
+    if (value) {
+      final confirmed = await showAppConfirmSheet(
+        context,
+        title: l10n.baota_httpsMode,
+        content: l10n.baota_httpsModeHint,
+        icon: TablerIcons.lock,
+        confirmText: l10n.common_confirm,
+      );
+      if (!confirmed || !mounted) return;
+    }
+    await _apply((api) => api.setStrictMode(value));
+  }
+
+  Future<void> _toggleRedirect(bool value) async {
+    if (!_settings.globalRedirectKnown) return;
+    await _apply((api) => api.setGlobalRedirect(value));
+  }
+
+  Future<void> _apply(Future<void> Function(BaotaHttpsApi api) action) async {
+    final l10n = context.l10n;
+    setState(() => _busy = true);
+    try {
+      final client = await ref.read(
+        baotaClientProvider(widget.serverId).future,
+      );
+      await action(BaotaHttpsApi(client));
+      if (!mounted) return;
+      showAppSuccessToast(l10n.baota_httpsUpdated);
+      await _load();
+    } catch (error) {
+      if (!mounted) return;
+      showAppErrorToast(l10n.baota_operationFailed, description: '$error');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return _SectionCard(
+      title: 'HTTPS',
+      icon: TablerIcons.shield_lock,
+      child: _buildBody(context),
+    );
+  }
+
+  Widget _buildBody(BuildContext context) {
+    final l10n = context.l10n;
+    if (_loading) {
+      return const Padding(
+        padding: EdgeInsets.symmetric(vertical: 12),
+        child: Center(child: CupertinoActivityIndicator()),
+      );
+    }
+    if (_error != null) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.baota_httpsLoadFailed,
+            style: TextStyle(
+              fontSize: 12.5,
+              color: AppColors.secondaryLabel(context),
+            ),
+          ),
+          const SizedBox(height: 8),
+          CupertinoButton(
+            padding: EdgeInsets.zero,
+            minimumSize: Size.zero,
+            onPressed: _load,
+            child: Text(l10n.common_retry),
+          ),
+        ],
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _HttpsSwitchRow(
+          icon: TablerIcons.lock,
+          iconColor: _settings.strictModeKnown
+              ? CupertinoColors.systemGreen.resolveFrom(context)
+              : AppColors.tertiaryLabel(context),
+          title: l10n.baota_httpsMode,
+          subtitle: _settings.strictModeKnown
+              ? l10n.baota_httpsModeHint
+              : l10n.baota_httpsStrictUnavailable,
+          value: _settings.strictMode,
+          enabled: !_busy && _settings.strictModeKnown,
+          onChanged: _toggleStrict,
+        ),
+        Container(
+          height: 0.5,
+          margin: const EdgeInsets.symmetric(vertical: 2),
+          color: AppColors.separator(context).withValues(alpha: 0.3),
+        ),
+        _HttpsSwitchRow(
+          icon: TablerIcons.arrows_right_left,
+          iconColor: _settings.globalRedirectKnown
+              ? CupertinoColors.activeBlue.resolveFrom(context)
+              : AppColors.tertiaryLabel(context),
+          title: l10n.baota_httpsRedirect,
+          subtitle: _settings.globalRedirectKnown
+              ? l10n.baota_httpsRedirectHint
+              : l10n.baota_httpsRedirectUnavailable,
+          value: _settings.globalRedirect,
+          enabled: !_busy && _settings.globalRedirectKnown,
+          onChanged: _toggleRedirect,
+        ),
+        const SizedBox(height: 8),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(
+              TablerIcons.info_circle,
+              size: 13,
+              color: AppColors.tertiaryLabel(context),
+            ),
+            const SizedBox(width: 6),
+            Expanded(
+              child: Text(
+                l10n.baota_httpsEffectNote,
+                style: TextStyle(
+                  fontSize: 11,
+                  height: 1.45,
+                  color: AppColors.tertiaryLabel(context),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _HttpsSwitchRow extends StatelessWidget {
+  const _HttpsSwitchRow({
+    required this.icon,
+    required this.iconColor,
+    required this.title,
+    required this.subtitle,
+    required this.value,
+    required this.enabled,
+    required this.onChanged,
+  });
+
+  final IconData icon;
+  final Color iconColor;
+  final String title;
+  final String subtitle;
+  final bool value;
+  final bool enabled;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(
+        children: [
+          Icon(icon, size: 18, color: iconColor),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: 13.5,
+                    color: AppColors.label(context),
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  subtitle,
+                  style: TextStyle(
+                    fontSize: 11,
+                    height: 1.35,
+                    color: AppColors.tertiaryLabel(context),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          CupertinoSwitch(
+            value: value,
+            activeTrackColor: CupertinoColors.systemGreen.resolveFrom(context),
+            onChanged: enabled ? onChanged : null,
+          ),
         ],
       ),
     );

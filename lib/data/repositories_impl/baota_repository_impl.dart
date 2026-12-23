@@ -72,6 +72,10 @@ class BaotaRepositoryImpl implements BaotaRepository {
   ) => _dockerApi.operate(container, operation);
 
   @override
+  Future<void> deleteDockerContainer(BaotaDockerContainer container) =>
+      _dockerApi.deleteContainer(container);
+
+  @override
   Future<BaotaDockerContainerConfig> getDockerContainerConfig(String id) =>
       _dockerApi.getContainerConfig(id);
 

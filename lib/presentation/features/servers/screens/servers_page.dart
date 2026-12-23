@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/localization/l10n_x.dart';
@@ -11,6 +12,8 @@ import '../../../../domain/entities/panel_node.dart';
 import '../../../../domain/entities/panel_type.dart';
 import '../../../../domain/entities/server.dart';
 import '../../../common/components/app_empty_state.dart';
+import '../../../common/components/action_sheet_launcher.dart';
+import '../../../common/components/action_sheet_scaffold.dart';
 import '../../../common/components/floating_tab_bar.dart';
 import '../../../common/components/frosted_action_button.dart';
 import '../../../common/components/frosted_scaffold.dart';
@@ -23,11 +26,11 @@ import '../providers/node_selection_provider.dart';
 import '../providers/servers_provider.dart';
 import '../providers/ssh_servers_provider.dart';
 import '../widgets/add_server_sheet.dart';
-import '../widgets/add_ssh_server_sheet.dart';
 import '../widgets/panel_type_picker_sheet.dart';
 import '../widgets/server_card.dart';
 import '../widgets/server_context_menu.dart';
 import '../widgets/server_group_card.dart';
+import '../widgets/server_ip_visibility.dart';
 import 'servers_settings_tab.dart';
 
 class ServersPage extends ConsumerStatefulWidget {
@@ -172,17 +175,16 @@ class _ServersPageState extends ConsumerState<ServersPage>
       _lastNodeRefreshAt = now;
     }
     for (final server in servers) {
-      if (server.isSshServer) {
+      if (server.sshEnabled) {
         ref.invalidate(sshDashboardSnapshotProvider(server.id));
-        continue;
       }
-      if (server.panelType == PanelType.baota) {
-        // 宝塔使用独立 API 和页面，不能触碰 1Panel 的 dashboard 接口。
-        continue;
-      }
-      ref.invalidate(serverDashboardSnapshotProvider(server.id));
-      if (server.isProActive && shouldRefreshNodes) {
-        ref.invalidate(serverNodesProvider(server.id));
+      if (server.onePanelEnabled || server.baotaEnabled) {
+        ref.invalidate(serverDashboardSnapshotProvider(server.id));
+        if (server.onePanelEnabled &&
+            server.isProActive &&
+            shouldRefreshNodes) {
+          ref.invalidate(serverNodesProvider(server.id));
+        }
       }
     }
   }
@@ -218,13 +220,7 @@ class _ServersPageState extends ConsumerState<ServersPage>
   }
 
   Future<void> _handleAddServer() async {
-    final panelType = await showPanelTypePicker(context);
-    if (panelType == null || !mounted) return;
-    if (panelType == PanelType.bareMetal) {
-      await AddSshServerSheet.show(context);
-      return;
-    }
-    await AddServerSheet.show(context, panelType: panelType);
+    await AddServerSheet.show(context);
   }
 }
 
@@ -264,12 +260,22 @@ class _ServerListTabState extends ConsumerState<_ServerListTab> {
             onTap: () => setState(() => _isSorting = false),
           );
         }
-        return FrostedActionButton(
-          text: '',
-          icon: CupertinoIcons.add,
-          isDark: isDark,
-          isOverlapping: isOverlapping,
-          onTap: widget.onAddServer,
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ServerIpVisibilityHeaderButton(
+              isDark: isDark,
+              isOverlapping: isOverlapping,
+            ),
+            const SizedBox(width: 8),
+            FrostedActionButton(
+              text: '',
+              icon: CupertinoIcons.add,
+              isDark: isDark,
+              isOverlapping: isOverlapping,
+              onTap: widget.onAddServer,
+            ),
+          ],
         );
       },
       body: CustomScrollView(
@@ -413,9 +419,7 @@ class _ServerListTabState extends ConsumerState<_ServerListTab> {
     ServerContextMenu.show(
       itemContext,
       onSort: () => setState(() => _isSorting = true),
-      onEdit: () => server.isSshServer
-          ? AddSshServerSheet.edit(context, server)
-          : AddServerSheet.edit(context, server),
+      onEdit: () => AddServerSheet.edit(context, server),
       onDelete: () => _confirmDelete(server),
     );
   }
@@ -425,7 +429,7 @@ class _ServerListTabState extends ConsumerState<_ServerListTab> {
     ServerCardStyle cardStyle, {
     required bool interactive,
   }) {
-    if (server.isProActive) {
+    if (server.isProActive && server.onePanelEnabled) {
       return _ProServerCardView(
         server: server,
         style: cardStyle,
@@ -449,7 +453,26 @@ class _ServerListTabState extends ConsumerState<_ServerListTab> {
   }
 
   Future<void> _openServer(Server server, String nodeName) async {
-    if (server.isSshServer) {
+    final enabledTypes = server.enabledPanelTypes;
+    if (enabledTypes.isEmpty) return;
+    if (enabledTypes.length == 1) {
+      await _openProtocol(server, enabledTypes.first, nodeName);
+      return;
+    }
+    final type = await showActionSheet<PanelType>(
+      context: context,
+      builder: (_) => _ServerProtocolPickerSheet(server: server),
+    );
+    if (type == null || !mounted) return;
+    await _openProtocol(server, type, PanelNode.localName);
+  }
+
+  Future<void> _openProtocol(
+    Server server,
+    PanelType type,
+    String nodeName,
+  ) async {
+    if (type == PanelType.bareMetal) {
       await Navigator.of(context).push(
         CupertinoPageRoute<void>(
           builder: (_) => SshServerDetailPage(serverId: server.id),
@@ -457,7 +480,7 @@ class _ServerListTabState extends ConsumerState<_ServerListTab> {
       );
       return;
     }
-    if (server.panelType == PanelType.baota) {
+    if (type == PanelType.baota) {
       await Navigator.of(context).push(
         CupertinoPageRoute<void>(
           builder: (_) => BaotaServerDetailPage(serverId: server.id),
@@ -473,7 +496,10 @@ class _ServerListTabState extends ConsumerState<_ServerListTab> {
   }
 
   Future<void> _openNode(Server server, String nodeName) {
-    return _openServer(server, nodeName);
+    final type = server.onePanelEnabled
+        ? PanelType.onePanel
+        : (server.baotaEnabled ? PanelType.baota : PanelType.bareMetal);
+    return _openProtocol(server, type, nodeName);
   }
 
   Future<void> _confirmDelete(Server server) async {
@@ -595,6 +621,163 @@ class _ProServerCardView extends ConsumerWidget {
       onOpenNode: interactive ? onOpenNode : (_) {},
       onLongPressNode: onLongPressNode,
       onLongPressHeader: onLongPressHeader,
+    );
+  }
+}
+
+class _ServerProtocolPickerSheet extends ConsumerWidget {
+  const _ServerProtocolPickerSheet({required this.server});
+
+  final Server server;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final types = server.enabledPanelTypes;
+    final showIp = ref.watch(serverIpVisibleAllProvider);
+    return ActionSheetScaffold(
+      isAdaptive: true,
+      showHandle: false,
+      isFloating: true,
+      contentPadding: EdgeInsets.zero,
+      panelHeader: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 16, 10, 0),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                l10n.servers_choosePanelTypeTitle,
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.label(context),
+                ),
+              ),
+            ),
+            CupertinoButton(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              onPressed: () => Navigator.pop(context),
+              child: Text(
+                l10n.common_cancel,
+                style: TextStyle(
+                  color: AppColors.secondaryLabel(context),
+                  fontSize: 15,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const SizedBox(height: 8),
+          for (final type in types)
+            _ServerProtocolOption(
+              server: server,
+              type: type,
+              showIp: showIp,
+              onTap: () => Navigator.of(context).pop(type),
+            ),
+          const SizedBox(height: 12),
+        ],
+      ),
+    );
+  }
+}
+
+class _ServerProtocolOption extends StatelessWidget {
+  const _ServerProtocolOption({
+    required this.server,
+    required this.type,
+    required this.showIp,
+    required this.onTap,
+  });
+
+  final Server server;
+  final PanelType type;
+  final bool showIp;
+  final VoidCallback onTap;
+
+  String _maskedAddress(String value) =>
+      showIp ? value : maskServerAddress(value);
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final color = type.color(context);
+    final title = switch (type) {
+      PanelType.bareMetal => 'SSH',
+      _ => type.label(l10n),
+    };
+    final subtitle = switch (type) {
+      PanelType.bareMetal => server.sshUsername,
+      PanelType.baota => _maskedAddress('${server.host}:${server.baotaPort}'),
+      PanelType.onePanel =>
+        _maskedAddress('${server.host}:${server.onePanelPort}'),
+    };
+    return CupertinoButton(
+      padding: EdgeInsets.zero,
+      onPressed: onTap,
+      child: Container(
+        margin: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+        padding: const EdgeInsets.all(13),
+        decoration: BoxDecoration(
+          color: AppColors.secondaryBackground(
+            context,
+          ).withValues(alpha: 0.58),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            color: AppColors.separator(context).withValues(alpha: 0.14),
+            width: 0.5,
+          ),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(11),
+              ),
+              child: Icon(type.icon, size: 20, color: color),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.label(context),
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      color: AppColors.secondaryLabel(context),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Icon(
+              TablerIcons.chevron_right,
+              size: 16,
+              color: AppColors.tertiaryLabel(context),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

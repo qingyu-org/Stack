@@ -4,6 +4,8 @@
 /// 解析时保持宽容：未知字段忽略，缺失字段按空值处理。
 library;
 
+import 'dart:convert';
+
 class Baota301Status {
   const Baota301Status({
     this.domain = '',
@@ -89,7 +91,9 @@ class BaotaBackup {
 
   factory BaotaBackup.fromJson(Map<String, dynamic> json) {
     final name = '${json['name'] ?? ''}'.trim();
-    final path = '${json['path'] ?? ''}'.trim();
+    // 宝塔 backup 表使用 filename 保存完整路径，name 只是文件名；
+    // 部分接口/Mock 会直接提供 path，这里两者兼容。
+    final path = '${json['filename'] ?? json['path'] ?? ''}'.trim();
     final rawType = '${json['type'] ?? json['types'] ?? ''}'.trim();
     final kind = _kindOf(rawType: rawType, name: name, path: path);
     return BaotaBackup(
@@ -239,83 +243,6 @@ class BaotaAcmeApplyResult {
   }
 }
 
-/// 一键部署软件包。
-class BaotaDeployPackage {
-  const BaotaDeployPackage({
-    required this.id,
-    required this.name,
-    required this.title,
-    this.version = '',
-    this.author = '',
-    this.projectType = 'php',
-  });
-
-  final String id;
-
-  /// 部署时传给 `SetupPackage` 的 `dname`。
-  final String name;
-  final String title;
-  final String version;
-  final String author;
-  final String projectType;
-
-  String get displayTitle => title.isNotEmpty ? title : name;
-
-  factory BaotaDeployPackage.fromJson(Map<String, dynamic> json) {
-    final type = '${json['project_type'] ?? json['type'] ?? 'php'}'.trim();
-    return BaotaDeployPackage(
-      id: '${json['id'] ?? ''}',
-      name: '${json['name'] ?? ''}'.trim(),
-      title: '${json['title'] ?? ''}'.trim(),
-      version: '${json['version'] ?? ''}'.trim(),
-      author: '${json['author'] ?? ''}'.trim(),
-      projectType: type.isEmpty ? 'php' : type,
-    );
-  }
-
-  static List<BaotaDeployPackage> listFromJson(Object? value) {
-    if (value is Map) {
-      final raw = value['list'] ?? value['data'] ?? value['items'];
-      if (raw is List) {
-        return [
-          for (final item in raw)
-            if (item is Map)
-              BaotaDeployPackage.fromJson(Map<String, dynamic>.from(item)),
-        ];
-      }
-      return const [];
-    }
-    if (value is List) {
-      return [
-        for (final item in value)
-          if (item is Map)
-            BaotaDeployPackage.fromJson(Map<String, dynamic>.from(item)),
-      ];
-    }
-    return const [];
-  }
-}
-
-/// 一键部署结果。安装向导类应用会返回空 `successUrl`。
-class BaotaDeployResult {
-  const BaotaDeployResult({this.successUrl = '', this.message = ''});
-
-  final String successUrl;
-  final String message;
-
-  factory BaotaDeployResult.fromJson(Object? value) {
-    if (value is! Map) return const BaotaDeployResult();
-    final msg = value['msg'];
-    if (msg is Map) {
-      return BaotaDeployResult(
-        successUrl: '${msg['success_url'] ?? ''}',
-        message: '${msg['message'] ?? ''}',
-      );
-    }
-    return BaotaDeployResult(message: '${msg ?? ''}');
-  }
-}
-
 /// SSL DNS API 密钥配置（`/ssl/dnsapi/get_dns_data` 的 `data`）。
 class BaotaDnsConfig {
   const BaotaDnsConfig({
@@ -430,6 +357,21 @@ class BaotaBackgroundTask {
         text == '1';
   }
 
+  /// 任务已失败：面板用 `error` / `failed` / `-1` 表示安装中断。
+  bool get isFailed {
+    final text = status.toLowerCase();
+    return text.contains('fail') ||
+        text.contains('error') ||
+        text == '-1' ||
+        text == 'false';
+  }
+
+  /// 任务已结束（成功或失败）。
+  bool get isFinished => !isRunning || isFailed;
+
+  /// 用于和“刚提交的安装任务”匹配的文本：名称 + 消息。
+  String get searchableText => '$name $message'.toLowerCase();
+
   factory BaotaBackgroundTask.fromJson(Map<String, dynamic> json) {
     final rawProgress = json['progress'] ?? json['speed'] ?? json['percent'];
     int? progress;
@@ -451,16 +393,48 @@ class BaotaBackgroundTask {
   }
 
   static List<BaotaBackgroundTask> listFromJson(Object? value) {
-    Object? raw = value;
-    if (raw is Map) {
-      raw = raw['data'] ?? raw['list'] ?? raw['items'] ?? raw['tasks'] ?? raw['msg'];
-    }
+    final raw = _extractTaskList(value, 0);
     if (raw is! List) return const [];
     return [
       for (final item in raw)
         if (item is Map)
           BaotaBackgroundTask.fromJson(Map<String, dynamic>.from(item)),
     ];
+  }
+
+  /// 面板不同版本会把任务数组包在 `data` / `list` / `msg` 等字段里，
+  /// 逐层拆到数组为止，避免结构不同就误显示为空队列。
+  static Object? _extractTaskList(Object? value, int depth) {
+    if (value is List) return value;
+    if (depth >= 5) return null;
+    // 部分面板版本会把任务列表序列化成 JSON 字符串放进 msg/data。
+    if (value is String) {
+      final text = value.trim();
+      if (!text.startsWith('[') && !text.startsWith('{')) return null;
+      try {
+        return _extractTaskList(jsonDecode(text), depth + 1);
+      } catch (_) {
+        return null;
+      }
+    }
+    if (value is! Map) return null;
+    for (final key in const [
+      'data',
+      'list',
+      'items',
+      'tasks',
+      'task',
+      'task_list',
+      'rows',
+      'records',
+      'msg',
+    ]) {
+      final nested = value[key];
+      if (nested == null) continue;
+      final found = _extractTaskList(nested, depth + 1);
+      if (found != null) return found;
+    }
+    return null;
   }
 }
 
@@ -578,4 +552,3 @@ class BaotaJavaProject {
     ];
   }
 }
-

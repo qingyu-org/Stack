@@ -5,6 +5,7 @@ import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/localization/l10n_x.dart';
+import '../../../core/platform/app_platform.dart';
 import '../../../core/theme/app_theme.dart';
 import '../app_toast.dart';
 import 'frosted_header.dart';
@@ -29,8 +30,37 @@ class _InAppBrowserPageState extends State<InAppBrowserPage> {
   double _progress = 0;
 
   @override
+  void initState() {
+    super.initState();
+    // OHOS 没有 flutter_inappwebview 实现，构造 InAppWebView 会因平台
+    // 实例为空而崩溃；这里直接改用系统浏览器打开。
+    if (AppPlatform.isOhos) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _openExternally());
+    }
+  }
+
+  Future<void> _openExternally() async {
+    final opened = await launchUrl(
+      widget.initialUrl,
+      mode: LaunchMode.externalApplication,
+    );
+    if (!mounted) return;
+    if (opened) {
+      Navigator.of(context).maybePop();
+    } else {
+      showAppErrorToast(context.l10n.baota_siteOpenFailed);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final top = MediaQuery.paddingOf(context).top + FrostedHeader.headerHeight;
+    if (AppPlatform.isOhos) {
+      return _UnsupportedWebViewPage(
+        title: widget.title,
+        initialUrl: widget.initialUrl,
+      );
+    }
     return CupertinoPageScaffold(
       backgroundColor: AppColors.background(context),
       child: Stack(
@@ -100,6 +130,66 @@ class _InAppBrowserPageState extends State<InAppBrowserPage> {
                   ),
                 ],
               ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// OHOS 上无法创建 InAppWebView 时的降级页，引导用户到系统浏览器打开。
+class _UnsupportedWebViewPage extends StatelessWidget {
+  const _UnsupportedWebViewPage({
+    required this.title,
+    required this.initialUrl,
+  });
+
+  final String title;
+  final Uri initialUrl;
+
+  @override
+  Widget build(BuildContext context) {
+    final top = MediaQuery.paddingOf(context).top + FrostedHeader.headerHeight;
+    return CupertinoPageScaffold(
+      backgroundColor: AppColors.background(context),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            top: top,
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const CupertinoActivityIndicator(),
+                    const SizedBox(height: 16),
+                    CupertinoButton.filled(
+                      onPressed: () async {
+                        final opened = await launchUrl(
+                          initialUrl,
+                          mode: LaunchMode.externalApplication,
+                        );
+                        if (!opened && context.mounted) {
+                          showAppErrorToast(context.l10n.baota_siteOpenFailed);
+                        }
+                      },
+                      child: Text(context.l10n.baota_siteOpen),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            child: FrostedHeader(
+              title: title,
+              onBack: () => Navigator.of(context).maybePop(),
+              isOverlapping: true,
             ),
           ),
         ],

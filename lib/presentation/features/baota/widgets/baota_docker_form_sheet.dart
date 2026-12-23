@@ -1,8 +1,14 @@
+import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart'
+    show LinearProgressIndicator, SelectableText;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import '../../../../core/localization/l10n_x.dart';
+import '../../../../core/network/baota_client.dart';
+import '../../../../core/network/network_exceptions.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../data/dto/baota/baota_dto.dart';
 import '../../../common/app_toast.dart';
@@ -72,6 +78,10 @@ class _BaotaDockerContainerFormSheetState
   bool _advanced = false;
   bool _busy = false;
   String? _error;
+  Timer? _progressTimer;
+  int _elapsedSeconds = 0;
+  final List<String> _logs = [];
+  bool _showLog = false;
 
   @override
   void initState() {
@@ -100,6 +110,7 @@ class _BaotaDockerContainerFormSheetState
 
   @override
   void dispose() {
+    _progressTimer?.cancel();
     _name.dispose();
     _image.dispose();
     _ports.dispose();
@@ -112,6 +123,45 @@ class _BaotaDockerContainerFormSheetState
     _cpu.dispose();
     _remark.dispose();
     super.dispose();
+  }
+
+  String _errorDescription(Object error) {
+    if (error is BaotaException) return error.message;
+    if (error is AppNetworkException) return error.message;
+    return '$error';
+  }
+
+  void _appendLog(String message) {
+    final now = DateTime.now();
+    String two(int value) => value.toString().padLeft(2, '0');
+    _logs.add(
+      '[${two(now.hour)}:${two(now.minute)}:${two(now.second)}] $message',
+    );
+    if (mounted) setState(() {});
+  }
+
+  void _startProgress({
+    required String name,
+    required String image,
+  }) {
+    final l10n = context.l10n;
+    _progressTimer?.cancel();
+    _elapsedSeconds = 0;
+    _logs.clear();
+    _showLog = false;
+    _appendLog(l10n.baota_dockerLogPreparing(name, image));
+    _appendLog(l10n.baota_dockerLogSubmitted);
+    _progressTimer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (!mounted) return;
+      setState(() => _elapsedSeconds++);
+      final seconds = _elapsedSeconds;
+      if (seconds == 10 ||
+          seconds == 30 ||
+          seconds == 60 ||
+          (seconds > 60 && seconds % 60 == 0)) {
+        _appendLog(l10n.baota_dockerLogStillWorking(seconds));
+      }
+    });
   }
 
   Future<void> _submit() async {
@@ -166,22 +216,35 @@ class _BaotaDockerContainerFormSheetState
       stdinOpen: _stdinOpen,
       remark: _remark.text.trim(),
     );
+    if (widget.isEditing) {
+      final confirmed = await _confirmUpdate();
+      if (confirmed != true || !mounted) return;
+    }
     setState(() {
       _busy = true;
       _error = null;
     });
+    _startProgress(
+      name: name,
+      image: image,
+    );
     try {
       final repo = await ref.read(
         baotaRepositoryProvider(widget.serverId).future,
       );
       if (widget.isEditing) {
-        final confirmed = await _confirmUpdate();
-        if (confirmed != true) return;
         await repo.updateDockerContainer(draft);
       } else {
         await repo.createDockerContainer(draft);
       }
       if (!mounted) return;
+      _progressTimer?.cancel();
+      _progressTimer = null;
+      _appendLog(
+        widget.isEditing
+            ? l10n.baota_dockerUpdateSuccess
+            : l10n.baota_dockerCreateSuccess,
+      );
       showAppSuccessToast(
         widget.isEditing
             ? l10n.baota_dockerUpdateSuccess
@@ -189,10 +252,30 @@ class _BaotaDockerContainerFormSheetState
       );
       Navigator.of(context).pop(true);
     } catch (error) {
+      _progressTimer?.cancel();
+      _progressTimer = null;
       if (!mounted) return;
-      setState(() => _error = '$error');
+      final message = _errorDescription(error);
+      _appendLog('${l10n.baota_operationFailed}: $message');
+      final lower = message.toLowerCase();
+      if (lower.contains('timeout') ||
+          lower.contains('timed out') ||
+          message.contains('超时')) {
+        _appendLog(l10n.baota_dockerLogTimeoutHint);
+      } else if (lower.contains('connection aborted') ||
+          lower.contains('connection reset') ||
+          lower.contains('broken pipe')) {
+        _appendLog(l10n.baota_dockerLogConnectionAbortedHint);
+      }
+      setState(() {
+        _error = message;
+        _busy = false;
+        _showLog = true;
+      });
     } finally {
-      if (mounted) setState(() => _busy = false);
+      _progressTimer?.cancel();
+      _progressTimer = null;
+      if (mounted && _busy) setState(() => _busy = false);
     }
   }
 
@@ -381,6 +464,16 @@ class _BaotaDockerContainerFormSheetState
               icon: TablerIcons.alert_triangle,
               text: _error!,
               color: CupertinoColors.systemRed,
+            ),
+          ],
+          if (_busy || _logs.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            _ProgressCard(
+              busy: _busy,
+              elapsedSeconds: _elapsedSeconds,
+              showLog: _showLog,
+              onToggleLog: () => setState(() => _showLog = !_showLog),
+              logs: List<String>.unmodifiable(_logs),
             ),
           ],
           const SizedBox(height: 14),
@@ -780,6 +873,135 @@ class _Notice extends StatelessWidget {
               style: TextStyle(fontSize: 11.5, height: 1.35, color: resolved),
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ProgressCard extends StatelessWidget {
+  const _ProgressCard({
+    required this.busy,
+    required this.elapsedSeconds,
+    required this.showLog,
+    required this.onToggleLog,
+    required this.logs,
+  });
+
+  final bool busy;
+  final int elapsedSeconds;
+  final bool showLog;
+  final VoidCallback onToggleLog;
+  final List<String> logs;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final accent = CupertinoColors.activeBlue.resolveFrom(context);
+    final secondary = AppColors.secondaryLabel(context);
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: accent.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: accent.withValues(alpha: 0.2)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              if (busy)
+                const CupertinoActivityIndicator(radius: 7)
+              else
+                Icon(TablerIcons.file_text, size: 14, color: accent),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  busy
+                      ? l10n.baota_dockerInProgress
+                      : l10n.baota_operationFailed,
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w600,
+                    color: busy ? accent : secondary,
+                  ),
+                ),
+              ),
+              if (busy)
+                Text(
+                  l10n.baota_dockerProgressElapsed(elapsedSeconds),
+                  style: TextStyle(fontSize: 11.5, color: secondary),
+                ),
+            ],
+          ),
+          if (busy) ...[
+            const SizedBox(height: 10),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(2),
+              child: LinearProgressIndicator(
+                minHeight: 4,
+                backgroundColor: accent.withValues(alpha: 0.16),
+                valueColor: AlwaysStoppedAnimation<Color>(accent),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              l10n.baota_dockerProgressHint,
+              style: TextStyle(fontSize: 11.5, height: 1.35, color: secondary),
+            ),
+          ],
+          const SizedBox(height: 6),
+          CupertinoButton(
+            padding: EdgeInsets.zero,
+            minimumSize: Size.zero,
+            onPressed: onToggleLog,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  showLog
+                      ? CupertinoIcons.chevron_up
+                      : CupertinoIcons.chevron_down,
+                  size: 12,
+                  color: accent,
+                ),
+                const SizedBox(width: 4),
+                Text(
+                  showLog
+                      ? l10n.baota_dockerHideLog
+                      : l10n.baota_dockerViewLog,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: accent,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (showLog) ...[
+            const SizedBox(height: 8),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: AppColors.tertiaryBackground(
+                  context,
+                ).withValues(alpha: 0.55),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: SelectableText(
+                logs.join('\n'),
+                style: TextStyle(
+                  fontSize: 11,
+                  height: 1.45,
+                  fontFamily: 'monospace',
+                  color: AppColors.label(context),
+                ),
+              ),
+            ),
+          ],
         ],
       ),
     );

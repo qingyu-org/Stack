@@ -95,7 +95,8 @@ jobs:
           echo "$(dirname "$HOS_SDK_HOME")/bin" >> "$GITHUB_PATH"
           echo "$(dirname "$HOS_SDK_HOME")/tool/node/bin" >> "$GITHUB_PATH"
 
-      - name: Clone OpenHarmony Flutter SDK
+      - name: Validate Flutter OHOS ref
+        id: flutter_ref
         env:
           FLUTTER_REF: ${{ inputs.flutter_ref }}
         run: |
@@ -108,16 +109,60 @@ jobs:
               exit 1
               ;;
           esac
+          sha=""
+          repo=""
+          for candidate in "$FLUTTER_OHOS_REPO" "$FLUTTER_OHOS_REPO_FALLBACK"; do
+            found="$(git ls-remote --heads "$candidate" "refs/heads/$FLUTTER_REF" 2>/dev/null | awk 'NR==1 {print $1}')"
+            if [ -n "$found" ]; then
+              sha="$found"
+              repo="$candidate"
+              break
+            fi
+          done
+          if [ -z "$sha" ]; then
+            echo "::warning title=Flutter ref unresolved::Could not resolve $FLUTTER_REF; Flutter SDK cache will be skipped."
+            sha="unresolved"
+          fi
+          safe_ref="$(printf '%s' "$FLUTTER_REF" | tr -c 'A-Za-z0-9._-' '-')"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "repo=$repo" >> "$GITHUB_OUTPUT"
+          echo "ref_key=$safe_ref" >> "$GITHUB_OUTPUT"
+          echo "Flutter OHOS ref $FLUTTER_REF -> $sha ($repo)"
+
+      - name: Cache OpenHarmony Flutter SDK
+        id: cache-flutter
+        uses: actions/cache@v4
+        with:
+          path: /opt/flutter-ohos
+          key: flutter-ohos-${{ runner.os }}-${{ steps.flutter_ref.outputs.ref_key }}-${{ steps.flutter_ref.outputs.sha }}-v1
+
+      - name: Clone OpenHarmony Flutter SDK
+        if: steps.cache-flutter.outputs.cache-hit != 'true'
+        env:
+          FLUTTER_REF: ${{ inputs.flutter_ref }}
+          FLUTTER_REPO: ${{ steps.flutter_ref.outputs.repo }}
+        run: |
+          set -euo pipefail
           clone() {
             rm -rf "$FLUTTER_OHOS_HOME"
             git clone --depth 1 --branch="$FLUTTER_REF" "$1" "$FLUTTER_OHOS_HOME"
           }
-          clone "$FLUTTER_OHOS_REPO" || clone "$FLUTTER_OHOS_REPO_FALLBACK"
+          if [ -n "$FLUTTER_REPO" ]; then
+            clone "$FLUTTER_REPO"
+          else
+            clone "$FLUTTER_OHOS_REPO" || clone "$FLUTTER_OHOS_REPO_FALLBACK"
+          fi
+
+      - name: Prepare OpenHarmony Flutter SDK
+        env:
+          FLUTTER_REPO: ${{ steps.flutter_ref.outputs.repo }}
+        run: |
+          set -euo pipefail
           # A shallow clone has no tags, so Flutter reports 0.0.0-unknown and
           # pub rejects every Flutter SDK constraint. Tag HEAD locally.
           git -C "$FLUTTER_OHOS_HOME" tag -f 3.44.9 >/dev/null
           rm -f "$FLUTTER_OHOS_HOME/bin/cache/flutter.version.json"
-          echo "FLUTTER_GIT_URL=$FLUTTER_OHOS_REPO" >> "$GITHUB_ENV"
+          echo "FLUTTER_GIT_URL=${FLUTTER_REPO:-$FLUTTER_OHOS_REPO}" >> "$GITHUB_ENV"
           echo "$FLUTTER_OHOS_HOME/bin" >> "$GITHUB_PATH"
           echo "FLUTTER_ROOT=$FLUTTER_OHOS_HOME" >> "$GITHUB_ENV"
 
@@ -125,7 +170,11 @@ jobs:
         run: |
           flutter --version
           flutter config --no-analytics
-          flutter doctor -v
+          if [ "${{ steps.cache-flutter.outputs.cache-hit }}" = "true" ]; then
+            flutter doctor
+          else
+            flutter doctor -v
+          fi
 
       - name: Resolve version
         run: |
@@ -228,7 +277,6 @@ jobs:
             "$cache"/xterm-*/lib/src/ui/shortcut/shortcuts.dart
 
       - name: Build HAP with Flutter
-        continue-on-error: true
         run: |
           case "$BUILD_MODE" in
             debug|release) ;;
@@ -241,21 +289,11 @@ jobs:
           cp pubspec.yaml "$RUNNER_TEMP/pubspec.yaml.hap-backup"
           trap 'mv "$RUNNER_TEMP/pubspec.yaml.hap-backup" pubspec.yaml' EXIT
           sed -i "s/^version: .*/version: ${VERSION_NAME}+${HAP_VERSION_CODE}/" pubspec.yaml
-          flutter build hap "--$BUILD_MODE" --target-platform ohos-arm64
-
-      - name: Package HAP with hvigor
-        continue-on-error: true
-        working-directory: ohos
-        run: |
-          case "$BUILD_MODE" in
-            debug|release) ;;
-            *) echo "Invalid build_mode: $BUILD_MODE" >&2; exit 1 ;;
-          esac
-          hvigorw assembleHap \
-            --mode module \
-            -p product=default \
-            -p "buildMode=$BUILD_MODE" \
-            --no-daemon
+          # Build once and emit the unsigned HAP. Flutter's buildHap checks for
+          # a signing config after hvigor completes unless --no-codesign is set;
+          # the optional AppGallery signing step below signs this HAP with
+          # hap-sign-tool afterwards.
+          flutter build hap "--$BUILD_MODE" --target-platform ohos-arm64 --no-codesign
 
       - name: Verify HAP
         run: |

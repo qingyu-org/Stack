@@ -8,19 +8,14 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../data/api/baota/baota_docker_api.dart';
 import '../../../../data/dto/baota/baota_docker_dtos.dart';
 import '../../../common/app_toast.dart';
-import '../../../common/components/action_sheet_launcher.dart';
 import '../../../common/components/app_confirm_sheet.dart';
 import '../../../common/components/app_empty_state.dart';
 import '../../../common/components/frosted_scaffold.dart';
-import '../../../common/components/panel_form_sheet.dart';
 import '../../../common/components/panel_list_card.dart';
 import '../../../common/components/panel_list_skeleton.dart';
 import '../../../common/components/status_pill.dart';
 import '../providers/baota_providers.dart';
 import '../widgets/baota_state_views.dart';
-import 'baota_compose_deploy_page.dart';
-import 'baota_compose_templates_page.dart';
-import 'baota_docker_app_store_page.dart';
 
 enum _ResourceTab { images, volumes, networks, projects }
 
@@ -54,14 +49,6 @@ class _BaotaDockerResourcesPageState
       case _ResourceTab.projects:
         ref.invalidate(baotaComposeProjectsProvider(widget.serverId));
     }
-  }
-
-  void _openAppStore() {
-    Navigator.of(context).push(
-      CupertinoPageRoute<void>(
-        builder: (_) => BaotaDockerAppStorePage(serverId: widget.serverId),
-      ),
-    );
   }
 
   Future<void> _refresh() async {
@@ -103,24 +90,6 @@ class _BaotaDockerResourcesPageState
     } finally {
       if (mounted) setState(() => _busy = false);
     }
-  }
-
-  Future<void> _openComposeDeploy() async {
-    final deployed = await Navigator.of(context).push<bool>(
-      CupertinoPageRoute<bool>(
-        builder: (_) => BaotaComposeDeployPage(serverId: widget.serverId),
-      ),
-    );
-    if (deployed == true && mounted) _refresh();
-  }
-
-  Future<void> _openComposeTemplates() async {
-    await Navigator.of(context).push(
-      CupertinoPageRoute<void>(
-        builder: (_) => BaotaComposeTemplatesPage(serverId: widget.serverId),
-      ),
-    );
-    if (mounted) _refresh();
   }
 
   Future<void> _operateProject(
@@ -174,104 +143,6 @@ class _BaotaDockerResourcesPageState
     await _runAction((api) => api.pruneNetworks());
   }
 
-  Future<void> _createVolume() async {
-    final l10n = context.l10n;
-    final nameController = TextEditingController();
-    final driverController = TextEditingController(text: 'local');
-    try {
-      final saved = await showActionSheet<bool>(
-        context: context,
-        builder: (_) => PanelFormSheet(
-          title: l10n.baota_dockerAddVolume,
-          subtitle: l10n.baota_dockerVolumeSubtitle,
-          icon: TablerIcons.database,
-          fields: [
-            PanelFormField(
-              controller: nameController,
-              label: l10n.baota_dockerVolumeName,
-              placeholder: 'app_data',
-              autofocus: true,
-            ),
-            PanelFormField(
-              controller: driverController,
-              label: l10n.baota_dockerDriverLabel,
-              placeholder: 'local',
-            ),
-          ],
-          submitLabel: l10n.common_create,
-          onSubmit: () async {
-            final name = nameController.text.trim();
-            if (name.isEmpty) {
-              showAppErrorToast(l10n.baota_dockerVolumeName);
-              return false;
-            }
-            return _runAction(
-              (api) => api.addVolume(
-                name: name,
-                driver: driverController.text.trim(),
-              ),
-            );
-          },
-        ),
-      );
-      if (saved == true && mounted) {
-        setState(() => _tab = _ResourceTab.volumes);
-      }
-    } finally {
-      nameController.dispose();
-      driverController.dispose();
-    }
-  }
-
-  Future<void> _createNetwork() async {
-    final l10n = context.l10n;
-    final nameController = TextEditingController();
-    final driverController = TextEditingController(text: 'bridge');
-    try {
-      final saved = await showActionSheet<bool>(
-        context: context,
-        builder: (_) => PanelFormSheet(
-          title: l10n.baota_dockerAddNetwork,
-          subtitle: l10n.baota_dockerNetworkSubtitle,
-          icon: TablerIcons.network,
-          fields: [
-            PanelFormField(
-              controller: nameController,
-              label: l10n.baota_dockerNetworkName,
-              placeholder: 'app_bridge',
-              autofocus: true,
-            ),
-            PanelFormField(
-              controller: driverController,
-              label: l10n.baota_dockerDriverLabel,
-              placeholder: 'bridge',
-            ),
-          ],
-          submitLabel: l10n.common_create,
-          onSubmit: () async {
-            final name = nameController.text.trim();
-            if (name.isEmpty) {
-              showAppErrorToast(l10n.baota_dockerNetworkName);
-              return false;
-            }
-            return _runAction(
-              (api) => api.createNetwork(
-                name: name,
-                driver: driverController.text.trim(),
-              ),
-            );
-          },
-        ),
-      );
-      if (saved == true && mounted) {
-        setState(() => _tab = _ResourceTab.networks);
-      }
-    } finally {
-      nameController.dispose();
-      driverController.dispose();
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -280,26 +151,6 @@ class _BaotaDockerResourcesPageState
       trailingBuilder: (isDark, isOverlapping) => Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          CupertinoButton(
-            padding: const EdgeInsets.all(6),
-            minimumSize: Size.zero,
-            onPressed: _busy ? null : _openAppStore,
-            child: const Icon(TablerIcons.shopping_cart, size: 19),
-          ),
-          if (_tab == _ResourceTab.volumes)
-            CupertinoButton(
-              padding: const EdgeInsets.all(6),
-              minimumSize: Size.zero,
-              onPressed: _busy ? null : _createVolume,
-              child: const Icon(TablerIcons.plus, size: 20),
-            ),
-          if (_tab == _ResourceTab.networks)
-            CupertinoButton(
-              padding: const EdgeInsets.all(6),
-              minimumSize: Size.zero,
-              onPressed: _busy ? null : _createNetwork,
-              child: const Icon(TablerIcons.plus, size: 20),
-            ),
           CupertinoButton(
             padding: const EdgeInsets.all(6),
             minimumSize: Size.zero,
@@ -411,24 +262,6 @@ class _BaotaDockerResourcesPageState
         onRetry: _invalidateCurrent,
         emptyIcon: TablerIcons.stack_2,
         emptyTitle: context.l10n.baota_dockerProjectsEmpty,
-        header: Row(
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            _SectionAction(
-              icon: TablerIcons.file_code,
-              label: context.l10n.baota_composeTemplates,
-              color: CupertinoColors.systemIndigo.resolveFrom(context),
-              onTap: _busy ? null : _openComposeTemplates,
-            ),
-            const SizedBox(width: 8),
-            _SectionAction(
-              icon: TablerIcons.plus,
-              label: context.l10n.baota_composeNew,
-              color: CupertinoColors.activeBlue.resolveFrom(context),
-              onTap: _busy ? null : _openComposeDeploy,
-            ),
-          ],
-        ),
         itemBuilder: (project) => _ComposeProjectCard(
           project: project,
           busy: _busy,

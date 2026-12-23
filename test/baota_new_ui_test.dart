@@ -13,7 +13,7 @@ import 'package:featherstack/presentation/features/baota/screens/baota_compose_t
 import 'package:featherstack/presentation/features/baota/screens/baota_database_status_page.dart';
 import 'package:featherstack/presentation/features/baota/screens/baota_docker_detail_page.dart';
 import 'package:featherstack/presentation/features/baota/screens/baota_docker_logs_page.dart';
-import 'package:featherstack/presentation/features/baota/screens/baota_https_settings_page.dart';
+import 'package:featherstack/presentation/features/baota/screens/baota_tools_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -62,8 +62,11 @@ Future<void> _pumpPage(
   await tester.runAsync(() async {
     await tester.pumpWidget(_host(page, client: client, locale: locale));
     await tester.pump();
-    await Future<void>.delayed(const Duration(milliseconds: 450));
-    await tester.pump();
+    // 有的页面先加载外层快照，再触发 HTTPS 等子请求；分多轮推进真实网络。
+    for (var i = 0; i < 4; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+      await tester.pump();
+    }
   });
   await tester.pump();
 }
@@ -297,10 +300,10 @@ void main() {
 
     await _pumpPage(
       tester,
-      BaotaHttpsSettingsPage(serverId: 7),
+      BaotaToolsPage(serverId: 7),
       client: client,
     );
-    expect(find.text('全局 HTTPS'), findsWidgets);
+    expect(find.text('HTTPS'), findsOneWidget);
     expect(find.text('严格 HTTPS'), findsWidgets);
     await tester.pumpWidget(const SizedBox());
   });
@@ -349,11 +352,12 @@ void main() {
 
     await _pumpPage(
       tester,
-      BaotaHttpsSettingsPage(serverId: 7),
+      BaotaToolsPage(serverId: 7),
       client: client,
       locale: en,
     );
-    expect(find.text('Global HTTPS'), findsWidgets);
+    expect(find.text('HTTPS'), findsOneWidget);
+    expect(find.text('Strict HTTPS'), findsWidgets);
     await tester.pumpWidget(const SizedBox());
   });
 
@@ -469,7 +473,7 @@ void main() {
 
     await _pumpPage(
       tester,
-      BaotaHttpsSettingsPage(serverId: 7),
+      BaotaToolsPage(serverId: 7),
       client: client,
     );
 
@@ -494,7 +498,7 @@ void main() {
 
     await _pumpPage(
       tester,
-      BaotaHttpsSettingsPage(serverId: 7),
+      BaotaToolsPage(serverId: 7),
       client: client,
     );
 

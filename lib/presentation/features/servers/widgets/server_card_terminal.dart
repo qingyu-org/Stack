@@ -20,7 +20,7 @@ class TerminalServerCard extends StatelessWidget {
     this.titleOverride,
     this.subtitleOverride,
     this.titleBadge,
-    this.showIpButton = true,
+    this.showIpButton = false,
   });
 
   final Server server;
@@ -88,7 +88,7 @@ class _DashboardCardContent extends ConsumerWidget {
     this.titleOverride,
     this.subtitleOverride,
     this.titleBadge,
-    this.showIpButton = true,
+    this.showIpButton = false,
   });
 
   final Server server;
@@ -116,7 +116,7 @@ class _DashboardCardContent extends ConsumerWidget {
           ip: base.ipV4Addr,
           fallback: base.platform,
         );
-    final showIp = ref.watch(serverIpVisibleProvider(server.id));
+    final showIp = ref.watch(serverIpVisibleAllProvider);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -170,7 +170,7 @@ class _FallbackCardContent extends ConsumerWidget {
     this.titleOverride,
     this.subtitleOverride,
     this.titleBadge,
-    this.showIpButton = true,
+    this.showIpButton = false,
   });
 
   final Server server;
@@ -183,7 +183,7 @@ class _FallbackCardContent extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final showIp = ref.watch(serverIpVisibleProvider(server.id));
+    final showIp = ref.watch(serverIpVisibleAllProvider);
     final subtitle = subtitleOverride ?? server.baseUrl.toString();
     final title = titleOverride ?? server.displayName;
     return Column(
@@ -292,7 +292,7 @@ class _SubtitleLine extends StatelessWidget {
     required this.text,
     required this.hidden,
     this.serverId,
-    this.showIpButton = true,
+    this.showIpButton = false,
     this.loading = false,
   });
 

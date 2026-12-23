@@ -45,23 +45,13 @@ class ServerGroupCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final showIp = ref.watch(serverIpVisibleProvider(server.id));
+    final showIp = ref.watch(serverIpVisibleAllProvider);
     final nodesAsync = ref.watch(serverNodesProvider(server.id));
     final activeNode = ref
         .watch(activeNodeControllerProvider(server.id))
         .valueOrNull;
     final nodes = nodesAsync.valueOrNull ?? server.nodes;
     final onlineCount = nodes.where((node) => node.isOnline).length;
-    // 组标题可能是自定义名称，子节点却带地址；只要任意一处有地址就
-    // 显示眼睛按钮，由组标题统一控制整组节点的隐藏状态。
-    final hasAnyAddress =
-        containsServerAddress(server.displayName) ||
-        nodes.any(
-          (node) =>
-              containsServerAddress(node.address) ||
-              containsServerAddress(node.displayName),
-        );
-
     return Builder(
       builder: (cardContext) => Container(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 14),
@@ -138,13 +128,6 @@ class ServerGroupCard extends ConsumerWidget {
                                 edition: server.effectivePanelEdition,
                                 compact: true,
                               ),
-                              if (hasAnyAddress)
-                                ServerIpVisibilityButton(
-                                  serverId: server.id,
-                                  semanticLabel: showIp
-                                      ? l10n.servers_hideIp
-                                      : l10n.servers_showIp,
-                                ),
                             ],
                           ),
                           const SizedBox(height: 2),

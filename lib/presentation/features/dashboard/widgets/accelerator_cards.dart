@@ -25,6 +25,7 @@ class DashboardGpuCard extends StatelessWidget {
       icon: TablerIcons.device_analytics,
       iconColor: CupertinoColors.systemOrange.resolveFrom(context),
       loading: loading,
+      compact: true,
       rows: [
         if (loading)
           (l10n.dashboard_loading, '')
@@ -69,6 +70,7 @@ class DashboardXpuCard extends StatelessWidget {
       icon: TablerIcons.device_analytics,
       iconColor: CupertinoColors.systemPink.resolveFrom(context),
       loading: loading,
+      compact: true,
       rows: [
         if (loading)
           (l10n.dashboard_loading, '')

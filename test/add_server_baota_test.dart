@@ -71,10 +71,12 @@ Widget _app(PanelType type, {List<Override> overrides = const []}) {
   );
 }
 
-List<String> _fieldTexts(WidgetTester tester) => tester
-    .widgetList<CupertinoTextField>(find.byType(CupertinoTextField))
-    .map((field) => field.controller?.text ?? '')
-    .toList();
+String _fieldText(WidgetTester tester, String key) {
+  final field = tester.widget<CupertinoTextField>(
+    find.byKey(ValueKey(key)),
+  );
+  return field.controller?.text ?? '';
+}
 
 void _useTallScreen(WidgetTester tester) {
   tester.view.physicalSize = const Size(1200, 2400);
@@ -82,11 +84,26 @@ void _useTallScreen(WidgetTester tester) {
   addTearDown(tester.view.reset);
 }
 
-Future<void> _submit(WidgetTester tester, {required String port}) async {
-  final fields = find.byType(CupertinoTextField);
-  await tester.enterText(fields.at(1), '127.0.0.1');
-  await tester.enterText(fields.at(2), port);
-  await tester.enterText(fields.at(3), 'api-key');
+Future<void> _submit(
+  WidgetTester tester, {
+  required PanelType type,
+  required String port,
+}) async {
+  final isBaota = type == PanelType.baota;
+  await tester.enterText(
+    find.byKey(const ValueKey('add-server-host-field')),
+    '127.0.0.1',
+  );
+  await tester.enterText(
+    find.byKey(ValueKey(isBaota ? 'baota-port-field' : 'onepanel-port-field')),
+    port,
+  );
+  await tester.enterText(
+    find.byKey(
+      ValueKey(isBaota ? 'baota-api-key-field' : 'onepanel-api-key-field'),
+    ),
+    'api-key',
+  );
   await tester.tap(find.text('Create'));
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 500));
@@ -94,6 +111,76 @@ Future<void> _submit(WidgetTester tester, {required String port}) async {
 }
 
 void main() {
+  testWidgets(
+    'protocol tabs switch one input card with the toggle above it',
+    (tester) async {
+      _useTallScreen(tester);
+      await tester.pumpWidget(_app(PanelType.baota));
+      await tester.pump();
+
+      expect(find.byKey(const ValueKey('baota-port-field')), findsOneWidget);
+      expect(find.byKey(const ValueKey('ssh-password-field')), findsNothing);
+      expect(find.byKey(const ValueKey('onepanel-port-field')), findsNothing);
+      expect(find.text('Enabled'), findsOneWidget);
+      expect(find.text('Disabled'), findsNWidgets(2));
+      expect(find.text('Enable'), findsOneWidget);
+
+      final ssh = tester.getCenter(
+        find.byKey(const ValueKey('protocol-tab-ssh')),
+      );
+      final baota = tester.getCenter(
+        find.byKey(const ValueKey('protocol-tab-baota')),
+      );
+      final onePanel = tester.getCenter(
+        find.byKey(const ValueKey('protocol-tab-1panel')),
+      );
+      expect(ssh.dy, closeTo(baota.dy, 0.01));
+      expect(baota.dy, closeTo(onePanel.dy, 0.01));
+      expect(ssh.dx, lessThan(baota.dx));
+      expect(baota.dx, lessThan(onePanel.dx));
+      expect(
+        tester.getRect(find.byKey(const ValueKey('protocol-tab-ssh'))).right,
+        closeTo(
+          tester.getRect(find.byKey(const ValueKey('protocol-tab-baota'))).left,
+          0.01,
+        ),
+      );
+      expect(
+        tester.getRect(find.byKey(const ValueKey('protocol-tab-baota'))).right,
+        closeTo(
+          tester.getRect(find.byKey(const ValueKey('protocol-tab-1panel'))).left,
+          0.01,
+        ),
+      );
+
+      final toggleCenter = tester.getCenter(
+        find.byKey(const ValueKey('protocol-toggle-baota')),
+      );
+      expect(
+        toggleCenter.dy,
+        lessThan(
+          tester.getTopLeft(find.byKey(const ValueKey('baota-port-field'))).dy,
+        ),
+      );
+      expect(
+        tester.getCenter(find.text('Enable')).dx,
+        lessThan(toggleCenter.dx),
+      );
+
+      await tester.tap(find.byKey(const ValueKey('protocol-tab-ssh')));
+      await tester.pump(const Duration(milliseconds: 250));
+      expect(find.byKey(const ValueKey('ssh-password-field')), findsOneWidget);
+      expect(find.byKey(const ValueKey('baota-port-field')), findsNothing);
+      expect(find.text('Disabled'), findsNWidgets(2));
+      expect(find.text('Enabled'), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('protocol-toggle-ssh')));
+      await tester.pump(const Duration(milliseconds: 250));
+      expect(find.text('Enabled'), findsNWidgets(2));
+      expect(find.text('Disabled'), findsOneWidget);
+    },
+  );
+
   testWidgets('a new Baota panel defaults to port 8888 and its API hint', (
     tester,
   ) async {
@@ -101,8 +188,9 @@ void main() {
     await tester.pumpWidget(_app(PanelType.baota));
     await tester.pump();
 
-    expect(_fieldTexts(tester), contains('8888'));
-    expect(_fieldTexts(tester), isNot(contains('10000')));
+    expect(_fieldText(tester, 'baota-port-field'), '8888');
+    expect(find.byKey(const ValueKey('ssh-port-field')), findsNothing);
+    expect(find.byKey(const ValueKey('onepanel-port-field')), findsNothing);
     expect(find.textContaining('Panel API key'), findsOneWidget);
     expect(find.textContaining('allowlist'), findsOneWidget);
   });
@@ -114,8 +202,9 @@ void main() {
     await tester.pumpWidget(_app(PanelType.onePanel));
     await tester.pump();
 
-    expect(_fieldTexts(tester), contains('10000'));
-    expect(_fieldTexts(tester), isNot(contains('8888')));
+    expect(_fieldText(tester, 'onepanel-port-field'), '10000');
+    expect(find.byKey(const ValueKey('ssh-port-field')), findsNothing);
+    expect(find.byKey(const ValueKey('baota-port-field')), findsNothing);
     expect(
       find.textContaining('Panel API key from Baota settings'),
       findsNothing,
@@ -137,7 +226,7 @@ void main() {
     );
     await tester.pump();
 
-    await _submit(tester, port: '');
+    await _submit(tester, type: PanelType.baota, port: '');
 
     expect(notifier.probePort, 8888);
     expect(notifier.probePanelType, PanelType.baota);
@@ -158,7 +247,7 @@ void main() {
     );
     await tester.pump();
 
-    await _submit(tester, port: '');
+    await _submit(tester, type: PanelType.onePanel, port: '');
 
     expect(notifier.probePort, 10000);
     expect(notifier.probePanelType, PanelType.onePanel);
@@ -178,7 +267,7 @@ void main() {
     );
     await tester.pump();
 
-    await _submit(tester, port: '9443');
+    await _submit(tester, type: PanelType.baota, port: '9443');
 
     expect(notifier.probePort, 9443);
     expect(notifier.savedPort, 9443);
@@ -197,7 +286,7 @@ void main() {
     );
     await tester.pump();
 
-    await _submit(tester, port: '70000');
+    await _submit(tester, type: PanelType.baota, port: '70000');
 
     expect(notifier.probePort, isNull);
     expect(notifier.savedPort, isNull);
@@ -217,13 +306,15 @@ void main() {
     );
     await tester.pump();
 
-    final fields = find.byType(CupertinoTextField);
-    await tester.enterText(fields.at(1), 'https://example.com:9443');
+    final hostField = find.byKey(const ValueKey('add-server-host-field'));
+    final portField = find.byKey(const ValueKey('baota-port-field'));
+    final apiKeyField = find.byKey(const ValueKey('baota-api-key-field'));
+    await tester.enterText(hostField, 'https://example.com:9443');
     await tester.pump();
     // The host handler fills the field with 9443; override it to prove the
     // address-embedded port still wins.
-    await tester.enterText(fields.at(2), '9999');
-    await tester.enterText(fields.at(3), 'api-key');
+    await tester.enterText(portField, '9999');
+    await tester.enterText(apiKeyField, 'api-key');
     await tester.tap(find.text('Create'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
@@ -244,7 +335,7 @@ void main() {
     );
     await tester.pump();
 
-    await _submit(tester, port: '65535');
+    await _submit(tester, type: PanelType.baota, port: '65535');
 
     expect(notifier.probePort, 65535);
     expect(notifier.savedPort, 65535);
@@ -261,7 +352,7 @@ void main() {
     );
     await tester.pump();
 
-    await _submit(tester, port: '0');
+    await _submit(tester, type: PanelType.baota, port: '0');
 
     expect(notifier.probePort, isNull);
     expect(notifier.savedPort, isNull);

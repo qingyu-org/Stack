@@ -28,6 +28,18 @@ class ServerRepositoryImpl implements ServerRepository {
   Future<String?> getApiKey(int id) => _storage.getApiKey(id);
 
   @override
+  Future<String?> getPanelApiKey(int id, PanelType panelType) =>
+      _storage.getPanelApiKey(id, panelType);
+
+  @override
+  Future<void> savePanelApiKey(int id, PanelType panelType, String apiKey) =>
+      _storage.savePanelApiKey(id, panelType, apiKey);
+
+  @override
+  Future<void> deletePanelApiKey(int id, PanelType panelType) =>
+      _storage.deletePanelApiKey(id, panelType);
+
+  @override
   Future<Server> add({
     String? name,
     required String host,
@@ -102,6 +114,38 @@ class ServerRepositoryImpl implements ServerRepository {
 
     await _storage.saveServer(server);
     await _storage.saveSshCredentials(server.id, credentials);
+    return server;
+  }
+
+  @override
+  Future<Server> addConfigured(
+    Server server, {
+    SshCredentials? sshCredentials,
+    String onePanelApiKey = '',
+    String baotaApiKey = '',
+  }) async {
+    final existing = await _storage.getServers();
+    final now = DateTime.now();
+    server
+      ..id = 0
+      ..syncId = ''
+      ..createdAt = now
+      ..updatedAt = null
+      ..sortIndex = existing.length;
+    await _storage.saveServer(server);
+    if (server.sshEnabled && sshCredentials != null) {
+      await _storage.saveSshCredentials(server.id, sshCredentials);
+    }
+    if (server.onePanelEnabled && onePanelApiKey.isNotEmpty) {
+      await _storage.savePanelApiKey(
+        server.id,
+        PanelType.onePanel,
+        onePanelApiKey,
+      );
+    }
+    if (server.baotaEnabled && baotaApiKey.isNotEmpty) {
+      await _storage.savePanelApiKey(server.id, PanelType.baota, baotaApiKey);
+    }
     return server;
   }
 

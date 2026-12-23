@@ -7,6 +7,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../data/dto/baota/baota_dto.dart';
 import '../../../common/app_toast.dart';
 import '../../../common/components/app_empty_state.dart';
+import '../../../common/components/app_confirm_sheet.dart';
 import '../../../common/components/panel_container_card.dart';
 import '../providers/baota_providers.dart';
 import '../screens/baota_docker_detail_page.dart';
@@ -65,22 +66,44 @@ class _BaotaContainersTabState extends ConsumerState<BaotaContainersTab> {
     );
   }
 
+  Future<void> _delete(BaotaDockerContainer container) async {
+    final l10n = context.l10n;
+    final confirmed = await showAppConfirmSheet(
+      context,
+      title: l10n.containers_deleteContainer,
+      content: l10n.baota_dockerDeleteContainerConfirm(container.name),
+      icon: TablerIcons.trash,
+      destructive: true,
+      confirmText: l10n.common_delete,
+    );
+    if (confirmed != true || !mounted) return;
+    final key = container.id.isNotEmpty ? container.id : container.name;
+    setState(() => _busy.add(key));
+    try {
+      final repo = await ref.read(
+        baotaRepositoryProvider(widget.serverId).future,
+      );
+      await repo.deleteDockerContainer(container);
+      if (!mounted) return;
+      showAppSuccessToast(l10n.containers_deleteSuccess);
+      ref.invalidate(baotaDockerContainersProvider(widget.serverId));
+    } catch (error) {
+      if (!mounted) return;
+      showAppErrorToast(
+        l10n.containers_deleteFailed,
+        description: '$error',
+      );
+    } finally {
+      if (mounted) setState(() => _busy.remove(key));
+    }
+  }
+
   void _openResources() {
     Navigator.of(context).push(
       CupertinoPageRoute<void>(
         builder: (_) => BaotaDockerResourcesPage(serverId: widget.serverId),
       ),
     );
-  }
-
-  Future<void> _addContainer() async {
-    final created = await BaotaDockerContainerFormSheet.show(
-      context,
-      serverId: widget.serverId,
-    );
-    if (created == true && mounted) {
-      ref.invalidate(baotaDockerContainersProvider(widget.serverId));
-    }
   }
 
   Future<void> _openSettings(BaotaDockerContainer container) async {
@@ -152,42 +175,6 @@ class _BaotaContainersTabState extends ConsumerState<BaotaContainersTab> {
                         color: AppColors.secondaryLabel(context),
                       ),
                     ),
-                    const SizedBox(width: 2),
-                    CupertinoButton(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 11,
-                        vertical: 6,
-                      ),
-                      minimumSize: Size.zero,
-                      color: CupertinoColors.activeBlue
-                          .resolveFrom(context)
-                          .withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(9),
-                      onPressed: _addContainer,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            TablerIcons.plus,
-                            size: 14,
-                            color: CupertinoColors.activeBlue.resolveFrom(
-                              context,
-                            ),
-                          ),
-                          const SizedBox(width: 4),
-                          Text(
-                            l10n.baota_dockerAddTitle,
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: CupertinoColors.activeBlue.resolveFrom(
-                                context,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
                   ],
                 ),
               ),
@@ -221,6 +208,7 @@ class _BaotaContainersTabState extends ConsumerState<BaotaContainersTab> {
                         onOperate: (operation) =>
                             _operate(container, operation),
                         onSettings: () => _openSettings(container),
+                        onDelete: () => _delete(container),
                         onOpen: () => _openDetail(container),
                       ),
                   ],
@@ -239,6 +227,7 @@ class _ContainerCard extends StatelessWidget {
     required this.busy,
     required this.onOperate,
     required this.onSettings,
+    required this.onDelete,
     required this.onOpen,
   });
 
@@ -246,6 +235,7 @@ class _ContainerCard extends StatelessWidget {
   final bool busy;
   final ValueChanged<String> onOperate;
   final VoidCallback onSettings;
+  final VoidCallback onDelete;
   final VoidCallback onOpen;
 
   @override
@@ -317,6 +307,14 @@ class _ContainerCard extends StatelessWidget {
             color: CupertinoColors.systemIndigo.resolveFrom(context),
             label: l10n.baota_dockerSettings,
             onTap: onSettings,
+          ),
+          const SizedBox(width: 8),
+          _MiniAction(
+            key: const ValueKey('baota-container-delete'),
+            icon: TablerIcons.trash,
+            color: CupertinoColors.systemRed.resolveFrom(context),
+            label: l10n.common_delete,
+            onTap: onDelete,
           ),
         ],
       ),

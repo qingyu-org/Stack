@@ -411,7 +411,8 @@ class _SiteCard extends StatelessWidget {
         statusColor: color,
         tags: [
           if (site.type.isNotEmpty) site.type.toUpperCase(),
-          if (site.domainCount > 0) l10n.websites_domainCount(site.domainCount),
+          if (site.domainCount > 0)
+            l10n.websites_domainCount(site.domainCount),
           if (site.sslEndTime.isNotEmpty) 'SSL',
         ],
         remark: site.remark,

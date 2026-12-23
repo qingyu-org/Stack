@@ -104,6 +104,24 @@ class BaotaClient {
     Map<String, Object?> params = const {},
     bool failOnStatusFalse = false,
     Map<String, Object?> query = const {},
+  ]) async => _post(endpoint, params, failOnStatusFalse, query);
+
+  /// 与 [post] 相同，但允许单个请求覆盖超时时间（例如需要拉取镜像的容器创建）。
+  Future<dynamic> postWithTimeout(
+    String endpoint,
+    Map<String, Object?> params, {
+    bool failOnStatusFalse = false,
+    Duration? timeout,
+  }) {
+    return _post(endpoint, params, failOnStatusFalse, const {}, timeout);
+  }
+
+  Future<dynamic> _post(
+    String endpoint,
+    Map<String, Object?> params,
+    bool failOnStatusFalse,
+    Map<String, Object?> query, [
+    Duration? timeout,
   ]) async {
     // 宝塔用 query 里的 `action` 分发接口；放进表单体时部分版本会直接
     // 返回「指定参数无效」。因此这里统一把 action 提到 query。
@@ -136,6 +154,8 @@ class BaotaClient {
         options: Options(
           contentType: Headers.formUrlEncodedContentType,
           responseType: ResponseType.json,
+          sendTimeout: timeout,
+          receiveTimeout: timeout,
         ),
       );
       return _unwrap(endpoint, response.data, failOnStatusFalse);
@@ -232,7 +252,7 @@ class BaotaClient {
       ...BaotaAuth.signedFields(_apiKey, now: clock()),
     };
     try {
-      await _dio.download(
+      final response = await _dio.download(
         path,
         savePath,
         queryParameters: params,
@@ -241,6 +261,74 @@ class BaotaClient {
           receiveTimeout: const Duration(minutes: 5),
         ),
       );
+      final contentType =
+          response.headers.value(Headers.contentTypeHeader)?.toLowerCase() ?? '';
+      final file = File(savePath);
+      if (await file.exists()) {
+        final length = await file.length();
+        if (length == 0) {
+          throw BaotaException(
+            BaotaFailureKind.response,
+            '面板返回了空文件',
+            statusCode: response.statusCode,
+          );
+        }
+        List<int> head;
+        final raf = await file.open();
+        try {
+          head = await raf.read(64);
+        } finally {
+          await raf.close();
+        }
+        final prefix = String.fromCharCodes(head).trimLeft();
+        final looksLikeTextError =
+            prefix.startsWith('{') ||
+            prefix.startsWith('[') ||
+            prefix.startsWith('<!DOCTYPE') ||
+            prefix.startsWith('<!doctype') ||
+            prefix.startsWith('<html') ||
+            prefix.startsWith('<HTML');
+        if (looksLikeTextError ||
+            contentType.contains('application/json') ||
+            contentType.contains('text/html')) {
+          if (length <= 1024 * 1024) {
+            try {
+              final text = await file.readAsString();
+              final trimmed = text.trim();
+              if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+                final decoded = jsonDecode(trimmed);
+                if (decoded is Map) {
+                  final map = Map<String, dynamic>.from(decoded);
+                  final status = map['status'];
+                  if (status == false ||
+                      status == 0 ||
+                      status == '0' ||
+                      status == -1 ||
+                      status == '-1') {
+                    final message = _messageOf(map);
+                    throw BaotaException(
+                      BaotaFailureKind.business,
+                      message.isEmpty ? '面板拒绝了下载请求' : message,
+                      statusCode: response.statusCode,
+                    );
+                  }
+                }
+              } else if (trimmed.toLowerCase().startsWith('<!doctype') ||
+                  trimmed.toLowerCase().startsWith('<html')) {
+                throw BaotaException(
+                  BaotaFailureKind.response,
+                  '面板返回了 HTML 页面而非文件',
+                  statusCode: response.statusCode,
+                );
+              }
+            } on FormatException {
+              // 不是 JSON 错误响应，保留下载结果。
+            } on FileSystemException {
+              // 二进制文件无法按 UTF-8 读取，保留下载结果。
+            }
+          }
+        }
+      }
     } on DioException catch (error) {
       throw _mapDioException(error);
     }

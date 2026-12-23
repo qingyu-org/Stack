@@ -197,10 +197,17 @@ class BaotaCronJob {
     this.period = '',
     this.remark = '',
     this.where1 = '',
+    this.whereHour = '',
+    this.whereMinute = '',
+    this.week = '',
     this.shellType = '',
     this.command = '',
     this.note = '',
     this.target = '',
+    this.save = 3,
+    this.backupTo = 'localhost',
+    this.dbType = '',
+    this.exclusion = '',
   });
 
   final String id;
@@ -210,8 +217,18 @@ class BaotaCronJob {
   final String period;
   final String remark;
 
-  /// 周期值：`minute-n` / `day-n` 为间隔数，其他类型由面板自行解释。
+  /// 周期值：`minute-n` / `hour-n` / `day-n` 为间隔数，`week` 为星期，
+  /// `month` 为日期。
   final String where1;
+
+  /// 面板 `where_hour`，每天/每周/每月/每 N 天任务的小时。
+  final String whereHour;
+
+  /// 面板 `where_minute`，每小时/每天/每周/每月/每 N 天任务的分钟。
+  final String whereMinute;
+
+  /// 每周任务的星期值；部分版本存在 `where1`，这里统一保留。
+  final String week;
 
   /// 任务类型，常见为 `toShell` / `toUrl`。
   final String shellType;
@@ -221,6 +238,18 @@ class BaotaCronJob {
   /// 网站/数据库备份任务的目标名称（面板 `sName`）。
   final String target;
 
+  /// 备份保留份数（面板 `save`）。
+  final int save;
+
+  /// 备份存储位置（面板 `backupTo`，本地为 `localhost`）。
+  final String backupTo;
+
+  /// 数据库备份类型（面板 `db_type`）。
+  final String dbType;
+
+  /// 网站备份的排除规则（面板 `sBody`），编辑时需要原样保留。
+  final String exclusion;
+
   /// 三态启用状态：未知时返回 `null`，界面不得据此切换任务。
   bool? get isEnabled => _parseCronEnabled(status);
 
@@ -228,26 +257,48 @@ class BaotaCronJob {
     final minute = baotaFirstString(json, ['minute', 'where_minute']);
     final hour = baotaFirstString(json, ['hour', 'where_hour']);
     final where1 = baotaString(json['where1']);
-    final period = [
-      if (hour.isNotEmpty) hour,
-      if (minute.isNotEmpty) minute,
-    ].join(':');
-    final shellType = baotaFirstString(json, ['sType']);
+    final period = hour.isNotEmpty && minute.isNotEmpty
+        ? '$hour:$minute'
+        : (hour.isNotEmpty ? hour : minute);
+    final rawType = baotaFirstString(json, ['type', 'cron_type']);
+    final rawShellType = baotaFirstString(json, ['sType']);
+    // 旧版面板曾用 `toBackup` 表示备份网站，统一成表单使用的 `site`。
+    final shellType = rawShellType == 'toBackup' ? 'site' : rawShellType;
     final rawTarget = baotaFirstString(json, ['sName']);
     final isBackup = shellType == 'site' || shellType == 'database';
     final rawNote = baotaFirstString(json, ['rname']);
+    final sBody = baotaString(json['sBody']);
+    // 旧版客户端曾把备份目标误写进 `sBody`，避免把它当成排除规则回传。
+    final rawExclusion = sBody.trim() == rawTarget.trim() ? '' : sBody;
+    final urlAddress = baotaString(json['urladdress'] ?? json['urlAddress']);
+    final rawWeek = rawType == 'week'
+        ? (where1.isNotEmpty ? where1 : baotaString(json['week']))
+        : baotaString(json['week']);
+    final save = int.tryParse(baotaString(json['save'])) ?? 3;
+    final backupTo = baotaString(json['backupTo'] ?? json['backup_to']);
     return BaotaCronJob(
       id: baotaFirstString(json, ['id', 'cron_id']),
       name: baotaFirstString(json, ['name', 'cron_name']),
-      type: baotaFirstString(json, ['type', 'cron_type']),
+      type: rawType,
       status: baotaFirstString(json, ['status', 'state']),
       period: period.isNotEmpty ? period : where1,
       remark: baotaFirstString(json, ['ps', 'remark', 'description']),
       where1: where1,
+      whereHour: hour,
+      whereMinute: minute,
+      week: rawWeek,
       shellType: shellType,
-      command: baotaFirstString(json, ['sBody', 'urladdress']),
+      command: isBackup
+          ? ''
+          : (shellType == 'toUrl' && urlAddress.isNotEmpty
+                ? urlAddress
+                : sBody),
       note: rawNote.isNotEmpty ? rawNote : (isBackup ? '' : rawTarget),
       target: isBackup ? rawTarget : '',
+      save: save < 1 ? 3 : save,
+      backupTo: backupTo.isNotEmpty ? backupTo : 'localhost',
+      dbType: baotaString(json['db_type'] ?? json['dbType']),
+      exclusion: isBackup ? rawExclusion : '',
     );
   }
 

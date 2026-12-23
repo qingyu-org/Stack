@@ -4,14 +4,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:featherstack/core/localization/generated/app_localizations.dart';
 import 'package:featherstack/core/performance/performance_mode.dart';
 import 'package:featherstack/data/dto/baota/baota_dto.dart';
-import 'package:featherstack/data/dto/baota/baota_overview_dto.dart';
 import 'package:featherstack/data/dto/baota/baota_security_dtos.dart';
 import 'package:featherstack/data/dto/baota/baota_site_advanced_dtos.dart';
 import 'package:featherstack/data/dto/baota/baota_site_settings_dto.dart';
 import 'package:featherstack/presentation/features/baota/providers/baota_providers.dart';
-import 'package:featherstack/presentation/features/baota/screens/baota_environment_page.dart';
 import 'package:featherstack/presentation/features/baota/screens/baota_firewall_page.dart';
-import 'package:featherstack/presentation/features/baota/screens/baota_monitor_page.dart';
 import 'package:featherstack/presentation/features/baota/screens/baota_mysql_users_page.dart';
 import 'package:featherstack/presentation/features/baota/screens/baota_recycle_bin_page.dart';
 import 'package:featherstack/presentation/features/baota/screens/baota_site_settings_page.dart';
@@ -114,28 +111,6 @@ void main() {
     expect(find.text('Host: %'), findsOneWidget);
     expect(find.text('Host: localhost'), findsOneWidget);
     expect(find.text('New MySQL user'), findsWidgets);
-  });
-
-  testWidgets('environment page lists installed services', (tester) async {
-    final config = <String, dynamic>{
-      'web': {'type': 'nginx', 'version': '1.24', 'status': true},
-      'php': [
-        {'version': '8.2', 'status': true},
-      ],
-      'mysql': {'setup': true, 'version': '8.0', 'status': false},
-    };
-    await tester.pumpWidget(
-      _host(const BaotaEnvironmentPage(serverId: 1), [
-        baotaEnvironmentProvider.overrideWith((ref, id) async => config),
-      ]),
-    );
-    await tester.pumpAndSettle();
-
-    expect(find.text('Nginx · 1.24'), findsOneWidget);
-    expect(find.text('PHP · 8.2'), findsOneWidget);
-    expect(find.text('MySQL · 8.0'), findsOneWidget);
-    expect(find.text('Running'), findsNWidgets(2));
-    expect(find.text('Stopped'), findsOneWidget);
   });
 
   testWidgets('site settings page shows php, docs, limits and password', (
@@ -272,33 +247,4 @@ void main() {
     expect(find.byType(CupertinoSwitch), findsOneWidget);
   });
 
-  testWidgets('monitor page renders live resource cards', (tester) async {
-    const overview = BaotaOverview(
-      cpuUsagePercent: 12.5,
-      cpuCores: 4,
-      memoryTotalMb: 2048,
-      memoryUsedMb: 1024,
-      load1: 0.5,
-      load5: 0.4,
-      load15: 0.3,
-      networkUpKb: 10,
-      networkDownKb: 20,
-    );
-    await tester.pumpWidget(
-      _host(const BaotaMonitorPage(serverId: 1), [
-        baotaOverviewProvider.overrideWith((ref, id) async => overview),
-      ]),
-    );
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 50));
-
-    expect(find.text('12.5%'), findsOneWidget);
-    expect(find.text('4 cores'), findsOneWidget);
-    expect(find.text('50.0%'), findsOneWidget);
-    expect(find.text('0.50'), findsOneWidget);
-    expect(find.text('Load'), findsOneWidget);
-
-    await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pump(const Duration(seconds: 1));
-  });
 }

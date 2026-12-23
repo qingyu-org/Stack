@@ -2807,10 +2807,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settings_appearance_pinTabBarSubtitleOff => '滚动页面时自动隐藏底部菜单';
 
   @override
-  String get settings_appearance_performanceTitle => '关闭高级材质';
+  String get settings_appearance_performanceTitle => '开启高级材质';
 
   @override
-  String get settings_appearance_performanceSubtitle => '关闭高斯模糊等高级特效，提升性能';
+  String get settings_appearance_performanceSubtitle => '开启高斯模糊等高级特效，提升视觉体验';
 
   @override
   String get settings_appearance_hapticsTitle => '触感反馈';
@@ -12799,6 +12799,87 @@ class AppLocalizationsZh extends AppLocalizations {
   String get baota_databaseServiceUnavailable => 'MySQL 未安装或未启动';
 
   @override
+  String get baota_databaseServiceStopped => 'MySQL 未启动';
+
+  @override
+  String get baota_mysqlInstall => '安装 MySQL';
+
+  @override
+  String get baota_mysqlInstallHint => '安装任务会在面板后台执行，可能需要几分钟。';
+
+  @override
+  String get baota_mysqlInstallConfirm => '确认安装 MySQL？安装任务会在面板后台执行，可能需要几分钟。';
+
+  @override
+  String get baota_mysqlInstallStarted => '已开始安装 MySQL';
+
+  @override
+  String get baota_mysqlInstallSubmitted => '已提交 MySQL 安装请求';
+
+  @override
+  String get baota_mysqlInstallCheckingHint => '正在确认面板后台任务，状态每 2 秒自动刷新。';
+
+  @override
+  String get baota_mysqlVersion => '安装版本';
+
+  @override
+  String get baota_mysqlVersionDefault => '面板默认版本';
+
+  @override
+  String get baota_mysqlVersionFailed => '版本获取失败，重试';
+
+  @override
+  String baota_mysqlVersionConfirm(String version) {
+    return '确认安装 MySQL $version？安装任务会在面板后台执行，可在安装进度或后台任务中查看进度。';
+  }
+
+  @override
+  String baota_mysqlInstallVersion(String version) {
+    return '安装 MySQL $version';
+  }
+
+  @override
+  String get baota_mysqlInstallQueued => '任务已加入面板后台队列，这里会实时显示进度。';
+
+  @override
+  String baota_mysqlInstallQueuedVersion(String version) {
+    return '$version 安装任务已加入面板后台队列，这里会实时显示进度。';
+  }
+
+  @override
+  String get baota_mysqlAlreadyInstalled => 'MySQL 已安装，无需重复安装';
+
+  @override
+  String get baota_mysqlInstalling => '正在安装 MySQL';
+
+  @override
+  String baota_mysqlInstallingVersion(String version) {
+    return '正在安装 MySQL $version';
+  }
+
+  @override
+  String get baota_mysqlInstallRunningHint => '安装任务在面板后台执行，进度每 2 秒自动刷新。';
+
+  @override
+  String get baota_mysqlInstallFailed => 'MySQL 安装失败';
+
+  @override
+  String get baota_mysqlInstallSucceeded => 'MySQL 安装完成';
+
+  @override
+  String get baota_mysqlViewTasks => '查看后台任务';
+
+  @override
+  String get baota_mysqlInstallNotQueued => '面板未返回安装任务';
+
+  @override
+  String get baota_mysqlInstallNotQueuedHint =>
+      '面板已经接受了安装请求，但没有加入后台任务队列，可能已经安装或面板直接拒绝了该版本。请几秒后点击刷新，如果仍然没有进度，请到面板软件商店查看。';
+
+  @override
+  String get baota_mysqlInstallMaybeFinished => '可能已经安装完成，正在刷新服务状态…';
+
+  @override
   String get baota_containersEmpty => '没有 Docker 容器';
 
   @override
@@ -12987,18 +13068,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get baota_sshLoadFailed => '加载 SSH 配置失败';
 
   @override
-  String get baota_envTitle => '环境管理';
-
-  @override
-  String get baota_envSubtitle => 'Nginx / MySQL / Redis / PHP';
-
-  @override
-  String get baota_envLoadFailed => '加载环境信息失败';
-
-  @override
-  String get baota_envEmpty => '面板未返回已安装的软件';
-
-  @override
   String get baota_envRestart => '重启';
 
   @override
@@ -13061,9 +13130,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get baota_moreSshSubtitle => '登录方式与安全基线检测';
-
-  @override
-  String get baota_moreEnvSubtitle => '查看并启停 Nginx、MySQL、Redis、PHP';
 
   @override
   String get baota_moreMonitorSubtitle => '实时 CPU、内存、磁盘与网络';
@@ -13365,6 +13431,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get baota_cronCycleHour => '每小时';
 
   @override
+  String get baota_cronCycleHourN => '每 N 小时';
+
+  @override
   String get baota_cronCycleDay => '每天';
 
   @override
@@ -13380,7 +13449,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get baota_cronKind => '任务类型';
 
   @override
-  String get baota_cronInvalid => '请填写任务名称和命令，并填写符合当前周期的时间值';
+  String get baota_cronInvalid => '请填写任务名称和对应内容，并检查执行时间或备份对象是否正确';
 
   @override
   String get baota_cronCreated => '计划任务已创建';
@@ -13395,11 +13464,112 @@ class AppLocalizationsZh extends AppLocalizations {
   String get baota_cronLogs => '执行日志';
 
   @override
+  String get baota_cronRunOnce => '执行一次';
+
+  @override
+  String get baota_cronRunStarted => '已触发执行一次';
+
+  @override
   String get baota_cronLogsEmpty => '暂无日志';
 
   @override
   String baota_cronDeleteConfirm(String name) {
     return '确定删除计划任务 $name 吗？';
+  }
+
+  @override
+  String get baota_cronHour => '小时';
+
+  @override
+  String get baota_cronMinute => '分钟';
+
+  @override
+  String get baota_cronIntervalMinutes => '间隔分钟';
+
+  @override
+  String get baota_cronIntervalHours => '间隔小时';
+
+  @override
+  String get baota_cronIntervalDays => '间隔天数';
+
+  @override
+  String get baota_cronMonthDay => '日期';
+
+  @override
+  String get baota_cronWeekday => '星期';
+
+  @override
+  String get baota_cronWeekdayMon => '周一';
+
+  @override
+  String get baota_cronWeekdayTue => '周二';
+
+  @override
+  String get baota_cronWeekdayWed => '周三';
+
+  @override
+  String get baota_cronWeekdayThu => '周四';
+
+  @override
+  String get baota_cronWeekdayFri => '周五';
+
+  @override
+  String get baota_cronWeekdaySat => '周六';
+
+  @override
+  String get baota_cronWeekdaySun => '周日';
+
+  @override
+  String get baota_cronBackupAllSites => '所有网站';
+
+  @override
+  String get baota_cronBackupAllDatabases => '所有数据库';
+
+  @override
+  String get baota_cronSiteEmpty => '暂无可备份的网站';
+
+  @override
+  String get baota_cronDatabaseEmpty => '暂无可备份的数据库';
+
+  @override
+  String get baota_cronSiteSelectHint => '选择网站（可多选）';
+
+  @override
+  String get baota_cronDatabaseSelectHint => '选择数据库（可多选）';
+
+  @override
+  String baota_cronScheduleDay(String time) {
+    return '每天 $time 执行一次';
+  }
+
+  @override
+  String baota_cronScheduleDayN(String n, String time) {
+    return '每 $n 天 $time 执行一次';
+  }
+
+  @override
+  String baota_cronScheduleHour(String minute) {
+    return '每小时第 $minute 分钟执行一次';
+  }
+
+  @override
+  String baota_cronScheduleHourN(String n, String minute) {
+    return '每 $n 小时第 $minute 分钟执行一次';
+  }
+
+  @override
+  String baota_cronScheduleMinuteN(String n) {
+    return '每 $n 分钟执行一次';
+  }
+
+  @override
+  String baota_cronScheduleWeek(String week, String time) {
+    return '每周$week $time 执行一次';
+  }
+
+  @override
+  String baota_cronScheduleMonth(String day, String time) {
+    return '每月 $day 日 $time 执行一次';
   }
 
   @override
@@ -13609,6 +13779,43 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get baota_dockerCreateSuccess => '容器已创建';
+
+  @override
+  String get baota_dockerInProgress => '正在处理中…';
+
+  @override
+  String baota_dockerProgressElapsed(int seconds) {
+    return '已等待 $seconds 秒';
+  }
+
+  @override
+  String get baota_dockerProgressHint => '面板可能需要先拉取镜像，耗时取决于镜像大小和服务器网速。';
+
+  @override
+  String get baota_dockerViewLog => '查看日志';
+
+  @override
+  String get baota_dockerHideLog => '收起日志';
+
+  @override
+  String baota_dockerLogPreparing(String name, String image) {
+    return '开始：$name（镜像 $image）';
+  }
+
+  @override
+  String get baota_dockerLogSubmitted => '已提交到宝塔面板，等待创建结果…';
+
+  @override
+  String baota_dockerLogStillWorking(int seconds) {
+    return '仍在处理中，已等待 $seconds 秒…';
+  }
+
+  @override
+  String get baota_dockerLogTimeoutHint => '如果面板仍在拉取镜像，可稍后刷新容器列表查看结果。';
+
+  @override
+  String get baota_dockerLogConnectionAbortedHint =>
+      '面板连接已中断，可能是拉取镜像耗时过长被面板代理断开。镜像可能仍在后台拉取，请稍后刷新容器列表确认，或先在宝塔面板手动拉取镜像后再添加容器。';
 
   @override
   String get baota_dockerUpdateSuccess => '容器设置已更新';
@@ -13950,6 +14157,37 @@ class AppLocalizationsZh extends AppLocalizations {
   String get baota_pluginInstallFailed => '安装失败';
 
   @override
+  String get baota_pluginRetryInstall => '重试安装';
+
+  @override
+  String baota_pluginInstallFailedOf(String title) {
+    return '$title 安装失败';
+  }
+
+  @override
+  String baota_pluginInstallSucceeded(String title) {
+    return '$title 安装完成';
+  }
+
+  @override
+  String baota_pluginAlreadyInstalled(String title) {
+    return '$title 已安装，无需重复安装';
+  }
+
+  @override
+  String get baota_pluginInstallQueued => '安装任务已加入面板后台队列，这里会实时显示进度。';
+
+  @override
+  String baota_pluginInstallQueuedVersion(String version) {
+    return '$version 安装任务已加入面板后台队列，这里会实时显示进度。';
+  }
+
+  @override
+  String baota_pluginInstallConfirmVersion(String version) {
+    return '将从软件商店下载并安装该插件的 $version 版本，安装任务在面板后台执行，可在卡片上查看进度。';
+  }
+
+  @override
   String get baota_pluginOpen => '打开';
 
   @override
@@ -13996,7 +14234,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get baota_morePluginsGroup => '插件';
 
   @override
-  String get baota_morePluginsSubtitle => '监控、防火墙、防篡改、系统加固与 OpenClaw';
+  String get baota_morePluginsSubtitle => '监控、防火墙、防篡改、系统加固与 Fail2ban';
 
   @override
   String get baota_wafTodayRequests => '今日请求';
@@ -14033,42 +14271,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get baota_wafPartialMetrics => '部分指标由插件版本提供';
-
-  @override
-  String get baota_envDetailConfig => '配置文件';
-
-  @override
-  String get baota_envDetailErrorLog => '错误日志';
-
-  @override
-  String get baota_envDetailService => '服务';
-
-  @override
-  String get baota_envDetailVersion => '版本';
-
-  @override
-  String get baota_envDetailStatus => '状态';
-
-  @override
-  String get baota_envDetailReload => '重载配置';
-
-  @override
-  String get baota_envDetailReloaded => '配置已重载';
-
-  @override
-  String get baota_envDetailView => '查看';
-
-  @override
-  String get baota_envDetailNoConfig => '该服务没有已知的配置文件';
-
-  @override
-  String get baota_envDetailNoLog => '面板未返回该服务的日志路径';
-
-  @override
-  String get baota_envDetailReadOnly => '只读预览；修改请在面板中操作';
-
-  @override
-  String get baota_envDetailOpenFailed => '读取失败';
 
   @override
   String get baota_wafFeatures => '防护功能';
@@ -14241,33 +14443,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get servers_addServer => '添加服务器';
 
   @override
-  String get baota_envDetailAccessLog => '访问日志';
-
-  @override
-  String get baota_envDetailSlowLog => '慢查询日志';
-
-  @override
-  String get baota_envDetailFpmPool => 'PHP-FPM 池配置';
-
-  @override
-  String get baota_envDetailDataDir => '数据目录';
-
-  @override
-  String get baota_envDetailConfigSaved => '配置已保存';
-
-  @override
-  String get baota_envDetailReloadConfirm => '配置已保存，是否立即重载服务使改动生效？';
-
-  @override
-  String get baota_envDetailRestart => '重启';
-
-  @override
-  String get baota_envDetailSiteConfigDir => '站点配置目录';
-
-  @override
-  String get baota_envDetailRuntimeParams => '运行参数';
-
-  @override
   String get baota_siteCreateTitle => '新建站点';
 
   @override
@@ -14302,6 +14477,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get baota_siteCreateDatabase => '同时创建数据库';
+
+  @override
+  String get baota_siteCreateDatabaseUnavailable => '同时创建数据库（MySQL 未安装或未启动）';
 
   @override
   String get baota_siteCreateSubmit => '创建站点';
@@ -14362,6 +14540,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get baota_backupRestoreStarted => '恢复任务已开始';
+
+  @override
+  String get baota_backupDownloaded => '备份已下载';
+
+  @override
+  String get baota_backupSavedToDownloads => '已保存到手机所选位置';
 
   @override
   String get baota_backupTargetDatabase => '目标数据库';
@@ -14495,15 +14679,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String baota_backupRestoreConfirm(String name, String target) {
     return '用备份「$name」恢复到「$target」？该操作会覆盖现有数据。';
   }
-
-  @override
-  String get baota_webPanelGroup => '网页版';
-
-  @override
-  String get baota_webPanel => '打开面板网页版';
-
-  @override
-  String get baota_webPanelSubtitle => '在 App 内使用完整面板功能';
 
   @override
   String get baota_dockerResources => 'Docker 资源';
@@ -14649,37 +14824,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get baota_ftpSetPort => '设置 FTP 端口';
-
-  @override
-  String get baota_deployTitle => '一键部署';
-
-  @override
-  String get baota_deploySubtitle => '把 WordPress、ThinkPHP 等软件包安装到站点';
-
-  @override
-  String get baota_deployEmpty => '没有可用的部署包';
-
-  @override
-  String get baota_deployChooseSite => '选择部署站点';
-
-  @override
-  String get baota_deployNoSite => '请先创建一个网站';
-
-  @override
-  String baota_deployConfirmTitle(String name) {
-    return '部署 $name';
-  }
-
-  @override
-  String baota_deployConfirmContent(String name, String site) {
-    return '将「$name」部署到「$site」？站点中已有的文件可能被覆盖。';
-  }
-
-  @override
-  String get baota_deployProgress => '正在部署，请稍候…';
-
-  @override
-  String get baota_deploySuccess => '部署完成';
 
   @override
   String get baota_databaseStatus => '数据库状态';
@@ -14917,50 +15061,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get baota_javaInvalid => '请填写项目名称、JAR 与 JDK 路径';
 
   @override
-  String get baota_dockerApps => '应用商店';
-
-  @override
-  String get baota_dockerAppsSubtitle => '从应用商店安装 Docker 应用';
-
-  @override
-  String get baota_dockerAppsSearch => '搜索应用';
-
-  @override
-  String get baota_dockerAppsEmpty => '没有可安装的应用';
-
-  @override
-  String get baota_dockerAppInstall => '安装应用';
-
-  @override
-  String get baota_dockerAppVersion => '版本';
-
-  @override
-  String get baota_dockerAppServiceName => '服务名称';
-
-  @override
-  String get baota_dockerAppAllowAccess => '允许外网访问';
-
-  @override
-  String get baota_dockerAppParams => '安装参数';
-
-  @override
-  String baota_dockerAppDepends(String names) {
-    return '依赖：$names';
-  }
-
-  @override
-  String get baota_dockerAppInstallSuccess => '已提交安装，请等待初始化完成';
-
-  @override
-  String get baota_dockerAppNoVersion => '该应用没有可用版本';
-
-  @override
-  String get baota_dockerAppRequired => '请填写服务名称';
-
-  @override
-  String get baota_dockerAppInstalling => '正在安装，可能需要几分钟';
-
-  @override
   String get baota_databaseMysqlInfo => 'MySQL 信息';
 
   @override
@@ -15000,10 +15100,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get baota_webTerminal => 'Web 终端';
 
   @override
-  String get baota_webTerminalSubtitle => '在面板网页终端中执行命令，需登录面板';
+  String get baota_webTerminalSubtitle => '在 App 内置终端中执行命令，需配置 SSH';
+
+  @override
+  String get baota_terminalSshRequiredTitle => '需要配置 SSH 连接';
+
+  @override
+  String get baota_terminalSshRequiredSubtitle =>
+      '内置终端通过 SSH 连接服务器。请先为这台服务器开启 SSH 并填写登录凭据。';
+
+  @override
+  String get baota_terminalConfigureSsh => '配置 SSH';
 
   @override
   String get baota_containerDetail => '容器详情';
+
+  @override
+  String baota_dockerDeleteContainerConfirm(String name) {
+    return '确定删除容器「$name」吗？容器会被强制移除，该操作不可撤销。';
+  }
 
   @override
   String get baota_containerLogs => '容器日志';
@@ -15237,4 +15352,416 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get baota_httpsStrictUnavailable => '当前面板版本未返回严格 HTTPS 状态';
+
+  @override
+  String get servers_connectionProtocols => '连接方式';
+
+  @override
+  String get servers_selectAtLeastOneProtocol => '必须选择一个启动';
+
+  @override
+  String get servers_protocolEnableLabel => '是否启用';
+
+  @override
+  String get servers_apiKeyRequired => '请填写 API Key';
+
+  @override
+  String get baota_pluginUninstall => '卸载';
+
+  @override
+  String get baota_pluginUninstalling => '卸载中';
+
+  @override
+  String get baota_pluginUninstallConfirmContent =>
+      '将执行该插件的卸载脚本并移除插件目录，相关配置与数据可能一并删除。';
+
+  @override
+  String get baota_pluginUninstalledToast => '卸载任务已提交';
+
+  @override
+  String get baota_pluginUninstallFailed => '卸载失败';
+
+  @override
+  String get baota_pluginAdd => '添加';
+
+  @override
+  String get baota_pluginDelete => '删除';
+
+  @override
+  String get baota_pluginEnabled => '已开启';
+
+  @override
+  String get baota_pluginDisabled => '已关闭';
+
+  @override
+  String get baota_pluginFail2banTitle => 'Fail2ban 防暴力破解';
+
+  @override
+  String get baota_pluginFail2banSubtitle => 'SSH 与站点登录防暴力破解';
+
+  @override
+  String get baota_totalTitle => '网站监控报表';
+
+  @override
+  String get baota_totalMonitoring => '监控统计';
+
+  @override
+  String get baota_totalPv => 'PV';
+
+  @override
+  String get baota_totalUv => 'UV';
+
+  @override
+  String get baota_totalIp => 'IP';
+
+  @override
+  String get baota_totalTraffic => '流量';
+
+  @override
+  String get baota_totalRequest => '请求';
+
+  @override
+  String get baota_totalSpider => '蜘蛛';
+
+  @override
+  String get baota_totalSites => '站点统计';
+
+  @override
+  String get baota_totalNoSites => '暂无站点数据';
+
+  @override
+  String get baota_totalSiteDetail => '站点监控详情';
+
+  @override
+  String get baota_totalOverview => '当日概览';
+
+  @override
+  String get baota_totalToday => '今日';
+
+  @override
+  String get baota_totalYesterday => '昨日';
+
+  @override
+  String get baota_totalSpiders => '蜘蛛统计';
+
+  @override
+  String get baota_totalRegions => '访问地区';
+
+  @override
+  String get baota_totalNoTraffic => '暂无流量数据';
+
+  @override
+  String get baota_totalNoSpiders => '暂无蜘蛛数据';
+
+  @override
+  String get baota_totalNoRegions => '暂无地区数据';
+
+  @override
+  String get baota_totalTotal => '合计';
+
+  @override
+  String get baota_totalError5xx => '5xx 错误';
+
+  @override
+  String get baota_totalDate => '日期';
+
+  @override
+  String get baota_totalBaidu => '百度';
+
+  @override
+  String get baota_totalGoogle => 'Google';
+
+  @override
+  String get baota_totalOther => '其它';
+
+  @override
+  String get baota_totalRegion => '地区';
+
+  @override
+  String get baota_totalRatio => '占比';
+
+  @override
+  String get baota_tamperTitle => '网站防篡改';
+
+  @override
+  String get baota_tamperService => '防篡改服务';
+
+  @override
+  String get baota_tamperSites => '站点防护';
+
+  @override
+  String get baota_tamperNoSites => '暂无站点';
+
+  @override
+  String get baota_tamperProtectedCount => '已保护站点';
+
+  @override
+  String get baota_tamperChanges => '变更统计';
+
+  @override
+  String get baota_tamperTotalChanges => '总变更';
+
+  @override
+  String get baota_tamperCreate => '新建';
+
+  @override
+  String get baota_tamperModify => '修改';
+
+  @override
+  String get baota_tamperDelete => '删除';
+
+  @override
+  String get baota_tamperMove => '移动';
+
+  @override
+  String get baota_tamperExcludes => '排除目录';
+
+  @override
+  String get baota_tamperProtectExts => '受保护扩展名';
+
+  @override
+  String get baota_tamperNoExcludes => '暂无排除目录';
+
+  @override
+  String get baota_tamperNoProtectExts => '暂无受保护扩展名';
+
+  @override
+  String get baota_tamperAddExcludeHint => '例如 cache 或 uploads';
+
+  @override
+  String get baota_tamperAddExtHint => '例如 php 或 js';
+
+  @override
+  String get baota_tamperLogs => '变更日志';
+
+  @override
+  String get baota_tamperNoLogs => '暂无变更日志';
+
+  @override
+  String get baota_tamperOperationLogs => '操作日志';
+
+  @override
+  String get baota_tamperNoOperationLogs => '暂无操作日志';
+
+  @override
+  String get baota_tamperSiteDetail => '站点防篡改';
+
+  @override
+  String get baota_tamperPath => '路径';
+
+  @override
+  String get baota_syssafeTitle => '系统加固';
+
+  @override
+  String get baota_syssafeMasterSwitch => '系统加固总开关';
+
+  @override
+  String get baota_syssafeItems => '加固项目';
+
+  @override
+  String get baota_syssafeNoItems => '暂无加固项目';
+
+  @override
+  String get baota_syssafeEnabledCount => '已开启';
+
+  @override
+  String get baota_syssafeConfig => '加固配置';
+
+  @override
+  String get baota_syssafeNoPaths => '暂无受保护路径';
+
+  @override
+  String get baota_syssafeAddPath => '添加保护路径';
+
+  @override
+  String get baota_syssafePathHint => '文件或目录完整路径';
+
+  @override
+  String get baota_syssafeMode => '模式';
+
+  @override
+  String get baota_syssafeReadOnly => '只读';
+
+  @override
+  String get baota_syssafeAppend => '追加';
+
+  @override
+  String get baota_syssafePermissions => '权限';
+
+  @override
+  String get baota_syssafePermissionsHint => '如 644、755，留空保持原权限';
+
+  @override
+  String get baota_syssafeProtected => '已保护';
+
+  @override
+  String get baota_syssafeUnprotected => '未保护';
+
+  @override
+  String get baota_syssafeSshConfig => 'SSH 加固策略';
+
+  @override
+  String get baota_syssafeSshCycle => '检测周期（秒）';
+
+  @override
+  String get baota_syssafeSshLimit => '封禁时长（秒）';
+
+  @override
+  String get baota_syssafeSshLimitCount => '最大失败次数';
+
+  @override
+  String get baota_syssafeSshBlocked => 'SSH 封锁 IP';
+
+  @override
+  String get baota_syssafeNoBlockedIps => '暂无封锁 IP';
+
+  @override
+  String get baota_syssafeBlockIpHint => '输入要封锁的 IP 地址';
+
+  @override
+  String get baota_syssafeBlockIp => '封锁';
+
+  @override
+  String get baota_syssafeUnblock => '解封';
+
+  @override
+  String get baota_syssafeManualUnblock => '手动解封';
+
+  @override
+  String get baota_syssafeProcessWhite => '进程白名单';
+
+  @override
+  String get baota_syssafeNoProcessWhite => '暂无白名单进程';
+
+  @override
+  String get baota_syssafeAddProcessHint => '输入进程名';
+
+  @override
+  String get baota_fail2banTitle => 'Fail2ban 防暴力破解';
+
+  @override
+  String get baota_fail2banService => 'Fail2ban 服务';
+
+  @override
+  String get baota_fail2banReload => '重载配置';
+
+  @override
+  String get baota_fail2banServerRules => '服务防护规则';
+
+  @override
+  String get baota_fail2banSiteRules => '站点防护规则';
+
+  @override
+  String get baota_fail2banNoRules => '暂无规则';
+
+  @override
+  String get baota_fail2banAddSshd => '添加 SSH 防护';
+
+  @override
+  String get baota_fail2banWhitelist => 'IP 白名单';
+
+  @override
+  String get baota_fail2banBlacklist => 'IP 黑名单';
+
+  @override
+  String get baota_fail2banIpListHint => '每行一个 IP 或 CIDR';
+
+  @override
+  String get baota_fail2banEmptyList => '暂无记录';
+
+  @override
+  String get baota_fail2banBannedIps => '当前封锁 IP';
+
+  @override
+  String get baota_fail2banNoBanned => '暂无封锁 IP';
+
+  @override
+  String get baota_fail2banCurrentlyFailed => '当前失败';
+
+  @override
+  String get baota_fail2banTotalFailed => '累计失败';
+
+  @override
+  String get baota_fail2banCurrentlyBanned => '当前封锁';
+
+  @override
+  String get baota_fail2banTotalBanned => '累计封锁';
+
+  @override
+  String get baota_fail2banRuleOff => '该规则防护已关闭';
+
+  @override
+  String get baota_fail2banDeleteRule => '删除规则';
+
+  @override
+  String get baota_fail2banDeleteConfirm => '删除后该防护规则及其配置会被移除，确定继续吗？';
+
+  @override
+  String get baota_fail2banAddRule => '添加规则';
+
+  @override
+  String get baota_fail2banEditRule => '编辑规则';
+
+  @override
+  String get baota_fail2banServiceLabel => '防护服务';
+
+  @override
+  String get baota_fail2banPort => '端口';
+
+  @override
+  String get baota_fail2banPortPlaceholder => '例如 22 或 22,2222';
+
+  @override
+  String get baota_fail2banMaxRetry => '最大重试次数';
+
+  @override
+  String get baota_fail2banFindTime => '检测周期（秒）';
+
+  @override
+  String get baota_fail2banBanTime => '封锁时长（秒）';
+
+  @override
+  String get baota_fail2banEnableRule => '启用规则';
+
+  @override
+  String get baota_fail2banPositiveInt => '请输入大于 0 的整数';
+
+  @override
+  String get baota_fail2banPortInvalid => '端口需为 1-65535 的整数，多个端口用英文逗号分隔';
+
+  @override
+  String get baota_fail2banAllModesAdded => '所有支持的服务都已添加规则';
+
+  @override
+  String get baota_fail2banAddSiteRule => '添加站点防护';
+
+  @override
+  String get baota_fail2banSiteLabel => '站点';
+
+  @override
+  String get baota_fail2banSiteModeLabel => '防护类型';
+
+  @override
+  String get baota_fail2banSiteCc => 'CC 防护';
+
+  @override
+  String get baota_fail2banSiteScan => '扫描防护';
+
+  @override
+  String get baota_fail2banSiteDir => '防护目录/文件';
+
+  @override
+  String get baota_fail2banSiteDirHint => '每行一个路径，如 /www/wwwroot/site；仅扫描防护需要';
+
+  @override
+  String get baota_fail2banSiteDirRequired => '请输入要防护的目录或文件';
+
+  @override
+  String get baota_fail2banSiteRuleExists => '该站点已添加此防护规则';
+
+  @override
+  String get baota_fail2banNoSites => '暂无可用站点';
+
+  @override
+  String get baota_fail2banAllSitesAdded => '所有站点都已添加防护规则';
 }

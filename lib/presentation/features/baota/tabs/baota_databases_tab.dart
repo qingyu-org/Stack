@@ -23,6 +23,7 @@ import '../providers/baota_providers.dart';
 import '../screens/baota_database_status_page.dart';
 import '../screens/baota_mysql_users_page.dart';
 import '../widgets/baota_state_views.dart';
+import '../widgets/baota_mysql_service_panel.dart';
 
 class BaotaDatabasesTab extends ConsumerStatefulWidget {
   const BaotaDatabasesTab({super.key, required this.serverId});
@@ -39,6 +40,7 @@ class _BaotaDatabasesTabState extends ConsumerState<BaotaDatabasesTab> {
   Future<void> _refresh() async {
     ref.invalidate(baotaDatabasesProvider(widget.serverId));
     ref.invalidate(baotaDatabaseServiceProvider(widget.serverId));
+    ref.invalidate(baotaBackgroundTasksProvider(widget.serverId));
     await ref.read(baotaDatabasesProvider(widget.serverId).future);
   }
 
@@ -358,7 +360,7 @@ class _BaotaDatabasesTabState extends ConsumerState<BaotaDatabasesTab> {
         },
       ),
       data: (items) {
-        final serviceAvailable = ref
+        final serviceState = ref
             .watch(baotaDatabaseServiceProvider(widget.serverId))
             .valueOrNull;
         return CustomScrollView(
@@ -396,11 +398,19 @@ class _BaotaDatabasesTabState extends ConsumerState<BaotaDatabasesTab> {
                     ],
                   ),
                   const SizedBox(height: 10),
+                  if (serviceState != null && serviceState.installed) ...[
+                    BaotaMysqlServicePanel(serverId: widget.serverId),
+                    const SizedBox(height: 10),
+                  ],
                   if (items.isEmpty)
                     _InlineEmpty(
-                      text: serviceAvailable == false
+                      text: serviceState == null
+                          ? l10n.baota_databasesEmpty
+                          : !serviceState.installed
                           ? l10n.baota_databaseServiceUnavailable
-                          : l10n.baota_databasesEmpty,
+                          : serviceState.running
+                          ? l10n.baota_databasesEmpty
+                          : l10n.baota_databaseServiceStopped,
                     )
                   else
                     for (final item in items)

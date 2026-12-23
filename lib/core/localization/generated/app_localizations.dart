@@ -5378,16 +5378,16 @@ abstract class AppLocalizations {
   /// **'Hide the bottom tab bar while scrolling'**
   String get settings_appearance_pinTabBarSubtitleOff;
 
-  /// Settings switch title for turning off frosted/liquid glass and decorative motion.
+  /// Settings switch title for turning on frosted/liquid glass and decorative motion.
   ///
   /// In en, this message translates to:
-  /// **'Disable Advanced Materials'**
+  /// **'Enable Advanced Materials'**
   String get settings_appearance_performanceTitle;
 
   /// Single-line explanation under the advanced materials switch.
   ///
   /// In en, this message translates to:
-  /// **'Turn off blur and other advanced effects for better performance'**
+  /// **'Enable blur and other advanced effects for a richer visual experience'**
   String get settings_appearance_performanceSubtitle;
 
   /// Settings switch title for vibration feedback.
@@ -24325,6 +24325,150 @@ abstract class AppLocalizations {
   /// **'MySQL is not installed or not running'**
   String get baota_databaseServiceUnavailable;
 
+  /// Shown when MySQL is installed on Baota but not running.
+  ///
+  /// In en, this message translates to:
+  /// **'MySQL is not running'**
+  String get baota_databaseServiceStopped;
+
+  /// Button to install MySQL.
+  ///
+  /// In en, this message translates to:
+  /// **'Install MySQL'**
+  String get baota_mysqlInstall;
+
+  /// Hint shown before installing MySQL.
+  ///
+  /// In en, this message translates to:
+  /// **'The installation runs in the background and may take a few minutes.'**
+  String get baota_mysqlInstallHint;
+
+  /// Confirmation shown before installing MySQL.
+  ///
+  /// In en, this message translates to:
+  /// **'Install MySQL? The installation runs in the background and may take a few minutes.'**
+  String get baota_mysqlInstallConfirm;
+
+  /// Shown after the MySQL installation task is submitted.
+  ///
+  /// In en, this message translates to:
+  /// **'MySQL installation started'**
+  String get baota_mysqlInstallStarted;
+
+  /// Shown after the panel accepts a MySQL install request; whether a background task was queued is still being checked.
+  ///
+  /// In en, this message translates to:
+  /// **'MySQL install request submitted'**
+  String get baota_mysqlInstallSubmitted;
+
+  /// Hint shown while waiting for the panel to report a MySQL install task.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the panel background task; status refreshes every 2 seconds.'**
+  String get baota_mysqlInstallCheckingHint;
+
+  /// Label of the MySQL version picker row.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get baota_mysqlVersion;
+
+  /// Shown when the panel returns no version list.
+  ///
+  /// In en, this message translates to:
+  /// **'Panel default'**
+  String get baota_mysqlVersionDefault;
+
+  /// Retry action when the MySQL version list cannot be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Versions unavailable, retry'**
+  String get baota_mysqlVersionFailed;
+
+  /// Confirmation shown before installing the selected MySQL version.
+  ///
+  /// In en, this message translates to:
+  /// **'Install MySQL {version}? The task runs in the background; progress is shown on the install card and in Background tasks.'**
+  String baota_mysqlVersionConfirm(String version);
+
+  /// Install button that includes the selected version.
+  ///
+  /// In en, this message translates to:
+  /// **'Install MySQL {version}'**
+  String baota_mysqlInstallVersion(String version);
+
+  /// Toast description after the MySQL install task is queued.
+  ///
+  /// In en, this message translates to:
+  /// **'Task queued on the panel; progress is shown here.'**
+  String get baota_mysqlInstallQueued;
+
+  /// Toast description with version after the install task is queued.
+  ///
+  /// In en, this message translates to:
+  /// **'MySQL {version} install task queued on the panel; progress is shown here.'**
+  String baota_mysqlInstallQueuedVersion(String version);
+
+  /// Shown when the panel reports MySQL as already installed.
+  ///
+  /// In en, this message translates to:
+  /// **'MySQL is already installed'**
+  String get baota_mysqlAlreadyInstalled;
+
+  /// Title while a MySQL install task is running.
+  ///
+  /// In en, this message translates to:
+  /// **'Installing MySQL'**
+  String get baota_mysqlInstalling;
+
+  /// Title while installing a specific MySQL version.
+  ///
+  /// In en, this message translates to:
+  /// **'Installing MySQL {version}'**
+  String baota_mysqlInstallingVersion(String version);
+
+  /// Hint while the MySQL install task is running.
+  ///
+  /// In en, this message translates to:
+  /// **'The install task runs on the panel; progress refreshes every 2 seconds.'**
+  String get baota_mysqlInstallRunningHint;
+
+  /// Status and toast shown when the MySQL install task fails.
+  ///
+  /// In en, this message translates to:
+  /// **'MySQL installation failed'**
+  String get baota_mysqlInstallFailed;
+
+  /// Toast shown when the MySQL install task completes.
+  ///
+  /// In en, this message translates to:
+  /// **'MySQL installed'**
+  String get baota_mysqlInstallSucceeded;
+
+  /// Button that opens the panel background task queue.
+  ///
+  /// In en, this message translates to:
+  /// **'View background tasks'**
+  String get baota_mysqlViewTasks;
+
+  /// Title when the panel accepted the install request but queued no task.
+  ///
+  /// In en, this message translates to:
+  /// **'The panel did not report an install task'**
+  String get baota_mysqlInstallNotQueued;
+
+  /// Hint shown on the install card when no task is queued.
+  ///
+  /// In en, this message translates to:
+  /// **'The panel accepted the install request but did not queue a background task. It may already be installed, or the panel rejected this version. Refresh in a few seconds; if no progress appears, check the panel software store.'**
+  String get baota_mysqlInstallNotQueuedHint;
+
+  /// Waiting line shown when the panel may have finished installing on its own.
+  ///
+  /// In en, this message translates to:
+  /// **'It may already be installed — refreshing the service status…'**
+  String get baota_mysqlInstallMaybeFinished;
+
   /// Empty state for the Baota Docker list.
   ///
   /// In en, this message translates to:
@@ -24685,30 +24829,6 @@ abstract class AppLocalizations {
   /// **'Failed to load SSH settings'**
   String get baota_sshLoadFailed;
 
-  /// Environment page title.
-  ///
-  /// In en, this message translates to:
-  /// **'Environment'**
-  String get baota_envTitle;
-
-  /// Environment page subtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Nginx / MySQL / Redis / PHP'**
-  String get baota_envSubtitle;
-
-  /// Environment load error.
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to load environment'**
-  String get baota_envLoadFailed;
-
-  /// Empty environment.
-  ///
-  /// In en, this message translates to:
-  /// **'No installed software reported'**
-  String get baota_envEmpty;
-
   /// Restart service action.
   ///
   /// In en, this message translates to:
@@ -24828,12 +24948,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Login methods and security baseline'**
   String get baota_moreSshSubtitle;
-
-  /// Baota environment tile subtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'View and control Nginx, MySQL, Redis, PHP'**
-  String get baota_moreEnvSubtitle;
 
   /// Baota monitor tile subtitle.
   ///
@@ -25405,6 +25519,12 @@ abstract class AppLocalizations {
   /// **'Hourly'**
   String get baota_cronCycleHour;
 
+  /// Every N hours cycle label.
+  ///
+  /// In en, this message translates to:
+  /// **'Every N hours'**
+  String get baota_cronCycleHourN;
+
   /// BaoTa UI text.
   ///
   /// In en, this message translates to:
@@ -25438,7 +25558,7 @@ abstract class AppLocalizations {
   /// BaoTa UI text.
   ///
   /// In en, this message translates to:
-  /// **'Enter a task name and command; the value must fit the selected cycle'**
+  /// **'Enter the task name and required content, and check the schedule values or backup targets'**
   String get baota_cronInvalid;
 
   /// BaoTa UI text.
@@ -25465,6 +25585,18 @@ abstract class AppLocalizations {
   /// **'Execution log'**
   String get baota_cronLogs;
 
+  /// Run once
+  ///
+  /// In en, this message translates to:
+  /// **'Run once'**
+  String get baota_cronRunOnce;
+
+  /// Run triggered
+  ///
+  /// In en, this message translates to:
+  /// **'Run triggered'**
+  String get baota_cronRunStarted;
+
   /// BaoTa UI text.
   ///
   /// In en, this message translates to:
@@ -25476,6 +25608,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete scheduled task {name}?'**
   String baota_cronDeleteConfirm(String name);
+
+  /// Hour field label for cron schedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Hour'**
+  String get baota_cronHour;
+
+  /// Minute field label for cron schedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Minute'**
+  String get baota_cronMinute;
+
+  /// Minutes interval label for cron schedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Interval (minutes)'**
+  String get baota_cronIntervalMinutes;
+
+  /// Hours interval label for cron schedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Interval (hours)'**
+  String get baota_cronIntervalHours;
+
+  /// Days interval label for cron schedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Interval (days)'**
+  String get baota_cronIntervalDays;
+
+  /// Day of month label for monthly cron schedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of month'**
+  String get baota_cronMonthDay;
+
+  /// Weekday selector label for weekly cron schedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekday'**
+  String get baota_cronWeekday;
+
+  /// Monday short label.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon'**
+  String get baota_cronWeekdayMon;
+
+  /// Tuesday short label.
+  ///
+  /// In en, this message translates to:
+  /// **'Tue'**
+  String get baota_cronWeekdayTue;
+
+  /// Wednesday short label.
+  ///
+  /// In en, this message translates to:
+  /// **'Wed'**
+  String get baota_cronWeekdayWed;
+
+  /// Thursday short label.
+  ///
+  /// In en, this message translates to:
+  /// **'Thu'**
+  String get baota_cronWeekdayThu;
+
+  /// Friday short label.
+  ///
+  /// In en, this message translates to:
+  /// **'Fri'**
+  String get baota_cronWeekdayFri;
+
+  /// Saturday short label.
+  ///
+  /// In en, this message translates to:
+  /// **'Sat'**
+  String get baota_cronWeekdaySat;
+
+  /// Sunday short label.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun'**
+  String get baota_cronWeekdaySun;
+
+  /// Back up all sites option.
+  ///
+  /// In en, this message translates to:
+  /// **'All sites'**
+  String get baota_cronBackupAllSites;
+
+  /// Back up all databases option.
+  ///
+  /// In en, this message translates to:
+  /// **'All databases'**
+  String get baota_cronBackupAllDatabases;
+
+  /// Empty state when no sites can be backed up.
+  ///
+  /// In en, this message translates to:
+  /// **'No sites available'**
+  String get baota_cronSiteEmpty;
+
+  /// Empty state when no databases can be backed up.
+  ///
+  /// In en, this message translates to:
+  /// **'No databases available'**
+  String get baota_cronDatabaseEmpty;
+
+  /// Site multi-select dropdown placeholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Select sites (multiple)'**
+  String get baota_cronSiteSelectHint;
+
+  /// Database multi-select dropdown placeholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Select databases (multiple)'**
+  String get baota_cronDatabaseSelectHint;
+
+  /// Schedule summary for daily tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs every day at {time}'**
+  String baota_cronScheduleDay(String time);
+
+  /// Schedule summary for every N days tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs every {n} days at {time}'**
+  String baota_cronScheduleDayN(String n, String time);
+
+  /// Schedule summary for hourly tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs every hour at minute {minute}'**
+  String baota_cronScheduleHour(String minute);
+
+  /// Schedule summary for every N hours tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs every {n} hours at minute {minute}'**
+  String baota_cronScheduleHourN(String n, String minute);
+
+  /// Schedule summary for every N minutes tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs every {n} minutes'**
+  String baota_cronScheduleMinuteN(String n);
+
+  /// Schedule summary for weekly tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs every {week} at {time}'**
+  String baota_cronScheduleWeek(String week, String time);
+
+  /// Schedule summary for monthly tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs monthly on day {day} at {time}'**
+  String baota_cronScheduleMonth(String day, String time);
 
   /// BaoTa UI text.
   ///
@@ -25884,6 +26178,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Container created'**
   String get baota_dockerCreateSuccess;
+
+  /// Working…
+  ///
+  /// In en, this message translates to:
+  /// **'Working…'**
+  String get baota_dockerInProgress;
+
+  /// Elapsed {seconds}s
+  ///
+  /// In en, this message translates to:
+  /// **'Elapsed {seconds}s'**
+  String baota_dockerProgressElapsed(int seconds);
+
+  /// The panel may need to pull the image first; this depends on image size and server network speed.
+  ///
+  /// In en, this message translates to:
+  /// **'The panel may need to pull the image first; this depends on image size and server network speed.'**
+  String get baota_dockerProgressHint;
+
+  /// View log
+  ///
+  /// In en, this message translates to:
+  /// **'View log'**
+  String get baota_dockerViewLog;
+
+  /// Hide log
+  ///
+  /// In en, this message translates to:
+  /// **'Hide log'**
+  String get baota_dockerHideLog;
+
+  /// Start: {name} (image {image})
+  ///
+  /// In en, this message translates to:
+  /// **'Start: {name} (image {image})'**
+  String baota_dockerLogPreparing(String name, String image);
+
+  /// Submitted to Baota panel; waiting for result…
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted to Baota panel; waiting for result…'**
+  String get baota_dockerLogSubmitted;
+
+  /// Still working, elapsed {seconds}s…
+  ///
+  /// In en, this message translates to:
+  /// **'Still working, elapsed {seconds}s…'**
+  String baota_dockerLogStillWorking(int seconds);
+
+  /// If the panel is still pulling the image, refresh the container list later to see the result.
+  ///
+  /// In en, this message translates to:
+  /// **'If the panel is still pulling the image, refresh the container list later to see the result.'**
+  String get baota_dockerLogTimeoutHint;
+
+  /// The panel connection was aborted, likely because pulling the image exceeded the panel proxy timeout. The image may still be pulling in the background; refresh the container list later, or pull the image manually in Baota first.
+  ///
+  /// In en, this message translates to:
+  /// **'The panel connection was aborted, likely because pulling the image exceeded the panel proxy timeout. The image may still be pulling in the background; refresh the container list later, or pull the image manually in Baota first.'**
+  String get baota_dockerLogConnectionAbortedHint;
 
   /// baota_dockerUpdateSuccess
   ///
@@ -26539,6 +26893,48 @@ abstract class AppLocalizations {
   /// **'Installation failed'**
   String get baota_pluginInstallFailed;
 
+  /// Retry action shown after a plugin install task fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry install'**
+  String get baota_pluginRetryInstall;
+
+  /// Toast title when a plugin install task fails.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} installation failed'**
+  String baota_pluginInstallFailedOf(String title);
+
+  /// Toast title when a plugin install task completes.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} installed'**
+  String baota_pluginInstallSucceeded(String title);
+
+  /// Shown when the panel reports the plugin as already installed.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} is already installed'**
+  String baota_pluginAlreadyInstalled(String title);
+
+  /// Toast description after a plugin install task is queued.
+  ///
+  /// In en, this message translates to:
+  /// **'Install task queued on the panel; progress is shown here.'**
+  String get baota_pluginInstallQueued;
+
+  /// Toast description with version after a plugin install task is queued.
+  ///
+  /// In en, this message translates to:
+  /// **'{version} install task queued on the panel; progress is shown here.'**
+  String baota_pluginInstallQueuedVersion(String version);
+
+  /// Confirmation shown before installing the selected plugin version.
+  ///
+  /// In en, this message translates to:
+  /// **'The plugin will be installed from the panel software store with version {version}. The task runs in the background; progress is shown on the card.'**
+  String baota_pluginInstallConfirmVersion(String version);
+
   /// baota_pluginOpen
   ///
   /// In en, this message translates to:
@@ -26632,7 +27028,7 @@ abstract class AppLocalizations {
   /// baota_morePluginsSubtitle
   ///
   /// In en, this message translates to:
-  /// **'Monitoring, firewall, tamper protection, hardening and OpenClaw'**
+  /// **'Monitoring, firewall, tamper protection, hardening and Fail2ban'**
   String get baota_morePluginsSubtitle;
 
   /// baota_wafTodayRequests
@@ -26706,78 +27102,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Some metrics depend on the plugin version'**
   String get baota_wafPartialMetrics;
-
-  /// baota_envDetailConfig
-  ///
-  /// In en, this message translates to:
-  /// **'Configuration file'**
-  String get baota_envDetailConfig;
-
-  /// baota_envDetailErrorLog
-  ///
-  /// In en, this message translates to:
-  /// **'Error log'**
-  String get baota_envDetailErrorLog;
-
-  /// baota_envDetailService
-  ///
-  /// In en, this message translates to:
-  /// **'Service'**
-  String get baota_envDetailService;
-
-  /// baota_envDetailVersion
-  ///
-  /// In en, this message translates to:
-  /// **'Version'**
-  String get baota_envDetailVersion;
-
-  /// baota_envDetailStatus
-  ///
-  /// In en, this message translates to:
-  /// **'Status'**
-  String get baota_envDetailStatus;
-
-  /// baota_envDetailReload
-  ///
-  /// In en, this message translates to:
-  /// **'Reload config'**
-  String get baota_envDetailReload;
-
-  /// baota_envDetailReloaded
-  ///
-  /// In en, this message translates to:
-  /// **'Configuration reloaded'**
-  String get baota_envDetailReloaded;
-
-  /// baota_envDetailView
-  ///
-  /// In en, this message translates to:
-  /// **'View'**
-  String get baota_envDetailView;
-
-  /// baota_envDetailNoConfig
-  ///
-  /// In en, this message translates to:
-  /// **'No known configuration file for this service'**
-  String get baota_envDetailNoConfig;
-
-  /// baota_envDetailNoLog
-  ///
-  /// In en, this message translates to:
-  /// **'The panel did not return a log path for this service'**
-  String get baota_envDetailNoLog;
-
-  /// baota_envDetailReadOnly
-  ///
-  /// In en, this message translates to:
-  /// **'Read-only preview; edit in the panel'**
-  String get baota_envDetailReadOnly;
-
-  /// baota_envDetailOpenFailed
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to read'**
-  String get baota_envDetailOpenFailed;
 
   /// baota_wafFeatures
   ///
@@ -27115,60 +27439,6 @@ abstract class AppLocalizations {
   /// **'Add server'**
   String get servers_addServer;
 
-  /// baota_envDetailAccessLog
-  ///
-  /// In en, this message translates to:
-  /// **'Access log'**
-  String get baota_envDetailAccessLog;
-
-  /// baota_envDetailSlowLog
-  ///
-  /// In en, this message translates to:
-  /// **'Slow query log'**
-  String get baota_envDetailSlowLog;
-
-  /// baota_envDetailFpmPool
-  ///
-  /// In en, this message translates to:
-  /// **'PHP-FPM pool config'**
-  String get baota_envDetailFpmPool;
-
-  /// baota_envDetailDataDir
-  ///
-  /// In en, this message translates to:
-  /// **'Data directory'**
-  String get baota_envDetailDataDir;
-
-  /// baota_envDetailConfigSaved
-  ///
-  /// In en, this message translates to:
-  /// **'Configuration saved'**
-  String get baota_envDetailConfigSaved;
-
-  /// baota_envDetailReloadConfirm
-  ///
-  /// In en, this message translates to:
-  /// **'The configuration was saved. Reload the service now to apply it?'**
-  String get baota_envDetailReloadConfirm;
-
-  /// baota_envDetailRestart
-  ///
-  /// In en, this message translates to:
-  /// **'Restart'**
-  String get baota_envDetailRestart;
-
-  /// baota_envDetailSiteConfigDir
-  ///
-  /// In en, this message translates to:
-  /// **'Site config directory'**
-  String get baota_envDetailSiteConfigDir;
-
-  /// baota_envDetailRuntimeParams
-  ///
-  /// In en, this message translates to:
-  /// **'Runtime parameters'**
-  String get baota_envDetailRuntimeParams;
-
   /// Create site
   ///
   /// In en, this message translates to:
@@ -27240,6 +27510,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create database'**
   String get baota_siteCreateDatabase;
+
+  /// Disabled create database label when MySQL is unavailable
+  ///
+  /// In en, this message translates to:
+  /// **'Create database (MySQL is not installed or not running)'**
+  String get baota_siteCreateDatabaseUnavailable;
 
   /// Create site
   ///
@@ -27360,6 +27636,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Restore started'**
   String get baota_backupRestoreStarted;
+
+  /// Backup downloaded
+  ///
+  /// In en, this message translates to:
+  /// **'Backup downloaded'**
+  String get baota_backupDownloaded;
+
+  /// Saved to the selected location on your phone
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to the selected location on your phone'**
+  String get baota_backupSavedToDownloads;
 
   /// Target database
   ///
@@ -27618,24 +27906,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Restore backup \"{name}\" to \"{target}\"? Existing data will be overwritten.'**
   String baota_backupRestoreConfirm(String name, String target);
-
-  /// Web panel
-  ///
-  /// In en, this message translates to:
-  /// **'Web panel'**
-  String get baota_webPanelGroup;
-
-  /// Open web panel
-  ///
-  /// In en, this message translates to:
-  /// **'Open web panel'**
-  String get baota_webPanel;
-
-  /// Use the full panel inside the app
-  ///
-  /// In en, this message translates to:
-  /// **'Use the full panel inside the app'**
-  String get baota_webPanelSubtitle;
 
   /// Docker resources
   ///
@@ -27918,60 +28188,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set FTP port'**
   String get baota_ftpSetPort;
-
-  /// One-click deploy
-  ///
-  /// In en, this message translates to:
-  /// **'One-click deploy'**
-  String get baota_deployTitle;
-
-  /// Install WordPress, ThinkPHP and other packages into a site
-  ///
-  /// In en, this message translates to:
-  /// **'Install WordPress, ThinkPHP and other packages into a site'**
-  String get baota_deploySubtitle;
-
-  /// No deployment packages available
-  ///
-  /// In en, this message translates to:
-  /// **'No deployment packages available'**
-  String get baota_deployEmpty;
-
-  /// Choose a site
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a site'**
-  String get baota_deployChooseSite;
-
-  /// Create a site first
-  ///
-  /// In en, this message translates to:
-  /// **'Create a site first'**
-  String get baota_deployNoSite;
-
-  /// Deploy {name}
-  ///
-  /// In en, this message translates to:
-  /// **'Deploy {name}'**
-  String baota_deployConfirmTitle(String name);
-
-  /// Deploy "{name}" to "{site}"? Existing files may be overwritten.
-  ///
-  /// In en, this message translates to:
-  /// **'Deploy \"{name}\" to \"{site}\"? Existing files may be overwritten.'**
-  String baota_deployConfirmContent(String name, String site);
-
-  /// Deploying, please wait…
-  ///
-  /// In en, this message translates to:
-  /// **'Deploying, please wait…'**
-  String get baota_deployProgress;
-
-  /// Deployment complete
-  ///
-  /// In en, this message translates to:
-  /// **'Deployment complete'**
-  String get baota_deploySuccess;
 
   /// Database status
   ///
@@ -28423,90 +28639,6 @@ abstract class AppLocalizations {
   /// **'Enter the project name, JAR and JDK path'**
   String get baota_javaInvalid;
 
-  /// App store
-  ///
-  /// In en, this message translates to:
-  /// **'App store'**
-  String get baota_dockerApps;
-
-  /// Install Docker apps from the store
-  ///
-  /// In en, this message translates to:
-  /// **'Install Docker apps from the store'**
-  String get baota_dockerAppsSubtitle;
-
-  /// Search apps
-  ///
-  /// In en, this message translates to:
-  /// **'Search apps'**
-  String get baota_dockerAppsSearch;
-
-  /// No apps available
-  ///
-  /// In en, this message translates to:
-  /// **'No apps available'**
-  String get baota_dockerAppsEmpty;
-
-  /// Install app
-  ///
-  /// In en, this message translates to:
-  /// **'Install app'**
-  String get baota_dockerAppInstall;
-
-  /// Version
-  ///
-  /// In en, this message translates to:
-  /// **'Version'**
-  String get baota_dockerAppVersion;
-
-  /// Service name
-  ///
-  /// In en, this message translates to:
-  /// **'Service name'**
-  String get baota_dockerAppServiceName;
-
-  /// Allow external access
-  ///
-  /// In en, this message translates to:
-  /// **'Allow external access'**
-  String get baota_dockerAppAllowAccess;
-
-  /// Install parameters
-  ///
-  /// In en, this message translates to:
-  /// **'Install parameters'**
-  String get baota_dockerAppParams;
-
-  /// Depends on: {names}
-  ///
-  /// In en, this message translates to:
-  /// **'Depends on: {names}'**
-  String baota_dockerAppDepends(String names);
-
-  /// Install submitted; wait for initialization
-  ///
-  /// In en, this message translates to:
-  /// **'Install submitted; wait for initialization'**
-  String get baota_dockerAppInstallSuccess;
-
-  /// No versions available
-  ///
-  /// In en, this message translates to:
-  /// **'No versions available'**
-  String get baota_dockerAppNoVersion;
-
-  /// Enter a service name
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a service name'**
-  String get baota_dockerAppRequired;
-
-  /// Installing; this may take a few minutes
-  ///
-  /// In en, this message translates to:
-  /// **'Installing; this may take a few minutes'**
-  String get baota_dockerAppInstalling;
-
   /// MySQL info
   ///
   /// In en, this message translates to:
@@ -28585,17 +28717,41 @@ abstract class AppLocalizations {
   /// **'Web terminal'**
   String get baota_webTerminal;
 
-  /// Run commands in the panel web terminal (panel login required)
+  /// Run commands in the app's built-in terminal (SSH required)
   ///
   /// In en, this message translates to:
-  /// **'Run commands in the panel web terminal (panel login required)'**
+  /// **'Run commands in the app\'s built-in terminal (SSH required)'**
   String get baota_webTerminalSubtitle;
+
+  /// SSH connection required
+  ///
+  /// In en, this message translates to:
+  /// **'SSH connection required'**
+  String get baota_terminalSshRequiredTitle;
+
+  /// The built-in terminal connects over SSH. Enable SSH and enter the login credentials for this server first.
+  ///
+  /// In en, this message translates to:
+  /// **'The built-in terminal connects over SSH. Enable SSH and enter the login credentials for this server first.'**
+  String get baota_terminalSshRequiredSubtitle;
+
+  /// Configure SSH
+  ///
+  /// In en, this message translates to:
+  /// **'Configure SSH'**
+  String get baota_terminalConfigureSsh;
 
   /// Container details
   ///
   /// In en, this message translates to:
   /// **'Container details'**
   String get baota_containerDetail;
+
+  /// Delete container "{name}"? It will be force removed and this cannot be undone.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete container \"{name}\"? It will be force removed and this cannot be undone.'**
+  String baota_dockerDeleteContainerConfirm(String name);
 
   /// Container logs
   ///
@@ -29052,6 +29208,828 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This panel version did not return the strict HTTPS state'**
   String get baota_httpsStrictUnavailable;
+
+  /// Section title for connection protocols that can be enabled together.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection Types'**
+  String get servers_connectionProtocols;
+
+  /// Validation error when no connection protocol is enabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Select at least one connection to enable'**
+  String get servers_selectAtLeastOneProtocol;
+
+  /// Label to the left of the enable switch for a connection protocol.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable'**
+  String get servers_protocolEnableLabel;
+
+  /// Validation error when a panel API Key is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the API Key'**
+  String get servers_apiKeyRequired;
+
+  /// Uninstall
+  ///
+  /// In en, this message translates to:
+  /// **'Uninstall'**
+  String get baota_pluginUninstall;
+
+  /// Uninstalling
+  ///
+  /// In en, this message translates to:
+  /// **'Uninstalling'**
+  String get baota_pluginUninstalling;
+
+  /// This will run the plugin's uninstall script and remove its directory; related configuration and data may be deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'This will run the plugin\'s uninstall script and remove its directory; related configuration and data may be deleted.'**
+  String get baota_pluginUninstallConfirmContent;
+
+  /// Uninstall submitted
+  ///
+  /// In en, this message translates to:
+  /// **'Uninstall submitted'**
+  String get baota_pluginUninstalledToast;
+
+  /// Uninstall failed
+  ///
+  /// In en, this message translates to:
+  /// **'Uninstall failed'**
+  String get baota_pluginUninstallFailed;
+
+  /// Add
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get baota_pluginAdd;
+
+  /// Delete
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get baota_pluginDelete;
+
+  /// Enabled
+  ///
+  /// In en, this message translates to:
+  /// **'Enabled'**
+  String get baota_pluginEnabled;
+
+  /// Disabled
+  ///
+  /// In en, this message translates to:
+  /// **'Disabled'**
+  String get baota_pluginDisabled;
+
+  /// Fail2ban
+  ///
+  /// In en, this message translates to:
+  /// **'Fail2ban'**
+  String get baota_pluginFail2banTitle;
+
+  /// SSH and login brute-force protection
+  ///
+  /// In en, this message translates to:
+  /// **'SSH and login brute-force protection'**
+  String get baota_pluginFail2banSubtitle;
+
+  /// Site monitoring
+  ///
+  /// In en, this message translates to:
+  /// **'Site monitoring'**
+  String get baota_totalTitle;
+
+  /// Monitoring
+  ///
+  /// In en, this message translates to:
+  /// **'Monitoring'**
+  String get baota_totalMonitoring;
+
+  /// PV
+  ///
+  /// In en, this message translates to:
+  /// **'PV'**
+  String get baota_totalPv;
+
+  /// UV
+  ///
+  /// In en, this message translates to:
+  /// **'UV'**
+  String get baota_totalUv;
+
+  /// IP
+  ///
+  /// In en, this message translates to:
+  /// **'IP'**
+  String get baota_totalIp;
+
+  /// Traffic
+  ///
+  /// In en, this message translates to:
+  /// **'Traffic'**
+  String get baota_totalTraffic;
+
+  /// Requests
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get baota_totalRequest;
+
+  /// Crawlers
+  ///
+  /// In en, this message translates to:
+  /// **'Crawlers'**
+  String get baota_totalSpider;
+
+  /// Sites
+  ///
+  /// In en, this message translates to:
+  /// **'Sites'**
+  String get baota_totalSites;
+
+  /// No site data
+  ///
+  /// In en, this message translates to:
+  /// **'No site data'**
+  String get baota_totalNoSites;
+
+  /// Site monitoring details
+  ///
+  /// In en, this message translates to:
+  /// **'Site monitoring details'**
+  String get baota_totalSiteDetail;
+
+  /// Daily overview
+  ///
+  /// In en, this message translates to:
+  /// **'Daily overview'**
+  String get baota_totalOverview;
+
+  /// Today
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get baota_totalToday;
+
+  /// Yesterday
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get baota_totalYesterday;
+
+  /// Crawlers
+  ///
+  /// In en, this message translates to:
+  /// **'Crawlers'**
+  String get baota_totalSpiders;
+
+  /// Regions
+  ///
+  /// In en, this message translates to:
+  /// **'Regions'**
+  String get baota_totalRegions;
+
+  /// No traffic data
+  ///
+  /// In en, this message translates to:
+  /// **'No traffic data'**
+  String get baota_totalNoTraffic;
+
+  /// No crawler data
+  ///
+  /// In en, this message translates to:
+  /// **'No crawler data'**
+  String get baota_totalNoSpiders;
+
+  /// No region data
+  ///
+  /// In en, this message translates to:
+  /// **'No region data'**
+  String get baota_totalNoRegions;
+
+  /// Total
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get baota_totalTotal;
+
+  /// 5xx errors
+  ///
+  /// In en, this message translates to:
+  /// **'5xx errors'**
+  String get baota_totalError5xx;
+
+  /// Date
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get baota_totalDate;
+
+  /// Baidu
+  ///
+  /// In en, this message translates to:
+  /// **'Baidu'**
+  String get baota_totalBaidu;
+
+  /// Google
+  ///
+  /// In en, this message translates to:
+  /// **'Google'**
+  String get baota_totalGoogle;
+
+  /// Other
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get baota_totalOther;
+
+  /// Region
+  ///
+  /// In en, this message translates to:
+  /// **'Region'**
+  String get baota_totalRegion;
+
+  /// Share
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get baota_totalRatio;
+
+  /// Tamper protection
+  ///
+  /// In en, this message translates to:
+  /// **'Tamper protection'**
+  String get baota_tamperTitle;
+
+  /// Protection service
+  ///
+  /// In en, this message translates to:
+  /// **'Protection service'**
+  String get baota_tamperService;
+
+  /// Protected sites
+  ///
+  /// In en, this message translates to:
+  /// **'Protected sites'**
+  String get baota_tamperSites;
+
+  /// No sites
+  ///
+  /// In en, this message translates to:
+  /// **'No sites'**
+  String get baota_tamperNoSites;
+
+  /// Protected sites
+  ///
+  /// In en, this message translates to:
+  /// **'Protected sites'**
+  String get baota_tamperProtectedCount;
+
+  /// Changes
+  ///
+  /// In en, this message translates to:
+  /// **'Changes'**
+  String get baota_tamperChanges;
+
+  /// Total changes
+  ///
+  /// In en, this message translates to:
+  /// **'Total changes'**
+  String get baota_tamperTotalChanges;
+
+  /// Created
+  ///
+  /// In en, this message translates to:
+  /// **'Created'**
+  String get baota_tamperCreate;
+
+  /// Modified
+  ///
+  /// In en, this message translates to:
+  /// **'Modified'**
+  String get baota_tamperModify;
+
+  /// Deleted
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get baota_tamperDelete;
+
+  /// Moved
+  ///
+  /// In en, this message translates to:
+  /// **'Moved'**
+  String get baota_tamperMove;
+
+  /// Excluded paths
+  ///
+  /// In en, this message translates to:
+  /// **'Excluded paths'**
+  String get baota_tamperExcludes;
+
+  /// Protected extensions
+  ///
+  /// In en, this message translates to:
+  /// **'Protected extensions'**
+  String get baota_tamperProtectExts;
+
+  /// No excluded paths
+  ///
+  /// In en, this message translates to:
+  /// **'No excluded paths'**
+  String get baota_tamperNoExcludes;
+
+  /// No protected extensions
+  ///
+  /// In en, this message translates to:
+  /// **'No protected extensions'**
+  String get baota_tamperNoProtectExts;
+
+  /// e.g. cache or uploads
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. cache or uploads'**
+  String get baota_tamperAddExcludeHint;
+
+  /// e.g. php or js
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. php or js'**
+  String get baota_tamperAddExtHint;
+
+  /// Change logs
+  ///
+  /// In en, this message translates to:
+  /// **'Change logs'**
+  String get baota_tamperLogs;
+
+  /// No change logs
+  ///
+  /// In en, this message translates to:
+  /// **'No change logs'**
+  String get baota_tamperNoLogs;
+
+  /// Operation logs
+  ///
+  /// In en, this message translates to:
+  /// **'Operation logs'**
+  String get baota_tamperOperationLogs;
+
+  /// No operation logs
+  ///
+  /// In en, this message translates to:
+  /// **'No operation logs'**
+  String get baota_tamperNoOperationLogs;
+
+  /// Site tamper protection
+  ///
+  /// In en, this message translates to:
+  /// **'Site tamper protection'**
+  String get baota_tamperSiteDetail;
+
+  /// Path
+  ///
+  /// In en, this message translates to:
+  /// **'Path'**
+  String get baota_tamperPath;
+
+  /// System hardening
+  ///
+  /// In en, this message translates to:
+  /// **'System hardening'**
+  String get baota_syssafeTitle;
+
+  /// System hardening
+  ///
+  /// In en, this message translates to:
+  /// **'System hardening'**
+  String get baota_syssafeMasterSwitch;
+
+  /// Hardening items
+  ///
+  /// In en, this message translates to:
+  /// **'Hardening items'**
+  String get baota_syssafeItems;
+
+  /// No hardening items
+  ///
+  /// In en, this message translates to:
+  /// **'No hardening items'**
+  String get baota_syssafeNoItems;
+
+  /// Enabled
+  ///
+  /// In en, this message translates to:
+  /// **'Enabled'**
+  String get baota_syssafeEnabledCount;
+
+  /// Hardening configuration
+  ///
+  /// In en, this message translates to:
+  /// **'Hardening configuration'**
+  String get baota_syssafeConfig;
+
+  /// No protected paths
+  ///
+  /// In en, this message translates to:
+  /// **'No protected paths'**
+  String get baota_syssafeNoPaths;
+
+  /// Add protected path
+  ///
+  /// In en, this message translates to:
+  /// **'Add protected path'**
+  String get baota_syssafeAddPath;
+
+  /// Full file or directory path
+  ///
+  /// In en, this message translates to:
+  /// **'Full file or directory path'**
+  String get baota_syssafePathHint;
+
+  /// Mode
+  ///
+  /// In en, this message translates to:
+  /// **'Mode'**
+  String get baota_syssafeMode;
+
+  /// Read-only
+  ///
+  /// In en, this message translates to:
+  /// **'Read-only'**
+  String get baota_syssafeReadOnly;
+
+  /// Append
+  ///
+  /// In en, this message translates to:
+  /// **'Append'**
+  String get baota_syssafeAppend;
+
+  /// Permissions
+  ///
+  /// In en, this message translates to:
+  /// **'Permissions'**
+  String get baota_syssafePermissions;
+
+  /// e.g. 644, 755 (empty keeps current)
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 644, 755 (empty keeps current)'**
+  String get baota_syssafePermissionsHint;
+
+  /// Protected
+  ///
+  /// In en, this message translates to:
+  /// **'Protected'**
+  String get baota_syssafeProtected;
+
+  /// Unprotected
+  ///
+  /// In en, this message translates to:
+  /// **'Unprotected'**
+  String get baota_syssafeUnprotected;
+
+  /// SSH hardening
+  ///
+  /// In en, this message translates to:
+  /// **'SSH hardening'**
+  String get baota_syssafeSshConfig;
+
+  /// Check window (seconds)
+  ///
+  /// In en, this message translates to:
+  /// **'Check window (seconds)'**
+  String get baota_syssafeSshCycle;
+
+  /// Ban duration (seconds)
+  ///
+  /// In en, this message translates to:
+  /// **'Ban duration (seconds)'**
+  String get baota_syssafeSshLimit;
+
+  /// Max failures
+  ///
+  /// In en, this message translates to:
+  /// **'Max failures'**
+  String get baota_syssafeSshLimitCount;
+
+  /// Blocked SSH IPs
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked SSH IPs'**
+  String get baota_syssafeSshBlocked;
+
+  /// No blocked IPs
+  ///
+  /// In en, this message translates to:
+  /// **'No blocked IPs'**
+  String get baota_syssafeNoBlockedIps;
+
+  /// Enter an IP to block
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an IP to block'**
+  String get baota_syssafeBlockIpHint;
+
+  /// Block
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get baota_syssafeBlockIp;
+
+  /// Unblock
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get baota_syssafeUnblock;
+
+  /// Manual unblock
+  ///
+  /// In en, this message translates to:
+  /// **'Manual unblock'**
+  String get baota_syssafeManualUnblock;
+
+  /// Process allowlist
+  ///
+  /// In en, this message translates to:
+  /// **'Process allowlist'**
+  String get baota_syssafeProcessWhite;
+
+  /// No allowlisted processes
+  ///
+  /// In en, this message translates to:
+  /// **'No allowlisted processes'**
+  String get baota_syssafeNoProcessWhite;
+
+  /// Enter process name
+  ///
+  /// In en, this message translates to:
+  /// **'Enter process name'**
+  String get baota_syssafeAddProcessHint;
+
+  /// Fail2ban
+  ///
+  /// In en, this message translates to:
+  /// **'Fail2ban'**
+  String get baota_fail2banTitle;
+
+  /// Fail2ban service
+  ///
+  /// In en, this message translates to:
+  /// **'Fail2ban service'**
+  String get baota_fail2banService;
+
+  /// Reload
+  ///
+  /// In en, this message translates to:
+  /// **'Reload'**
+  String get baota_fail2banReload;
+
+  /// Server rules
+  ///
+  /// In en, this message translates to:
+  /// **'Server rules'**
+  String get baota_fail2banServerRules;
+
+  /// Site rules
+  ///
+  /// In en, this message translates to:
+  /// **'Site rules'**
+  String get baota_fail2banSiteRules;
+
+  /// No rules
+  ///
+  /// In en, this message translates to:
+  /// **'No rules'**
+  String get baota_fail2banNoRules;
+
+  /// Add SSH protection
+  ///
+  /// In en, this message translates to:
+  /// **'Add SSH protection'**
+  String get baota_fail2banAddSshd;
+
+  /// IP allowlist
+  ///
+  /// In en, this message translates to:
+  /// **'IP allowlist'**
+  String get baota_fail2banWhitelist;
+
+  /// IP blocklist
+  ///
+  /// In en, this message translates to:
+  /// **'IP blocklist'**
+  String get baota_fail2banBlacklist;
+
+  /// One IP or CIDR per line
+  ///
+  /// In en, this message translates to:
+  /// **'One IP or CIDR per line'**
+  String get baota_fail2banIpListHint;
+
+  /// No records
+  ///
+  /// In en, this message translates to:
+  /// **'No records'**
+  String get baota_fail2banEmptyList;
+
+  /// Banned IPs
+  ///
+  /// In en, this message translates to:
+  /// **'Banned IPs'**
+  String get baota_fail2banBannedIps;
+
+  /// No banned IPs
+  ///
+  /// In en, this message translates to:
+  /// **'No banned IPs'**
+  String get baota_fail2banNoBanned;
+
+  /// Currently failed
+  ///
+  /// In en, this message translates to:
+  /// **'Currently failed'**
+  String get baota_fail2banCurrentlyFailed;
+
+  /// Total failed
+  ///
+  /// In en, this message translates to:
+  /// **'Total failed'**
+  String get baota_fail2banTotalFailed;
+
+  /// Currently banned
+  ///
+  /// In en, this message translates to:
+  /// **'Currently banned'**
+  String get baota_fail2banCurrentlyBanned;
+
+  /// Total banned
+  ///
+  /// In en, this message translates to:
+  /// **'Total banned'**
+  String get baota_fail2banTotalBanned;
+
+  /// Protection is turned off
+  ///
+  /// In en, this message translates to:
+  /// **'Protection is turned off'**
+  String get baota_fail2banRuleOff;
+
+  /// Delete rule
+  ///
+  /// In en, this message translates to:
+  /// **'Delete rule'**
+  String get baota_fail2banDeleteRule;
+
+  /// The rule and its configuration will be removed. Continue?
+  ///
+  /// In en, this message translates to:
+  /// **'The rule and its configuration will be removed. Continue?'**
+  String get baota_fail2banDeleteConfirm;
+
+  /// Add rule
+  ///
+  /// In en, this message translates to:
+  /// **'Add rule'**
+  String get baota_fail2banAddRule;
+
+  /// Edit rule
+  ///
+  /// In en, this message translates to:
+  /// **'Edit rule'**
+  String get baota_fail2banEditRule;
+
+  /// Service
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get baota_fail2banServiceLabel;
+
+  /// Port
+  ///
+  /// In en, this message translates to:
+  /// **'Port'**
+  String get baota_fail2banPort;
+
+  /// e.g. 22 or 22,2222
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 22 or 22,2222'**
+  String get baota_fail2banPortPlaceholder;
+
+  /// Max retries
+  ///
+  /// In en, this message translates to:
+  /// **'Max retries'**
+  String get baota_fail2banMaxRetry;
+
+  /// Find time (seconds)
+  ///
+  /// In en, this message translates to:
+  /// **'Find time (seconds)'**
+  String get baota_fail2banFindTime;
+
+  /// Ban time (seconds)
+  ///
+  /// In en, this message translates to:
+  /// **'Ban time (seconds)'**
+  String get baota_fail2banBanTime;
+
+  /// Enable rule
+  ///
+  /// In en, this message translates to:
+  /// **'Enable rule'**
+  String get baota_fail2banEnableRule;
+
+  /// Enter an integer greater than 0
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an integer greater than 0'**
+  String get baota_fail2banPositiveInt;
+
+  /// Ports must be integers from 1 to 65535, separated by commas
+  ///
+  /// In en, this message translates to:
+  /// **'Ports must be integers from 1 to 65535, separated by commas'**
+  String get baota_fail2banPortInvalid;
+
+  /// All supported services already have rules
+  ///
+  /// In en, this message translates to:
+  /// **'All supported services already have rules'**
+  String get baota_fail2banAllModesAdded;
+
+  /// Add site rule
+  ///
+  /// In en, this message translates to:
+  /// **'Add site rule'**
+  String get baota_fail2banAddSiteRule;
+
+  /// Site
+  ///
+  /// In en, this message translates to:
+  /// **'Site'**
+  String get baota_fail2banSiteLabel;
+
+  /// Protection type
+  ///
+  /// In en, this message translates to:
+  /// **'Protection type'**
+  String get baota_fail2banSiteModeLabel;
+
+  /// CC protection
+  ///
+  /// In en, this message translates to:
+  /// **'CC protection'**
+  String get baota_fail2banSiteCc;
+
+  /// Scan protection
+  ///
+  /// In en, this message translates to:
+  /// **'Scan protection'**
+  String get baota_fail2banSiteScan;
+
+  /// Protected directories/files
+  ///
+  /// In en, this message translates to:
+  /// **'Protected directories/files'**
+  String get baota_fail2banSiteDir;
+
+  /// One path per line, e.g. /www/wwwroot/site; required for scan protection
+  ///
+  /// In en, this message translates to:
+  /// **'One path per line, e.g. /www/wwwroot/site; required for scan protection'**
+  String get baota_fail2banSiteDirHint;
+
+  /// Enter directories or files to protect
+  ///
+  /// In en, this message translates to:
+  /// **'Enter directories or files to protect'**
+  String get baota_fail2banSiteDirRequired;
+
+  /// This protection rule already exists for the site
+  ///
+  /// In en, this message translates to:
+  /// **'This protection rule already exists for the site'**
+  String get baota_fail2banSiteRuleExists;
+
+  /// No sites available
+  ///
+  /// In en, this message translates to:
+  /// **'No sites available'**
+  String get baota_fail2banNoSites;
+
+  /// All sites already have protection rules
+  ///
+  /// In en, this message translates to:
+  /// **'All sites already have protection rules'**
+  String get baota_fail2banAllSitesAdded;
 }
 
 class _AppLocalizationsDelegate

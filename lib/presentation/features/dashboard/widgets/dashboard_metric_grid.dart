@@ -72,7 +72,7 @@ class DashboardMetricGrid extends StatelessWidget {
                   loading: loading,
                 ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 8),
               Expanded(
                 child: _MetricTile(
                   icon: TablerIcons.device_sd_card,
@@ -92,7 +92,7 @@ class DashboardMetricGrid extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 8),
         IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -121,7 +121,7 @@ class DashboardMetricGrid extends StatelessWidget {
                   loading: loading,
                 ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 8),
               Expanded(
                 child: _MetricTile(
                   icon: TablerIcons.arrows_exchange,
@@ -179,7 +179,7 @@ class _MetricTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = CupertinoTheme.brightnessOf(context) == Brightness.dark;
     return Container(
-      padding: const EdgeInsets.fromLTRB(13, 12, 13, 11),
+      padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
       decoration: BoxDecoration(
         color: AppColors.secondaryBackground(context).withValues(alpha: 0.62),
         borderRadius: BorderRadius.circular(16),
@@ -203,22 +203,22 @@ class _MetricTile extends StatelessWidget {
           Row(
             children: [
               Container(
-                width: 26,
-                height: 26,
+                width: 22,
+                height: 22,
                 decoration: BoxDecoration(
                   color: color.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(7),
                 ),
-                child: Icon(icon, size: 15, color: color),
+                child: Icon(icon, size: 13, color: color),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: 6),
               Expanded(
                 child: Text(
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 11.5,
                     fontWeight: FontWeight.w600,
                     color: AppColors.secondaryLabel(context),
                   ),
@@ -226,43 +226,43 @@ class _MetricTile extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 6),
           if (loading || value == null)
-            const SkeletonItem.text(width: 64, height: 22)
+            const SkeletonItem.text(width: 58, height: 18)
           else
             Text(
               value!,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                fontSize: 22,
+                fontSize: 18,
                 fontWeight: FontWeight.w800,
-                letterSpacing: -0.8,
+                letterSpacing: -0.6,
                 color: AppColors.label(context),
                 height: 1,
                 fontFeatures: const [FontFeature.tabularFigures()],
               ),
             ),
-          const SizedBox(height: 5),
+          const SizedBox(height: 3),
           if (loading)
-            const SkeletonItem.text(width: 90, height: 10)
+            const SkeletonItem.text(width: 82, height: 9)
           else
             Text(
               subtitle,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                fontSize: 10.5,
+                fontSize: 10,
                 fontWeight: FontWeight.w500,
                 color: AppColors.tertiaryLabel(context),
                 height: 1.1,
               ),
             ),
-          const SizedBox(height: 9),
+          const SizedBox(height: 5),
           SizedBox(
-            height: 26,
+            height: 18,
             child: loading
-                ? const SkeletonItem(width: double.infinity, height: 26)
+                ? const SkeletonItem(width: double.infinity, height: 18)
                 : _MetricSparkline(
                     history: history,
                     color: color,

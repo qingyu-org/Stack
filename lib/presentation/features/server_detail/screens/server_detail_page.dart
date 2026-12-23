@@ -9,6 +9,7 @@ import '../../../../core/localization/l10n_x.dart';
 import '../../../../core/network/dio_client_provider.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../domain/entities/panel_node.dart';
+import '../../../../domain/entities/panel_type.dart';
 import '../../../../domain/entities/server.dart';
 import '../../../common/components/floating_tab_bar.dart';
 import '../../../common/components/frosted_header.dart';
@@ -20,6 +21,7 @@ import '../../dashboard/screens/dashboard_page.dart';
 import '../../files/screens/files_page.dart';
 import '../../more/screens/more_page.dart';
 import '../../servers/providers/servers_provider.dart';
+import '../../servers/widgets/server_ip_visibility.dart';
 import '../../settings/providers/app_settings_provider.dart';
 import '../../servers/providers/node_providers.dart';
 import '../../servers/providers/node_selection_provider.dart';
@@ -50,7 +52,10 @@ class ServerDetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ProviderScope(
-      overrides: [activeServerIdProvider.overrideWithValue(serverId)],
+      overrides: [
+        activeServerIdProvider.overrideWithValue(serverId),
+        activePanelTypeProvider.overrideWithValue(PanelType.onePanel),
+      ],
       child: _ServerDetailView(initialIndex: initialIndex),
     );
   }
@@ -229,7 +234,8 @@ class _ServerDetailViewState extends ConsumerState<_ServerDetailView> {
     final nodes =
         nodesAsync?.valueOrNull ?? activeServer?.nodes ?? const <PanelNode>[];
     final showNodeSwitcher = isProPanel && nodes.length > 1;
-    final title = baseTitle;
+    final showIp = ref.watch(serverIpVisibleAllProvider);
+    final title = showIp ? baseTitle : maskServerAddress(baseTitle);
     final currentScroll = _scrollOffsets[_selectedIndex] ?? 0;
     final isOverlapping = currentScroll > 20;
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
@@ -357,10 +363,18 @@ class _ServerDetailViewState extends ConsumerState<_ServerDetailView> {
 
   Widget Function(bool isDark, bool isOverlapping)? _buildTrailingBuilder() {
     return switch (_selectedIndex) {
+      0 => _buildOverviewTrailing,
       1 => _buildWebsitesMenu,
       2 => _buildFilesTrailing,
       _ => null,
     };
+  }
+
+  Widget _buildOverviewTrailing(bool isDark, bool isOverlapping) {
+    return ServerIpVisibilityHeaderButton(
+      isDark: isDark,
+      isOverlapping: isOverlapping,
+    );
   }
 
   Widget _buildNodeChip(

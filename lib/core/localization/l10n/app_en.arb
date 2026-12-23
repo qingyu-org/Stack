@@ -4075,11 +4075,11 @@
   "@settings_appearance_pinTabBarSubtitleOff": {
     "description": "Subtitle shown when the bottom tab bar auto-hides."
   },
-  "settings_appearance_performanceTitle": "Disable Advanced Materials",
+  "settings_appearance_performanceTitle": "Enable Advanced Materials",
   "@settings_appearance_performanceTitle": {
-    "description": "Settings switch title for turning off frosted/liquid glass and decorative motion."
+    "description": "Settings switch title for turning on frosted/liquid glass and decorative motion."
   },
-  "settings_appearance_performanceSubtitle": "Turn off blur and other advanced effects for better performance",
+  "settings_appearance_performanceSubtitle": "Enable blur and other advanced effects for a richer visual experience",
   "@settings_appearance_performanceSubtitle": {
     "description": "Single-line explanation under the advanced materials switch."
   },
@@ -17900,6 +17900,126 @@
   "@baota_databaseServiceUnavailable": {
     "description": "Shown when the Baota database list is empty and MySQL is unavailable."
   },
+  "baota_databaseServiceStopped": "MySQL is not running",
+  "@baota_databaseServiceStopped": {
+    "description": "Shown when MySQL is installed on Baota but not running."
+  },
+  "baota_mysqlInstall": "Install MySQL",
+  "@baota_mysqlInstall": {
+    "description": "Button to install MySQL."
+  },
+  "baota_mysqlInstallHint": "The installation runs in the background and may take a few minutes.",
+  "@baota_mysqlInstallHint": {
+    "description": "Hint shown before installing MySQL."
+  },
+  "baota_mysqlInstallConfirm": "Install MySQL? The installation runs in the background and may take a few minutes.",
+  "@baota_mysqlInstallConfirm": {
+    "description": "Confirmation shown before installing MySQL."
+  },
+  "baota_mysqlInstallStarted": "MySQL installation started",
+  "@baota_mysqlInstallStarted": {
+    "description": "Shown after the MySQL installation task is submitted."
+  },
+  "baota_mysqlInstallSubmitted": "MySQL install request submitted",
+  "@baota_mysqlInstallSubmitted": {
+    "description": "Shown after the panel accepts a MySQL install request; whether a background task was queued is still being checked."
+  },
+  "baota_mysqlInstallCheckingHint": "Checking the panel background task; status refreshes every 2 seconds.",
+  "@baota_mysqlInstallCheckingHint": {
+    "description": "Hint shown while waiting for the panel to report a MySQL install task."
+  },
+  "baota_mysqlVersion": "Version",
+  "@baota_mysqlVersion": {
+    "description": "Label of the MySQL version picker row."
+  },
+  "baota_mysqlVersionDefault": "Panel default",
+  "@baota_mysqlVersionDefault": {
+    "description": "Shown when the panel returns no version list."
+  },
+  "baota_mysqlVersionFailed": "Versions unavailable, retry",
+  "@baota_mysqlVersionFailed": {
+    "description": "Retry action when the MySQL version list cannot be read."
+  },
+  "baota_mysqlVersionConfirm": "Install MySQL {version}? The task runs in the background; progress is shown on the install card and in Background tasks.",
+  "@baota_mysqlVersionConfirm": {
+    "description": "Confirmation shown before installing the selected MySQL version.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "8.0"
+      }
+    }
+  },
+  "baota_mysqlInstallVersion": "Install MySQL {version}",
+  "@baota_mysqlInstallVersion": {
+    "description": "Install button that includes the selected version.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "8.0"
+      }
+    }
+  },
+  "baota_mysqlInstallQueued": "Task queued on the panel; progress is shown here.",
+  "@baota_mysqlInstallQueued": {
+    "description": "Toast description after the MySQL install task is queued."
+  },
+  "baota_mysqlInstallQueuedVersion": "MySQL {version} install task queued on the panel; progress is shown here.",
+  "@baota_mysqlInstallQueuedVersion": {
+    "description": "Toast description with version after the install task is queued.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "8.0"
+      }
+    }
+  },
+  "baota_mysqlAlreadyInstalled": "MySQL is already installed",
+  "@baota_mysqlAlreadyInstalled": {
+    "description": "Shown when the panel reports MySQL as already installed."
+  },
+  "baota_mysqlInstalling": "Installing MySQL",
+  "@baota_mysqlInstalling": {
+    "description": "Title while a MySQL install task is running."
+  },
+  "baota_mysqlInstallingVersion": "Installing MySQL {version}",
+  "@baota_mysqlInstallingVersion": {
+    "description": "Title while installing a specific MySQL version.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "8.0"
+      }
+    }
+  },
+  "baota_mysqlInstallRunningHint": "The install task runs on the panel; progress refreshes every 2 seconds.",
+  "@baota_mysqlInstallRunningHint": {
+    "description": "Hint while the MySQL install task is running."
+  },
+  "baota_mysqlInstallFailed": "MySQL installation failed",
+  "@baota_mysqlInstallFailed": {
+    "description": "Status and toast shown when the MySQL install task fails."
+  },
+  "baota_mysqlInstallSucceeded": "MySQL installed",
+  "@baota_mysqlInstallSucceeded": {
+    "description": "Toast shown when the MySQL install task completes."
+  },
+  "baota_mysqlViewTasks": "View background tasks",
+  "@baota_mysqlViewTasks": {
+    "description": "Button that opens the panel background task queue."
+  },
+  "baota_mysqlInstallNotQueued": "The panel did not report an install task",
+  "@baota_mysqlInstallNotQueued": {
+    "description": "Title when the panel accepted the install request but queued no task."
+  },
+  "baota_mysqlInstallNotQueuedHint": "The panel accepted the install request but did not queue a background task. It may already be installed, or the panel rejected this version. Refresh in a few seconds; if no progress appears, check the panel software store.",
+  "@baota_mysqlInstallNotQueuedHint": {
+    "description": "Hint shown on the install card when no task is queued."
+  },
+  "baota_mysqlInstallMaybeFinished": "It may already be installed — refreshing the service status…",
+  "@baota_mysqlInstallMaybeFinished": {
+    "description": "Waiting line shown when the panel may have finished installing on its own."
+  },
   "baota_containersEmpty": "No Docker containers found",
   "@baota_containersEmpty": {
     "description": "Empty state for the Baota Docker list."
@@ -18155,22 +18275,6 @@
   "@baota_sshLoadFailed": {
     "description": "SSH load error."
   },
-  "baota_envTitle": "Environment",
-  "@baota_envTitle": {
-    "description": "Environment page title."
-  },
-  "baota_envSubtitle": "Nginx / MySQL / Redis / PHP",
-  "@baota_envSubtitle": {
-    "description": "Environment page subtitle."
-  },
-  "baota_envLoadFailed": "Failed to load environment",
-  "@baota_envLoadFailed": {
-    "description": "Environment load error."
-  },
-  "baota_envEmpty": "No installed software reported",
-  "@baota_envEmpty": {
-    "description": "Empty environment."
-  },
   "baota_envRestart": "Restart",
   "@baota_envRestart": {
     "description": "Restart service action."
@@ -18260,10 +18364,6 @@
   "baota_moreSshSubtitle": "Login methods and security baseline",
   "@baota_moreSshSubtitle": {
     "description": "Baota SSH tile subtitle."
-  },
-  "baota_moreEnvSubtitle": "View and control Nginx, MySQL, Redis, PHP",
-  "@baota_moreEnvSubtitle": {
-    "description": "Baota environment tile subtitle."
   },
   "baota_moreMonitorSubtitle": "Live CPU, memory, disk and network",
   "@baota_moreMonitorSubtitle": {
@@ -18525,16 +18625,28 @@
   "baota_cronCycle": "Cycle",
   "baota_cronCycleMinute": "Every N minutes",
   "baota_cronCycleHour": "Hourly",
+  "baota_cronCycleHourN": "Every N hours",
+  "@baota_cronCycleHourN": {
+    "description": "Every N hours cycle label."
+  },
   "baota_cronCycleDay": "Daily",
   "baota_cronCycleDayN": "Every N days",
   "baota_cronCycleWeek": "Weekly",
   "baota_cronCycleMonth": "Monthly",
   "baota_cronKind": "Task type",
-  "baota_cronInvalid": "Enter a task name and command; the value must fit the selected cycle",
+  "baota_cronInvalid": "Enter the task name and required content, and check the schedule values or backup targets",
   "baota_cronCreated": "Scheduled task created",
   "baota_cronUpdated": "Scheduled task updated",
   "baota_cronDeleted": "Scheduled task deleted",
   "baota_cronLogs": "Execution log",
+  "baota_cronRunOnce": "Run once",
+  "@baota_cronRunOnce": {
+    "description": "Run once"
+  },
+  "baota_cronRunStarted": "Run triggered",
+  "@baota_cronRunStarted": {
+    "description": "Run triggered"
+  },
   "baota_cronLogsEmpty": "No log entries yet",
   "baota_cronDeleteConfirm": "Delete scheduled task {name}?",
   "@baota_databaseDeleteConfirm": {
@@ -18547,6 +18659,161 @@
   "@baota_cronDeleteConfirm": {
     "placeholders": {
       "name": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_cronHour": "Hour",
+  "@baota_cronHour": {
+    "description": "Hour field label for cron schedule."
+  },
+  "baota_cronMinute": "Minute",
+  "@baota_cronMinute": {
+    "description": "Minute field label for cron schedule."
+  },
+  "baota_cronIntervalMinutes": "Interval (minutes)",
+  "@baota_cronIntervalMinutes": {
+    "description": "Minutes interval label for cron schedule."
+  },
+  "baota_cronIntervalHours": "Interval (hours)",
+  "@baota_cronIntervalHours": {
+    "description": "Hours interval label for cron schedule."
+  },
+  "baota_cronIntervalDays": "Interval (days)",
+  "@baota_cronIntervalDays": {
+    "description": "Days interval label for cron schedule."
+  },
+  "baota_cronMonthDay": "Day of month",
+  "@baota_cronMonthDay": {
+    "description": "Day of month label for monthly cron schedule."
+  },
+  "baota_cronWeekday": "Weekday",
+  "@baota_cronWeekday": {
+    "description": "Weekday selector label for weekly cron schedule."
+  },
+  "baota_cronWeekdayMon": "Mon",
+  "@baota_cronWeekdayMon": {
+    "description": "Monday short label."
+  },
+  "baota_cronWeekdayTue": "Tue",
+  "@baota_cronWeekdayTue": {
+    "description": "Tuesday short label."
+  },
+  "baota_cronWeekdayWed": "Wed",
+  "@baota_cronWeekdayWed": {
+    "description": "Wednesday short label."
+  },
+  "baota_cronWeekdayThu": "Thu",
+  "@baota_cronWeekdayThu": {
+    "description": "Thursday short label."
+  },
+  "baota_cronWeekdayFri": "Fri",
+  "@baota_cronWeekdayFri": {
+    "description": "Friday short label."
+  },
+  "baota_cronWeekdaySat": "Sat",
+  "@baota_cronWeekdaySat": {
+    "description": "Saturday short label."
+  },
+  "baota_cronWeekdaySun": "Sun",
+  "@baota_cronWeekdaySun": {
+    "description": "Sunday short label."
+  },
+  "baota_cronBackupAllSites": "All sites",
+  "@baota_cronBackupAllSites": {
+    "description": "Back up all sites option."
+  },
+  "baota_cronBackupAllDatabases": "All databases",
+  "@baota_cronBackupAllDatabases": {
+    "description": "Back up all databases option."
+  },
+  "baota_cronSiteEmpty": "No sites available",
+  "@baota_cronSiteEmpty": {
+    "description": "Empty state when no sites can be backed up."
+  },
+  "baota_cronDatabaseEmpty": "No databases available",
+  "@baota_cronDatabaseEmpty": {
+    "description": "Empty state when no databases can be backed up."
+  },
+  "baota_cronSiteSelectHint": "Select sites (multiple)",
+  "@baota_cronSiteSelectHint": {
+    "description": "Site multi-select dropdown placeholder."
+  },
+  "baota_cronDatabaseSelectHint": "Select databases (multiple)",
+  "@baota_cronDatabaseSelectHint": {
+    "description": "Database multi-select dropdown placeholder."
+  },
+  "baota_cronScheduleDay": "Runs every day at {time}",
+  "@baota_cronScheduleDay": {
+    "description": "Schedule summary for daily tasks.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_cronScheduleDayN": "Runs every {n} days at {time}",
+  "@baota_cronScheduleDayN": {
+    "description": "Schedule summary for every N days tasks.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_cronScheduleHour": "Runs every hour at minute {minute}",
+  "@baota_cronScheduleHour": {
+    "description": "Schedule summary for hourly tasks.",
+    "placeholders": {
+      "minute": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_cronScheduleHourN": "Runs every {n} hours at minute {minute}",
+  "@baota_cronScheduleHourN": {
+    "description": "Schedule summary for every N hours tasks.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "minute": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_cronScheduleMinuteN": "Runs every {n} minutes",
+  "@baota_cronScheduleMinuteN": {
+    "description": "Schedule summary for every N minutes tasks.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_cronScheduleWeek": "Runs every {week} at {time}",
+  "@baota_cronScheduleWeek": {
+    "description": "Schedule summary for weekly tasks.",
+    "placeholders": {
+      "week": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_cronScheduleMonth": "Runs monthly on day {day} at {time}",
+  "@baota_cronScheduleMonth": {
+    "description": "Schedule summary for monthly tasks.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
         "type": "String"
       }
     }
@@ -19002,6 +19269,64 @@
   "baota_dockerCreateSuccess": "Container created",
   "@baota_dockerCreateSuccess": {
     "description": "baota_dockerCreateSuccess"
+  },
+  "baota_dockerInProgress": "Working…",
+  "@baota_dockerInProgress": {
+    "description": "Working…"
+  },
+  "baota_dockerProgressElapsed": "Elapsed {seconds}s",
+  "@baota_dockerProgressElapsed": {
+    "description": "Elapsed {seconds}s",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "baota_dockerProgressHint": "The panel may need to pull the image first; this depends on image size and server network speed.",
+  "@baota_dockerProgressHint": {
+    "description": "The panel may need to pull the image first; this depends on image size and server network speed."
+  },
+  "baota_dockerViewLog": "View log",
+  "@baota_dockerViewLog": {
+    "description": "View log"
+  },
+  "baota_dockerHideLog": "Hide log",
+  "@baota_dockerHideLog": {
+    "description": "Hide log"
+  },
+  "baota_dockerLogPreparing": "Start: {name} (image {image})",
+  "@baota_dockerLogPreparing": {
+    "description": "Start: {name} (image {image})",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "image": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_dockerLogSubmitted": "Submitted to Baota panel; waiting for result…",
+  "@baota_dockerLogSubmitted": {
+    "description": "Submitted to Baota panel; waiting for result…"
+  },
+  "baota_dockerLogStillWorking": "Still working, elapsed {seconds}s…",
+  "@baota_dockerLogStillWorking": {
+    "description": "Still working, elapsed {seconds}s…",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "baota_dockerLogTimeoutHint": "If the panel is still pulling the image, refresh the container list later to see the result.",
+  "@baota_dockerLogTimeoutHint": {
+    "description": "If the panel is still pulling the image, refresh the container list later to see the result."
+  },
+  "baota_dockerLogConnectionAbortedHint": "The panel connection was aborted, likely because pulling the image exceeded the panel proxy timeout. The image may still be pulling in the background; refresh the container list later, or pull the image manually in Baota first.",
+  "@baota_dockerLogConnectionAbortedHint": {
+    "description": "The panel connection was aborted, likely because pulling the image exceeded the panel proxy timeout. The image may still be pulling in the background; refresh the container list later, or pull the image manually in Baota first."
   },
   "baota_dockerUpdateSuccess": "Container settings updated",
   "@baota_dockerUpdateSuccess": {
@@ -19459,6 +19784,64 @@
   "@baota_pluginInstallFailed": {
     "description": "baota_pluginInstallFailed"
   },
+  "baota_pluginRetryInstall": "Retry install",
+  "@baota_pluginRetryInstall": {
+    "description": "Retry action shown after a plugin install task fails."
+  },
+  "baota_pluginInstallFailedOf": "{title} installation failed",
+  "@baota_pluginInstallFailedOf": {
+    "description": "Toast title when a plugin install task fails.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Nginx Firewall"
+      }
+    }
+  },
+  "baota_pluginInstallSucceeded": "{title} installed",
+  "@baota_pluginInstallSucceeded": {
+    "description": "Toast title when a plugin install task completes.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Nginx Firewall"
+      }
+    }
+  },
+  "baota_pluginAlreadyInstalled": "{title} is already installed",
+  "@baota_pluginAlreadyInstalled": {
+    "description": "Shown when the panel reports the plugin as already installed.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Nginx Firewall"
+      }
+    }
+  },
+  "baota_pluginInstallQueued": "Install task queued on the panel; progress is shown here.",
+  "@baota_pluginInstallQueued": {
+    "description": "Toast description after a plugin install task is queued."
+  },
+  "baota_pluginInstallQueuedVersion": "{version} install task queued on the panel; progress is shown here.",
+  "@baota_pluginInstallQueuedVersion": {
+    "description": "Toast description with version after a plugin install task is queued.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "9.6"
+      }
+    }
+  },
+  "baota_pluginInstallConfirmVersion": "The plugin will be installed from the panel software store with version {version}. The task runs in the background; progress is shown on the card.",
+  "@baota_pluginInstallConfirmVersion": {
+    "description": "Confirmation shown before installing the selected plugin version.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "9.6"
+      }
+    }
+  },
   "baota_pluginOpen": "Open",
   "@baota_pluginOpen": {
     "description": "baota_pluginOpen"
@@ -19519,7 +19902,7 @@
   "@baota_morePluginsGroup": {
     "description": "baota_morePluginsGroup"
   },
-  "baota_morePluginsSubtitle": "Monitoring, firewall, tamper protection, hardening and OpenClaw",
+  "baota_morePluginsSubtitle": "Monitoring, firewall, tamper protection, hardening and Fail2ban",
   "@baota_morePluginsSubtitle": {
     "description": "baota_morePluginsSubtitle"
   },
@@ -19570,54 +19953,6 @@
   "baota_wafPartialMetrics": "Some metrics depend on the plugin version",
   "@baota_wafPartialMetrics": {
     "description": "baota_wafPartialMetrics"
-  },
-  "baota_envDetailConfig": "Configuration file",
-  "@baota_envDetailConfig": {
-    "description": "baota_envDetailConfig"
-  },
-  "baota_envDetailErrorLog": "Error log",
-  "@baota_envDetailErrorLog": {
-    "description": "baota_envDetailErrorLog"
-  },
-  "baota_envDetailService": "Service",
-  "@baota_envDetailService": {
-    "description": "baota_envDetailService"
-  },
-  "baota_envDetailVersion": "Version",
-  "@baota_envDetailVersion": {
-    "description": "baota_envDetailVersion"
-  },
-  "baota_envDetailStatus": "Status",
-  "@baota_envDetailStatus": {
-    "description": "baota_envDetailStatus"
-  },
-  "baota_envDetailReload": "Reload config",
-  "@baota_envDetailReload": {
-    "description": "baota_envDetailReload"
-  },
-  "baota_envDetailReloaded": "Configuration reloaded",
-  "@baota_envDetailReloaded": {
-    "description": "baota_envDetailReloaded"
-  },
-  "baota_envDetailView": "View",
-  "@baota_envDetailView": {
-    "description": "baota_envDetailView"
-  },
-  "baota_envDetailNoConfig": "No known configuration file for this service",
-  "@baota_envDetailNoConfig": {
-    "description": "baota_envDetailNoConfig"
-  },
-  "baota_envDetailNoLog": "The panel did not return a log path for this service",
-  "@baota_envDetailNoLog": {
-    "description": "baota_envDetailNoLog"
-  },
-  "baota_envDetailReadOnly": "Read-only preview; edit in the panel",
-  "@baota_envDetailReadOnly": {
-    "description": "baota_envDetailReadOnly"
-  },
-  "baota_envDetailOpenFailed": "Failed to read",
-  "@baota_envDetailOpenFailed": {
-    "description": "baota_envDetailOpenFailed"
   },
   "baota_wafFeatures": "Protection",
   "@baota_wafFeatures": {
@@ -19848,42 +20183,6 @@
   "@servers_addServer": {
     "description": "servers_addServer"
   },
-  "baota_envDetailAccessLog": "Access log",
-  "@baota_envDetailAccessLog": {
-    "description": "baota_envDetailAccessLog"
-  },
-  "baota_envDetailSlowLog": "Slow query log",
-  "@baota_envDetailSlowLog": {
-    "description": "baota_envDetailSlowLog"
-  },
-  "baota_envDetailFpmPool": "PHP-FPM pool config",
-  "@baota_envDetailFpmPool": {
-    "description": "baota_envDetailFpmPool"
-  },
-  "baota_envDetailDataDir": "Data directory",
-  "@baota_envDetailDataDir": {
-    "description": "baota_envDetailDataDir"
-  },
-  "baota_envDetailConfigSaved": "Configuration saved",
-  "@baota_envDetailConfigSaved": {
-    "description": "baota_envDetailConfigSaved"
-  },
-  "baota_envDetailReloadConfirm": "The configuration was saved. Reload the service now to apply it?",
-  "@baota_envDetailReloadConfirm": {
-    "description": "baota_envDetailReloadConfirm"
-  },
-  "baota_envDetailRestart": "Restart",
-  "@baota_envDetailRestart": {
-    "description": "baota_envDetailRestart"
-  },
-  "baota_envDetailSiteConfigDir": "Site config directory",
-  "@baota_envDetailSiteConfigDir": {
-    "description": "baota_envDetailSiteConfigDir"
-  },
-  "baota_envDetailRuntimeParams": "Runtime parameters",
-  "@baota_envDetailRuntimeParams": {
-    "description": "baota_envDetailRuntimeParams"
-  },
   "baota_siteCreateTitle": "Create site",
   "@baota_siteCreateTitle": {
     "description": "Create site"
@@ -19931,6 +20230,10 @@
   "baota_siteCreateDatabase": "Create database",
   "@baota_siteCreateDatabase": {
     "description": "Create database"
+  },
+  "baota_siteCreateDatabaseUnavailable": "Create database (MySQL is not installed or not running)",
+  "@baota_siteCreateDatabaseUnavailable": {
+    "description": "Disabled create database label when MySQL is unavailable"
   },
   "baota_siteCreateSubmit": "Create site",
   "@baota_siteCreateSubmit": {
@@ -20011,6 +20314,14 @@
   "baota_backupRestoreStarted": "Restore started",
   "@baota_backupRestoreStarted": {
     "description": "Restore started"
+  },
+  "baota_backupDownloaded": "Backup downloaded",
+  "@baota_backupDownloaded": {
+    "description": "Backup downloaded"
+  },
+  "baota_backupSavedToDownloads": "Saved to the selected location on your phone",
+  "@baota_backupSavedToDownloads": {
+    "description": "Saved to the selected location on your phone"
   },
   "baota_backupTargetDatabase": "Target database",
   "@baota_backupTargetDatabase": {
@@ -20196,18 +20507,6 @@
         "type": "String"
       }
     }
-  },
-  "baota_webPanelGroup": "Web panel",
-  "@baota_webPanelGroup": {
-    "description": "Web panel"
-  },
-  "baota_webPanel": "Open web panel",
-  "@baota_webPanel": {
-    "description": "Open web panel"
-  },
-  "baota_webPanelSubtitle": "Use the full panel inside the app",
-  "@baota_webPanelSubtitle": {
-    "description": "Use the full panel inside the app"
   },
     "baota_dockerResources": "Docker resources",
     "@baota_dockerResources": {
@@ -20406,55 +20705,6 @@
     "baota_ftpSetPort": "Set FTP port",
     "@baota_ftpSetPort": {
       "description": "Set FTP port"
-    },
-    "baota_deployTitle": "One-click deploy",
-    "@baota_deployTitle": {
-      "description": "One-click deploy"
-    },
-    "baota_deploySubtitle": "Install WordPress, ThinkPHP and other packages into a site",
-    "@baota_deploySubtitle": {
-      "description": "Install WordPress, ThinkPHP and other packages into a site"
-    },
-    "baota_deployEmpty": "No deployment packages available",
-    "@baota_deployEmpty": {
-      "description": "No deployment packages available"
-    },
-    "baota_deployChooseSite": "Choose a site",
-    "@baota_deployChooseSite": {
-      "description": "Choose a site"
-    },
-    "baota_deployNoSite": "Create a site first",
-    "@baota_deployNoSite": {
-      "description": "Create a site first"
-    },
-    "baota_deployConfirmTitle": "Deploy {name}",
-    "@baota_deployConfirmTitle": {
-      "description": "Deploy {name}",
-      "placeholders": {
-        "name": {
-          "type": "String"
-        }
-      }
-    },
-    "baota_deployConfirmContent": "Deploy \"{name}\" to \"{site}\"? Existing files may be overwritten.",
-    "@baota_deployConfirmContent": {
-      "description": "Deploy \"{name}\" to \"{site}\"? Existing files may be overwritten.",
-      "placeholders": {
-        "name": {
-          "type": "String"
-        },
-        "site": {
-          "type": "String"
-        }
-      }
-    },
-    "baota_deployProgress": "Deploying, please wait…",
-    "@baota_deployProgress": {
-      "description": "Deploying, please wait…"
-    },
-    "baota_deploySuccess": "Deployment complete",
-    "@baota_deploySuccess": {
-      "description": "Deployment complete"
     },
     "baota_databaseStatus": "Database status",
     "@baota_databaseStatus": {
@@ -20781,67 +21031,6 @@
     "@baota_javaInvalid": {
       "description": "Enter the project name, JAR and JDK path"
     },
-    "baota_dockerApps": "App store",
-    "@baota_dockerApps": {
-      "description": "App store"
-    },
-    "baota_dockerAppsSubtitle": "Install Docker apps from the store",
-    "@baota_dockerAppsSubtitle": {
-      "description": "Install Docker apps from the store"
-    },
-    "baota_dockerAppsSearch": "Search apps",
-    "@baota_dockerAppsSearch": {
-      "description": "Search apps"
-    },
-    "baota_dockerAppsEmpty": "No apps available",
-    "@baota_dockerAppsEmpty": {
-      "description": "No apps available"
-    },
-    "baota_dockerAppInstall": "Install app",
-    "@baota_dockerAppInstall": {
-      "description": "Install app"
-    },
-    "baota_dockerAppVersion": "Version",
-    "@baota_dockerAppVersion": {
-      "description": "Version"
-    },
-    "baota_dockerAppServiceName": "Service name",
-    "@baota_dockerAppServiceName": {
-      "description": "Service name"
-    },
-    "baota_dockerAppAllowAccess": "Allow external access",
-    "@baota_dockerAppAllowAccess": {
-      "description": "Allow external access"
-    },
-    "baota_dockerAppParams": "Install parameters",
-    "@baota_dockerAppParams": {
-      "description": "Install parameters"
-    },
-    "baota_dockerAppDepends": "Depends on: {names}",
-    "@baota_dockerAppDepends": {
-      "description": "Depends on: {names}",
-      "placeholders": {
-        "names": {
-          "type": "String"
-        }
-      }
-    },
-    "baota_dockerAppInstallSuccess": "Install submitted; wait for initialization",
-    "@baota_dockerAppInstallSuccess": {
-      "description": "Install submitted; wait for initialization"
-    },
-    "baota_dockerAppNoVersion": "No versions available",
-    "@baota_dockerAppNoVersion": {
-      "description": "No versions available"
-    },
-    "baota_dockerAppRequired": "Enter a service name",
-    "@baota_dockerAppRequired": {
-      "description": "Enter a service name"
-    },
-    "baota_dockerAppInstalling": "Installing; this may take a few minutes",
-    "@baota_dockerAppInstalling": {
-      "description": "Installing; this may take a few minutes"
-    },
     "baota_databaseMysqlInfo": "MySQL info",
     "@baota_databaseMysqlInfo": {
       "description": "MySQL info"
@@ -20894,13 +21083,34 @@
     "@baota_webTerminal": {
       "description": "Web terminal"
     },
-    "baota_webTerminalSubtitle": "Run commands in the panel web terminal (panel login required)",
+    "baota_webTerminalSubtitle": "Run commands in the app's built-in terminal (SSH required)",
     "@baota_webTerminalSubtitle": {
-      "description": "Run commands in the panel web terminal (panel login required)"
+      "description": "Run commands in the app's built-in terminal (SSH required)"
+    },
+    "baota_terminalSshRequiredTitle": "SSH connection required",
+    "@baota_terminalSshRequiredTitle": {
+      "description": "SSH connection required"
+    },
+    "baota_terminalSshRequiredSubtitle": "The built-in terminal connects over SSH. Enable SSH and enter the login credentials for this server first.",
+    "@baota_terminalSshRequiredSubtitle": {
+      "description": "The built-in terminal connects over SSH. Enable SSH and enter the login credentials for this server first."
+    },
+    "baota_terminalConfigureSsh": "Configure SSH",
+    "@baota_terminalConfigureSsh": {
+      "description": "Configure SSH"
     },
   "baota_containerDetail": "Container details",
   "@baota_containerDetail": {
     "description": "Container details"
+  },
+  "baota_dockerDeleteContainerConfirm": "Delete container \"{name}\"? It will be force removed and this cannot be undone.",
+  "@baota_dockerDeleteContainerConfirm": {
+    "description": "Delete container \"{name}\"? It will be force removed and this cannot be undone.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "baota_containerLogs": "Container logs",
   "@baota_containerLogs": {
@@ -21215,5 +21425,553 @@
   "baota_httpsStrictUnavailable": "This panel version did not return the strict HTTPS state",
   "@baota_httpsStrictUnavailable": {
     "description": "This panel version did not return the strict HTTPS state"
+  },
+  "servers_connectionProtocols": "Connection Types",
+  "@servers_connectionProtocols": {
+    "description": "Section title for connection protocols that can be enabled together."
+  },
+  "servers_selectAtLeastOneProtocol": "Select at least one connection to enable",
+  "@servers_selectAtLeastOneProtocol": {
+    "description": "Validation error when no connection protocol is enabled."
+  },
+  "servers_protocolEnableLabel": "Enable",
+  "@servers_protocolEnableLabel": {
+    "description": "Label to the left of the enable switch for a connection protocol."
+  },
+  "servers_apiKeyRequired": "Enter the API Key",
+  "@servers_apiKeyRequired": {
+    "description": "Validation error when a panel API Key is missing."
+  },
+  "baota_pluginUninstall": "Uninstall",
+  "baota_pluginUninstalling": "Uninstalling",
+  "baota_pluginUninstallConfirmContent": "This will run the plugin's uninstall script and remove its directory; related configuration and data may be deleted.",
+  "baota_pluginUninstalledToast": "Uninstall submitted",
+  "baota_pluginUninstallFailed": "Uninstall failed",
+  "baota_pluginAdd": "Add",
+  "baota_pluginDelete": "Delete",
+  "baota_pluginEnabled": "Enabled",
+  "baota_pluginDisabled": "Disabled",
+  "baota_pluginFail2banTitle": "Fail2ban",
+  "baota_pluginFail2banSubtitle": "SSH and login brute-force protection",
+  "baota_totalTitle": "Site monitoring",
+  "baota_totalMonitoring": "Monitoring",
+  "baota_totalPv": "PV",
+  "baota_totalUv": "UV",
+  "baota_totalIp": "IP",
+  "baota_totalTraffic": "Traffic",
+  "baota_totalRequest": "Requests",
+  "baota_totalSpider": "Crawlers",
+  "baota_totalSites": "Sites",
+  "baota_totalNoSites": "No site data",
+  "baota_totalSiteDetail": "Site monitoring details",
+  "baota_totalOverview": "Daily overview",
+  "baota_totalToday": "Today",
+  "baota_totalYesterday": "Yesterday",
+  "baota_totalSpiders": "Crawlers",
+  "baota_totalRegions": "Regions",
+  "baota_totalNoTraffic": "No traffic data",
+  "baota_totalNoSpiders": "No crawler data",
+  "baota_totalNoRegions": "No region data",
+  "baota_totalTotal": "Total",
+  "baota_totalError5xx": "5xx errors",
+  "baota_totalDate": "Date",
+  "baota_totalBaidu": "Baidu",
+  "baota_totalGoogle": "Google",
+  "baota_totalOther": "Other",
+  "baota_totalRegion": "Region",
+  "baota_totalRatio": "Share",
+  "baota_tamperTitle": "Tamper protection",
+  "baota_tamperService": "Protection service",
+  "baota_tamperSites": "Protected sites",
+  "baota_tamperNoSites": "No sites",
+  "baota_tamperProtectedCount": "Protected sites",
+  "baota_tamperChanges": "Changes",
+  "baota_tamperTotalChanges": "Total changes",
+  "baota_tamperCreate": "Created",
+  "baota_tamperModify": "Modified",
+  "baota_tamperDelete": "Deleted",
+  "baota_tamperMove": "Moved",
+  "baota_tamperExcludes": "Excluded paths",
+  "baota_tamperProtectExts": "Protected extensions",
+  "baota_tamperNoExcludes": "No excluded paths",
+  "baota_tamperNoProtectExts": "No protected extensions",
+  "baota_tamperAddExcludeHint": "e.g. cache or uploads",
+  "baota_tamperAddExtHint": "e.g. php or js",
+  "baota_tamperLogs": "Change logs",
+  "baota_tamperNoLogs": "No change logs",
+  "baota_tamperOperationLogs": "Operation logs",
+  "baota_tamperNoOperationLogs": "No operation logs",
+  "baota_tamperSiteDetail": "Site tamper protection",
+  "baota_tamperPath": "Path",
+  "baota_syssafeTitle": "System hardening",
+  "baota_syssafeMasterSwitch": "System hardening",
+  "baota_syssafeItems": "Hardening items",
+  "baota_syssafeNoItems": "No hardening items",
+  "baota_syssafeEnabledCount": "Enabled",
+  "baota_syssafeConfig": "Hardening configuration",
+  "baota_syssafeNoPaths": "No protected paths",
+  "baota_syssafeAddPath": "Add protected path",
+  "baota_syssafePathHint": "Full file or directory path",
+  "baota_syssafeMode": "Mode",
+  "baota_syssafeReadOnly": "Read-only",
+  "baota_syssafeAppend": "Append",
+  "baota_syssafePermissions": "Permissions",
+  "baota_syssafePermissionsHint": "e.g. 644, 755 (empty keeps current)",
+  "baota_syssafeProtected": "Protected",
+  "baota_syssafeUnprotected": "Unprotected",
+  "baota_syssafeSshConfig": "SSH hardening",
+  "baota_syssafeSshCycle": "Check window (seconds)",
+  "baota_syssafeSshLimit": "Ban duration (seconds)",
+  "baota_syssafeSshLimitCount": "Max failures",
+  "baota_syssafeSshBlocked": "Blocked SSH IPs",
+  "baota_syssafeNoBlockedIps": "No blocked IPs",
+  "baota_syssafeBlockIpHint": "Enter an IP to block",
+  "baota_syssafeBlockIp": "Block",
+  "baota_syssafeUnblock": "Unblock",
+  "baota_syssafeManualUnblock": "Manual unblock",
+  "baota_syssafeProcessWhite": "Process allowlist",
+  "baota_syssafeNoProcessWhite": "No allowlisted processes",
+  "baota_syssafeAddProcessHint": "Enter process name",
+  "baota_fail2banTitle": "Fail2ban",
+  "baota_fail2banService": "Fail2ban service",
+  "baota_fail2banReload": "Reload",
+  "baota_fail2banServerRules": "Server rules",
+  "baota_fail2banSiteRules": "Site rules",
+  "baota_fail2banNoRules": "No rules",
+  "baota_fail2banAddSshd": "Add SSH protection",
+  "baota_fail2banWhitelist": "IP allowlist",
+  "baota_fail2banBlacklist": "IP blocklist",
+  "baota_fail2banIpListHint": "One IP or CIDR per line",
+  "baota_fail2banEmptyList": "No records",
+  "baota_fail2banBannedIps": "Banned IPs",
+  "baota_fail2banNoBanned": "No banned IPs",
+  "baota_fail2banCurrentlyFailed": "Currently failed",
+  "baota_fail2banTotalFailed": "Total failed",
+  "baota_fail2banCurrentlyBanned": "Currently banned",
+  "baota_fail2banTotalBanned": "Total banned",
+  "baota_fail2banRuleOff": "Protection is turned off",
+  "baota_fail2banDeleteRule": "Delete rule",
+  "baota_fail2banDeleteConfirm": "The rule and its configuration will be removed. Continue?",
+  "baota_fail2banAddRule": "Add rule",
+  "baota_fail2banEditRule": "Edit rule",
+  "baota_fail2banServiceLabel": "Service",
+  "baota_fail2banPort": "Port",
+  "baota_fail2banPortPlaceholder": "e.g. 22 or 22,2222",
+  "baota_fail2banMaxRetry": "Max retries",
+  "baota_fail2banFindTime": "Find time (seconds)",
+  "baota_fail2banBanTime": "Ban time (seconds)",
+  "baota_fail2banEnableRule": "Enable rule",
+  "baota_fail2banPositiveInt": "Enter an integer greater than 0",
+  "baota_fail2banPortInvalid": "Ports must be integers from 1 to 65535, separated by commas",
+  "baota_fail2banAllModesAdded": "All supported services already have rules",
+  "baota_fail2banAddSiteRule": "Add site rule",
+  "baota_fail2banSiteLabel": "Site",
+  "baota_fail2banSiteModeLabel": "Protection type",
+  "baota_fail2banSiteCc": "CC protection",
+  "baota_fail2banSiteScan": "Scan protection",
+  "baota_fail2banSiteDir": "Protected directories/files",
+  "baota_fail2banSiteDirHint": "One path per line, e.g. /www/wwwroot/site; required for scan protection",
+  "baota_fail2banSiteDirRequired": "Enter directories or files to protect",
+  "baota_fail2banSiteRuleExists": "This protection rule already exists for the site",
+  "baota_fail2banNoSites": "No sites available",
+  "baota_fail2banAllSitesAdded": "All sites already have protection rules",
+  "@baota_pluginUninstall": {
+    "description": "Uninstall"
+  },
+  "@baota_pluginUninstalling": {
+    "description": "Uninstalling"
+  },
+  "@baota_pluginUninstallConfirmContent": {
+    "description": "This will run the plugin's uninstall script and remove its directory; related configuration and data may be deleted."
+  },
+  "@baota_pluginUninstalledToast": {
+    "description": "Uninstall submitted"
+  },
+  "@baota_pluginUninstallFailed": {
+    "description": "Uninstall failed"
+  },
+  "@baota_pluginAdd": {
+    "description": "Add"
+  },
+  "@baota_pluginDelete": {
+    "description": "Delete"
+  },
+  "@baota_pluginEnabled": {
+    "description": "Enabled"
+  },
+  "@baota_pluginDisabled": {
+    "description": "Disabled"
+  },
+  "@baota_pluginFail2banTitle": {
+    "description": "Fail2ban"
+  },
+  "@baota_pluginFail2banSubtitle": {
+    "description": "SSH and login brute-force protection"
+  },
+  "@baota_totalTitle": {
+    "description": "Site monitoring"
+  },
+  "@baota_totalMonitoring": {
+    "description": "Monitoring"
+  },
+  "@baota_totalPv": {
+    "description": "PV"
+  },
+  "@baota_totalUv": {
+    "description": "UV"
+  },
+  "@baota_totalIp": {
+    "description": "IP"
+  },
+  "@baota_totalTraffic": {
+    "description": "Traffic"
+  },
+  "@baota_totalRequest": {
+    "description": "Requests"
+  },
+  "@baota_totalSpider": {
+    "description": "Crawlers"
+  },
+  "@baota_totalSites": {
+    "description": "Sites"
+  },
+  "@baota_totalNoSites": {
+    "description": "No site data"
+  },
+  "@baota_totalSiteDetail": {
+    "description": "Site monitoring details"
+  },
+  "@baota_totalOverview": {
+    "description": "Daily overview"
+  },
+  "@baota_totalToday": {
+    "description": "Today"
+  },
+  "@baota_totalYesterday": {
+    "description": "Yesterday"
+  },
+  "@baota_totalSpiders": {
+    "description": "Crawlers"
+  },
+  "@baota_totalRegions": {
+    "description": "Regions"
+  },
+  "@baota_totalNoTraffic": {
+    "description": "No traffic data"
+  },
+  "@baota_totalNoSpiders": {
+    "description": "No crawler data"
+  },
+  "@baota_totalNoRegions": {
+    "description": "No region data"
+  },
+  "@baota_totalTotal": {
+    "description": "Total"
+  },
+  "@baota_totalError5xx": {
+    "description": "5xx errors"
+  },
+  "@baota_totalDate": {
+    "description": "Date"
+  },
+  "@baota_totalBaidu": {
+    "description": "Baidu"
+  },
+  "@baota_totalGoogle": {
+    "description": "Google"
+  },
+  "@baota_totalOther": {
+    "description": "Other"
+  },
+  "@baota_totalRegion": {
+    "description": "Region"
+  },
+  "@baota_totalRatio": {
+    "description": "Share"
+  },
+  "@baota_tamperTitle": {
+    "description": "Tamper protection"
+  },
+  "@baota_tamperService": {
+    "description": "Protection service"
+  },
+  "@baota_tamperSites": {
+    "description": "Protected sites"
+  },
+  "@baota_tamperNoSites": {
+    "description": "No sites"
+  },
+  "@baota_tamperProtectedCount": {
+    "description": "Protected sites"
+  },
+  "@baota_tamperChanges": {
+    "description": "Changes"
+  },
+  "@baota_tamperTotalChanges": {
+    "description": "Total changes"
+  },
+  "@baota_tamperCreate": {
+    "description": "Created"
+  },
+  "@baota_tamperModify": {
+    "description": "Modified"
+  },
+  "@baota_tamperDelete": {
+    "description": "Deleted"
+  },
+  "@baota_tamperMove": {
+    "description": "Moved"
+  },
+  "@baota_tamperExcludes": {
+    "description": "Excluded paths"
+  },
+  "@baota_tamperProtectExts": {
+    "description": "Protected extensions"
+  },
+  "@baota_tamperNoExcludes": {
+    "description": "No excluded paths"
+  },
+  "@baota_tamperNoProtectExts": {
+    "description": "No protected extensions"
+  },
+  "@baota_tamperAddExcludeHint": {
+    "description": "e.g. cache or uploads"
+  },
+  "@baota_tamperAddExtHint": {
+    "description": "e.g. php or js"
+  },
+  "@baota_tamperLogs": {
+    "description": "Change logs"
+  },
+  "@baota_tamperNoLogs": {
+    "description": "No change logs"
+  },
+  "@baota_tamperOperationLogs": {
+    "description": "Operation logs"
+  },
+  "@baota_tamperNoOperationLogs": {
+    "description": "No operation logs"
+  },
+  "@baota_tamperSiteDetail": {
+    "description": "Site tamper protection"
+  },
+  "@baota_tamperPath": {
+    "description": "Path"
+  },
+  "@baota_syssafeTitle": {
+    "description": "System hardening"
+  },
+  "@baota_syssafeMasterSwitch": {
+    "description": "System hardening"
+  },
+  "@baota_syssafeItems": {
+    "description": "Hardening items"
+  },
+  "@baota_syssafeNoItems": {
+    "description": "No hardening items"
+  },
+  "@baota_syssafeEnabledCount": {
+    "description": "Enabled"
+  },
+  "@baota_syssafeConfig": {
+    "description": "Hardening configuration"
+  },
+  "@baota_syssafeNoPaths": {
+    "description": "No protected paths"
+  },
+  "@baota_syssafeAddPath": {
+    "description": "Add protected path"
+  },
+  "@baota_syssafePathHint": {
+    "description": "Full file or directory path"
+  },
+  "@baota_syssafeMode": {
+    "description": "Mode"
+  },
+  "@baota_syssafeReadOnly": {
+    "description": "Read-only"
+  },
+  "@baota_syssafeAppend": {
+    "description": "Append"
+  },
+  "@baota_syssafePermissions": {
+    "description": "Permissions"
+  },
+  "@baota_syssafePermissionsHint": {
+    "description": "e.g. 644, 755 (empty keeps current)"
+  },
+  "@baota_syssafeProtected": {
+    "description": "Protected"
+  },
+  "@baota_syssafeUnprotected": {
+    "description": "Unprotected"
+  },
+  "@baota_syssafeSshConfig": {
+    "description": "SSH hardening"
+  },
+  "@baota_syssafeSshCycle": {
+    "description": "Check window (seconds)"
+  },
+  "@baota_syssafeSshLimit": {
+    "description": "Ban duration (seconds)"
+  },
+  "@baota_syssafeSshLimitCount": {
+    "description": "Max failures"
+  },
+  "@baota_syssafeSshBlocked": {
+    "description": "Blocked SSH IPs"
+  },
+  "@baota_syssafeNoBlockedIps": {
+    "description": "No blocked IPs"
+  },
+  "@baota_syssafeBlockIpHint": {
+    "description": "Enter an IP to block"
+  },
+  "@baota_syssafeBlockIp": {
+    "description": "Block"
+  },
+  "@baota_syssafeUnblock": {
+    "description": "Unblock"
+  },
+  "@baota_syssafeManualUnblock": {
+    "description": "Manual unblock"
+  },
+  "@baota_syssafeProcessWhite": {
+    "description": "Process allowlist"
+  },
+  "@baota_syssafeNoProcessWhite": {
+    "description": "No allowlisted processes"
+  },
+  "@baota_syssafeAddProcessHint": {
+    "description": "Enter process name"
+  },
+  "@baota_fail2banTitle": {
+    "description": "Fail2ban"
+  },
+  "@baota_fail2banService": {
+    "description": "Fail2ban service"
+  },
+  "@baota_fail2banReload": {
+    "description": "Reload"
+  },
+  "@baota_fail2banServerRules": {
+    "description": "Server rules"
+  },
+  "@baota_fail2banSiteRules": {
+    "description": "Site rules"
+  },
+  "@baota_fail2banNoRules": {
+    "description": "No rules"
+  },
+  "@baota_fail2banAddSshd": {
+    "description": "Add SSH protection"
+  },
+  "@baota_fail2banWhitelist": {
+    "description": "IP allowlist"
+  },
+  "@baota_fail2banBlacklist": {
+    "description": "IP blocklist"
+  },
+  "@baota_fail2banIpListHint": {
+    "description": "One IP or CIDR per line"
+  },
+  "@baota_fail2banEmptyList": {
+    "description": "No records"
+  },
+  "@baota_fail2banBannedIps": {
+    "description": "Banned IPs"
+  },
+  "@baota_fail2banNoBanned": {
+    "description": "No banned IPs"
+  },
+  "@baota_fail2banCurrentlyFailed": {
+    "description": "Currently failed"
+  },
+  "@baota_fail2banTotalFailed": {
+    "description": "Total failed"
+  },
+  "@baota_fail2banCurrentlyBanned": {
+    "description": "Currently banned"
+  },
+  "@baota_fail2banTotalBanned": {
+    "description": "Total banned"
+  },
+  "@baota_fail2banRuleOff": {
+    "description": "Protection is turned off"
+  },
+  "@baota_fail2banDeleteRule": {
+    "description": "Delete rule"
+  },
+  "@baota_fail2banDeleteConfirm": {
+    "description": "The rule and its configuration will be removed. Continue?"
+  },
+  "@baota_fail2banAddRule": {
+    "description": "Add rule"
+  },
+  "@baota_fail2banEditRule": {
+    "description": "Edit rule"
+  },
+  "@baota_fail2banServiceLabel": {
+    "description": "Service"
+  },
+  "@baota_fail2banPort": {
+    "description": "Port"
+  },
+  "@baota_fail2banPortPlaceholder": {
+    "description": "e.g. 22 or 22,2222"
+  },
+  "@baota_fail2banMaxRetry": {
+    "description": "Max retries"
+  },
+  "@baota_fail2banFindTime": {
+    "description": "Find time (seconds)"
+  },
+  "@baota_fail2banBanTime": {
+    "description": "Ban time (seconds)"
+  },
+  "@baota_fail2banEnableRule": {
+    "description": "Enable rule"
+  },
+  "@baota_fail2banPositiveInt": {
+    "description": "Enter an integer greater than 0"
+  },
+  "@baota_fail2banPortInvalid": {
+    "description": "Ports must be integers from 1 to 65535, separated by commas"
+  },
+  "@baota_fail2banAllModesAdded": {
+    "description": "All supported services already have rules"
+  },
+  "@baota_fail2banAddSiteRule": {
+    "description": "Add site rule"
+  },
+  "@baota_fail2banSiteLabel": {
+    "description": "Site"
+  },
+  "@baota_fail2banSiteModeLabel": {
+    "description": "Protection type"
+  },
+  "@baota_fail2banSiteCc": {
+    "description": "CC protection"
+  },
+  "@baota_fail2banSiteScan": {
+    "description": "Scan protection"
+  },
+  "@baota_fail2banSiteDir": {
+    "description": "Protected directories/files"
+  },
+  "@baota_fail2banSiteDirHint": {
+    "description": "One path per line, e.g. /www/wwwroot/site; required for scan protection"
+  },
+  "@baota_fail2banSiteDirRequired": {
+    "description": "Enter directories or files to protect"
+  },
+  "@baota_fail2banSiteRuleExists": {
+    "description": "This protection rule already exists for the site"
+  },
+  "@baota_fail2banNoSites": {
+    "description": "No sites available"
+  },
+  "@baota_fail2banAllSitesAdded": {
+    "description": "All sites already have protection rules"
   }
 }

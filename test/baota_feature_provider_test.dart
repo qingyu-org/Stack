@@ -42,6 +42,9 @@ class _FakeBaotaRepository implements BaotaRepository {
   ) async {}
 
   @override
+  Future<void> deleteDockerContainer(BaotaDockerContainer container) async {}
+
+  @override
   Future<void> setCronEnabled(BaotaCronJob job, bool enabled) async {}
 
   @override

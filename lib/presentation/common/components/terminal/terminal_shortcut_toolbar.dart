@@ -37,14 +37,15 @@ class TerminalShortcutToolbar extends StatelessWidget {
       top: false,
       bottom: includeBottomSafeArea,
       child: Container(
-        height: 52,
+        width: double.infinity,
         decoration: BoxDecoration(
           color: backgroundColor,
           border: Border(top: BorderSide(color: borderColor, width: 0.5)),
         ),
-        child: ListView(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        child: Wrap(
+          spacing: 6,
+          runSpacing: 6,
           children: [
             _ShortcutButton.icon(
               icon: CupertinoIcons.doc_on_doc,
@@ -192,13 +193,14 @@ class _ShortcutButton extends StatelessWidget {
         height: 36,
         width: label == null ? 36 : null,
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: label == null ? 0 : 12),
+          padding: EdgeInsets.symmetric(horizontal: label == null ? 0 : 10),
           child: Center(
+            widthFactor: 1,
             child: icon == null
                 ? Text(
                     label!,
                     style: TextStyle(
-                      fontSize: 13,
+                      fontSize: 12.5,
                       fontWeight: FontWeight.w600,
                       letterSpacing: 0,
                       color: foregroundColor,
@@ -210,9 +212,6 @@ class _ShortcutButton extends StatelessWidget {
       ),
     );
 
-    return Padding(
-      padding: const EdgeInsets.only(right: 8),
-      child: Tooltip(message: tooltip, child: child),
-    );
+    return Tooltip(message: tooltip, child: child);
   }
 }

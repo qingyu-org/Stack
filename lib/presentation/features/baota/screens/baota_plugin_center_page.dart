@@ -10,7 +10,7 @@ import '../../../../data/dto/baota/baota_plugin_dto.dart';
 import '../../../common/app_toast.dart';
 import '../../../common/components/app_confirm_sheet.dart';
 import '../../../common/components/app_empty_state.dart';
-import '../../../common/components/frosted_overlay_menu.dart';
+import '../../../common/components/frosted_action_button.dart';
 import '../../../common/components/frosted_scaffold.dart';
 import '../../../common/components/panel_list_card.dart';
 import '../../../common/components/panel_list_skeleton.dart';
@@ -18,9 +18,13 @@ import '../../../common/components/status_pill.dart';
 import '../plugins/baota_plugin_specs.dart';
 import '../providers/baota_plugin_provider.dart';
 import '../providers/baota_providers.dart';
+import 'baota_fail2ban_plugin_page.dart';
+import 'baota_syssafe_plugin_page.dart';
+import 'baota_tamper_plugin_page.dart';
+import 'baota_total_plugin_page.dart';
 import 'baota_waf_page.dart';
 
-/// 宝塔插件中心：五个目标插件的安装状态、安装入口与已适配页面。
+/// 宝塔插件中心：已适配插件的状态探测、卸载入口与管理页面。
 class BaotaPluginCenterPage extends ConsumerStatefulWidget {
   const BaotaPluginCenterPage({super.key, required this.serverId});
 
@@ -33,33 +37,46 @@ class BaotaPluginCenterPage extends ConsumerStatefulWidget {
 
 class _BaotaPluginCenterPageState extends ConsumerState<BaotaPluginCenterPage> {
   String? _busyPlugin;
+  String? _busyOp;
 
-  Future<void> _install(BaotaPluginSpec spec, BaotaPluginInfo info) async {
+  Future<void> _uninstall(BaotaPluginSpec spec, BaotaPluginInfo info) async {
     final l10n = context.l10n;
     if (_busyPlugin != null) return;
     final confirmed = await showAppConfirmSheet(
       context,
-      title: '${_titleFor(context, spec)} · ${l10n.baota_pluginInstall}',
-      content: l10n.baota_pluginInstallConfirmContent,
-      icon: spec.icon,
-      confirmText: l10n.baota_pluginInstall,
+      title: '${_titleFor(context, spec)} · ${l10n.baota_pluginUninstall}',
+      content: l10n.baota_pluginUninstallConfirmContent,
+      icon: TablerIcons.trash,
+      confirmText: l10n.baota_pluginUninstall,
+      destructive: true,
     );
     if (!confirmed || !mounted) return;
 
-    setState(() => _busyPlugin = spec.id);
+    setState(() {
+      _busyPlugin = spec.id;
+      _busyOp = 'uninstall';
+    });
     try {
       final client = await ref.read(
         baotaClientProvider(widget.serverId).future,
       );
-      await BaotaPluginApi(client).install(info.name);
+      await BaotaPluginApi(client).uninstall(info.name);
       if (!mounted) return;
-      showAppSuccessToast(l10n.baota_pluginInstalledToast);
+      showAppSuccessToast(l10n.baota_pluginUninstalledToast);
       _refresh();
     } catch (error) {
       if (!mounted) return;
-      showAppErrorToast(l10n.baota_pluginInstallFailed, description: '$error');
+      showAppErrorToast(
+        l10n.baota_pluginUninstallFailed,
+        description: '$error',
+      );
     } finally {
-      if (mounted) setState(() => _busyPlugin = null);
+      if (mounted) {
+        setState(() {
+          _busyPlugin = null;
+          _busyOp = null;
+        });
+      }
     }
   }
 
@@ -70,11 +87,17 @@ class _BaotaPluginCenterPageState extends ConsumerState<BaotaPluginCenterPage> {
   }
 
   void _open(BaotaPluginSpec spec) {
-    if (spec.id != 'btwaf') return;
+    final Widget? page = switch (spec.id) {
+      'monitor' => BaotaTotalPluginPage(serverId: widget.serverId),
+      'btwaf' => BaotaWafPage(serverId: widget.serverId),
+      'tamper_proof' => BaotaTamperPluginPage(serverId: widget.serverId),
+      'syssafe' => BaotaSysSafePluginPage(serverId: widget.serverId),
+      'fail2ban' => BaotaFail2banPluginPage(serverId: widget.serverId),
+      _ => null,
+    };
+    if (page == null) return;
     Navigator.of(context).push(
-      CupertinoPageRoute<void>(
-        builder: (_) => BaotaWafPage(serverId: widget.serverId),
-      ),
+      CupertinoPageRoute<void>(builder: (_) => page),
     );
   }
 
@@ -84,17 +107,16 @@ class _BaotaPluginCenterPageState extends ConsumerState<BaotaPluginCenterPage> {
     final async = ref.watch(baotaPluginCatalogProvider(widget.serverId));
     return FrostedScaffold(
       title: l10n.baota_pluginCenterTitle,
-      trailingBuilder: (isDark, isOverlapping) => FrostedOverlayMenuButton(
-        label: l10n.serverDetail_menu,
-        isDark: isDark,
-        isOverlapping: isOverlapping,
-        items: [
-          FrostedMenuItem(
-            text: l10n.common_refresh,
-            icon: TablerIcons.refresh,
-            action: _refresh,
-          ),
-        ],
+      trailingBuilder: (isDark, isOverlapping) => Semantics(
+        button: true,
+        label: l10n.common_refresh,
+        child: FrostedActionButton(
+          text: '',
+          icon: TablerIcons.refresh,
+          isDark: isDark,
+          isOverlapping: isOverlapping,
+          onTap: _refresh,
+        ),
       ),
       body: CustomScrollView(
         physics: const AlwaysScrollableScrollPhysics(
@@ -110,7 +132,7 @@ class _BaotaPluginCenterPageState extends ConsumerState<BaotaPluginCenterPage> {
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
             sliver: async.when(
               loading: () => const PanelListSkeletonSliver(
-                itemCount: 5,
+                itemCount: 6,
                 itemHeight: 88,
                 padding: EdgeInsets.zero,
               ),
@@ -139,15 +161,17 @@ class _BaotaPluginCenterPageState extends ConsumerState<BaotaPluginCenterPage> {
                       child: _PluginCard(
                         entry: entry,
                         busy: _busyPlugin == entry.spec.id,
+                        busyLabel: _busyPlugin == entry.spec.id
+                            ? _busyOp
+                            : null,
                         title: _titleFor(context, entry.spec),
                         subtitle: _subtitleFor(context, entry.spec),
-                        onInstall: entry.info != null && entry.info!.canInstall
-                            ? () => _install(entry.spec, entry.info!)
+                        onUninstall: entry.info?.installed == true
+                            ? () => _uninstall(entry.spec, entry.info!)
                             : null,
-                        installEnabled: _busyPlugin == null,
+                        actionsEnabled: _busyPlugin == null,
                         onOpen:
-                            entry.info?.installed == true &&
-                                entry.spec.id == 'btwaf'
+                            entry.info?.installed == true
                             ? () => _open(entry.spec)
                             : null,
                         onRetry: entry.error != null
@@ -173,7 +197,7 @@ class _BaotaPluginCenterPageState extends ConsumerState<BaotaPluginCenterPage> {
       'btwaf' => l10n.baota_wafTitle,
       'tamper_proof' => l10n.baota_pluginTamper,
       'syssafe' => l10n.baota_pluginSyssafe,
-      'openclaw' => l10n.baota_pluginOpenclaw,
+      'fail2ban' => l10n.baota_pluginFail2banTitle,
       _ => spec.id,
     };
   }
@@ -185,7 +209,7 @@ class _BaotaPluginCenterPageState extends ConsumerState<BaotaPluginCenterPage> {
       'btwaf' => l10n.baota_wafSubtitle,
       'tamper_proof' => l10n.baota_pluginTamperSubtitle,
       'syssafe' => l10n.baota_pluginSyssafeSubtitle,
-      'openclaw' => l10n.baota_pluginOpenclawSubtitle,
+      'fail2ban' => l10n.baota_pluginFail2banSubtitle,
       _ => '',
     };
   }
@@ -292,20 +316,24 @@ class _PluginCard extends StatelessWidget {
   const _PluginCard({
     required this.entry,
     required this.busy,
+    required this.busyLabel,
     required this.title,
     required this.subtitle,
-    required this.onInstall,
-    required this.installEnabled,
+    required this.onUninstall,
+    required this.actionsEnabled,
     required this.onOpen,
     required this.onRetry,
   });
 
   final BaotaPluginCatalogEntry entry;
+
+  /// 卸载请求进行中的插件；此时按钮显示转圈。
   final bool busy;
+  final String? busyLabel;
   final String title;
   final String subtitle;
-  final VoidCallback? onInstall;
-  final bool installEnabled;
+  final VoidCallback? onUninstall;
+  final bool actionsEnabled;
   final VoidCallback? onOpen;
   final VoidCallback? onRetry;
 
@@ -319,9 +347,10 @@ class _PluginCard extends StatelessWidget {
     final version = installed
         ? (info?.installedVersion ?? '')
         : (info?.availableVersion ?? '');
+    final canOpen = installed && onOpen != null;
     return PanelListCard(
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-      onTap: onOpen,
+      onTap: canOpen ? onOpen : null,
       child: Column(
         children: [
           Row(
@@ -383,34 +412,42 @@ class _PluginCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   _footerText(context, installed, version),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 11,
                     color: AppColors.tertiaryLabel(context),
                   ),
                 ),
               ),
-              if (onInstall != null)
-                _CardAction(
-                  label: busy
-                      ? l10n.baota_pluginInstalling
-                      : l10n.baota_pluginInstall,
-                  filled: true,
-                  enabled: installEnabled && !busy,
-                  loading: busy,
-                  onTap: onInstall,
-                )
-              else if (onRetry != null)
+              if (onRetry != null)
                 _CardAction(
                   label: l10n.common_retry,
                   filled: false,
                   onTap: onRetry!,
-                )
-              else if (onOpen != null)
-                Icon(
-                  TablerIcons.chevron_right,
-                  size: 18,
-                  color: AppColors.tertiaryLabel(context),
                 ),
+              if (canOpen) ...[
+                if (onRetry != null) const SizedBox(width: 6),
+                _CardAction(
+                  label: l10n.baota_pluginOpen,
+                  filled: true,
+                  enabled: actionsEnabled && !busy,
+                  onTap: onOpen,
+                ),
+              ],
+              if (onUninstall != null) ...[
+                const SizedBox(width: 6),
+                _CardAction(
+                  label: busy && busyLabel == 'uninstall'
+                      ? l10n.baota_pluginUninstalling
+                      : l10n.baota_pluginUninstall,
+                  filled: false,
+                  destructive: true,
+                  enabled: actionsEnabled && !busy,
+                  loading: busy && busyLabel == 'uninstall',
+                  onTap: onUninstall,
+                ),
+              ],
             ],
           ),
         ],
@@ -420,10 +457,14 @@ class _PluginCard extends StatelessWidget {
 
   String _footerText(BuildContext context, bool installed, String version) {
     final l10n = context.l10n;
-    if (entry.error != null) return l10n.baota_pluginCheckFailed;
+    if (entry.error != null) {
+      final detail = entry.error.toString().trim();
+      return detail.isEmpty
+          ? l10n.baota_pluginCheckFailed
+          : '${l10n.baota_pluginCheckFailed} · $detail';
+    }
     if (entry.info == null) return l10n.baota_pluginUnavailable;
     if (installed) {
-      if (entry.spec.id != 'btwaf') return l10n.baota_pluginAdapting;
       return version.isEmpty
           ? l10n.baota_pluginInstalled
           : '${l10n.baota_pluginVersion} $version';
@@ -441,6 +482,7 @@ class _CardAction extends StatelessWidget {
     required this.onTap,
     this.enabled = true,
     this.loading = false,
+    this.destructive = false,
   });
 
   final String label;
@@ -448,10 +490,13 @@ class _CardAction extends StatelessWidget {
   final VoidCallback? onTap;
   final bool enabled;
   final bool loading;
+  final bool destructive;
 
   @override
   Widget build(BuildContext context) {
-    final accent = CupertinoColors.activeBlue.resolveFrom(context);
+    final accent = destructive
+        ? CupertinoColors.systemRed.resolveFrom(context)
+        : CupertinoColors.activeBlue.resolveFrom(context);
     return CupertinoButton(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       minimumSize: Size.zero,
@@ -462,12 +507,14 @@ class _CardAction extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (loading) ...[
-            const SizedBox(
+            SizedBox(
               width: 11,
               height: 11,
               child: CupertinoActivityIndicator(
                 radius: 5.5,
-                color: CupertinoColors.white,
+                color: filled
+                    ? CupertinoColors.white
+                    : AppColors.secondaryLabel(context),
               ),
             ),
             const SizedBox(width: 6),

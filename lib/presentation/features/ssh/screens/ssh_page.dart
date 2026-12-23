@@ -890,9 +890,9 @@ class _SshSessionTabState extends ConsumerState<_SshSessionTab> {
       if (!mounted || !widget.active) return;
 
       final channel = await ProcessApi.connectProcessWebSocket(
-        baseUrl: server.baseUrl.toString(),
+        baseUrl: server.onePanelBaseUrl.toString(),
         apiKey: apiKey,
-        allowInsecureConnections: server.allowInsecureConnections,
+        allowInsecureConnections: server.onePanelAllowInsecureConnections,
         operateNode: null,
       );
       if (!mounted || !widget.active) {
