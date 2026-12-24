@@ -22,7 +22,7 @@ Flutter 官方尚未支持鸿蒙。当前可行路线是使用 OpenHarmony SIG �
 4. `build_mode` 可选 `debug` / `release`。
 5. 构建完成后下载 `harmonyos-<mode>-hap` 工件；材料齐全时同时包含
    `RuiPanel-<version>-ohos-signed.hap`，未配置签名时则是
-   `RuiPanel-<version>-ohos-unsigned.hap`（当前版本为 `1.3.0-beta.14`）。
+   `RuiPanel-<version>-ohos-unsigned.hap`（当前版本为 `1.3.0-beta.15`）。
 
 工作流会：
 
@@ -33,7 +33,7 @@ Flutter 官方尚未支持鸿蒙。当前可行路线是使用 OpenHarmony SIG �
 - 用 `flutter create --platforms ohos` 生成 `ohos/` 工程；
 - 用 `scripts/harmonyos/brand_ohos.py` 写入 `RuiPanel` 名称、品牌图标、
   `cc.boring_lab.monodash` bundleName 与 pubspec 版本；HAP 的 `versionCode`
-  使用 `1000000 + pubspec build number`（当前 `1.3.0-beta.14+46` 对应 `1000046`），
+  使用 `1000000 + pubspec build number`（当前 `1.3.0-beta.15+47` 对应 `1000047`），
   保证覆盖安装时递增；
 - 用 OHOS 专用 fork 覆盖 `file_picker`、`flutter_secure_storage`（仅构建期）；
 - 写入 `INTERNET` 与 `ACCESS_BIOMETRIC` 权限；

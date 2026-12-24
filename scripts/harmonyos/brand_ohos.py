@@ -7,7 +7,7 @@ workflow can keep generating `ohos/` on a clean runner without committing it.
 
 Usage:
   python3 scripts/harmonyos/brand_ohos.py --root ohos \
-    --version-name 1.3.0-beta.14 --version-code 1000046
+    --version-name 1.3.0-beta.15 --version-code 1000047
 """
 
 from __future__ import annotations
