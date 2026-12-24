@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get app_title => 'RuiPanel';
+  String get app_title => 'FeatherStack';
 
   @override
   String get common_ok => 'OK';
@@ -2843,7 +2843,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings_premium_title => 'Purchases';
 
   @override
-  String get settings_premium_unlimitedTitle => 'RuiPanel Unlimited';
+  String get settings_premium_unlimitedTitle => 'FeatherStack Unlimited';
 
   @override
   String get settings_premium_unlimitedUnlocked => 'Unlimited panels unlocked';
@@ -4336,7 +4336,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settings_appLock_description =>
-      'Require a password or biometric verification before opening RuiPanel.';
+      'Require a password or biometric verification before opening FeatherStack.';
 
   @override
   String get settings_appLock_passwordLabel => 'PIN';
@@ -4403,7 +4403,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settings_appLock_disableContent =>
-      'RuiPanel will open without password or biometric verification.';
+      'FeatherStack will open without password or biometric verification.';
 
   @override
   String get settings_appLock_disableAction => 'Turn Off';
@@ -4455,10 +4455,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Update the password used to unlock the app';
 
   @override
-  String get settings_appLock_authReason => 'Unlock RuiPanel';
+  String get settings_appLock_authReason => 'Unlock FeatherStack';
 
   @override
-  String get settings_appLock_unlockTitle => 'RuiPanel is locked';
+  String get settings_appLock_unlockTitle => 'FeatherStack is locked';
 
   @override
   String get settings_appLock_unlockSubtitle =>
@@ -4501,7 +4501,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String settings_appLock_enableBiometricSheetSubtitle(String method) {
-    return 'You can unlock RuiPanel with $method after entering your PIN once.';
+    return 'You can unlock FeatherStack with $method after entering your PIN once.';
   }
 
   @override
@@ -4552,14 +4552,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settings_help_openSourceSubtitle =>
-      'View the RuiPanel GitHub repository';
+      'View the FeatherStack GitHub repository';
 
   @override
-  String get settings_openSource_projectTitle => 'RuiPanel is open source';
+  String get settings_openSource_projectTitle => 'FeatherStack is open source';
 
   @override
   String get settings_openSource_projectContent =>
-      'RuiPanel source code is hosted on GitHub. You can inspect the code, submit issues, or help improve this third-party mobile management client for 1Panel.';
+      'FeatherStack source code is hosted on GitHub. You can inspect the code, submit issues, or help improve this third-party mobile management client for 1Panel.';
 
   @override
   String get settings_openSource_openRepository => 'Open GitHub Repository';
@@ -4608,11 +4608,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'No registered license data is available.';
 
   @override
-  String get settings_help_aboutTitle => 'About RuiPanel';
+  String get settings_help_aboutTitle => 'About FeatherStack';
 
   @override
   String get settings_help_aboutContent =>
-      'RuiPanel is a third-party mobile management client for 1Panel, maintained by qingyu.';
+      'FeatherStack is a third-party mobile management client for 1Panel, maintained by qingyu.';
 
   @override
   String get settings_ack_title => 'Acknowledgements';
@@ -4622,11 +4622,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settings_ack_upstreamSubtitle =>
-      'RuiPanel is built on Mono Dash. Thanks to its author and contributors.';
+      'FeatherStack is built on Mono Dash. Thanks to its author and contributors.';
 
   @override
   String get settings_ack_upstreamContent =>
-      'RuiPanel (formerly FeatherStack / 羽栈) is built on Mono Dash, an open-source third-party 1Panel client. This project keeps the upstream commit history and remains licensed under GPL-3.0. RuiPanel is not an official 1Panel product.';
+      'FeatherStack (Qingyu Ops Stack) is built on Mono Dash, an open-source third-party 1Panel client. This project keeps the upstream commit history and remains licensed under GPL-3.0. FeatherStack is not an official 1Panel product.';
 
   @override
   String get settings_ack_openUpstream => 'Open upstream repository';

@@ -4,29 +4,29 @@ Language: English | [简体中文](./PRIVACY.zh-CN.md)
 
 Last updated: December 4, 2026
 
-This Privacy Policy explains how RuiPanel ("RuiPanel", "the App", "we", "us", or "our") handles information when you use the App.
+This Privacy Policy explains how FeatherStack ("FeatherStack", "the App", "we", "us", or "our") handles information when you use the App.
 
-RuiPanel is a third-party mobile management client for 1Panel and Baota / aaPanel. It is not an official 1Panel or Baota product and is not affiliated with either vendor.
+FeatherStack is a third-party mobile management client for 1Panel and Baota / aaPanel. It is not an official 1Panel or Baota product and is not affiliated with either vendor.
 
 This document is provided for transparency and for use as a public privacy policy URL, including on GitHub, the App Store, and Google Play. It is not legal advice.
 
 ## Summary
 
-RuiPanel does not operate any backend server for user accounts, analytics, behavior tracking, logs, or panel data. We do not collect, record, or analyze your in-app behavior.
+FeatherStack does not operate any backend server for user accounts, analytics, behavior tracking, logs, or panel data. We do not collect, record, or analyze your in-app behavior.
 
 Your server list, app settings, and panel connection information are stored locally on your device. Your operations are performed from your device to the 1Panel or Baota servers that you configure.
 
-RuiPanel does not include accounts, in-app purchases, subscriptions, or activation codes in this build. No RevenueCat or payment SDK is bundled.
+FeatherStack does not include accounts, in-app purchases, subscriptions, or activation codes in this build. No RevenueCat or payment SDK is bundled.
 
 ## No Analytics or Tracking
 
-RuiPanel does not include a RuiPanel-operated analytics service, tracking SDK, advertising SDK, behavior logging backend, or crash-report collection backend.
+FeatherStack does not include a FeatherStack-operated analytics service, tracking SDK, advertising SDK, behavior logging backend, or crash-report collection backend.
 
 We do not record what panels you add, what pages you open, what operations you perform, what commands you run, what files you view, or how often you use the App.
 
 ## Developer and Privacy Contact
 
-The developer and maintainer contact for RuiPanel is the RuiPanel project maintainer through the GitHub repository:
+The developer and maintainer contact for FeatherStack is the FeatherStack project maintainer through the GitHub repository:
 
 https://github.com/qingyu-org/Stack/issues
 
@@ -36,7 +36,7 @@ https://github.com/qingyu-org/Stack/issues
 
 ## Information We Handle
 
-Depending on how you use the App, RuiPanel may access or store the following information locally on your device, or transmit it directly from your device to the 1Panel or Baota server that you configure. We do not receive this information on our own servers.
+Depending on how you use the App, FeatherStack may access or store the following information locally on your device, or transmit it directly from your device to the 1Panel or Baota server that you configure. We do not receive this information on our own servers.
 
 ### Panel connection information
 
@@ -50,13 +50,13 @@ When you add a 1Panel or Baota server, the App may store:
 - Creation time, last used time, and local ordering information
 - Custom request headers if you configure them
 
-This information is stored locally on your device so the App can reconnect to your panels. It is not uploaded to a RuiPanel backend.
+This information is stored locally on your device so the App can reconnect to your panels. It is not uploaded to a FeatherStack backend.
 
 ### API keys and authentication data
 
 The App stores 1Panel and Baota API keys locally using the operating system's secure storage where available. Requests are signed locally on your device. The App uses the API key to sign requests to your configured panel server.
 
-RuiPanel does not send your 1Panel or Baota API keys to any RuiPanel backend.
+FeatherStack does not send your 1Panel or Baota API keys to any FeatherStack backend.
 
 ### Server and panel data
 
@@ -68,7 +68,7 @@ When you connect to a 1Panel or Baota instance, the App may display or transmit 
 - Terminal input and terminal output when you use terminal features
 - Operation results and error messages returned by your panel
 
-This data is exchanged directly between your device and the 1Panel server that you configure. RuiPanel does not provide or control that server, and we do not collect this data.
+This data is exchanged directly between your device and the 1Panel server that you configure. FeatherStack does not provide or control that server, and we do not collect this data.
 
 ### Files, photos, and documents
 
@@ -82,7 +82,7 @@ On platforms that require permission, the App may request local network access s
 
 ### Purchases
 
-This build does not contain in-app purchases, subscriptions, or entitlement checks. RuiPanel does not contact Apple, Google Play, or RevenueCat for purchase processing.
+This build does not contain in-app purchases, subscriptions, or entitlement checks. FeatherStack does not contact Apple, Google Play, or RevenueCat for purchase processing.
 
 ### Device and app information
 
@@ -94,7 +94,7 @@ The App may create local debug or diagnostic logs while running. These logs stay
 
 ## How the App Processes Information
 
-RuiPanel processes information locally on your device to:
+FeatherStack processes information locally on your device to:
 
 - Connect to and manage the 1Panel and Baota servers you configure
 - Store your local app settings and server list
@@ -102,11 +102,11 @@ RuiPanel processes information locally on your device to:
 - Upload, download, view, edit, or share files when you request those actions
 - Display server status, logs, terminal sessions, websites, databases, containers, and other panel resources
 
-We do not operate a RuiPanel backend that receives your server list, API keys, panel data, operation history, terminal input, logs, files, analytics events, or usage behavior.
+We do not operate a FeatherStack backend that receives your server list, API keys, panel data, operation history, terminal input, logs, files, analytics events, or usage behavior.
 
 ## How Information Is Shared
 
-RuiPanel does not sell your personal information and does not share your panel data with a RuiPanel backend.
+FeatherStack does not sell your personal information and does not share your panel data with a FeatherStack backend.
 
 Information may leave your device only in the following situations:
 
@@ -117,15 +117,15 @@ Because we do not operate a backend for App usage data, we generally do not have
 
 ## Local Storage and Security
 
-RuiPanel stores panel connection data and app preferences locally on your device. API keys are stored using secure system storage where available. We do not copy this local data to a RuiPanel backend.
+FeatherStack stores panel connection data and app preferences locally on your device. API keys are stored using secure system storage where available. We do not copy this local data to a FeatherStack backend.
 
 You are responsible for protecting access to your device, your 1Panel servers, and your API keys. You should use HTTPS whenever possible and only enable insecure/self-signed certificate connections for servers you trust.
 
-No method of storage or transmission is completely secure. Because RuiPanel connects directly to servers you configure, the security of your data also depends on your server configuration, network environment, certificate setup, and 1Panel access controls.
+No method of storage or transmission is completely secure. Because FeatherStack connects directly to servers you configure, the security of your data also depends on your server configuration, network environment, certificate setup, and 1Panel access controls.
 
 ## Data Retention
 
-RuiPanel keeps locally stored information on your device until you delete it, remove a server from the App, clear local data, uninstall the App, or your operating system removes the data.
+FeatherStack keeps locally stored information on your device until you delete it, remove a server from the App, clear local data, uninstall the App, or your operating system removes the data.
 
 Downloaded files remain on your device until you delete them. Files and logs stored on your 1Panel server are controlled by that server and by your own server retention settings.
 
@@ -135,11 +135,11 @@ You can delete locally stored panel connection information by removing the serve
 
 You can delete downloaded files from your device using the App's download management features or your operating system's file management tools.
 
-To delete data stored on a 1Panel server, use 1Panel, RuiPanel features that operate on that server, or your server administration tools. RuiPanel does not control server-side retention for 1Panel instances that you operate or connect to.
+To delete data stored on a 1Panel server, use 1Panel, FeatherStack features that operate on that server, or your server administration tools. FeatherStack does not control server-side retention for 1Panel instances that you operate or connect to.
 
 ## Third-Party Services
 
-RuiPanel may interact with third-party services or components, including:
+FeatherStack may interact with third-party services or components, including:
 
 - 1Panel servers configured by you
 - GitHub Releases, when the App checks for updates (a request to the public releases endpoint; no panel data is sent)
@@ -149,18 +149,18 @@ These services may process data under their own privacy policies.
 
 ## Children's Privacy
 
-RuiPanel is intended for server administration and is not directed to children. We do not knowingly collect personal information from children.
+FeatherStack is intended for server administration and is not directed to children. We do not knowingly collect personal information from children.
 
 ## International Use
 
-You may use RuiPanel to connect to servers in different countries or regions. Information transmitted to your configured 1Panel server will be processed wherever that server is hosted.
+You may use FeatherStack to connect to servers in different countries or regions. Information transmitted to your configured 1Panel server will be processed wherever that server is hosted.
 
 ## Changes to This Policy
 
-We may update this Privacy Policy from time to time. Changes will be posted in this repository or another public location used by RuiPanel. The "Last updated" date will be updated when material changes are made.
+We may update this Privacy Policy from time to time. Changes will be posted in this repository or another public location used by FeatherStack. The "Last updated" date will be updated when material changes are made.
 
 ## Contact
 
-For privacy questions, open an issue in the RuiPanel GitHub repository:
+For privacy questions, open an issue in the FeatherStack GitHub repository:
 
 https://github.com/qingyu-org/Stack/issues

@@ -215,7 +215,7 @@ class AppUpdateService {
                receiveTimeout: const Duration(seconds: 15),
                headers: {
                  'Accept': 'application/vnd.github+json',
-                 'User-Agent': 'RuiPanel-Update',
+                 'User-Agent': 'FeatherStack-Update',
                },
              ),
            );

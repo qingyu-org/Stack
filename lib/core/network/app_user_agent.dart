@@ -7,9 +7,9 @@ import '../platform/app_platform.dart';
 class AppUserAgent {
   AppUserAgent._();
 
-  static const productToken = 'RuiPanel';
-  static const widgetProductToken = 'RuiPanel-Widget';
-  static const displayName = 'RuiPanel';
+  static const productToken = 'FeatherStack';
+  static const widgetProductToken = 'FeatherStack-Widget';
+  static const displayName = 'FeatherStack';
   static const _fallbackVersion = '1.0.0';
 
   static Future<String>? _cached;

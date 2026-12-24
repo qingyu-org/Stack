@@ -59,7 +59,7 @@ class DioAppUpdateDownloader implements AppUpdateDownloader {
               connectTimeout: const Duration(seconds: 15),
               headers: const {
                 'Accept': 'application/octet-stream',
-                'User-Agent': 'RuiPanel-Update',
+                'User-Agent': 'FeatherStack-Update',
               },
             ),
           );
@@ -87,7 +87,7 @@ class DioAppUpdateDownloader implements AppUpdateDownloader {
     }
     var safeName = asset.name.replaceAll(RegExp(r'[^A-Za-z0-9._-]'), '_');
     safeName = safeName.replaceAll(RegExp(r'^\.+'), '');
-    if (safeName.isEmpty) safeName = 'RuiPanel-update.apk';
+    if (safeName.isEmpty) safeName = 'FeatherStack-update.apk';
     if (!safeName.toLowerCase().endsWith('.apk')) safeName = '$safeName.apk';
     return '${updateDir.path}/$safeName';
   }

@@ -1,11 +1,11 @@
 {
-    "name": "RuiPanel",
-    "short_name": "RuiPanel",
+    "name": "FeatherStack",
+    "short_name": "FeatherStack",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#FFFFFF",
-    "theme_color": "#F2522E",
-    "description": "RuiPanel is a third-party mobile client for 1Panel.",
+    "theme_color": "#0E4A3A",
+    "description": "FeatherStack is a third-party mobile client for 1Panel.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

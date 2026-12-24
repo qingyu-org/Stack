@@ -212,12 +212,12 @@ jobs:
           cp scripts/harmonyos/pubspec_overrides.yaml pubspec_overrides.yaml
           flutter pub get
 
-      - name: Apply RuiPanel branding
+      - name: Apply FeatherStack branding
         run: |
           # flutter create derives the bundleName and label from the Dart
           # package name, and ships the template Flutter icon. Apply the
           # product name, localized label, brand icon and the stable
-          # RuiPanel bundleName here.
+          # channel bundleName here (changing it would split HAP upgrades).
           python3 scripts/harmonyos/brand_ohos.py \
             --root ohos \
             --bundle "$BUNDLE_NAME" \
@@ -318,8 +318,8 @@ jobs:
             echo "HAP bundleName does not match $BUNDLE_NAME" >&2
             exit 1
           }
-          unzip -p "$hap" resources.index | strings | grep -q 'RuiPanel' || {
-            echo "HAP does not contain the RuiPanel label" >&2
+          unzip -p "$hap" resources.index | strings | grep -q 'FeatherStack' || {
+            echo "HAP does not contain the FeatherStack label" >&2
             exit 1
           }
 
@@ -403,7 +403,7 @@ jobs:
             exit 1
           fi
           mkdir -p dist
-          target="dist/RuiPanel-${VERSION_NAME}-ohos-${kind}.hap"
+          target="dist/FeatherStack-${VERSION_NAME}-ohos-${kind}.hap"
           cp "$hap" "$target"
           ls -lh "$target"
 

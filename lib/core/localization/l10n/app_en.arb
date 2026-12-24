@@ -1,7 +1,7 @@
 {
   "@@locale": "en",
   "@@last_modified": "2026-05-07T00:00:00+08:00",
-  "app_title": "RuiPanel",
+  "app_title": "FeatherStack",
   "@app_title": {
     "description": "Application title shown by the Flutter app."
   },
@@ -4027,7 +4027,7 @@
   "@settings_premium_title": {
     "description": "Settings section title for purchases."
   },
-  "settings_premium_unlimitedTitle": "RuiPanel Unlimited",
+  "settings_premium_unlimitedTitle": "FeatherStack Unlimited",
   "@settings_premium_unlimitedTitle": {
     "description": "Title for the unlimited purchase entry."
   },
@@ -6058,7 +6058,7 @@
   "@settings_appLock_pageTitle": {
     "description": "Navigation title for the app lock settings page."
   },
-  "settings_appLock_description": "Require a password or biometric verification before opening RuiPanel.",
+  "settings_appLock_description": "Require a password or biometric verification before opening FeatherStack.",
   "@settings_appLock_description": {
     "description": "Description for enabling app lock."
   },
@@ -6142,7 +6142,7 @@
   "@settings_appLock_disableTitle": {
     "description": "Dialog title for disabling app lock."
   },
-  "settings_appLock_disableContent": "RuiPanel will open without password or biometric verification.",
+  "settings_appLock_disableContent": "FeatherStack will open without password or biometric verification.",
   "@settings_appLock_disableContent": {
     "description": "Dialog content for disabling app lock."
   },
@@ -6206,11 +6206,11 @@
   "@settings_appLock_changePasswordSubtitle": {
     "description": "Settings row subtitle for changing app lock password."
   },
-  "settings_appLock_authReason": "Unlock RuiPanel",
+  "settings_appLock_authReason": "Unlock FeatherStack",
   "@settings_appLock_authReason": {
     "description": "Reason shown in the system biometric prompt."
   },
-  "settings_appLock_unlockTitle": "RuiPanel is locked",
+  "settings_appLock_unlockTitle": "FeatherStack is locked",
   "@settings_appLock_unlockTitle": {
     "description": "Title on the app lock screen."
   },
@@ -6263,7 +6263,7 @@
       }
     }
   },
-  "settings_appLock_enableBiometricSheetSubtitle": "You can unlock RuiPanel with {method} after entering your PIN once.",
+  "settings_appLock_enableBiometricSheetSubtitle": "You can unlock FeatherStack with {method} after entering your PIN once.",
   "@settings_appLock_enableBiometricSheetSubtitle": {
     "description": "Subtitle for choosing whether to enable biometric unlock after setting PIN.",
     "placeholders": {
@@ -6326,27 +6326,27 @@
   },
   "settings_help_openSourceTitle": "Source Code",
   "@settings_help_openSourceTitle": {
-    "description": "Settings row title for the RuiPanel source repository."
+    "description": "Settings row title for the FeatherStack source repository."
   },
-  "settings_help_openSourceSubtitle": "View the RuiPanel GitHub repository",
+  "settings_help_openSourceSubtitle": "View the FeatherStack GitHub repository",
   "@settings_help_openSourceSubtitle": {
-    "description": "Settings row subtitle for the RuiPanel source repository."
+    "description": "Settings row subtitle for the FeatherStack source repository."
   },
-  "settings_openSource_projectTitle": "RuiPanel is open source",
+  "settings_openSource_projectTitle": "FeatherStack is open source",
   "@settings_openSource_projectTitle": {
     "description": "Open source project sheet card title."
   },
-  "settings_openSource_projectContent": "RuiPanel source code is hosted on GitHub. You can inspect the code, submit issues, or help improve this third-party mobile management client for 1Panel.",
+  "settings_openSource_projectContent": "FeatherStack source code is hosted on GitHub. You can inspect the code, submit issues, or help improve this third-party mobile management client for 1Panel.",
   "@settings_openSource_projectContent": {
     "description": "Open source project sheet content."
   },
   "settings_openSource_openRepository": "Open GitHub Repository",
   "@settings_openSource_openRepository": {
-    "description": "Button label for opening the RuiPanel source repository."
+    "description": "Button label for opening the FeatherStack source repository."
   },
   "settings_openSource_copyRepositoryUrl": "Copy Repository Link",
   "@settings_openSource_copyRepositoryUrl": {
-    "description": "Button label for copying the RuiPanel source repository URL."
+    "description": "Button label for copying the FeatherStack source repository URL."
   },
   "settings_help_licensesTitle": "Open Source Licenses",
   "@settings_help_licensesTitle": {
@@ -6407,11 +6407,11 @@
   "@settings_licenses_emptySubtitle": {
     "description": "Empty state subtitle for the open source licenses page."
   },
-  "settings_help_aboutTitle": "About RuiPanel",
+  "settings_help_aboutTitle": "About FeatherStack",
   "@settings_help_aboutTitle": {
     "description": "Help entry title for about dialog."
   },
-  "settings_help_aboutContent": "RuiPanel is a third-party mobile management client for 1Panel, maintained by qingyu.",
+  "settings_help_aboutContent": "FeatherStack is a third-party mobile management client for 1Panel, maintained by qingyu.",
   "settings_ack_title": "Acknowledgements",
   "@settings_ack_title": {
     "description": "Acknowledgements section title."
@@ -6420,11 +6420,11 @@
   "@settings_ack_upstreamTitle": {
     "description": "Acknowledgement row title for the upstream project."
   },
-  "settings_ack_upstreamSubtitle": "RuiPanel is built on Mono Dash. Thanks to its author and contributors.",
+  "settings_ack_upstreamSubtitle": "FeatherStack is built on Mono Dash. Thanks to its author and contributors.",
   "@settings_ack_upstreamSubtitle": {
     "description": "Acknowledgement row subtitle for the upstream project."
   },
-  "settings_ack_upstreamContent": "RuiPanel (formerly FeatherStack / 羽栈) is built on Mono Dash, an open-source third-party 1Panel client. This project keeps the upstream commit history and remains licensed under GPL-3.0. RuiPanel is not an official 1Panel product.",
+  "settings_ack_upstreamContent": "FeatherStack (Qingyu Ops Stack) is built on Mono Dash, an open-source third-party 1Panel client. This project keeps the upstream commit history and remains licensed under GPL-3.0. FeatherStack is not an official 1Panel product.",
   "@settings_ack_upstreamContent": {
     "description": "Acknowledgement sheet content for the upstream project."
   },

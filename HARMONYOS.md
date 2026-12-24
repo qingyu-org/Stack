@@ -21,8 +21,8 @@ Flutter 官方尚未支持鸿蒙。当前可行路线是使用 OpenHarmony SIG �
 3. `flutter_ref` 默认 `oh-3.44.9-release`（Flutter 3.44.9 + OHOS 适配，Dart 3.12）。
 4. `build_mode` 可选 `debug` / `release`。
 5. 构建完成后下载 `harmonyos-<mode>-hap` 工件；材料齐全时同时包含
-   `RuiPanel-<version>-ohos-signed.hap`，未配置签名时则是
-   `RuiPanel-<version>-ohos-unsigned.hap`（当前版本为 `1.3.0-beta.15`）。
+   `FeatherStack-<version>-ohos-signed.hap`，未配置签名时则是
+   `FeatherStack-<version>-ohos-unsigned.hap`。
 
 工作流会：
 
@@ -31,10 +31,9 @@ Flutter 官方尚未支持鸿蒙。当前可行路线是使用 OpenHarmony SIG �
   对应 commit 缓存 Flutter SDK（含 Dart SDK 与工具快照），命中缓存时跳过克隆和初始化；
 - 为 `modal_bottom_sheet`、`xterm` 补 `TargetPlatform.ohos` 分支（仅构建期）；
 - 用 `flutter create --platforms ohos` 生成 `ohos/` 工程；
-- 用 `scripts/harmonyos/brand_ohos.py` 写入 `RuiPanel` 名称、品牌图标、
+- 用 `scripts/harmonyos/brand_ohos.py` 写入 FeatherStack / 羽栈名称、品牌图标、
   `cc.boring_lab.monodash` bundleName 与 pubspec 版本；HAP 的 `versionCode`
-  使用 `1000000 + pubspec build number`（当前 `1.3.0-beta.15+47` 对应 `1000047`），
-  保证覆盖安装时递增；
+  使用 `1000000 + pubspec build number`，保证覆盖安装时递增；
 - 用 OHOS 专用 fork 覆盖 `file_picker`、`flutter_secure_storage`（仅构建期）；
 - 写入 `INTERNET` 与 `ACCESS_BIOMETRIC` 权限；
 - 执行一次 `flutter build hap --no-codesign` 产出 unsigned HAP（避免重复执行 hvigor 打包）；
@@ -103,7 +102,7 @@ keytool -genkeypair \
   -alias featherstack \
   -keyalg EC -groupname secp256r1 -sigalg SHA256withECDSA \
   -validity 9125 \
-  -dname "CN=RuiPanel, O=qingyu, C=CN" \
+  -dname "CN=FeatherStack, O=qingyu, C=CN" \
   -keystore harmony.p12 -storetype PKCS12 \
   -storepass '你的密钥库口令' -keypass '你的密钥口令'
 

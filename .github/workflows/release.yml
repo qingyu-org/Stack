@@ -143,7 +143,7 @@ jobs:
 
       - name: Verify APK signatures
         env:
-          # Stable release certificate SHA-256 (legacy CN=FeatherStack). Pinning the
+          # Stable FeatherStack release certificate SHA-256. Pinning the
           # fingerprint (not just CN=FeatherStack) prevents a different
           # keystore with the same subject from silently breaking updates.
           EXPECTED_CERT_SHA256: "27d93933cf183386071af4441ad750def4c1f9a28d2b7623f5ee961fed4b5b33"
@@ -164,7 +164,7 @@ jobs:
             fi
             SEEN_CERT_SHA256="$(sed -n 's/.*certificate SHA-256 digest:[[:space:]]*//p' /tmp/apk-certs.txt | head -n 1 | tr -d ':' | tr 'A-F' 'a-f' | tr -d '[:space:]')"
             if [ "$SEEN_CERT_SHA256" != "$EXPECTED_CERT_SHA256" ]; then
-              echo "::error::APK signing certificate fingerprint does not match the stable release keystore"
+              echo "::error::APK signing certificate fingerprint does not match the stable FeatherStack keystore"
               cat /tmp/apk-certs.txt
               exit 1
             fi
@@ -190,8 +190,8 @@ jobs:
             echo "::error::APK versionCode does not match pubspec ($VERSION_CODE)"
             exit 1
           }
-          echo "$BADGING" | grep -q "application-label:'RuiPanel'" || {
-            echo "::error::APK application label is not RuiPanel"
+          echo "$BADGING" | grep -q "application-label:'FeatherStack'" || {
+            echo "::error::APK application label is not FeatherStack"
             exit 1
           }
 
@@ -205,15 +205,15 @@ jobs:
         run: |
           mkdir -p dist
           cp build/app/outputs/flutter-apk/app-release.apk \
-            "dist/RuiPanel-${VERSION_NAME}-universal.apk"
+            "dist/FeatherStack-${VERSION_NAME}-universal.apk"
           for abi in arm64-v8a armeabi-v7a x86_64; do
             src="build/app/outputs/flutter-apk/app-${abi}-release.apk"
             if [ -f "$src" ]; then
-              cp "$src" "dist/RuiPanel-${VERSION_NAME}-${abi}.apk"
+              cp "$src" "dist/FeatherStack-${VERSION_NAME}-${abi}.apk"
             fi
           done
           cp build/app/outputs/bundle/release/app-release.aab \
-            "dist/RuiPanel-${VERSION_NAME}.aab"
+            "dist/FeatherStack-${VERSION_NAME}.aab"
           ls -lh dist
 
       - name: Upload Android artifacts
@@ -278,7 +278,7 @@ jobs:
 #           mkdir -p dist/Payload
 #           cp -R build/ios/iphoneos/Runner.app dist/Payload/
 #           cd dist
-#           zip -qry "RuiPanel-${VERSION_NAME}-ios-unsigned.ipa" Payload
+#           zip -qry "FeatherStack-${VERSION_NAME}-ios-unsigned.ipa" Payload
 #           rm -rf Payload
 #           ls -lh
 #
@@ -331,11 +331,11 @@ jobs:
 #       - name: Package zip
 #         shell: pwsh
 #         run: |
-#           $exe = Get-ChildItem build\windows -Recurse -Filter RuiPanel.exe | Select-Object -First 1
-#           if (-not $exe) { throw "RuiPanel.exe not found" }
+#           $exe = Get-ChildItem build\windows -Recurse -Filter FeatherStack.exe | Select-Object -First 1
+#           if (-not $exe) { throw "FeatherStack.exe not found" }
 #           $dir = $exe.Directory.FullName
 #           New-Item -ItemType Directory -Force dist | Out-Null
-#           Compress-Archive -Path "$dir\*" -DestinationPath "dist\RuiPanel-$env:VERSION_NAME-windows-x64.zip" -Force
+#           Compress-Archive -Path "$dir\*" -DestinationPath "dist\FeatherStack-$env:VERSION_NAME-windows-x64.zip" -Force
 #           Get-ChildItem dist
 #
 #       - name: Upload Windows artifact
@@ -394,7 +394,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ env.RELEASE_TAG }}
-          name: RuiPanel ${{ env.RELEASE_TAG }}
+          name: FeatherStack ${{ env.RELEASE_TAG }}
           generate_release_notes: true
           # Tags with a prerelease suffix (v1.3.0-beta.1) publish as a GitHub
           # pre-release and never become the latest stable release.

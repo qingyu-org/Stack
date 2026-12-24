@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply RuiPanel branding to the OHOS project generated in CI.
+"""Apply FeatherStack branding to the OHOS project generated in CI.
 
 The OHOS Flutter fork generates a project from the Dart package name,
 which leaks into the launcher label and uses the template Flutter icon. This script rewrites only the generated resource files, so the
@@ -7,7 +7,7 @@ workflow can keep generating `ohos/` on a clean runner without committing it.
 
 Usage:
   python3 scripts/harmonyos/brand_ohos.py --root ohos \
-    --version-name 1.3.0-beta.15 --version-code 1000047
+    --version-name 1.3.0-beta.9 --version-code 41
 """
 
 from __future__ import annotations
@@ -18,10 +18,10 @@ import re
 import shutil
 from pathlib import Path
 
-APP_NAME = "RuiPanel"
-APP_NAME_ZH = "RuiPanel"
-APP_DESC = "RuiPanel mobile server management"
-APP_DESC_ZH = "RuiPanel · 移动端服务器运维工具"
+APP_NAME = "FeatherStack"
+APP_NAME_ZH = "羽栈"
+APP_DESC = "FeatherStack mobile server management"
+APP_DESC_ZH = "羽栈 · 移动端服务器运维工具"
 DEFAULT_BUNDLE = "cc.boring_lab.monodash"
 
 STRING_VALUES = {

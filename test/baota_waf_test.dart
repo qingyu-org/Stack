@@ -212,7 +212,7 @@ void main() {
       client = BaotaClient(
         baseUrl: 'http://127.0.0.1:${server.port}',
         apiKey: 'waf-test-key',
-        userAgent: 'RuiPanel-Test',
+        userAgent: 'FeatherStack-Test',
       );
     });
 

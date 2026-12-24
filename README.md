@@ -1,8 +1,8 @@
-# RuiPanel
+# FeatherStack
 
 Language: English | [简体中文](README.zh-CN.md)
 
-**RuiPanel** (formerly **FeatherStack**, Chinese: **羽栈** / **清羽运维栈**) is an
+**FeatherStack** (Chinese: **清羽运维栈**, short name **羽栈**) is an
 open-source, third-party mobile management client for
 [1Panel](https://github.com/1Panel-dev/1Panel) and
 [Baota / aaPanel](https://www.bt.cn/).
@@ -10,7 +10,7 @@ open-source, third-party mobile management client for
 Connect to your own panels and manage daily operations from your phone with a
 focused, native interface.
 
-> RuiPanel is an independent third-party client maintained by qingyu. It is
+> FeatherStack is an independent third-party client maintained by qingyu. It is
 > not an official 1Panel or Baota product and is not affiliated with, endorsed
 > by, or sponsored by 1Panel or Baota.
 
@@ -47,7 +47,7 @@ focused, native interface.
 
 ## Open Source
 
-RuiPanel is developed as an open-source project. You can review the source
+FeatherStack is developed as an open-source project. You can review the source
 code, follow development, report issues, and contribute through this repository.
 
 - Source code: <https://github.com/qingyu-org/Stack>
@@ -56,7 +56,7 @@ code, follow development, report issues, and contribute through this repository.
 
 ## Acknowledgements
 
-RuiPanel is built on **Mono Dash**, an open-source third-party 1Panel client
+FeatherStack is built on **Mono Dash**, an open-source third-party 1Panel client
 created by its original author and contributors. We thank them for their work.
 This fork keeps the upstream commit history and remains licensed under GPL-3.0.
 The "Mono Dash" name and any upstream marks belong to their respective owners.
@@ -70,8 +70,8 @@ APIs still depends on the license and permissions of the panel you connect to.
 
 ## Privacy and Data
 
-RuiPanel stores server connection settings on your device and connects directly
-to the 1Panel or Baota servers you configure. RuiPanel does not operate a
+FeatherStack stores server connection settings on your device and connects directly
+to the 1Panel or Baota servers you configure. FeatherStack does not operate a
 backend for collecting your panel data.
 
 Read the full policies:
@@ -81,13 +81,13 @@ Read the full policies:
 
 ## Important Notice
 
-Use RuiPanel only with servers you own, administer, or are authorized to
+Use FeatherStack only with servers you own, administer, or are authorized to
 access. Server management actions can affect websites, databases, containers,
 files, backups, firewall rules, scheduled jobs, and other production resources.
 Review destructive operations carefully and keep independent backups of
 important data.
 
-RuiPanel depends on the 1Panel and Baota APIs and may not be compatible with
+FeatherStack depends on the 1Panel and Baota APIs and may not be compatible with
 every panel version, plugin, server configuration, or deployment environment.
 Baota's Panel API can change between versions; features that a panel does not
 expose are reported as unsupported.
