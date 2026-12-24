@@ -152,7 +152,10 @@ class DatabaseBackupController
     return repo.readTaskLog(taskID, latest: latest);
   }
 
-  Future<void> downloadAndShare(BackupRecordDto record) async {
+  Future<void> downloadAndShare(
+    BackupRecordDto record, {
+    void Function(int received, int total)? onReceiveProgress,
+  }) async {
     try {
       final repo = await ref.read(backupRepositoryProvider.future);
       final serverPath = await repo.downloadRecord(
@@ -174,7 +177,11 @@ class DatabaseBackupController
 
       final serverId = ref.read(activeServerIdProvider);
       final client = await ref.read(dioClientProvider(serverId).future);
-      await FileApi(client).downloadFile(path: serverPath, savePath: localPath);
+      await FileApi(client).downloadFile(
+        path: serverPath,
+        savePath: localPath,
+        onReceiveProgress: onReceiveProgress,
+      );
 
       // 校验下载完整性
       if (!await localFile.exists() || await localFile.length() == 0) {

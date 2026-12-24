@@ -1,4 +1,4 @@
-﻿# FeatherStack 图标生成脚本
+# RuiPanel 图标生成脚本
 #
 # 从矢量几何重新绘制标记，再按平台尺寸输出，避免从 1024px 位图反复缩放。
 # 运行：powershell -NoProfile -ExecutionPolicy Bypass -File tools/generate_icons.ps1

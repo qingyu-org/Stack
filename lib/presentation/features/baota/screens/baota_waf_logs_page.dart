@@ -6,6 +6,8 @@ import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import '../../../../core/localization/l10n_x.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../data/api/baota/baota_plugin_api.dart'
+    show baotaCleanInstallMessage;
 import '../../../../data/dto/baota/baota_waf_dtos.dart';
 import '../../../common/components/app_empty_state.dart';
 import '../../../common/components/frosted_scaffold.dart';
@@ -129,7 +131,7 @@ class _BaotaWafLogsPageState extends ConsumerState<BaotaWafLogsPage> {
       setState(() {
         _loading = false;
         _loadingMore = false;
-        _error = '$error';
+        _error = baotaCleanInstallMessage(error);
       });
     }
   }

@@ -106,6 +106,7 @@ class BaotaApi {
     String plugin,
     String method, [
     Map<String, Object?> params = const {},
+    bool tolerateEmpty = false,
   ]) {
     // name/s 放 query 更贴近面板实际请求；表单体仅保留业务参数。
     return _client.post(
@@ -113,6 +114,7 @@ class BaotaApi {
       {'action': 'a', ...params},
       false,
       {'name': plugin, 's': method},
+      tolerateEmpty,
     );
   }
 

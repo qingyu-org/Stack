@@ -1,6 +1,6 @@
 {
   "@@locale": "zh",
-  "app_title": "羽栈",
+  "app_title": "RuiPanel",
   "common_ok": "好",
   "common_cancel": "取消",
   "common_close": "关闭",
@@ -933,7 +933,7 @@
   "serverDetail_pruneImages": "清理镜像",
   "settings_title": "设置",
   "settings_premium_title": "内购",
-  "settings_premium_unlimitedTitle": "羽栈无限版",
+  "settings_premium_unlimitedTitle": "RuiPanel 无限版",
   "settings_premium_unlimitedUnlocked": "已解锁无限面板",
   "settings_premium_unlimitedLocked": "解锁无限面板及更多功能",
   "settings_appearance_title": "个性化",
@@ -1411,7 +1411,7 @@
   "settings_appLock_subtitleOn": "需要密码或生物识别",
   "settings_appLock_subtitleOff": "打开 App 时需要数字密码或生物识别验证",
   "settings_appLock_pageTitle": "启动保护",
-  "settings_appLock_description": "打开羽栈前需要输入密码或完成生物识别验证。",
+  "settings_appLock_description": "打开 RuiPanel 前需要输入密码或完成生物识别验证。",
   "settings_appLock_passwordLabel": "数字密码",
   "settings_appLock_passwordSwitchTitle": "密码",
   "settings_appLock_confirmPasswordLabel": "确认数字密码",
@@ -1432,7 +1432,7 @@
   "settings_appLock_wrongPassword": "密码不正确",
   "settings_appLock_enableAction": "开启启动保护",
   "settings_appLock_disableTitle": "关闭启动保护？",
-  "settings_appLock_disableContent": "关闭后，打开羽栈时不再需要密码或生物识别验证。",
+  "settings_appLock_disableContent": "关闭后，打开 RuiPanel 时不再需要密码或生物识别验证。",
   "settings_appLock_disableAction": "关闭",
   "settings_appLock_disableVerifyTitle": "输入数字密码",
   "settings_appLock_disableVerifySubtitle": "验证数字密码后才能关闭启动保护。",
@@ -1448,8 +1448,8 @@
   "settings_appLock_fingerprintTitle": "指纹解锁",
   "settings_appLock_changePassword": "修改密码",
   "settings_appLock_changePasswordSubtitle": "更新用于解锁 App 的密码",
-  "settings_appLock_authReason": "解锁羽栈",
-  "settings_appLock_unlockTitle": "羽栈已锁定",
+  "settings_appLock_authReason": "解锁 RuiPanel",
+  "settings_appLock_unlockTitle": "RuiPanel 已锁定",
   "settings_appLock_unlockSubtitle": "输入数字密码或使用生物识别继续。",
   "settings_appLock_unlockAction": "解锁",
   "settings_appLock_useBiometric": "使用生物识别",
@@ -1461,7 +1461,7 @@
   "settings_appLock_setPinSheetTitle": "设置密码",
   "settings_appLock_changePinSheetTitle": "修改密码",
   "settings_appLock_enableBiometricSheetTitle": "使用 {method}？",
-  "settings_appLock_enableBiometricSheetSubtitle": "输入一次数字密码后，可以使用 {method} 解锁羽栈。",
+  "settings_appLock_enableBiometricSheetSubtitle": "输入一次数字密码后，可以使用 {method} 解锁 RuiPanel。",
   "settings_cache_title": "缓存管理",
   "settings_cache_subtitle": "清理本机临时文件",
   "settings_help_title": "帮助与关于",
@@ -1476,9 +1476,9 @@
   "settings_help_privacyTitle": "隐私与数据",
   "settings_help_privacyContent": "面板连接信息与 API Key 仅保存在本机，不会发送到第三方服务。当前版本不包含购买、账号登录或激活。",
   "settings_help_openSourceTitle": "查看源码",
-  "settings_help_openSourceSubtitle": "查看羽栈的 GitHub 仓库",
-  "settings_openSource_projectTitle": "羽栈是开源项目",
-  "settings_openSource_projectContent": "羽栈的源代码托管在 GitHub。你可以查看代码、提交 Issue，或参与改进这个第三方 1Panel 移动管理客户端。",
+  "settings_help_openSourceSubtitle": "查看 RuiPanel 的 GitHub 仓库",
+  "settings_openSource_projectTitle": "RuiPanel 是开源项目",
+  "settings_openSource_projectContent": "RuiPanel 的源代码托管在 GitHub。你可以查看代码、提交 Issue，或参与改进这个第三方 1Panel 移动管理客户端。",
   "settings_openSource_openRepository": "打开 GitHub 仓库",
   "settings_openSource_copyRepositoryUrl": "复制仓库链接",
   "settings_help_licensesTitle": "开源许可",
@@ -1492,12 +1492,12 @@
   "settings_licenses_loading": "正在加载许可信息...",
   "settings_licenses_emptyTitle": "未找到许可信息",
   "settings_licenses_emptySubtitle": "当前没有可展示的注册许可数据。",
-  "settings_help_aboutTitle": "关于羽栈",
-  "settings_help_aboutContent": "羽栈是面向 1Panel 的第三方移动管理客户端，由 qingyu 维护。",
+  "settings_help_aboutTitle": "关于 RuiPanel",
+  "settings_help_aboutContent": "RuiPanel 是面向 1Panel 的第三方移动管理客户端，由 qingyu 维护。",
   "settings_ack_title": "致谢",
   "settings_ack_upstreamTitle": "上游项目 Mono Dash",
-  "settings_ack_upstreamSubtitle": "羽栈基于 Mono Dash 二次开发，感谢原作者与贡献者。",
-  "settings_ack_upstreamContent": "羽栈（FeatherStack / 清羽运维栈）基于 Mono Dash 开发。Mono Dash 是一个开源的 1Panel 第三方客户端，本项目保留其上游提交历史，并继续以 GPL-3.0 许可开源。羽栈不是 1Panel 官方产品。",
+  "settings_ack_upstreamSubtitle": "RuiPanel 基于 Mono Dash 二次开发，感谢原作者与贡献者。",
+  "settings_ack_upstreamContent": "RuiPanel（原羽栈 / FeatherStack）基于 Mono Dash 开发。Mono Dash 是一个开源的 1Panel 第三方客户端，本项目保留其上游提交历史，并继续以 GPL-3.0 许可开源。RuiPanel 不是 1Panel 官方产品。",
   "settings_ack_openUpstream": "查看上游仓库",
   "settings_ack_license": "GPL-3.0 开源许可",
   "settings_insecure_confirmTitle": "确认允许不安全连接？",
@@ -4385,12 +4385,28 @@
     "description": "面板接受安装请求但没有返回后台任务时的标题。"
   },
   "baota_mysqlInstallNotQueuedHint": "面板已经接受了安装请求，但没有加入后台任务队列，可能已经安装或面板直接拒绝了该版本。请几秒后点击刷新，如果仍然没有进度，请到面板软件商店查看。",
+  "baota_mysqlInstallProgressHint": "面板把安装交给了系统服务执行，所以后台任务队列里没有这条任务。MySQL 5.7 编译安装通常要几分钟，这里会持续检查，装好后自动变成“运行中”。",
+  "baota_mysqlInstallLogTitle": "面板安装日志",
+  "baota_mysqlInstallElapsed": "已等待 {duration}",
+  "baota_mysqlInstallBackgroundHint": "安装过程在面板服务器上执行，可以离开此页；回来后会继续核对安装结果。",
   "@baota_mysqlInstallNotQueuedHint": {
     "description": "安装请求未进入后台队列时的说明。"
   },
   "baota_mysqlInstallMaybeFinished": "可能已经安装完成，正在刷新服务状态…",
   "@baota_mysqlInstallMaybeFinished": {
     "description": "等待一段时间仍无任务时，提示面板可能已经自行完成安装。"
+  },
+  "baota_mysqlInstallWaiting": "已在面板排队",
+  "@baota_mysqlInstallWaiting": {
+    "description": "安装任务排队中时任务卡片的状态文字。"
+  },
+  "baota_mysqlInstallDownloading": "正在下载安装包",
+  "@baota_mysqlInstallDownloading": {
+    "description": "安装任务下载安装包时任务卡片的状态文字。"
+  },
+  "baota_mysqlInstallVerifying": "安装脚本已结束，正在核对结果…",
+  "@baota_mysqlInstallVerifying": {
+    "description": "安装脚本结束后等待服务状态刷新的状态文字。"
   },
   "baota_containersEmpty": "没有 Docker 容器",
   "@baota_containersEmpty": {
@@ -5859,6 +5875,79 @@
   "@update_openFailed": {
     "description": "update_openFailed"
   },
+  "update_checking": "正在检查更新…",
+  "@update_checking": {
+    "description": "update_checking"
+  },
+  "update_now": "立即更新",
+  "@update_now": {
+    "description": "update_now"
+  },
+  "update_downloadingTitle": "正在下载更新",
+  "@update_downloadingTitle": {
+    "description": "update_downloadingTitle"
+  },
+  "update_downloadingSubtitle": "请保持应用在前台，下载完成后会自动调起系统安装程序",
+  "@update_downloadingSubtitle": {
+    "description": "update_downloadingSubtitle"
+  },
+  "update_cancelDownload": "取消下载",
+  "@update_cancelDownload": {
+    "description": "update_cancelDownload"
+  },
+  "update_downloadFailed": "下载更新失败",
+  "@update_downloadFailed": {
+    "description": "update_downloadFailed"
+  },
+  "update_invalidPackage": "下载的安装包无效，请重试",
+  "@update_invalidPackage": {
+    "description": "update_invalidPackage"
+  },
+  "update_installing": "正在打开系统安装程序…",
+  "@update_installing": {
+    "description": "update_installing"
+  },
+  "update_installFailed": "无法启动安装程序",
+  "@update_installFailed": {
+    "description": "update_installFailed"
+  },
+  "update_installPermissionTitle": "需要安装权限",
+  "@update_installPermissionTitle": {
+    "description": "update_installPermissionTitle"
+  },
+  "update_installPermissionHint": "请在系统设置中允许本应用安装未知应用，返回后会自动继续安装",
+  "@update_installPermissionHint": {
+    "description": "update_installPermissionHint"
+  },
+  "update_openSettings": "前往设置",
+  "@update_openSettings": {
+    "description": "update_openSettings"
+  },
+  "update_inAppHint": "应用内下载安装包并调起系统安装",
+  "@update_inAppHint": {
+    "description": "update_inAppHint"
+  },
+  "update_externalHint": "将通过浏览器打开 GitHub Releases",
+  "@update_externalHint": {
+    "description": "update_externalHint"
+  },
+  "update_assetUnavailable": "未找到适配当前设备的安装包，将前往发布页下载",
+  "@update_assetUnavailable": {
+    "description": "update_assetUnavailable"
+  },
+  "update_packageSize": "安装包 {size}",
+  "@update_packageSize": {
+    "description": "update_packageSize",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "update_viewRelease": "查看发布页",
+  "@update_viewRelease": {
+    "description": "update_viewRelease"
+  },
   "baota_pluginCenterTitle": "插件中心",
   "@baota_pluginCenterTitle": {
     "description": "baota_pluginCenterTitle"
@@ -5964,6 +6053,24 @@
   "baota_pluginCheckFailed": "状态检查失败",
   "@baota_pluginCheckFailed": {
     "description": "baota_pluginCheckFailed"
+  },
+  "baota_pluginVersionUnsupported": "版本不匹配",
+  "@baota_pluginVersionUnsupported": {
+    "description": "面板没有适用于当前面板版本的插件安装包时，卡片底部替代“安装”按钮的提示。"
+  },
+  "baota_pluginVersionCompatibility": "面板没有适用于当前面板版本（{panelVersion}）的安装包，该插件要求面板 {requiredVersion} 及以上。请先在面板中更新面板版本。",
+  "@baota_pluginVersionCompatibility": {
+    "description": "插件版本与面板版本不匹配时的说明。",
+    "placeholders": {
+      "panelVersion": {
+        "type": "String",
+        "example": "8.0.5"
+      },
+      "requiredVersion": {
+        "type": "String",
+        "example": "9.2.0"
+      }
+    }
   },
   "baota_pluginSiteMonitor": "网站监控",
   "@baota_pluginSiteMonitor": {
@@ -6615,597 +6722,597 @@
       }
     }
   },
-    "baota_dockerResources": "Docker 资源",
-    "@baota_dockerResources": {
-      "description": "Docker 资源"
-    },
-    "baota_dockerTabImages": "镜像",
-    "@baota_dockerTabImages": {
-      "description": "镜像"
-    },
-    "baota_dockerTabVolumes": "数据卷",
-    "@baota_dockerTabVolumes": {
-      "description": "数据卷"
-    },
-    "baota_dockerTabNetworks": "网络",
-    "@baota_dockerTabNetworks": {
-      "description": "网络"
-    },
-    "baota_dockerTabProjects": "项目",
-    "@baota_dockerTabProjects": {
-      "description": "项目"
-    },
-    "baota_dockerImagesEmpty": "没有本地镜像",
-    "@baota_dockerImagesEmpty": {
-      "description": "没有本地镜像"
-    },
-    "baota_dockerVolumesEmpty": "没有数据卷",
-    "@baota_dockerVolumesEmpty": {
-      "description": "没有数据卷"
-    },
-    "baota_dockerNetworksEmpty": "没有 Docker 网络",
-    "@baota_dockerNetworksEmpty": {
-      "description": "没有 Docker 网络"
-    },
-    "baota_dockerProjectsEmpty": "没有 Compose 项目",
-    "@baota_dockerProjectsEmpty": {
-      "description": "没有 Compose 项目"
-    },
-    "baota_dockerImageUsed": "使用中",
-    "@baota_dockerImageUsed": {
-      "description": "使用中"
-    },
-    "baota_dockerImageUnused": "未使用",
-    "@baota_dockerImageUnused": {
-      "description": "未使用"
-    },
-    "baota_dockerPruneImages": "清理无用镜像",
-    "@baota_dockerPruneImages": {
-      "description": "清理无用镜像"
-    },
-    "baota_dockerPruneImagesConfirm": "清理所有未被容器使用的悬空镜像？此操作不可恢复。",
-    "@baota_dockerPruneImagesConfirm": {
-      "description": "清理所有未被容器使用的悬空镜像？此操作不可恢复。"
-    },
-    "baota_dockerPruneNetworks": "清理无用网络",
-    "@baota_dockerPruneNetworks": {
-      "description": "清理无用网络"
-    },
-    "baota_dockerPruneNetworksConfirm": "清理所有未被容器使用的自定义网络？此操作不可恢复。",
-    "@baota_dockerPruneNetworksConfirm": {
-      "description": "清理所有未被容器使用的自定义网络？此操作不可恢复。"
-    },
-    "baota_dockerAddVolume": "新建数据卷",
-    "@baota_dockerAddVolume": {
-      "description": "新建数据卷"
-    },
-    "baota_dockerVolumeSubtitle": "数据卷用于持久化容器数据。",
-    "@baota_dockerVolumeSubtitle": {
-      "description": "数据卷用于持久化容器数据。"
-    },
-    "baota_dockerVolumeName": "数据卷名称",
-    "@baota_dockerVolumeName": {
-      "description": "数据卷名称"
-    },
-    "baota_dockerAddNetwork": "新建网络",
-    "@baota_dockerAddNetwork": {
-      "description": "新建网络"
-    },
-    "baota_dockerNetworkSubtitle": "创建自定义网络，供容器之间互相访问。",
-    "@baota_dockerNetworkSubtitle": {
-      "description": "创建自定义网络，供容器之间互相访问。"
-    },
-    "baota_dockerNetworkName": "网络名称",
-    "@baota_dockerNetworkName": {
-      "description": "网络名称"
-    },
-    "baota_dockerDriverLabel": "驱动",
-    "@baota_dockerDriverLabel": {
-      "description": "驱动"
-    },
-    "baota_dockerProjectTemplate": "模板 {id}",
-    "@baota_dockerProjectTemplate": {
-      "description": "模板 {id}",
-      "placeholders": {
-        "id": {
-          "type": "String"
-        }
+  "baota_dockerResources": "Docker 资源",
+  "@baota_dockerResources": {
+    "description": "Docker 资源"
+  },
+  "baota_dockerTabImages": "镜像",
+  "@baota_dockerTabImages": {
+    "description": "镜像"
+  },
+  "baota_dockerTabVolumes": "数据卷",
+  "@baota_dockerTabVolumes": {
+    "description": "数据卷"
+  },
+  "baota_dockerTabNetworks": "网络",
+  "@baota_dockerTabNetworks": {
+    "description": "网络"
+  },
+  "baota_dockerTabProjects": "项目",
+  "@baota_dockerTabProjects": {
+    "description": "项目"
+  },
+  "baota_dockerImagesEmpty": "没有本地镜像",
+  "@baota_dockerImagesEmpty": {
+    "description": "没有本地镜像"
+  },
+  "baota_dockerVolumesEmpty": "没有数据卷",
+  "@baota_dockerVolumesEmpty": {
+    "description": "没有数据卷"
+  },
+  "baota_dockerNetworksEmpty": "没有 Docker 网络",
+  "@baota_dockerNetworksEmpty": {
+    "description": "没有 Docker 网络"
+  },
+  "baota_dockerProjectsEmpty": "没有 Compose 项目",
+  "@baota_dockerProjectsEmpty": {
+    "description": "没有 Compose 项目"
+  },
+  "baota_dockerImageUsed": "使用中",
+  "@baota_dockerImageUsed": {
+    "description": "使用中"
+  },
+  "baota_dockerImageUnused": "未使用",
+  "@baota_dockerImageUnused": {
+    "description": "未使用"
+  },
+  "baota_dockerPruneImages": "清理无用镜像",
+  "@baota_dockerPruneImages": {
+    "description": "清理无用镜像"
+  },
+  "baota_dockerPruneImagesConfirm": "清理所有未被容器使用的悬空镜像？此操作不可恢复。",
+  "@baota_dockerPruneImagesConfirm": {
+    "description": "清理所有未被容器使用的悬空镜像？此操作不可恢复。"
+  },
+  "baota_dockerPruneNetworks": "清理无用网络",
+  "@baota_dockerPruneNetworks": {
+    "description": "清理无用网络"
+  },
+  "baota_dockerPruneNetworksConfirm": "清理所有未被容器使用的自定义网络？此操作不可恢复。",
+  "@baota_dockerPruneNetworksConfirm": {
+    "description": "清理所有未被容器使用的自定义网络？此操作不可恢复。"
+  },
+  "baota_dockerAddVolume": "新建数据卷",
+  "@baota_dockerAddVolume": {
+    "description": "新建数据卷"
+  },
+  "baota_dockerVolumeSubtitle": "数据卷用于持久化容器数据。",
+  "@baota_dockerVolumeSubtitle": {
+    "description": "数据卷用于持久化容器数据。"
+  },
+  "baota_dockerVolumeName": "数据卷名称",
+  "@baota_dockerVolumeName": {
+    "description": "数据卷名称"
+  },
+  "baota_dockerAddNetwork": "新建网络",
+  "@baota_dockerAddNetwork": {
+    "description": "新建网络"
+  },
+  "baota_dockerNetworkSubtitle": "创建自定义网络，供容器之间互相访问。",
+  "@baota_dockerNetworkSubtitle": {
+    "description": "创建自定义网络，供容器之间互相访问。"
+  },
+  "baota_dockerNetworkName": "网络名称",
+  "@baota_dockerNetworkName": {
+    "description": "网络名称"
+  },
+  "baota_dockerDriverLabel": "驱动",
+  "@baota_dockerDriverLabel": {
+    "description": "驱动"
+  },
+  "baota_dockerProjectTemplate": "模板 {id}",
+  "@baota_dockerProjectTemplate": {
+    "description": "模板 {id}",
+    "placeholders": {
+      "id": {
+        "type": "String"
       }
-    },
-    "baota_ftpTitle": "FTP 账户",
-    "@baota_ftpTitle": {
-      "description": "FTP 账户"
-    },
-    "baota_ftpSubtitle": "管理 Pure-FTPd 账户、密码与限制",
-    "@baota_ftpSubtitle": {
-      "description": "管理 Pure-FTPd 账户、密码与限制"
-    },
-    "baota_ftpEmpty": "没有 FTP 账户",
-    "@baota_ftpEmpty": {
-      "description": "没有 FTP 账户"
-    },
-    "baota_ftpAdd": "新建 FTP 账户",
-    "@baota_ftpAdd": {
-      "description": "新建 FTP 账户"
-    },
-    "baota_ftpAddHint": "账户主目录通常是站点根目录。",
-    "@baota_ftpAddHint": {
-      "description": "账户主目录通常是站点根目录。"
-    },
-    "baota_ftpUsername": "用户名",
-    "@baota_ftpUsername": {
-      "description": "用户名"
-    },
-    "baota_ftpPassword": "密码",
-    "@baota_ftpPassword": {
-      "description": "密码"
-    },
-    "baota_ftpPasswordHint": "密码至少 6 位",
-    "@baota_ftpPasswordHint": {
-      "description": "密码至少 6 位"
-    },
-    "baota_ftpPath": "主目录",
-    "@baota_ftpPath": {
-      "description": "主目录"
-    },
-    "baota_ftpRemark": "备注",
-    "@baota_ftpRemark": {
-      "description": "备注"
-    },
-    "baota_ftpEnable": "启用账户",
-    "@baota_ftpEnable": {
-      "description": "启用账户"
-    },
-    "baota_ftpDisable": "暂停账户",
-    "@baota_ftpDisable": {
-      "description": "暂停账户"
-    },
-    "baota_ftpChangePassword": "修改密码",
-    "@baota_ftpChangePassword": {
-      "description": "修改密码"
-    },
-    "baota_ftpNewPassword": "新密码",
-    "@baota_ftpNewPassword": {
-      "description": "新密码"
-    },
-    "baota_ftpAccess": "带宽与空间限制",
-    "@baota_ftpAccess": {
-      "description": "带宽与空间限制"
-    },
-    "baota_ftpAccessHint": "留空表示不限制，可填 100KB、1MB、1GB。",
-    "@baota_ftpAccessHint": {
-      "description": "留空表示不限制，可填 100KB、1MB、1GB。"
-    },
-    "baota_ftpDownloadBandwidth": "下载带宽",
-    "@baota_ftpDownloadBandwidth": {
-      "description": "下载带宽"
-    },
-    "baota_ftpUploadBandwidth": "上传带宽",
-    "@baota_ftpUploadBandwidth": {
-      "description": "上传带宽"
-    },
-    "baota_ftpMaxSize": "最大空间",
-    "@baota_ftpMaxSize": {
-      "description": "最大空间"
-    },
-    "baota_ftpDelete": "删除账户",
-    "@baota_ftpDelete": {
-      "description": "删除账户"
-    },
-    "baota_ftpDeleteConfirm": "删除 FTP 账户「{name}」？",
-    "@baota_ftpDeleteConfirm": {
-      "description": "删除 FTP 账户「{name}」？",
-      "placeholders": {
-        "name": {
-          "type": "String"
-        }
+    }
+  },
+  "baota_ftpTitle": "FTP 账户",
+  "@baota_ftpTitle": {
+    "description": "FTP 账户"
+  },
+  "baota_ftpSubtitle": "管理 Pure-FTPd 账户、密码与限制",
+  "@baota_ftpSubtitle": {
+    "description": "管理 Pure-FTPd 账户、密码与限制"
+  },
+  "baota_ftpEmpty": "没有 FTP 账户",
+  "@baota_ftpEmpty": {
+    "description": "没有 FTP 账户"
+  },
+  "baota_ftpAdd": "新建 FTP 账户",
+  "@baota_ftpAdd": {
+    "description": "新建 FTP 账户"
+  },
+  "baota_ftpAddHint": "账户主目录通常是站点根目录。",
+  "@baota_ftpAddHint": {
+    "description": "账户主目录通常是站点根目录。"
+  },
+  "baota_ftpUsername": "用户名",
+  "@baota_ftpUsername": {
+    "description": "用户名"
+  },
+  "baota_ftpPassword": "密码",
+  "@baota_ftpPassword": {
+    "description": "密码"
+  },
+  "baota_ftpPasswordHint": "密码至少 6 位",
+  "@baota_ftpPasswordHint": {
+    "description": "密码至少 6 位"
+  },
+  "baota_ftpPath": "主目录",
+  "@baota_ftpPath": {
+    "description": "主目录"
+  },
+  "baota_ftpRemark": "备注",
+  "@baota_ftpRemark": {
+    "description": "备注"
+  },
+  "baota_ftpEnable": "启用账户",
+  "@baota_ftpEnable": {
+    "description": "启用账户"
+  },
+  "baota_ftpDisable": "暂停账户",
+  "@baota_ftpDisable": {
+    "description": "暂停账户"
+  },
+  "baota_ftpChangePassword": "修改密码",
+  "@baota_ftpChangePassword": {
+    "description": "修改密码"
+  },
+  "baota_ftpNewPassword": "新密码",
+  "@baota_ftpNewPassword": {
+    "description": "新密码"
+  },
+  "baota_ftpAccess": "带宽与空间限制",
+  "@baota_ftpAccess": {
+    "description": "带宽与空间限制"
+  },
+  "baota_ftpAccessHint": "留空表示不限制，可填 100KB、1MB、1GB。",
+  "@baota_ftpAccessHint": {
+    "description": "留空表示不限制，可填 100KB、1MB、1GB。"
+  },
+  "baota_ftpDownloadBandwidth": "下载带宽",
+  "@baota_ftpDownloadBandwidth": {
+    "description": "下载带宽"
+  },
+  "baota_ftpUploadBandwidth": "上传带宽",
+  "@baota_ftpUploadBandwidth": {
+    "description": "上传带宽"
+  },
+  "baota_ftpMaxSize": "最大空间",
+  "@baota_ftpMaxSize": {
+    "description": "最大空间"
+  },
+  "baota_ftpDelete": "删除账户",
+  "@baota_ftpDelete": {
+    "description": "删除账户"
+  },
+  "baota_ftpDeleteConfirm": "删除 FTP 账户「{name}」？",
+  "@baota_ftpDeleteConfirm": {
+    "description": "删除 FTP 账户「{name}」？",
+    "placeholders": {
+      "name": {
+        "type": "String"
       }
-    },
-    "baota_ftpPort": "FTP 端口",
-    "@baota_ftpPort": {
-      "description": "FTP 端口"
-    },
-    "baota_ftpPortHint": "修改后会自动更新防火墙规则。",
-    "@baota_ftpPortHint": {
-      "description": "修改后会自动更新防火墙规则。"
-    },
-    "baota_ftpSetPort": "设置 FTP 端口",
-    "@baota_ftpSetPort": {
-      "description": "设置 FTP 端口"
-    },
-    "baota_databaseStatus": "数据库状态",
-    "@baota_databaseStatus": {
-      "description": "数据库状态"
-    },
-    "baota_databaseInfo": "数据库详情",
-    "@baota_databaseInfo": {
-      "description": "数据库详情"
-    },
-    "baota_databaseInfoSubtitle": "查看数据大小与表列表",
-    "@baota_databaseInfoSubtitle": {
-      "description": "查看数据大小与表列表"
-    },
-    "baota_databaseDataSize": "数据大小",
-    "@baota_databaseDataSize": {
-      "description": "数据大小"
-    },
-    "baota_databaseTables": "{count} 张表",
-    "@baota_databaseTables": {
-      "description": "{count} 张表",
-      "placeholders": {
-        "count": {
-          "type": "String"
-        }
+    }
+  },
+  "baota_ftpPort": "FTP 端口",
+  "@baota_ftpPort": {
+    "description": "FTP 端口"
+  },
+  "baota_ftpPortHint": "修改后会自动更新防火墙规则。",
+  "@baota_ftpPortHint": {
+    "description": "修改后会自动更新防火墙规则。"
+  },
+  "baota_ftpSetPort": "设置 FTP 端口",
+  "@baota_ftpSetPort": {
+    "description": "设置 FTP 端口"
+  },
+  "baota_databaseStatus": "数据库状态",
+  "@baota_databaseStatus": {
+    "description": "数据库状态"
+  },
+  "baota_databaseInfo": "数据库详情",
+  "@baota_databaseInfo": {
+    "description": "数据库详情"
+  },
+  "baota_databaseInfoSubtitle": "查看数据大小与表列表",
+  "@baota_databaseInfoSubtitle": {
+    "description": "查看数据大小与表列表"
+  },
+  "baota_databaseDataSize": "数据大小",
+  "@baota_databaseDataSize": {
+    "description": "数据大小"
+  },
+  "baota_databaseTables": "{count} 张表",
+  "@baota_databaseTables": {
+    "description": "{count} 张表",
+    "placeholders": {
+      "count": {
+        "type": "String"
       }
-    },
-    "baota_databaseKeyMetrics": "运行指标",
-    "@baota_databaseKeyMetrics": {
-      "description": "运行指标"
-    },
-    "baota_databaseUptime": "运行时间",
-    "@baota_databaseUptime": {
-      "description": "运行时间"
-    },
-    "baota_databaseConnections": "累计连接",
-    "@baota_databaseConnections": {
-      "description": "累计连接"
-    },
-    "baota_databaseThreads": "当前连接",
-    "@baota_databaseThreads": {
-      "description": "当前连接"
-    },
-    "baota_databaseSlowQueries": "慢查询",
-    "@baota_databaseSlowQueries": {
-      "description": "慢查询"
-    },
-    "baota_databaseTraffic": "收发流量",
-    "@baota_databaseTraffic": {
-      "description": "收发流量"
-    },
-    "baota_databaseConfig": "内存配置",
-    "@baota_databaseConfig": {
-      "description": "内存配置"
-    },
-    "baota_databaseMaintenance": "日志与维护",
-    "@baota_databaseMaintenance": {
-      "description": "日志与维护"
-    },
-    "baota_databaseSlowLog": "慢查询日志",
-    "@baota_databaseSlowLog": {
-      "description": "慢查询日志"
-    },
-    "baota_databaseSlowLogSubtitle": "查看完整慢查询日志",
-    "@baota_databaseSlowLogSubtitle": {
-      "description": "查看完整慢查询日志"
-    },
-    "baota_databaseErrorLog": "错误日志",
-    "@baota_databaseErrorLog": {
-      "description": "错误日志"
-    },
-    "baota_databaseErrorLogSubtitle": "读取错误日志路径",
-    "@baota_databaseErrorLogSubtitle": {
-      "description": "读取错误日志路径"
-    },
-    "baota_databaseClearBinlog": "清理二进制日志",
-    "@baota_databaseClearBinlog": {
-      "description": "清理二进制日志"
-    },
-    "baota_databaseClearBinlogSubtitle": "删除指定天数之前的日志",
-    "@baota_databaseClearBinlogSubtitle": {
-      "description": "删除指定天数之前的日志"
-    },
-    "baota_databaseClearBinlogHint": "保留最近几天的日志，更早的会被删除。",
-    "@baota_databaseClearBinlogHint": {
-      "description": "保留最近几天的日志，更早的会被删除。"
-    },
-    "baota_databaseBinlogDays": "保留天数",
-    "@baota_databaseBinlogDays": {
-      "description": "保留天数"
-    },
-    "baota_databaseClearBinlogConfirm": "清理 {days} 天之前的二进制日志？此操作不可恢复。",
-    "@baota_databaseClearBinlogConfirm": {
-      "description": "清理 {days} 天之前的二进制日志？此操作不可恢复。",
-      "placeholders": {
-        "days": {
-          "type": "String"
-        }
+    }
+  },
+  "baota_databaseKeyMetrics": "运行指标",
+  "@baota_databaseKeyMetrics": {
+    "description": "运行指标"
+  },
+  "baota_databaseUptime": "运行时间",
+  "@baota_databaseUptime": {
+    "description": "运行时间"
+  },
+  "baota_databaseConnections": "累计连接",
+  "@baota_databaseConnections": {
+    "description": "累计连接"
+  },
+  "baota_databaseThreads": "当前连接",
+  "@baota_databaseThreads": {
+    "description": "当前连接"
+  },
+  "baota_databaseSlowQueries": "慢查询",
+  "@baota_databaseSlowQueries": {
+    "description": "慢查询"
+  },
+  "baota_databaseTraffic": "收发流量",
+  "@baota_databaseTraffic": {
+    "description": "收发流量"
+  },
+  "baota_databaseConfig": "内存配置",
+  "@baota_databaseConfig": {
+    "description": "内存配置"
+  },
+  "baota_databaseMaintenance": "日志与维护",
+  "@baota_databaseMaintenance": {
+    "description": "日志与维护"
+  },
+  "baota_databaseSlowLog": "慢查询日志",
+  "@baota_databaseSlowLog": {
+    "description": "慢查询日志"
+  },
+  "baota_databaseSlowLogSubtitle": "查看完整慢查询日志",
+  "@baota_databaseSlowLogSubtitle": {
+    "description": "查看完整慢查询日志"
+  },
+  "baota_databaseErrorLog": "错误日志",
+  "@baota_databaseErrorLog": {
+    "description": "错误日志"
+  },
+  "baota_databaseErrorLogSubtitle": "读取错误日志路径",
+  "@baota_databaseErrorLogSubtitle": {
+    "description": "读取错误日志路径"
+  },
+  "baota_databaseClearBinlog": "清理二进制日志",
+  "@baota_databaseClearBinlog": {
+    "description": "清理二进制日志"
+  },
+  "baota_databaseClearBinlogSubtitle": "删除指定天数之前的日志",
+  "@baota_databaseClearBinlogSubtitle": {
+    "description": "删除指定天数之前的日志"
+  },
+  "baota_databaseClearBinlogHint": "保留最近几天的日志，更早的会被删除。",
+  "@baota_databaseClearBinlogHint": {
+    "description": "保留最近几天的日志，更早的会被删除。"
+  },
+  "baota_databaseBinlogDays": "保留天数",
+  "@baota_databaseBinlogDays": {
+    "description": "保留天数"
+  },
+  "baota_databaseClearBinlogConfirm": "清理 {days} 天之前的二进制日志？此操作不可恢复。",
+  "@baota_databaseClearBinlogConfirm": {
+    "description": "清理 {days} 天之前的二进制日志？此操作不可恢复。",
+    "placeholders": {
+      "days": {
+        "type": "String"
       }
-    },
-    "baota_databaseLogEmpty": "没有日志内容",
-    "@baota_databaseLogEmpty": {
-      "description": "没有日志内容"
-    },
-    "baota_javaTitle": "Java 项目",
-    "@baota_javaTitle": {
-      "description": "Java 项目"
-    },
-    "baota_javaSubtitle": "管理 Spring Boot 与 Tomcat 项目",
-    "@baota_javaSubtitle": {
-      "description": "管理 Spring Boot 与 Tomcat 项目"
-    },
-    "baota_javaEmpty": "没有 Java 项目",
-    "@baota_javaEmpty": {
-      "description": "没有 Java 项目"
-    },
-    "baota_javaStart": "启动",
-    "@baota_javaStart": {
-      "description": "启动"
-    },
-    "baota_javaStop": "停止",
-    "@baota_javaStop": {
-      "description": "停止"
-    },
-    "baota_javaRestart": "重启",
-    "@baota_javaRestart": {
-      "description": "重启"
-    },
-    "baota_javaForceStop": "强制停止",
-    "@baota_javaForceStop": {
-      "description": "强制停止"
-    },
-    "baota_javaLogs": "日志",
-    "@baota_javaLogs": {
-      "description": "日志"
-    },
-    "baota_javaDetails": "项目详情",
-    "@baota_javaDetails": {
-      "description": "项目详情"
-    },
-    "baota_javaRemove": "从面板移除",
-    "@baota_javaRemove": {
-      "description": "从面板移除"
-    },
-    "baota_javaRemoveConfirm": "从面板移除项目「{name}」？不会删除项目文件。",
-    "@baota_javaRemoveConfirm": {
-      "description": "从面板移除项目「{name}」？不会删除项目文件。",
-      "placeholders": {
-        "name": {
-          "type": "String"
-        }
+    }
+  },
+  "baota_databaseLogEmpty": "没有日志内容",
+  "@baota_databaseLogEmpty": {
+    "description": "没有日志内容"
+  },
+  "baota_javaTitle": "Java 项目",
+  "@baota_javaTitle": {
+    "description": "Java 项目"
+  },
+  "baota_javaSubtitle": "管理 Spring Boot 与 Tomcat 项目",
+  "@baota_javaSubtitle": {
+    "description": "管理 Spring Boot 与 Tomcat 项目"
+  },
+  "baota_javaEmpty": "没有 Java 项目",
+  "@baota_javaEmpty": {
+    "description": "没有 Java 项目"
+  },
+  "baota_javaStart": "启动",
+  "@baota_javaStart": {
+    "description": "启动"
+  },
+  "baota_javaStop": "停止",
+  "@baota_javaStop": {
+    "description": "停止"
+  },
+  "baota_javaRestart": "重启",
+  "@baota_javaRestart": {
+    "description": "重启"
+  },
+  "baota_javaForceStop": "强制停止",
+  "@baota_javaForceStop": {
+    "description": "强制停止"
+  },
+  "baota_javaLogs": "日志",
+  "@baota_javaLogs": {
+    "description": "日志"
+  },
+  "baota_javaDetails": "项目详情",
+  "@baota_javaDetails": {
+    "description": "项目详情"
+  },
+  "baota_javaRemove": "从面板移除",
+  "@baota_javaRemove": {
+    "description": "从面板移除"
+  },
+  "baota_javaRemoveConfirm": "从面板移除项目「{name}」？不会删除项目文件。",
+  "@baota_javaRemoveConfirm": {
+    "description": "从面板移除项目「{name}」？不会删除项目文件。",
+    "placeholders": {
+      "name": {
+        "type": "String"
       }
-    },
-    "baota_javaNoLogs": "没有日志文件",
-    "@baota_javaNoLogs": {
-      "description": "没有日志文件"
-    },
-    "baota_javaPort": "端口",
-    "@baota_javaPort": {
-      "description": "端口"
-    },
-    "baota_javaType": "类型",
-    "@baota_javaType": {
-      "description": "类型"
-    },
-    "baota_cronKindPython": "Python 脚本",
-    "@baota_cronKindPython": {
-      "description": "Python 脚本"
-    },
-    "baota_cronKindRememory": "释放内存",
-    "@baota_cronKindRememory": {
-      "description": "释放内存"
-    },
-    "baota_cronPythonScript": "Python 脚本",
-    "@baota_cronPythonScript": {
-      "description": "Python 脚本"
-    },
-    "baota_cronRememoryHint": "按计划释放系统内存缓存，无需额外参数。",
-    "@baota_cronRememoryHint": {
-      "description": "按计划释放系统内存缓存，无需额外参数。"
-    },
-    "baota_tasksTitle": "后台任务",
-    "@baota_tasksTitle": {
-      "description": "后台任务"
-    },
-    "baota_tasksSubtitle": "查看安装、备份等异步任务队列",
-    "@baota_tasksSubtitle": {
-      "description": "查看安装、备份等异步任务队列"
-    },
-    "baota_tasksEmpty": "任务队列为空",
-    "@baota_tasksEmpty": {
-      "description": "任务队列为空"
-    },
-    "baota_siteEdate": "到期时间",
-    "@baota_siteEdate": {
-      "description": "到期时间"
-    },
-    "baota_siteEdateSubtitle": "到期后自动停止站点",
-    "@baota_siteEdateSubtitle": {
-      "description": "到期后自动停止站点"
-    },
-    "baota_siteEdateHint": "格式 YYYY-MM-DD；0000-00-00 表示永久有效。",
-    "@baota_siteEdateHint": {
-      "description": "格式 YYYY-MM-DD；0000-00-00 表示永久有效。"
-    },
-    "baota_siteEdateField": "到期日期",
-    "@baota_siteEdateField": {
-      "description": "到期日期"
-    },
-    "baota_siteEdateForever": "设为永久有效",
-    "@baota_siteEdateForever": {
-      "description": "设为永久有效"
-    },
-    "baota_sslDnsTitle": "DNS 接口",
-    "@baota_sslDnsTitle": {
-      "description": "DNS 接口"
-    },
-    "baota_sslDnsSubtitle": "为 ACME 证书配置 DNS 服务商密钥",
-    "@baota_sslDnsSubtitle": {
-      "description": "为 ACME 证书配置 DNS 服务商密钥"
-    },
-    "baota_sslDnsEmpty": "没有配置 DNS 接口",
-    "@baota_sslDnsEmpty": {
-      "description": "没有配置 DNS 接口"
-    },
-    "baota_sslDnsAdd": "添加 DNS 接口",
-    "@baota_sslDnsAdd": {
-      "description": "添加 DNS 接口"
-    },
-    "baota_sslDnsProvider": "服务商",
-    "@baota_sslDnsProvider": {
-      "description": "服务商"
-    },
-    "baota_sslDnsRemark": "备注",
-    "@baota_sslDnsRemark": {
-      "description": "备注"
-    },
-    "baota_sslDnsParams": "参数（JSON）",
-    "@baota_sslDnsParams": {
-      "description": "参数（JSON）"
-    },
-    "baota_sslDnsParamsFor": "需要填写：{params}",
-    "@baota_sslDnsParamsFor": {
-      "description": "需要填写：{params}",
-      "placeholders": {
-        "params": {
-          "type": "String"
-        }
+    }
+  },
+  "baota_javaNoLogs": "没有日志文件",
+  "@baota_javaNoLogs": {
+    "description": "没有日志文件"
+  },
+  "baota_javaPort": "端口",
+  "@baota_javaPort": {
+    "description": "端口"
+  },
+  "baota_javaType": "类型",
+  "@baota_javaType": {
+    "description": "类型"
+  },
+  "baota_cronKindPython": "Python 脚本",
+  "@baota_cronKindPython": {
+    "description": "Python 脚本"
+  },
+  "baota_cronKindRememory": "释放内存",
+  "@baota_cronKindRememory": {
+    "description": "释放内存"
+  },
+  "baota_cronPythonScript": "Python 脚本",
+  "@baota_cronPythonScript": {
+    "description": "Python 脚本"
+  },
+  "baota_cronRememoryHint": "按计划释放系统内存缓存，无需额外参数。",
+  "@baota_cronRememoryHint": {
+    "description": "按计划释放系统内存缓存，无需额外参数。"
+  },
+  "baota_tasksTitle": "后台任务",
+  "@baota_tasksTitle": {
+    "description": "后台任务"
+  },
+  "baota_tasksSubtitle": "查看安装、备份等异步任务队列",
+  "@baota_tasksSubtitle": {
+    "description": "查看安装、备份等异步任务队列"
+  },
+  "baota_tasksEmpty": "任务队列为空",
+  "@baota_tasksEmpty": {
+    "description": "任务队列为空"
+  },
+  "baota_siteEdate": "到期时间",
+  "@baota_siteEdate": {
+    "description": "到期时间"
+  },
+  "baota_siteEdateSubtitle": "到期后自动停止站点",
+  "@baota_siteEdateSubtitle": {
+    "description": "到期后自动停止站点"
+  },
+  "baota_siteEdateHint": "格式 YYYY-MM-DD；0000-00-00 表示永久有效。",
+  "@baota_siteEdateHint": {
+    "description": "格式 YYYY-MM-DD；0000-00-00 表示永久有效。"
+  },
+  "baota_siteEdateField": "到期日期",
+  "@baota_siteEdateField": {
+    "description": "到期日期"
+  },
+  "baota_siteEdateForever": "设为永久有效",
+  "@baota_siteEdateForever": {
+    "description": "设为永久有效"
+  },
+  "baota_sslDnsTitle": "DNS 接口",
+  "@baota_sslDnsTitle": {
+    "description": "DNS 接口"
+  },
+  "baota_sslDnsSubtitle": "为 ACME 证书配置 DNS 服务商密钥",
+  "@baota_sslDnsSubtitle": {
+    "description": "为 ACME 证书配置 DNS 服务商密钥"
+  },
+  "baota_sslDnsEmpty": "没有配置 DNS 接口",
+  "@baota_sslDnsEmpty": {
+    "description": "没有配置 DNS 接口"
+  },
+  "baota_sslDnsAdd": "添加 DNS 接口",
+  "@baota_sslDnsAdd": {
+    "description": "添加 DNS 接口"
+  },
+  "baota_sslDnsProvider": "服务商",
+  "@baota_sslDnsProvider": {
+    "description": "服务商"
+  },
+  "baota_sslDnsRemark": "备注",
+  "@baota_sslDnsRemark": {
+    "description": "备注"
+  },
+  "baota_sslDnsParams": "参数（JSON）",
+  "@baota_sslDnsParams": {
+    "description": "参数（JSON）"
+  },
+  "baota_sslDnsParamsFor": "需要填写：{params}",
+  "@baota_sslDnsParamsFor": {
+    "description": "需要填写：{params}",
+    "placeholders": {
+      "params": {
+        "type": "String"
       }
-    },
-    "baota_sslDnsInvalidJson": "JSON 格式不正确",
-    "@baota_sslDnsInvalidJson": {
-      "description": "JSON 格式不正确"
-    },
-    "baota_sslDnsRequired": "请填写备注与参数",
-    "@baota_sslDnsRequired": {
-      "description": "请填写备注与参数"
-    },
-    "baota_sslDnsEdit": "修改备注",
-    "@baota_sslDnsEdit": {
-      "description": "修改备注"
-    },
-    "baota_sslDnsDelete": "删除配置",
-    "@baota_sslDnsDelete": {
-      "description": "删除配置"
-    },
-    "baota_sslDnsDeleteConfirm": "删除 DNS 接口「{name}」？",
-    "@baota_sslDnsDeleteConfirm": {
-      "description": "删除 DNS 接口「{name}」？",
-      "placeholders": {
-        "name": {
-          "type": "String"
-        }
+    }
+  },
+  "baota_sslDnsInvalidJson": "JSON 格式不正确",
+  "@baota_sslDnsInvalidJson": {
+    "description": "JSON 格式不正确"
+  },
+  "baota_sslDnsRequired": "请填写备注与参数",
+  "@baota_sslDnsRequired": {
+    "description": "请填写备注与参数"
+  },
+  "baota_sslDnsEdit": "修改备注",
+  "@baota_sslDnsEdit": {
+    "description": "修改备注"
+  },
+  "baota_sslDnsDelete": "删除配置",
+  "@baota_sslDnsDelete": {
+    "description": "删除配置"
+  },
+  "baota_sslDnsDeleteConfirm": "删除 DNS 接口「{name}」？",
+  "@baota_sslDnsDeleteConfirm": {
+    "description": "删除 DNS 接口「{name}」？",
+    "placeholders": {
+      "name": {
+        "type": "String"
       }
-    },
-    "baota_sslDnsConfigure": "配置 DNS 接口",
-    "@baota_sslDnsConfigure": {
-      "description": "配置 DNS 接口"
-    },
-    "baota_sslDnsProviderEmpty": "面板没有返回可用的 DNS 服务商",
-    "@baota_sslDnsProviderEmpty": {
-      "description": "面板没有返回可用的 DNS 服务商"
-    },
-    "baota_javaCreate": "新建 Java 项目",
-    "@baota_javaCreate": {
-      "description": "新建 Java 项目"
-    },
-    "baota_javaCreateHint": "从已上传的 jar 包创建 Spring Boot 项目。",
-    "@baota_javaCreateHint": {
-      "description": "从已上传的 jar 包创建 Spring Boot 项目。"
-    },
-    "baota_javaName": "项目名称",
-    "@baota_javaName": {
-      "description": "项目名称"
-    },
-    "baota_javaJar": "JAR 路径",
-    "@baota_javaJar": {
-      "description": "JAR 路径"
-    },
-    "baota_javaJdk": "JDK 路径",
-    "@baota_javaJdk": {
-      "description": "JDK 路径"
-    },
-    "baota_javaRunUser": "运行用户",
-    "@baota_javaRunUser": {
-      "description": "运行用户"
-    },
-    "baota_javaDomains": "绑定域名",
-    "@baota_javaDomains": {
-      "description": "绑定域名"
-    },
-    "baota_javaDomainsHint": "每行一个，可带端口，如 app.example.com:8080",
-    "@baota_javaDomainsHint": {
-      "description": "每行一个，可带端口，如 app.example.com:8080"
-    },
-    "baota_javaRemark": "备注",
-    "@baota_javaRemark": {
-      "description": "备注"
-    },
-    "baota_javaCreateSuccess": "创建成功",
-    "@baota_javaCreateSuccess": {
-      "description": "创建成功"
-    },
-    "baota_javaInvalid": "请填写项目名称、JAR 与 JDK 路径",
-    "@baota_javaInvalid": {
-      "description": "请填写项目名称、JAR 与 JDK 路径"
-    },
-    "baota_databaseMysqlInfo": "MySQL 信息",
-    "@baota_databaseMysqlInfo": {
-      "description": "MySQL 信息"
-    },
-    "baota_databaseDataDir": "数据目录",
-    "@baota_databaseDataDir": {
-      "description": "数据目录"
-    },
-    "baota_databasePort": "端口",
-    "@baota_databasePort": {
-      "description": "端口"
-    },
-    "baota_databaseBinlog": "二进制日志",
-    "@baota_databaseBinlog": {
-      "description": "二进制日志"
-    },
-    "baota_databaseBinlogStatus": "状态",
-    "@baota_databaseBinlogStatus": {
-      "description": "状态"
-    },
-    "baota_databaseBinlogEnabled": "已开启",
-    "@baota_databaseBinlogEnabled": {
-      "description": "已开启"
-    },
-    "baota_databaseBinlogDisabled": "未开启",
-    "@baota_databaseBinlogDisabled": {
-      "description": "未开启"
-    },
-    "baota_databaseBinlogSize": "总大小",
-    "@baota_databaseBinlogSize": {
-      "description": "总大小"
-    },
-    "baota_databaseBinlogFiles": "查看文件",
-    "@baota_databaseBinlogFiles": {
-      "description": "查看文件"
-    },
-    "baota_databaseBinlogFilesSubtitle": "查看二进制日志文件名与大小",
-    "@baota_databaseBinlogFilesSubtitle": {
-      "description": "查看二进制日志文件名与大小"
-    },
-    "baota_databaseBinlogFilesTitle": "二进制日志文件",
-    "@baota_databaseBinlogFilesTitle": {
-      "description": "二进制日志文件"
-    },
-    "baota_databaseBinlogCurrent": "当前",
-    "@baota_databaseBinlogCurrent": {
-      "description": "当前"
-    },
-    "baota_webTerminal": "Web 终端",
-    "@baota_webTerminal": {
-      "description": "Web 终端"
-    },
-    "baota_webTerminalSubtitle": "在 App 内置终端中执行命令，需配置 SSH",
-    "@baota_webTerminalSubtitle": {
-      "description": "在 App 内置终端中执行命令，需配置 SSH"
-    },
-    "baota_terminalSshRequiredTitle": "需要配置 SSH 连接",
-    "@baota_terminalSshRequiredTitle": {
-      "description": "需要配置 SSH 连接"
-    },
-    "baota_terminalSshRequiredSubtitle": "内置终端通过 SSH 连接服务器。请先为这台服务器开启 SSH 并填写登录凭据。",
-    "@baota_terminalSshRequiredSubtitle": {
-      "description": "内置终端通过 SSH 连接服务器。请先为这台服务器开启 SSH 并填写登录凭据。"
-    },
-    "baota_terminalConfigureSsh": "配置 SSH",
-    "@baota_terminalConfigureSsh": {
-      "description": "配置 SSH"
-    },
+    }
+  },
+  "baota_sslDnsConfigure": "配置 DNS 接口",
+  "@baota_sslDnsConfigure": {
+    "description": "配置 DNS 接口"
+  },
+  "baota_sslDnsProviderEmpty": "面板没有返回可用的 DNS 服务商",
+  "@baota_sslDnsProviderEmpty": {
+    "description": "面板没有返回可用的 DNS 服务商"
+  },
+  "baota_javaCreate": "新建 Java 项目",
+  "@baota_javaCreate": {
+    "description": "新建 Java 项目"
+  },
+  "baota_javaCreateHint": "从已上传的 jar 包创建 Spring Boot 项目。",
+  "@baota_javaCreateHint": {
+    "description": "从已上传的 jar 包创建 Spring Boot 项目。"
+  },
+  "baota_javaName": "项目名称",
+  "@baota_javaName": {
+    "description": "项目名称"
+  },
+  "baota_javaJar": "JAR 路径",
+  "@baota_javaJar": {
+    "description": "JAR 路径"
+  },
+  "baota_javaJdk": "JDK 路径",
+  "@baota_javaJdk": {
+    "description": "JDK 路径"
+  },
+  "baota_javaRunUser": "运行用户",
+  "@baota_javaRunUser": {
+    "description": "运行用户"
+  },
+  "baota_javaDomains": "绑定域名",
+  "@baota_javaDomains": {
+    "description": "绑定域名"
+  },
+  "baota_javaDomainsHint": "每行一个，可带端口，如 app.example.com:8080",
+  "@baota_javaDomainsHint": {
+    "description": "每行一个，可带端口，如 app.example.com:8080"
+  },
+  "baota_javaRemark": "备注",
+  "@baota_javaRemark": {
+    "description": "备注"
+  },
+  "baota_javaCreateSuccess": "创建成功",
+  "@baota_javaCreateSuccess": {
+    "description": "创建成功"
+  },
+  "baota_javaInvalid": "请填写项目名称、JAR 与 JDK 路径",
+  "@baota_javaInvalid": {
+    "description": "请填写项目名称、JAR 与 JDK 路径"
+  },
+  "baota_databaseMysqlInfo": "MySQL 信息",
+  "@baota_databaseMysqlInfo": {
+    "description": "MySQL 信息"
+  },
+  "baota_databaseDataDir": "数据目录",
+  "@baota_databaseDataDir": {
+    "description": "数据目录"
+  },
+  "baota_databasePort": "端口",
+  "@baota_databasePort": {
+    "description": "端口"
+  },
+  "baota_databaseBinlog": "二进制日志",
+  "@baota_databaseBinlog": {
+    "description": "二进制日志"
+  },
+  "baota_databaseBinlogStatus": "状态",
+  "@baota_databaseBinlogStatus": {
+    "description": "状态"
+  },
+  "baota_databaseBinlogEnabled": "已开启",
+  "@baota_databaseBinlogEnabled": {
+    "description": "已开启"
+  },
+  "baota_databaseBinlogDisabled": "未开启",
+  "@baota_databaseBinlogDisabled": {
+    "description": "未开启"
+  },
+  "baota_databaseBinlogSize": "总大小",
+  "@baota_databaseBinlogSize": {
+    "description": "总大小"
+  },
+  "baota_databaseBinlogFiles": "查看文件",
+  "@baota_databaseBinlogFiles": {
+    "description": "查看文件"
+  },
+  "baota_databaseBinlogFilesSubtitle": "查看二进制日志文件名与大小",
+  "@baota_databaseBinlogFilesSubtitle": {
+    "description": "查看二进制日志文件名与大小"
+  },
+  "baota_databaseBinlogFilesTitle": "二进制日志文件",
+  "@baota_databaseBinlogFilesTitle": {
+    "description": "二进制日志文件"
+  },
+  "baota_databaseBinlogCurrent": "当前",
+  "@baota_databaseBinlogCurrent": {
+    "description": "当前"
+  },
+  "baota_webTerminal": "Web 终端",
+  "@baota_webTerminal": {
+    "description": "Web 终端"
+  },
+  "baota_webTerminalSubtitle": "在 App 内置终端中执行命令，需配置 SSH",
+  "@baota_webTerminalSubtitle": {
+    "description": "在 App 内置终端中执行命令，需配置 SSH"
+  },
+  "baota_terminalSshRequiredTitle": "需要配置 SSH 连接",
+  "@baota_terminalSshRequiredTitle": {
+    "description": "需要配置 SSH 连接"
+  },
+  "baota_terminalSshRequiredSubtitle": "内置终端通过 SSH 连接服务器。请先为这台服务器开启 SSH 并填写登录凭据。",
+  "@baota_terminalSshRequiredSubtitle": {
+    "description": "内置终端通过 SSH 连接服务器。请先为这台服务器开启 SSH 并填写登录凭据。"
+  },
+  "baota_terminalConfigureSsh": "配置 SSH",
+  "@baota_terminalConfigureSsh": {
+    "description": "配置 SSH"
+  },
   "baota_containerDetail": "容器详情",
   "@baota_containerDetail": {
     "description": "容器详情"
@@ -7587,6 +7694,19 @@
   "baota_totalOther": "其它",
   "baota_totalRegion": "地区",
   "baota_totalRatio": "占比",
+  "baota_totalTopSites": "热门站点",
+  "baota_totalTrend7Days": "近 7 天趋势",
+  "baota_totalNoTrend": "暂无趋势数据",
+  "baota_totalRealtime": "实时数据",
+  "baota_totalDaily30": "近 30 天日报",
+  "baota_totalTotalRequest": "累计请求",
+  "baota_totalAvgTake": "平均耗时",
+  "baota_totalActive10Min": "10 分钟活跃",
+  "baota_totalNowPv": "今日 PV",
+  "baota_totalNowUv": "今日 UV",
+  "baota_totalNowIp": "今日 IP",
+  "baota_totalNowRequest": "今日请求",
+  "baota_totalSitesFailed": "站点列表读取失败",
   "baota_tamperTitle": "网站防篡改",
   "baota_tamperService": "防篡改服务",
   "baota_tamperSites": "站点防护",
@@ -7681,5 +7801,161 @@
   "baota_fail2banSiteDirRequired": "请输入要防护的目录或文件",
   "baota_fail2banSiteRuleExists": "该站点已添加此防护规则",
   "baota_fail2banNoSites": "暂无可用站点",
-  "baota_fail2banAllSitesAdded": "所有站点都已添加防护规则"
+  "baota_fail2banAllSitesAdded": "所有站点都已添加防护规则",
+  "@baota_totalTopSites": {
+    "description": "baota_totalTopSites"
+  },
+  "@baota_totalTrend7Days": {
+    "description": "baota_totalTrend7Days"
+  },
+  "@baota_totalNoTrend": {
+    "description": "baota_totalNoTrend"
+  },
+  "@baota_totalRealtime": {
+    "description": "baota_totalRealtime"
+  },
+  "@baota_totalDaily30": {
+    "description": "baota_totalDaily30"
+  },
+  "@baota_totalTotalRequest": {
+    "description": "baota_totalTotalRequest"
+  },
+  "@baota_totalAvgTake": {
+    "description": "baota_totalAvgTake"
+  },
+  "@baota_totalActive10Min": {
+    "description": "baota_totalActive10Min"
+  },
+  "@baota_totalNowPv": {
+    "description": "baota_totalNowPv"
+  },
+  "@baota_totalNowUv": {
+    "description": "baota_totalNowUv"
+  },
+  "@baota_totalNowIp": {
+    "description": "baota_totalNowIp"
+  },
+  "@baota_totalNowRequest": {
+    "description": "baota_totalNowRequest"
+  },
+  "@baota_totalSitesFailed": {
+    "description": "baota_totalSitesFailed"
+  },
+  "baota_totalDaily": "每日报表",
+  "@baota_totalDaily": {
+    "description": "baota_totalDaily"
+  },
+  "baota_tasksLiveTitle": "实时输出",
+  "@baota_tasksLiveTitle": {
+    "description": "baota_tasksLiveTitle"
+  },
+  "baota_tasksRecordTitle": "任务记录",
+  "@baota_tasksRecordTitle": {
+    "description": "baota_tasksRecordTitle"
+  },
+  "baota_tasksDownloading": "正在输出",
+  "@baota_tasksDownloading": {
+    "description": "baota_tasksDownloading"
+  },
+  "baota_tasksQueueMissHint": "队列里暂时看不到这个安装任务，下面显示的是本次安装的实时日志。",
+  "@baota_tasksQueueMissHint": {
+    "description": "baota_tasksQueueMissHint"
+  },
+  "baota_mysqlInstallPercentIsLogHint": "这里的百分比取自面板任务日志的一行数字，不代表安装进度；进度以下方日志输出为准。",
+  "@baota_mysqlInstallPercentIsLogHint": {
+    "description": "baota_mysqlInstallPercentIsLogHint"
+  },
+  "baota_tasksTaskId": "任务 ID {id}",
+  "@baota_tasksTaskId": {
+    "description": "baota_tasksTaskId",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_tasksElapsed": "耗时 {time}",
+  "@baota_tasksElapsed": {
+    "description": "baota_tasksElapsed",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_tasksTook": "共计 {time}",
+  "@baota_tasksTook": {
+    "description": "baota_tasksTook",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_tasksCreatedAt": "创建于 {time}",
+  "@baota_tasksCreatedAt": {
+    "description": "baota_tasksCreatedAt",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_tasksQueueUnavailableHint": "任务队列读取失败（{detail}），下面显示的是这次安装的任务与实时日志。",
+  "@baota_tasksQueueUnavailableHint": {
+    "description": "baota_tasksQueueUnavailableHint",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_mysqlInstallTaskMeta": "任务：{name} · 实时输出：{percent} · id {id}",
+  "@baota_mysqlInstallTaskMeta": {
+    "description": "baota_mysqlInstallTaskMeta",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "@baota_pluginUninstall": {
+    "description": "baota_pluginUninstall"
+  },
+  "@baota_pluginUninstalling": {
+    "description": "baota_pluginUninstalling"
+  },
+  "@baota_pluginUninstallConfirmContent": {
+    "description": "baota_pluginUninstallConfirmContent"
+  },
+  "@baota_pluginUninstalledToast": {
+    "description": "baota_pluginUninstalledToast"
+  },
+  "@baota_pluginUninstallFailed": {
+    "description": "baota_pluginUninstallFailed"
+  },
+  "@baota_pluginAdd": {
+    "description": "baota_pluginAdd"
+  },
+  "@baota_pluginDelete": {
+    "description": "baota_pluginDelete"
+  },
+  "@baota_pluginEnabled": {
+    "description": "baota_pluginEnabled"
+  },
+  "@baota_pluginDisabled": {
+    "description": "baota_pluginDisabled"
+  },
+  "@baota_pluginFail2banTitle": {
+    "description": "baota_pluginFail2banTitle"
+  },
+  "@baota_pluginFail2banSubtitle": {
+    "description": "baota_pluginFail2banSubtitle"
+  }
 }

@@ -13,10 +13,7 @@ class BaotaBackupApi {
 
   final BaotaClient _client;
 
-  Future<List<BaotaBackup>> listBackups({
-    int page = 1,
-    int limit = 200,
-  }) async {
+  Future<List<BaotaBackup>> listBackups({int page = 1, int limit = 200}) async {
     final data = await _client.post('/data', {
       'action': 'getData',
       'table': 'backup',
@@ -33,11 +30,17 @@ class BaotaBackupApi {
   }
 
   /// 下载备份文件到本地路径。
-  Future<void> downloadBackup(BaotaBackup backup, String savePath) {
+  Future<void> downloadBackup(
+    BaotaBackup backup,
+    String savePath, {
+    void Function(int received, int total)? onReceiveProgress,
+  }) {
     if (backup.path.trim().isEmpty) {
       throw const ApiFormatException('备份文件路径为空，无法下载');
     }
-    return BaotaFileApi(_client).download(backup.path, savePath);
+    return BaotaFileApi(
+      _client,
+    ).download(backup.path, savePath, onReceiveProgress: onReceiveProgress);
   }
 
   /// 恢复数据库备份。

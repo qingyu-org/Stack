@@ -5,6 +5,14 @@ import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 ///
 /// `candidates` 用于兼容不同面板版本的内部名称：先用首选名探测，失败再试
 /// 备用名。只有拿到 `get_soft_find` 的插件信息才算探测成功。
+///
+/// 网站防篡改（`tamper_proof`）暂不列出：面板已改用 `tamper_core` 等另一套
+/// 接口分发，旧插件名在多数面板上探测不到，卡片只能显示“面板未提供该插件”，
+/// 用户也没有可用的安装/打开入口。相关接口与页面保留，接入新接口后再加回。
+///
+/// 网站监控报表的旧版（内部名 `total`）也不再列出：新版 `monitor` 用自己
+/// 的一套 `/monitor/*.json` 接口，旧版只能靠和老面板兼容的 `/plugin` 分发，
+/// 两套页面维护成本高且容易混淆，App 里只保留新版。
 class BaotaPluginSpec {
   const BaotaPluginSpec({
     required this.id,
@@ -24,7 +32,7 @@ class BaotaPluginSpec {
 const baotaPluginSpecs = <BaotaPluginSpec>[
   BaotaPluginSpec(
     id: 'monitor',
-    candidates: ['total'],
+    candidates: ['monitor'],
     icon: TablerIcons.chart_line,
     accent: 0xFF2AA8A8,
   ),
@@ -33,14 +41,6 @@ const baotaPluginSpecs = <BaotaPluginSpec>[
     candidates: ['btwaf'],
     icon: TablerIcons.shield_lock,
     accent: 0xFF5856D6,
-  ),
-  BaotaPluginSpec(
-    id: 'tamper_proof',
-    // 插件中心页面按 tamper_proof 的方法集适配；tamper_core/重构版是另一套
-    // 企业版接口，不能复用本页的读写方法。
-    candidates: ['tamper_proof'],
-    icon: TablerIcons.shield_check,
-    accent: 0xFF34A853,
   ),
   BaotaPluginSpec(
     id: 'syssafe',

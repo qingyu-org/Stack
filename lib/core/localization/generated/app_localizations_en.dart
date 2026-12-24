@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get app_title => 'FeatherStack';
+  String get app_title => 'RuiPanel';
 
   @override
   String get common_ok => 'OK';
@@ -2843,7 +2843,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings_premium_title => 'Purchases';
 
   @override
-  String get settings_premium_unlimitedTitle => 'FeatherStack Unlimited';
+  String get settings_premium_unlimitedTitle => 'RuiPanel Unlimited';
 
   @override
   String get settings_premium_unlimitedUnlocked => 'Unlimited panels unlocked';
@@ -4336,7 +4336,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settings_appLock_description =>
-      'Require a password or biometric verification before opening FeatherStack.';
+      'Require a password or biometric verification before opening RuiPanel.';
 
   @override
   String get settings_appLock_passwordLabel => 'PIN';
@@ -4403,7 +4403,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settings_appLock_disableContent =>
-      'FeatherStack will open without password or biometric verification.';
+      'RuiPanel will open without password or biometric verification.';
 
   @override
   String get settings_appLock_disableAction => 'Turn Off';
@@ -4455,10 +4455,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Update the password used to unlock the app';
 
   @override
-  String get settings_appLock_authReason => 'Unlock FeatherStack';
+  String get settings_appLock_authReason => 'Unlock RuiPanel';
 
   @override
-  String get settings_appLock_unlockTitle => 'FeatherStack is locked';
+  String get settings_appLock_unlockTitle => 'RuiPanel is locked';
 
   @override
   String get settings_appLock_unlockSubtitle =>
@@ -4501,7 +4501,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String settings_appLock_enableBiometricSheetSubtitle(String method) {
-    return 'You can unlock FeatherStack with $method after entering your PIN once.';
+    return 'You can unlock RuiPanel with $method after entering your PIN once.';
   }
 
   @override
@@ -4552,14 +4552,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settings_help_openSourceSubtitle =>
-      'View the FeatherStack GitHub repository';
+      'View the RuiPanel GitHub repository';
 
   @override
-  String get settings_openSource_projectTitle => 'FeatherStack is open source';
+  String get settings_openSource_projectTitle => 'RuiPanel is open source';
 
   @override
   String get settings_openSource_projectContent =>
-      'FeatherStack source code is hosted on GitHub. You can inspect the code, submit issues, or help improve this third-party mobile management client for 1Panel.';
+      'RuiPanel source code is hosted on GitHub. You can inspect the code, submit issues, or help improve this third-party mobile management client for 1Panel.';
 
   @override
   String get settings_openSource_openRepository => 'Open GitHub Repository';
@@ -4608,11 +4608,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'No registered license data is available.';
 
   @override
-  String get settings_help_aboutTitle => 'About FeatherStack';
+  String get settings_help_aboutTitle => 'About RuiPanel';
 
   @override
   String get settings_help_aboutContent =>
-      'FeatherStack is a third-party mobile management client for 1Panel, maintained by qingyu.';
+      'RuiPanel is a third-party mobile management client for 1Panel, maintained by qingyu.';
 
   @override
   String get settings_ack_title => 'Acknowledgements';
@@ -4622,11 +4622,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settings_ack_upstreamSubtitle =>
-      'FeatherStack is built on Mono Dash. Thanks to its author and contributors.';
+      'RuiPanel is built on Mono Dash. Thanks to its author and contributors.';
 
   @override
   String get settings_ack_upstreamContent =>
-      'FeatherStack (Qingyu Ops Stack) is built on Mono Dash, an open-source third-party 1Panel client. This project keeps the upstream commit history and remains licensed under GPL-3.0. FeatherStack is not an official 1Panel product.';
+      'RuiPanel (formerly FeatherStack / 羽栈) is built on Mono Dash, an open-source third-party 1Panel client. This project keeps the upstream commit history and remains licensed under GPL-3.0. RuiPanel is not an official 1Panel product.';
 
   @override
   String get settings_ack_openUpstream => 'Open upstream repository';
@@ -13407,6 +13407,32 @@ class AppLocalizationsEn extends AppLocalizations {
       'It may already be installed — refreshing the service status…';
 
   @override
+  String get baota_mysqlInstallProgressHint =>
+      'The panel handed the install to the system service manager, so no queued task appears. MySQL 5.7 usually takes a few minutes to compile and install; this page keeps checking and flips to running when it finishes.';
+
+  @override
+  String get baota_mysqlInstallLogTitle => 'Panel install log';
+
+  @override
+  String baota_mysqlInstallElapsed(String duration) {
+    return 'Elapsed $duration';
+  }
+
+  @override
+  String get baota_mysqlInstallBackgroundHint =>
+      'The install runs on the panel server. You can leave this page; results are still verified when you come back.';
+
+  @override
+  String get baota_mysqlInstallWaiting => 'Waiting for the panel queue';
+
+  @override
+  String get baota_mysqlInstallDownloading => 'Downloading installer';
+
+  @override
+  String get baota_mysqlInstallVerifying =>
+      'Install script finished, verifying…';
+
+  @override
   String get baota_containersEmpty => 'No Docker containers found';
 
   @override
@@ -14694,6 +14720,64 @@ class AppLocalizationsEn extends AppLocalizations {
   String get update_openFailed => 'Unable to open the download page';
 
   @override
+  String get update_checking => 'Checking for updates…';
+
+  @override
+  String get update_now => 'Update now';
+
+  @override
+  String get update_downloadingTitle => 'Downloading update';
+
+  @override
+  String get update_downloadingSubtitle =>
+      'Keep the app open. The system installer opens automatically when the download finishes.';
+
+  @override
+  String get update_cancelDownload => 'Cancel download';
+
+  @override
+  String get update_downloadFailed => 'Failed to download the update';
+
+  @override
+  String get update_invalidPackage =>
+      'The downloaded package is invalid. Please try again.';
+
+  @override
+  String get update_installing => 'Opening the system installer…';
+
+  @override
+  String get update_installFailed => 'Unable to start the installer';
+
+  @override
+  String get update_installPermissionTitle => 'Install permission required';
+
+  @override
+  String get update_installPermissionHint =>
+      'Allow this app to install unknown apps in system settings. Installation continues automatically when you return.';
+
+  @override
+  String get update_openSettings => 'Open settings';
+
+  @override
+  String get update_inAppHint =>
+      'Download in the app and install with the system installer';
+
+  @override
+  String get update_externalHint => 'Opens GitHub Releases in your browser';
+
+  @override
+  String get update_assetUnavailable =>
+      'No package matches this device. Opening the release page instead.';
+
+  @override
+  String update_packageSize(String size) {
+    return 'Package $size';
+  }
+
+  @override
+  String get update_viewRelease => 'View release page';
+
+  @override
   String get baota_pluginCenterTitle => 'Plugin center';
 
   @override
@@ -14760,6 +14844,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get baota_pluginCheckFailed => 'Status check failed';
+
+  @override
+  String get baota_pluginVersionUnsupported => 'Version not supported';
+
+  @override
+  String baota_pluginVersionCompatibility(
+    String panelVersion,
+    String requiredVersion,
+  ) {
+    return 'No package from this plugin matches panel version $panelVersion; it requires panel $requiredVersion or newer. Update the panel first.';
+  }
 
   @override
   String get baota_pluginSiteMonitor => 'Site monitor';
@@ -16089,6 +16184,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String get baota_totalRatio => 'Share';
 
   @override
+  String get baota_totalTopSites => 'Top sites';
+
+  @override
+  String get baota_totalTrend7Days => 'Last 7 days';
+
+  @override
+  String get baota_totalNoTrend => 'No trend data';
+
+  @override
+  String get baota_totalRealtime => 'Realtime';
+
+  @override
+  String get baota_totalDaily30 => 'Last 30 days';
+
+  @override
+  String get baota_totalTotalRequest => 'Total requests';
+
+  @override
+  String get baota_totalAvgTake => 'Avg response';
+
+  @override
+  String get baota_totalActive10Min => 'Active (10 min)';
+
+  @override
+  String get baota_totalNowPv => 'Today PV';
+
+  @override
+  String get baota_totalNowUv => 'Today UV';
+
+  @override
+  String get baota_totalNowIp => 'Today IP';
+
+  @override
+  String get baota_totalNowRequest => 'Today requests';
+
+  @override
+  String get baota_totalSitesFailed => 'Failed to load sites';
+
+  @override
   String get baota_tamperTitle => 'Tamper protection';
 
   @override
@@ -16380,4 +16514,54 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get baota_fail2banAllSitesAdded =>
       'All sites already have protection rules';
+
+  @override
+  String get baota_totalDaily => 'Daily report';
+
+  @override
+  String get baota_tasksLiveTitle => 'Live output';
+
+  @override
+  String get baota_tasksRecordTitle => 'Task records';
+
+  @override
+  String get baota_tasksDownloading => 'Output';
+
+  @override
+  String get baota_tasksQueueMissHint =>
+      'The install task is not in the panel queue yet; the live log below is from this install.';
+
+  @override
+  String get baota_mysqlInstallPercentIsLogHint =>
+      'The percentage is taken from a line in the panel task log, not the install progress; follow the log output below.';
+
+  @override
+  String baota_tasksTaskId(String id) {
+    return 'Task $id';
+  }
+
+  @override
+  String baota_tasksElapsed(String time) {
+    return 'Elapsed $time';
+  }
+
+  @override
+  String baota_tasksTook(String time) {
+    return 'Took $time';
+  }
+
+  @override
+  String baota_tasksCreatedAt(String time) {
+    return 'Created $time';
+  }
+
+  @override
+  String baota_tasksQueueUnavailableHint(String detail) {
+    return 'Failed to read the task queue ($detail); showing this install\'s task and live log.';
+  }
+
+  @override
+  String baota_mysqlInstallTaskMeta(String name, String percent, String id) {
+    return 'Task: $name · output: $percent · id $id';
+  }
 }

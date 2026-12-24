@@ -9,7 +9,7 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get app_title => '羽栈';
+  String get app_title => 'RuiPanel';
 
   @override
   String get common_ok => '好';
@@ -2771,7 +2771,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settings_premium_title => '内购';
 
   @override
-  String get settings_premium_unlimitedTitle => '羽栈无限版';
+  String get settings_premium_unlimitedTitle => 'RuiPanel 无限版';
 
   @override
   String get settings_premium_unlimitedUnlocked => '已解锁无限面板';
@@ -4213,7 +4213,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settings_appLock_pageTitle => '启动保护';
 
   @override
-  String get settings_appLock_description => '打开羽栈前需要输入密码或完成生物识别验证。';
+  String get settings_appLock_description => '打开 RuiPanel 前需要输入密码或完成生物识别验证。';
 
   @override
   String get settings_appLock_passwordLabel => '数字密码';
@@ -4276,7 +4276,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settings_appLock_disableTitle => '关闭启动保护？';
 
   @override
-  String get settings_appLock_disableContent => '关闭后，打开羽栈时不再需要密码或生物识别验证。';
+  String get settings_appLock_disableContent =>
+      '关闭后，打开 RuiPanel 时不再需要密码或生物识别验证。';
 
   @override
   String get settings_appLock_disableAction => '关闭';
@@ -4324,10 +4325,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settings_appLock_changePasswordSubtitle => '更新用于解锁 App 的密码';
 
   @override
-  String get settings_appLock_authReason => '解锁羽栈';
+  String get settings_appLock_authReason => '解锁 RuiPanel';
 
   @override
-  String get settings_appLock_unlockTitle => '羽栈已锁定';
+  String get settings_appLock_unlockTitle => 'RuiPanel 已锁定';
 
   @override
   String get settings_appLock_unlockSubtitle => '输入数字密码或使用生物识别继续。';
@@ -4368,7 +4369,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String settings_appLock_enableBiometricSheetSubtitle(String method) {
-    return '输入一次数字密码后，可以使用 $method 解锁羽栈。';
+    return '输入一次数字密码后，可以使用 $method 解锁 RuiPanel。';
   }
 
   @override
@@ -4417,14 +4418,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settings_help_openSourceTitle => '查看源码';
 
   @override
-  String get settings_help_openSourceSubtitle => '查看羽栈的 GitHub 仓库';
+  String get settings_help_openSourceSubtitle => '查看 RuiPanel 的 GitHub 仓库';
 
   @override
-  String get settings_openSource_projectTitle => '羽栈是开源项目';
+  String get settings_openSource_projectTitle => 'RuiPanel 是开源项目';
 
   @override
   String get settings_openSource_projectContent =>
-      '羽栈的源代码托管在 GitHub。你可以查看代码、提交 Issue，或参与改进这个第三方 1Panel 移动管理客户端。';
+      'RuiPanel 的源代码托管在 GitHub。你可以查看代码、提交 Issue，或参与改进这个第三方 1Panel 移动管理客户端。';
 
   @override
   String get settings_openSource_openRepository => '打开 GitHub 仓库';
@@ -4472,11 +4473,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settings_licenses_emptySubtitle => '当前没有可展示的注册许可数据。';
 
   @override
-  String get settings_help_aboutTitle => '关于羽栈';
+  String get settings_help_aboutTitle => '关于 RuiPanel';
 
   @override
   String get settings_help_aboutContent =>
-      '羽栈是面向 1Panel 的第三方移动管理客户端，由 qingyu 维护。';
+      'RuiPanel 是面向 1Panel 的第三方移动管理客户端，由 qingyu 维护。';
 
   @override
   String get settings_ack_title => '致谢';
@@ -4485,11 +4486,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settings_ack_upstreamTitle => '上游项目 Mono Dash';
 
   @override
-  String get settings_ack_upstreamSubtitle => '羽栈基于 Mono Dash 二次开发，感谢原作者与贡献者。';
+  String get settings_ack_upstreamSubtitle =>
+      'RuiPanel 基于 Mono Dash 二次开发，感谢原作者与贡献者。';
 
   @override
   String get settings_ack_upstreamContent =>
-      '羽栈（FeatherStack / 清羽运维栈）基于 Mono Dash 开发。Mono Dash 是一个开源的 1Panel 第三方客户端，本项目保留其上游提交历史，并继续以 GPL-3.0 许可开源。羽栈不是 1Panel 官方产品。';
+      'RuiPanel（原羽栈 / FeatherStack）基于 Mono Dash 开发。Mono Dash 是一个开源的 1Panel 第三方客户端，本项目保留其上游提交历史，并继续以 GPL-3.0 许可开源。RuiPanel 不是 1Panel 官方产品。';
 
   @override
   String get settings_ack_openUpstream => '查看上游仓库';
@@ -12880,6 +12882,31 @@ class AppLocalizationsZh extends AppLocalizations {
   String get baota_mysqlInstallMaybeFinished => '可能已经安装完成，正在刷新服务状态…';
 
   @override
+  String get baota_mysqlInstallProgressHint =>
+      '面板把安装交给了系统服务执行，所以后台任务队列里没有这条任务。MySQL 5.7 编译安装通常要几分钟，这里会持续检查，装好后自动变成“运行中”。';
+
+  @override
+  String get baota_mysqlInstallLogTitle => '面板安装日志';
+
+  @override
+  String baota_mysqlInstallElapsed(String duration) {
+    return '已等待 $duration';
+  }
+
+  @override
+  String get baota_mysqlInstallBackgroundHint =>
+      '安装过程在面板服务器上执行，可以离开此页；回来后会继续核对安装结果。';
+
+  @override
+  String get baota_mysqlInstallWaiting => '已在面板排队';
+
+  @override
+  String get baota_mysqlInstallDownloading => '正在下载安装包';
+
+  @override
+  String get baota_mysqlInstallVerifying => '安装脚本已结束，正在核对结果…';
+
+  @override
   String get baota_containersEmpty => '没有 Docker 容器';
 
   @override
@@ -14133,6 +14160,59 @@ class AppLocalizationsZh extends AppLocalizations {
   String get update_openFailed => '无法打开下载页';
 
   @override
+  String get update_checking => '正在检查更新…';
+
+  @override
+  String get update_now => '立即更新';
+
+  @override
+  String get update_downloadingTitle => '正在下载更新';
+
+  @override
+  String get update_downloadingSubtitle => '请保持应用在前台，下载完成后会自动调起系统安装程序';
+
+  @override
+  String get update_cancelDownload => '取消下载';
+
+  @override
+  String get update_downloadFailed => '下载更新失败';
+
+  @override
+  String get update_invalidPackage => '下载的安装包无效，请重试';
+
+  @override
+  String get update_installing => '正在打开系统安装程序…';
+
+  @override
+  String get update_installFailed => '无法启动安装程序';
+
+  @override
+  String get update_installPermissionTitle => '需要安装权限';
+
+  @override
+  String get update_installPermissionHint => '请在系统设置中允许本应用安装未知应用，返回后会自动继续安装';
+
+  @override
+  String get update_openSettings => '前往设置';
+
+  @override
+  String get update_inAppHint => '应用内下载安装包并调起系统安装';
+
+  @override
+  String get update_externalHint => '将通过浏览器打开 GitHub Releases';
+
+  @override
+  String get update_assetUnavailable => '未找到适配当前设备的安装包，将前往发布页下载';
+
+  @override
+  String update_packageSize(String size) {
+    return '安装包 $size';
+  }
+
+  @override
+  String get update_viewRelease => '查看发布页';
+
+  @override
   String get baota_pluginCenterTitle => '插件中心';
 
   @override
@@ -14198,6 +14278,17 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get baota_pluginCheckFailed => '状态检查失败';
+
+  @override
+  String get baota_pluginVersionUnsupported => '版本不匹配';
+
+  @override
+  String baota_pluginVersionCompatibility(
+    String panelVersion,
+    String requiredVersion,
+  ) {
+    return '面板没有适用于当前面板版本（$panelVersion）的安装包，该插件要求面板 $requiredVersion 及以上。请先在面板中更新面板版本。';
+  }
 
   @override
   String get baota_pluginSiteMonitor => '网站监控';
@@ -15481,6 +15572,45 @@ class AppLocalizationsZh extends AppLocalizations {
   String get baota_totalRatio => '占比';
 
   @override
+  String get baota_totalTopSites => '热门站点';
+
+  @override
+  String get baota_totalTrend7Days => '近 7 天趋势';
+
+  @override
+  String get baota_totalNoTrend => '暂无趋势数据';
+
+  @override
+  String get baota_totalRealtime => '实时数据';
+
+  @override
+  String get baota_totalDaily30 => '近 30 天日报';
+
+  @override
+  String get baota_totalTotalRequest => '累计请求';
+
+  @override
+  String get baota_totalAvgTake => '平均耗时';
+
+  @override
+  String get baota_totalActive10Min => '10 分钟活跃';
+
+  @override
+  String get baota_totalNowPv => '今日 PV';
+
+  @override
+  String get baota_totalNowUv => '今日 UV';
+
+  @override
+  String get baota_totalNowIp => '今日 IP';
+
+  @override
+  String get baota_totalNowRequest => '今日请求';
+
+  @override
+  String get baota_totalSitesFailed => '站点列表读取失败';
+
+  @override
   String get baota_tamperTitle => '网站防篡改';
 
   @override
@@ -15764,4 +15894,53 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get baota_fail2banAllSitesAdded => '所有站点都已添加防护规则';
+
+  @override
+  String get baota_totalDaily => '每日报表';
+
+  @override
+  String get baota_tasksLiveTitle => '实时输出';
+
+  @override
+  String get baota_tasksRecordTitle => '任务记录';
+
+  @override
+  String get baota_tasksDownloading => '正在输出';
+
+  @override
+  String get baota_tasksQueueMissHint => '队列里暂时看不到这个安装任务，下面显示的是本次安装的实时日志。';
+
+  @override
+  String get baota_mysqlInstallPercentIsLogHint =>
+      '这里的百分比取自面板任务日志的一行数字，不代表安装进度；进度以下方日志输出为准。';
+
+  @override
+  String baota_tasksTaskId(String id) {
+    return '任务 ID $id';
+  }
+
+  @override
+  String baota_tasksElapsed(String time) {
+    return '耗时 $time';
+  }
+
+  @override
+  String baota_tasksTook(String time) {
+    return '共计 $time';
+  }
+
+  @override
+  String baota_tasksCreatedAt(String time) {
+    return '创建于 $time';
+  }
+
+  @override
+  String baota_tasksQueueUnavailableHint(String detail) {
+    return '任务队列读取失败（$detail），下面显示的是这次安装的任务与实时日志。';
+  }
+
+  @override
+  String baota_mysqlInstallTaskMeta(String name, String percent, String id) {
+    return '任务：$name · 实时输出：$percent · id $id';
+  }
 }

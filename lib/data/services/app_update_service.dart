@@ -89,6 +89,23 @@ class AppVersion implements Comparable<AppVersion> {
   String toString() => full;
 }
 
+/// GitHub Release 中的一个下载附件。
+class AppUpdateAsset {
+  const AppUpdateAsset({
+    required this.name,
+    required this.downloadUrl,
+    required this.size,
+    this.contentType = '',
+  });
+
+  final String name;
+  final String downloadUrl;
+  final int size;
+  final String contentType;
+
+  bool get isApk => name.toLowerCase().endsWith('.apk');
+}
+
 /// GitHub Release 中界面需要的字段。
 class AppUpdateInfo {
   const AppUpdateInfo({
@@ -100,6 +117,7 @@ class AppUpdateInfo {
     required this.prerelease,
     required this.draft,
     this.publishedAt,
+    this.assets = const [],
   });
 
   final AppVersion version;
@@ -110,6 +128,63 @@ class AppUpdateInfo {
   final bool prerelease;
   final bool draft;
   final DateTime? publishedAt;
+  final List<AppUpdateAsset> assets;
+}
+
+/// 从 Release 附件里挑选适合当前 Android 设备的 APK。
+///
+/// 优先匹配当前 ABI 的拆分包，其次 universal 通用包，再次是唯一 APK；
+/// 找不到可用安装包时返回 `null`，由界面回退到 GitHub 发布页。
+AppUpdateAsset? selectAndroidUpdateAsset(
+  List<AppUpdateAsset> assets, {
+  String? abi,
+}) {
+  final apks = [
+    for (final asset in assets)
+      if (asset.isApk && _isHttpUrl(asset.downloadUrl)) asset,
+  ];
+  if (apks.isEmpty) return null;
+
+  final normalizedAbi = _normalizeAbi(abi);
+  if (normalizedAbi != null) {
+    for (final candidate in _abiAliases[normalizedAbi] ?? const <String>[]) {
+      for (final asset in apks) {
+        if (asset.name.toLowerCase().endsWith('-$candidate.apk')) {
+          return asset;
+        }
+      }
+    }
+  }
+  for (final asset in apks) {
+    if (asset.name.toLowerCase().contains('universal')) return asset;
+  }
+  return apks.length == 1 ? apks.first : null;
+}
+
+String? _normalizeAbi(String? abi) {
+  final value = (abi ?? '').trim().toLowerCase();
+  if (value.isEmpty) return null;
+  if (value.contains('arm64') || value == 'aarch64') return 'arm64-v8a';
+  if (value.contains('armeabi-v7a') ||
+      value.contains('armeabi') ||
+      value.startsWith('armv7')) {
+    return 'armeabi-v7a';
+  }
+  if (value == 'x86_64' || value == 'x64' || value == 'amd64') return 'x86_64';
+  if (value.startsWith('x86')) return 'x86';
+  return value;
+}
+
+const _abiAliases = <String, List<String>>{
+  'arm64-v8a': ['arm64-v8a'],
+  'armeabi-v7a': ['armeabi-v7a'],
+  'x86_64': ['x86_64'],
+  'x86': ['x86'],
+};
+
+bool _isHttpUrl(String url) {
+  final uri = Uri.tryParse(url);
+  return uri != null && (uri.scheme == 'https' || uri.scheme == 'http');
 }
 
 class AppUpdateException implements Exception {
@@ -140,7 +215,7 @@ class AppUpdateService {
                receiveTimeout: const Duration(seconds: 15),
                headers: {
                  'Accept': 'application/vnd.github+json',
-                 'User-Agent': 'FeatherStack-Update',
+                 'User-Agent': 'RuiPanel-Update',
                },
              ),
            );
@@ -212,7 +287,33 @@ class AppUpdateService {
       prerelease: json['prerelease'] == true,
       draft: json['draft'] == true,
       publishedAt: DateTime.tryParse('${json['published_at'] ?? ''}'),
+      assets: _parseAssets(json['assets']),
     );
+  }
+
+  static List<AppUpdateAsset> _parseAssets(Object? raw) {
+    if (raw is! List) return const [];
+    final assets = <AppUpdateAsset>[];
+    for (final item in raw) {
+      if (item is! Map) continue;
+      final map = Map<String, dynamic>.from(item);
+      final name = '${map['name'] ?? ''}'.trim();
+      final url = '${map['browser_download_url'] ?? ''}'.trim();
+      if (name.isEmpty || url.isEmpty) continue;
+      final rawSize = map['size'];
+      final size = rawSize is num
+          ? rawSize.toInt()
+          : int.tryParse('${rawSize ?? ''}') ?? 0;
+      assets.add(
+        AppUpdateAsset(
+          name: name,
+          downloadUrl: url,
+          size: size < 0 ? 0 : size,
+          contentType: '${map['content_type'] ?? ''}'.trim(),
+        ),
+      );
+    }
+    return assets;
   }
 
   Future<List<AppUpdateInfo>> _fetchAtomReleases() async {

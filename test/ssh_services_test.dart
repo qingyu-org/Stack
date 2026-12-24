@@ -24,7 +24,7 @@ void main() {
       final current = dashboard.current;
 
       expect(base.hostname, 'prod');
-      expect(base.ipV4Addr, '10.0.0.5');
+      expect(base.ipV4Addr, 'fallback.example.com');
       expect(base.prettyDistro, 'Ubuntu 24.04 LTS');
       expect(base.kernelVersion, '6.8.0-45-generic');
       expect(base.kernelArch, 'x86_64');

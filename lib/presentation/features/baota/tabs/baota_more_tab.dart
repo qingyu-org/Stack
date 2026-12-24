@@ -17,6 +17,7 @@ import '../../servers/providers/servers_provider.dart';
 import '../providers/baota_plugin_provider.dart';
 import '../providers/baota_providers.dart';
 import '../screens/baota_plugin_center_page.dart';
+import '../screens/baota_tasks_page.dart';
 import '../screens/baota_tools_page.dart';
 
 /// 宝塔“更多”页：把数据库、计划任务和工具箱从主底栏移到二级入口，
@@ -100,8 +101,7 @@ class BaotaMoreTab extends ConsumerWidget {
           color: CupertinoColors.systemPurple,
           title: l10n.baota_backupTitle,
           subtitle: l10n.baota_backupMoreSubtitle,
-          onTap: () =>
-              _push(context, BaotaBackupsPage(serverId: serverId)),
+          onTap: () => _push(context, BaotaBackupsPage(serverId: serverId)),
         ),
         const SizedBox(height: 20),
         _MoreGroupLabel(text: l10n.baota_moreSecurityGroup),
@@ -130,6 +130,14 @@ class BaotaMoreTab extends ConsumerWidget {
           onTap: () =>
               _push(context, BaotaPluginCenterPage(serverId: serverId)),
         ),
+        const SizedBox(height: 8),
+        _MoreTile(
+          icon: TablerIcons.list_check,
+          color: CupertinoColors.systemTeal,
+          title: l10n.baota_tasksTitle,
+          subtitle: l10n.baota_tasksSubtitle,
+          onTap: () => _push(context, BaotaTasksPage(serverId: serverId)),
+        ),
         const SizedBox(height: 20),
         _MoreGroupLabel(text: l10n.baota_moreToolsGroup),
         _MoreTile(
@@ -146,8 +154,7 @@ class BaotaMoreTab extends ConsumerWidget {
             color: CupertinoColors.systemOrange,
             title: l10n.baota_webTerminal,
             subtitle: l10n.more_terminalSubtitle,
-            onTap: () =>
-                _push(context, BaotaTerminalPage(serverId: serverId)),
+            onTap: () => _push(context, BaotaTerminalPage(serverId: serverId)),
           ),
         ],
       ],

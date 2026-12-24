@@ -38,6 +38,50 @@ void main() {
     });
   });
 
+  group('selectAndroidUpdateAsset', () {
+    const arm64 = AppUpdateAsset(
+      name: 'FeatherStack-v1.3.0-beta.14-arm64-v8a.apk',
+      downloadUrl: 'https://example.com/stack-arm64.apk',
+      size: 100,
+    );
+    const universal = AppUpdateAsset(
+      name: 'FeatherStack-v1.3.0-beta.14-universal.apk',
+      downloadUrl: 'https://example.com/stack-universal.apk',
+      size: 200,
+    );
+    const aab = AppUpdateAsset(
+      name: 'FeatherStack-v1.3.0-beta.14.aab',
+      downloadUrl: 'https://example.com/stack.aab',
+      size: 300,
+    );
+
+    test('matches ABI aliases and falls back to universal', () {
+      expect(
+        selectAndroidUpdateAsset([arm64, universal], abi: 'aarch64'),
+        arm64,
+      );
+      expect(
+        selectAndroidUpdateAsset([arm64, universal], abi: 'arm64-v8a'),
+        arm64,
+      );
+      expect(
+        selectAndroidUpdateAsset([arm64, universal], abi: 'x86_64'),
+        universal,
+      );
+    });
+
+    test('ignores non-APK assets and unsafe URLs', () {
+      expect(selectAndroidUpdateAsset([aab], abi: 'arm64-v8a'), isNull);
+      const unsafe = AppUpdateAsset(
+        name: 'FeatherStack-update.apk',
+        downloadUrl: 'file:///tmp/update.apk',
+        size: 100,
+      );
+      expect(selectAndroidUpdateAsset([unsafe]), isNull);
+      expect(selectAndroidUpdateAsset([arm64]), arm64);
+    });
+  });
+
   group('AppUpdateService', () {
     late HttpServer server;
     late AppUpdateService service;
@@ -58,6 +102,29 @@ void main() {
           'prerelease': true,
           'draft': false,
           'published_at': '2026-12-04T10:00:00Z',
+          'assets': [
+            {
+              'name': 'FeatherStack-v1.3.0-beta.11-arm64-v8a.apk',
+              'browser_download_url':
+                  'https://github.com/qingyu-org/Stack/releases/download/v1.3.0-beta.11/arm64.apk',
+              'size': 1200,
+              'content_type': 'application/vnd.android.package-archive',
+            },
+            {
+              'name': 'FeatherStack-v1.3.0-beta.11-universal.apk',
+              'browser_download_url':
+                  'https://github.com/qingyu-org/Stack/releases/download/v1.3.0-beta.11/universal.apk',
+              'size': 2400,
+              'content_type': 'application/vnd.android.package-archive',
+            },
+            {
+              'name': 'FeatherStack-v1.3.0-beta.11.aab',
+              'browser_download_url':
+                  'https://github.com/qingyu-org/Stack/releases/download/v1.3.0-beta.11/app.aab',
+              'size': 3600,
+              'content_type': 'application/octet-stream',
+            },
+          ],
         },
         {
           'tag_name': 'v1.3.0-beta.10',
@@ -132,6 +199,19 @@ void main() {
       expect(update!.version.full, '1.3.0-beta.11');
       expect(update.prerelease, isTrue);
       expect(update.notes, 'beta notes');
+      expect(update.assets, hasLength(3));
+      expect(
+        selectAndroidUpdateAsset(update.assets, abi: 'arm64-v8a')!.name,
+        'FeatherStack-v1.3.0-beta.11-arm64-v8a.apk',
+      );
+      expect(
+        selectAndroidUpdateAsset(update.assets, abi: 'armeabi-v7a')!.name,
+        'FeatherStack-v1.3.0-beta.11-universal.apk',
+      );
+      expect(
+        selectAndroidUpdateAsset(update.assets)!.name,
+        'FeatherStack-v1.3.0-beta.11-universal.apk',
+      );
       expect(paths, ['/repos/qingyu-org/Stack/releases']);
     });
 

@@ -25,8 +25,23 @@ class BaotaPluginCall {
     Map<String, Object?> params = const {},
     bool optional = false,
   ]) async {
+    // 插件分发的“没配置 = 空 body”是常态：让客户端先把空响应当 null，
+    // 只有必须拿到数据、且不是空响应导致的格式错误才算插件不可用。
+    final allowEmpty = optional || _toleratesEmptyResponse(method);
     try {
-      final data = await _api.pluginAction(pluginName, method, params);
+      final data = await _api.pluginAction(
+        pluginName,
+        method,
+        params,
+        allowEmpty,
+      );
+      // 空响应在允许兜底的调用里直接当作“没有数据”。
+      if (data == null && allowEmpty) return null;
+      // 插件分发里 status=false 是插件方法的返回值（例如 Fail2ban 服务未启动），
+      // 不是接口失败；交给调用方按各自字段解析。
+      if (data is Map) {
+        _checkUnavailable(method, Map<String, dynamic>.from(data));
+      }
       return _decode(data);
     } on BaotaException catch (error) {
       if (error.kind == BaotaFailureKind.unsupported ||
@@ -47,6 +62,14 @@ class BaotaPluginCall {
       rethrow;
     }
   }
+
+  /// 必须拿到数据的列表类调用是否接受空响应（拿到 `null` 由调用方兜底）。
+  ///
+  /// 面板对“未配置”的列表（例如 Fail2ban 的白/黑名单）直接回空 body，
+  /// 这类方法需要区分“没数据”和“插件没装”。
+  bool _toleratesEmptyResponse(String method) =>
+      pluginName == 'fail2ban' &&
+      const {'get_white_ip', 'get_black_list'}.contains(method);
 
   Future<Map<String, dynamic>> map(
     String method, [

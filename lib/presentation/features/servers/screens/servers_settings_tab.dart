@@ -28,6 +28,7 @@ import '../../../common/components/sub_menu_page.dart';
 import '../../panel_settings/widgets/edit_setting_value_sheet.dart';
 import '../../settings/providers/app_lock_provider.dart';
 import '../../settings/providers/app_settings_provider.dart';
+import '../../settings/providers/app_update_provider.dart';
 import '../../settings/screens/app_lock_settings_page.dart';
 import '../../settings/screens/app_icon_settings_page.dart';
 import '../../settings/screens/card_style_settings_page.dart';
@@ -87,6 +88,7 @@ class ServersSettingsTab extends ConsumerWidget {
     final performanceMode = settings?.performanceMode ?? false;
     final hapticsEnabled = settings?.hapticsEnabled ?? false;
     final localeOption = ref.watch(localeControllerProvider);
+    final updateChecking = ref.watch(appUpdateCheckingProvider) > 0;
 
     return FrostedScaffold(
       title: l10n.settings_title,
@@ -404,9 +406,16 @@ class ServersSettingsTab extends ConsumerWidget {
                         icon: CupertinoIcons.arrow_down,
                         iconColor: CupertinoColors.systemGreen,
                         title: l10n.settings_update_title,
-                        subtitle: l10n.settings_update_subtitle,
-                        onTap: () =>
-                            runAppUpdateCheck(context, ref, manual: true),
+                        subtitle: updateChecking
+                            ? l10n.update_checking
+                            : l10n.settings_update_subtitle,
+                        trailing: updateChecking
+                            ? const CupertinoActivityIndicator(radius: 7)
+                            : null,
+                        onTap: updateChecking
+                            ? null
+                            : () =>
+                                  runAppUpdateCheck(context, ref, manual: true),
                       ),
                     _SettingsRow(
                       icon: CupertinoIcons.info_circle_fill,
@@ -1306,6 +1315,7 @@ class _SettingsRow extends StatelessWidget {
   final String title;
   final String? subtitle;
   final VoidCallback? onTap;
+  final Widget? trailing;
 
   const _SettingsRow({
     required this.icon,
@@ -1313,6 +1323,7 @@ class _SettingsRow extends StatelessWidget {
     required this.title,
     this.subtitle,
     this.onTap,
+    this.trailing,
   });
 
   @override
@@ -1358,7 +1369,9 @@ class _SettingsRow extends StatelessWidget {
                 ],
               ),
             ),
-            if (onTap != null)
+            if (trailing != null)
+              trailing!
+            else if (onTap != null)
               Icon(
                 TablerIcons.chevron_right,
                 size: 14,

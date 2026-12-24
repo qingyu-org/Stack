@@ -20,6 +20,7 @@ import '../../../common/components/panel_list_skeleton.dart';
 import '../providers/baota_providers.dart';
 import '../widgets/baota_mysql_service_panel.dart';
 import '../widgets/baota_state_views.dart';
+import 'baota_tasks_page.dart';
 
 /// MySQL 运行状态、内存配置、日志与二进制日志清理。
 class BaotaDatabaseStatusPage extends ConsumerStatefulWidget {
@@ -143,7 +144,10 @@ class _BaotaDatabaseStatusPageState
       );
     } catch (error) {
       if (!mounted) return;
-      showAppErrorToast(context.l10n.baota_operationFailed, description: '$error');
+      showAppErrorToast(
+        context.l10n.baota_operationFailed,
+        description: '$error',
+      );
     }
   }
 
@@ -160,6 +164,15 @@ class _BaotaDatabaseStatusPageState
         title: l10n.baota_databaseBinlogFilesTitle,
         content: lines.join('\n'),
         icon: TablerIcons.file_text,
+      ),
+    );
+  }
+
+  /// MySQL 安装中时，从服务卡片直接跳到面板后台任务队列。
+  void _openTasks() {
+    Navigator.of(context).push(
+      CupertinoPageRoute<void>(
+        builder: (_) => BaotaTasksPage(serverId: widget.serverId),
       ),
     );
   }
@@ -257,6 +270,7 @@ class _BaotaDatabaseStatusPageState
                 child: BaotaMysqlServicePanel(
                   serverId: widget.serverId,
                   onChanged: _load,
+                  onOpenTasks: _openTasks,
                 ),
               ),
             Expanded(
@@ -268,10 +282,7 @@ class _BaotaDatabaseStatusPageState
     }
     final metricRows = [
       if (_runStatus['Uptime'] != null)
-        (
-          l10n.baota_databaseUptime,
-          _formatDuration(_runStatus['Uptime']!),
-        ),
+        (l10n.baota_databaseUptime, _formatDuration(_runStatus['Uptime']!)),
       if (_runStatus['Threads_connected'] != null)
         (l10n.baota_databaseThreads, _runStatus['Threads_connected']!),
       if (_runStatus['Connections'] != null)
@@ -310,6 +321,7 @@ class _BaotaDatabaseStatusPageState
             BaotaMysqlServicePanel(
               serverId: widget.serverId,
               onChanged: _load,
+              onOpenTasks: _openTasks,
             ),
             const SizedBox(height: 12),
           ],
@@ -319,7 +331,8 @@ class _BaotaDatabaseStatusPageState
               if (metricRows.isEmpty)
                 _EmptyLine(text: l10n.baota_loadFailed)
               else
-                for (final row in metricRows) _InfoRow(label: row.$1, value: row.$2),
+                for (final row in metricRows)
+                  _InfoRow(label: row.$1, value: row.$2),
             ],
           ),
           if (_mysqlInfo.isNotEmpty) ...[
@@ -380,15 +393,12 @@ class _BaotaDatabaseStatusPageState
                 icon: TablerIcons.file_text,
                 title: l10n.baota_databaseSlowLog,
                 subtitle: l10n.baota_databaseSlowLogSubtitle,
-                onTap: () => _openLog(
-                  l10n.baota_databaseSlowLog,
-                  () async {
-                    final client = await ref.read(
-                      baotaClientProvider(widget.serverId).future,
-                    );
-                    return BaotaDatabaseApi(client).getSlowLogs();
-                  },
-                ),
+                onTap: () => _openLog(l10n.baota_databaseSlowLog, () async {
+                  final client = await ref.read(
+                    baotaClientProvider(widget.serverId).future,
+                  );
+                  return BaotaDatabaseApi(client).getSlowLogs();
+                }),
               ),
               _ActionRow(
                 icon: TablerIcons.alert_triangle,
@@ -571,9 +581,7 @@ class _ActionRow extends StatelessWidget {
                     title,
                     style: TextStyle(
                       fontSize: 14,
-                      color: destructive
-                          ? color
-                          : AppColors.label(context),
+                      color: destructive ? color : AppColors.label(context),
                     ),
                   ),
                   if (subtitle.isNotEmpty) ...[

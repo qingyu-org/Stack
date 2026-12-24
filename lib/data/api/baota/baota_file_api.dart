@@ -136,11 +136,16 @@ class BaotaFileApi {
   }
 
   /// 下载 [remotePath] 到本地 [savePath]。
-  Future<void> download(String remotePath, String savePath) {
+  Future<void> download(
+    String remotePath,
+    String savePath, {
+    void Function(int received, int total)? onReceiveProgress,
+  }) {
     return _client.downloadSigned(
       '/download',
       savePath,
       query: {'filename': remotePath},
+      onReceiveProgress: onReceiveProgress,
     );
   }
 

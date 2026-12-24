@@ -7,9 +7,7 @@ import 'package:featherstack/data/api/baota/baota_fail2ban_api.dart';
 import 'package:featherstack/data/api/baota/baota_plugin_call.dart';
 import 'package:featherstack/data/api/baota/baota_syssafe_api.dart';
 import 'package:featherstack/data/api/baota/baota_tamper_api.dart';
-import 'package:featherstack/data/api/baota/baota_total_api.dart';
 import 'package:featherstack/data/api/baota_api.dart';
-import 'package:featherstack/data/dto/baota/baota_fail2ban_dtos.dart';
 
 class _Call {
   _Call(this.query, this.body);
@@ -17,9 +15,15 @@ class _Call {
   final Map<String, String> query;
   final Map<String, String> body;
 
-  String get plugin => query['name'] ?? '';
-  String get method => query['s'] ?? '';
-  String get action => query['action'] ?? '';
+  /// 客户端把 `action` 提到 query，插件名/方法留在表单体里。
+  String get plugin => query['name'] ?? body['name'] ?? '';
+  String get method => query['s'] ?? body['s'] ?? '';
+
+  /// `/plugin` 分发的 action 是 `a`（插件名、方法在 `name` / `s` 里）。
+  String get action {
+    final raw = query['action'] ?? body['action'] ?? '';
+    return plugin.isNotEmpty && (raw == 'a' || raw == 'plugin') ? 'a' : raw;
+  }
 }
 
 bool _tamperSiteOpen = false;
@@ -27,37 +31,7 @@ bool _tamperSiteOpen = false;
 /// 模拟真实面板：这两个方法在未配置时直接回空 body（不是 `""` JSON）。
 bool _fail2banEmptyBody = false;
 
-/// 模拟 `/plugin` 方法分发返回空 body（插件不可用），用于验证必填调用。
-bool _fail2banAntiEmpty = false;
-
 Object? _pluginResponse(_Call call) {
-  if (call.plugin == 'total') {
-    switch (call.method) {
-      case 'get_sites':
-        return {
-          'status': true,
-          'open': true,
-          'data': [
-            {
-              'site_name': 'demo.example.com',
-              'open': true,
-              'total': {
-                'day_pv': 10,
-                'day_uv': 5,
-                'day_ip': 3,
-                'day_network': 2048,
-                'day_request': 20,
-                'day_spider': 2,
-              },
-            },
-          ],
-        };
-      case 'set_status':
-        return {'status': true, 'msg': 'ok'};
-      case 'set_site_value':
-        return {'status': true, 'msg': 'ok'};
-    }
-  }
   if (call.plugin == 'tamper_proof') {
     switch (call.method) {
       case 'get_index':
@@ -94,12 +68,7 @@ Object? _pluginResponse(_Call call) {
         return {
           'open': true,
           'list': [
-            {
-              'key': 'ssh',
-              'name': 'SSH 登录加固',
-              'ps': '防止暴力破解',
-              'open': false,
-            },
+            {'key': 'ssh', 'name': 'SSH 登录加固', 'ps': '防止暴力破解', 'open': false},
           ],
         };
       case 'set_safe_status':
@@ -122,11 +91,14 @@ Object? _pluginResponse(_Call call) {
   if (call.plugin == 'fail2ban') {
     switch (call.method) {
       case 'get_fail2ban_status':
+        // 面板用 status 字段表示服务开关，false 是合法的业务值。
+        if (_fail2banEmptyBody) return _emptyResponse;
         return false;
       case 'set_fail2ban_status':
         return {'status': true, 'msg': 'Successful startup'};
       case 'get_anti_info':
-        if (_fail2banAntiEmpty) return _emptyResponse;
+        // 只检查“插件不可用”的那个用例会先置空响应。
+        if (_fail2banEmptyBody) return _emptyResponse;
         return {
           'server': [
             {
@@ -196,7 +168,6 @@ void main() {
     calls = [];
     _tamperSiteOpen = false;
     _fail2banEmptyBody = false;
-    _fail2banAntiEmpty = false;
     server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     server.listen((request) async {
       final bodyText = await utf8.decoder.bind(request).join();
@@ -205,6 +176,17 @@ void main() {
           : Uri.splitQueryString(bodyText);
       final call = _Call(request.uri.queryParameters, body);
       calls.add(call);
+      // 软件商店接口（`/plugin`）走 body 里的 action，旧插件接口走 query。
+      if (request.uri.path.endsWith('/plugin')) {
+        final pluginPayload = _pluginResponse(call) ?? {'status': false};
+        // 空 body：模拟 `/plugin` 对未配置的白/黑名单什么都不回。
+        if (pluginPayload is! _EmptyResponse) {
+          request.response.headers.contentType = ContentType.json;
+          request.response.write(jsonEncode(pluginPayload));
+        }
+        await request.response.close();
+        return;
+      }
       final pluginPayload = call.action == 'a' ? _pluginResponse(call) : null;
       if (pluginPayload is _EmptyResponse) {
         // 空 body：模拟 `/plugin` 分发出错时面板什么都不回。
@@ -230,34 +212,8 @@ void main() {
     await server.close(force: true);
   });
 
-  test('total plugin reads sites and avoids redundant toggles', () async {
-    final api = BaotaTotalApi(BaotaApi(client));
-
-    final overview = await api.getOverview();
-    expect(overview.enabled, isTrue);
-    expect(overview.sites.single.name, 'demo.example.com');
-    expect(overview.sites.single.dayPv, 10);
-    expect(overview.totalRequest, 20);
-
-    await api.setEnabled(true);
-    expect(
-      calls.where((call) => call.method == 'set_status'),
-      isEmpty,
-    );
-
-    await api.setEnabled(false);
-    expect(
-      calls.where((call) => call.method == 'set_status').length,
-      1,
-    );
-
-    await api.setSiteEnabled('demo.example.com', false);
-    final setSite = calls.last;
-    expect(setSite.method, 'set_site_value');
-    expect(setSite.body['siteName'], 'demo.example.com');
-    expect(setSite.body['s_key'], 'open');
-    expect(setSite.body['s_value'], 'false');
-  });
+  // 旧版网站监控报表（`total`）已从 App 移除，只保留新版 `monitor`；
+  // 对应的接口、数据模型与页面一并删除，这里不再有相关用例。
 
   test('tamper plugin toggles site only when state differs', () async {
     final api = BaotaTamperApi(BaotaApi(client));
@@ -271,10 +227,7 @@ void main() {
     expect(calls.where((call) => call.method == 'set_site_status'), isEmpty);
 
     await api.setSiteEnabled('demo.example.com', true);
-    expect(
-      calls.where((call) => call.method == 'set_site_status').length,
-      1,
-    );
+    expect(calls.where((call) => call.method == 'set_site_status').length, 1);
   });
 
   test('syssafe plugin toggles item only when state differs', () async {
@@ -361,10 +314,7 @@ void main() {
   test('fail2ban adds site protection rules', () async {
     final api = BaotaFail2banApi(BaotaApi(client));
 
-    expect(await api.getSiteNames(), [
-      'demo.example.com',
-      'blog.example.com',
-    ]);
+    expect(await api.getSiteNames(), ['demo.example.com', 'blog.example.com']);
 
     await api.addSiteRule(
       site: 'demo.example.com',
@@ -420,28 +370,24 @@ void main() {
   test(
     'fail2ban keeps loading when white/black list bodies are empty',
     () async {
-      _fail2banEmptyBody = true;
       final api = BaotaFail2banApi(BaotaApi(client));
 
-      // 面板对未配置的白/黑名单直接回空 body，界面应显示空列表而不是加载失败。
-      final results = await Future.wait<Object?>([
-        api.isRunning(),
-        api.getAntiInfo(),
-        api.getWhiteIps(),
-        api.getBlackIps(),
-      ]);
-      expect(results[0], isFalse);
-      final anti = results[1];
-      expect(anti, isA<BaotaFail2banAntiInfo>());
-      expect((anti as BaotaFail2banAntiInfo).server.single.mode, 'sshd');
-      expect(results[2], isEmpty);
-      expect(results[3], isEmpty);
+      // 面板对未配置的白/黑名单直接回空 body，界面应显示空列表而不是加载失败；
+      // 需要数据的状态接口正常返回。
+      _fail2banEmptyBody = true;
+      final white = await api.getWhiteIps();
+      final black = await api.getBlackIps();
+      _fail2banEmptyBody = false;
+      expect(white, isEmpty);
+      expect(black, isEmpty);
+
+      expect(await api.isRunning(), isFalse);
+      expect((await api.getAntiInfo()).server.single.mode, 'sshd');
     },
   );
 
   test('empty plugin dispatch response means plugin unavailable', () async {
     _fail2banEmptyBody = true;
-    _fail2banAntiEmpty = true;
     final api = BaotaFail2banApi(BaotaApi(client));
 
     // 必须拿到数据的调用仍应被识别为“插件不可用”，而不是格式异常。

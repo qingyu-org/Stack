@@ -1,5 +1,12 @@
-import 'package:flutter_test/flutter_test.dart';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:featherstack/core/network/baota_client.dart';
+import 'package:featherstack/core/network/network_exceptions.dart';
+import 'package:featherstack/data/api/baota/baota_waf_api.dart';
+import 'package:featherstack/data/api/baota_api.dart';
 import 'package:featherstack/data/dto/baota/baota_waf_dtos.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('BaotaWafOverview', () {
@@ -106,6 +113,38 @@ void main() {
       expect(page.logs.single.blockade, 'scan');
     });
 
+    test('reads total when page html uses Pcurrent/Pcount tags', () {
+      // 面板真实的 page 片段带 `Pcount` 标签名和冒号页码；只取标签后的
+      // “共 N 条”，不能把 `Pcount` 里的冒号页码（本处为 3）当成总数，
+      // 否则会把“暂无拦截记录”误判成有数据。
+      final page = BaotaWafLogPage.fromJson(
+        {
+          'page':
+              "<div><span class='Pcurrent'>1</span>"
+              "<span class='Pcount'>共 0 条</span></div>",
+          'total': 0,
+          'data': <Object?>[],
+        },
+        page: 1,
+        limit: 20,
+      );
+
+      expect(page.total, 0);
+      expect(page.reportedTotal, 0);
+      expect(page.hasMore, isFalse);
+
+      final tagged = BaotaWafLogPage.fromJson(
+        {
+          'page':
+              "<div><span class='Pcurrent'>1</span>"
+              "<span class='Pcount'>共 12 条</span></div>",
+        },
+        page: 1,
+        limit: 20,
+      );
+      expect(tagged.reportedTotal, 12);
+    });
+
     test('uses rows when total is absent', () {
       final page = BaotaWafLogPage.fromJson(
         {
@@ -140,5 +179,89 @@ void main() {
       expect(config.rules.first.statusCode, 444);
       expect(config.rules.last.enabled, isFalse);
     });
+  });
+
+  group('BaotaWafApi log fallback', () {
+    late HttpServer server;
+    late BaotaClient client;
+    late int routeStatus;
+    late int sqlStatus;
+    late String sqlMessage;
+
+    setUp(() async {
+      routeStatus = 400;
+      sqlStatus = 400;
+      sqlMessage = 'SQL table missing';
+      server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      server.listen((request) async {
+        await utf8.decoder.bind(request).join();
+        request.response.headers.contentType = ContentType.json;
+        if (request.uri.path == '/btwaf/attack_report_log.json') {
+          request.response.statusCode = routeStatus;
+          request.response.write(jsonEncode({'status': false, 'msg': 'route'}));
+        } else if (request.uri.path == '/plugin') {
+          request.response.statusCode = sqlStatus;
+          request.response.write(
+            jsonEncode({'status': false, 'msg': sqlMessage}),
+          );
+        } else {
+          request.response.write(jsonEncode({'status': true}));
+        }
+        await request.response.close();
+      });
+      client = BaotaClient(
+        baseUrl: 'http://127.0.0.1:${server.port}',
+        apiKey: 'waf-test-key',
+        userAgent: 'RuiPanel-Test',
+      );
+    });
+
+    tearDown(() async {
+      client.dispose();
+      await server.close(force: true);
+    });
+
+    test('keeps non-route client errors instead of hiding them', () async {
+      routeStatus = 422;
+
+      await expectLater(
+        BaotaWafApi(BaotaApi(client)).getLogs(),
+        throwsA(isA<HttpException>()),
+      );
+    });
+
+    test(
+      'falls back to an empty page when the legacy route is missing',
+      () async {
+        final page = await BaotaWafApi(BaotaApi(client)).getLogs();
+
+        expect(page.total, 0);
+        expect(page.logs, isEmpty);
+      },
+    );
+
+    test('keeps server errors from the SQL fallback', () async {
+      routeStatus = 400;
+      sqlStatus = 500;
+
+      await expectLater(
+        BaotaWafApi(BaotaApi(client)).getLogs(),
+        throwsA(isA<ServerException>()),
+      );
+    });
+
+    test(
+      'keeps generic SQL faults instead of calling them an empty log',
+      () async {
+        routeStatus = 400;
+        sqlStatus = 200;
+        sqlMessage = 'SQLSTATE[HY000]: General error: disk I/O error';
+
+        await expectLater(
+          BaotaWafApi(BaotaApi(client)).getLogs(),
+          throwsA(isA<ApiBusinessException>()),
+        );
+      },
+    );
   });
 }

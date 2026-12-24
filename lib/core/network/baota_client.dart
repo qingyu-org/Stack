@@ -104,7 +104,9 @@ class BaotaClient {
     Map<String, Object?> params = const {},
     bool failOnStatusFalse = false,
     Map<String, Object?> query = const {},
-  ]) async => _post(endpoint, params, failOnStatusFalse, query);
+    bool tolerateEmpty = false,
+  ]) async =>
+      _post(endpoint, params, failOnStatusFalse, query, null, tolerateEmpty);
 
   /// 与 [post] 相同，但允许单个请求覆盖超时时间（例如需要拉取镜像的容器创建）。
   Future<dynamic> postWithTimeout(
@@ -122,6 +124,7 @@ class BaotaClient {
     bool failOnStatusFalse,
     Map<String, Object?> query, [
     Duration? timeout,
+    bool tolerateEmpty = false,
   ]) async {
     // 宝塔用 query 里的 `action` 分发接口；放进表单体时部分版本会直接
     // 返回「指定参数无效」。因此这里统一把 action 提到 query。
@@ -158,7 +161,7 @@ class BaotaClient {
           receiveTimeout: timeout,
         ),
       );
-      return _unwrap(endpoint, response.data, failOnStatusFalse);
+      return _unwrap(endpoint, response.data, failOnStatusFalse, tolerateEmpty);
     } on DioException catch (e) {
       throw _toAppException(endpoint, e);
     }
@@ -246,6 +249,7 @@ class BaotaClient {
     String path,
     String savePath, {
     Map<String, dynamic>? query,
+    void Function(int received, int total)? onReceiveProgress,
   }) async {
     final params = <String, dynamic>{
       ...?query,
@@ -256,13 +260,15 @@ class BaotaClient {
         path,
         savePath,
         queryParameters: params,
+        onReceiveProgress: onReceiveProgress,
         options: Options(
           responseType: ResponseType.bytes,
           receiveTimeout: const Duration(minutes: 5),
         ),
       );
       final contentType =
-          response.headers.value(Headers.contentTypeHeader)?.toLowerCase() ?? '';
+          response.headers.value(Headers.contentTypeHeader)?.toLowerCase() ??
+          '';
       final file = File(savePath);
       if (await file.exists()) {
         final length = await file.length();
@@ -379,7 +385,12 @@ class BaotaClient {
     return decoded;
   }
 
-  dynamic _unwrap(String endpoint, dynamic data, bool failOnStatusFalse) {
+  dynamic _unwrap(
+    String endpoint,
+    dynamic data,
+    bool failOnStatusFalse, [
+    bool tolerateEmpty = false,
+  ]) {
     if (data is String) {
       final trimmed = data.trim();
       if (trimmed.startsWith('<')) {
@@ -389,6 +400,8 @@ class BaotaClient {
         );
       }
       if (trimmed.isEmpty) {
+        // 插件分发的“没配置 = 空 body”由调用方决定怎么兜底。
+        if (tolerateEmpty) return null;
         throw ApiFormatException('宝塔接口 $endpoint 返回空响应');
       }
       return trimmed;
@@ -407,6 +420,7 @@ class BaotaClient {
       }
     }
     if (data == null) {
+      if (tolerateEmpty) return null;
       throw ApiFormatException('宝塔接口 $endpoint 返回空数据');
     }
     return data;

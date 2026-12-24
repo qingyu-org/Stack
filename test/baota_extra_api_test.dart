@@ -14,8 +14,8 @@ import 'package:featherstack/data/api/baota/baota_java_api.dart';
 import 'package:featherstack/data/api/baota/baota_task_api.dart';
 import 'package:featherstack/data/api/baota/baota_site_extra_api.dart';
 import 'package:featherstack/data/api/baota/baota_ssl_dns_api.dart';
-import 'package:featherstack/data/dto/baota/baota_extra_dtos.dart';
 import 'package:featherstack/data/dto/baota/baota_resource_dtos.dart';
+import 'package:featherstack/data/dto/baota/baota_extra_dtos.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _Record {
@@ -64,7 +64,12 @@ void main() {
               'size': 142000000,
               'used': 1,
             },
-            {'id': 'sha256:def', 'name': 'redis:7', 'tag': '7', 'size': 117000000},
+            {
+              'id': 'sha256:def',
+              'name': 'redis:7',
+              'tag': '7',
+              'size': 117000000,
+            },
           ]),
         );
         await request.response.close();
@@ -190,7 +195,10 @@ void main() {
         request.response.write(
           jsonEncode({
             'status': true,
-            'msg': {'project_name': 'demo-boot', 'jar_path': '/www/wwwroot/demo.jar'},
+            'msg': {
+              'project_name': 'demo-boot',
+              'jar_path': '/www/wwwroot/demo.jar',
+            },
           }),
         );
         await request.response.close();
@@ -230,7 +238,10 @@ void main() {
       }
       if (path == '/btdocker/compose/get_template') {
         request.response.write(
-          jsonEncode({'status': true, 'msg': 'services:\n  web:\n    image: nginx'}),
+          jsonEncode({
+            'status': true,
+            'msg': 'services:\n  web:\n    image: nginx',
+          }),
         );
         await request.response.close();
         return;
@@ -342,9 +353,7 @@ void main() {
               jsonEncode({'status': false, 'msg': '读取失败'}),
             );
           } else {
-            request.response.write(
-              jsonEncode({'status': true, 'msg': true}),
-            );
+            request.response.write(jsonEncode({'status': true, 'msg': true}));
           }
         case 'set_https_mode':
           request.response.write(jsonEncode({'status': true, 'msg': 'ok'}));
@@ -407,7 +416,10 @@ void main() {
         case 'GetDbStatus':
           request.response.write(
             jsonEncode({
-              'mem': {'max_connections': '100', 'innodb_buffer_pool_size': '128'},
+              'mem': {
+                'max_connections': '100',
+                'innodb_buffer_pool_size': '128',
+              },
             }),
           );
         case 'GetErrorLog':
@@ -502,7 +514,8 @@ void main() {
                 {
                   'id': 1,
                   'name': 'demo.example.com_2026-12-01.tar.gz',
-                  'filename': '/www/backup/site/demo.example.com_2026-12-01.tar.gz',
+                  'filename':
+                      '/www/backup/site/demo.example.com_2026-12-01.tar.gz',
                   'size': '1.2 MB',
                   'addtime': '2026-12-01 10:00:00',
                   'type': 0,
@@ -554,25 +567,25 @@ void main() {
     await server.close(force: true);
   });
 
-  test('rewrite templates exclude the current placeholder and apply by site', () async {
-    final api = BaotaSiteExtraApi(client);
+  test(
+    'rewrite templates exclude the current placeholder and apply by site',
+    () async {
+      final api = BaotaSiteExtraApi(client);
 
-    final templates = await api.getRewriteTemplates('demo.example.com');
-    expect(templates, ['wordpress', 'laravel5']);
+      final templates = await api.getRewriteTemplates('demo.example.com');
+      expect(templates, ['wordpress', 'laravel5']);
 
-    await api.applyRewriteTemplate(
-      siteName: 'demo.example.com',
-      template: 'wordpress',
-    );
-    expect(requests.last.action, 'SetRewriteLists');
-    expect(requests.last.body['rewrite_data'], 'wordpress');
-    expect(
-      jsonDecode(requests.last.body['sites']!),
-      [
+      await api.applyRewriteTemplate(
+        siteName: 'demo.example.com',
+        template: 'wordpress',
+      );
+      expect(requests.last.action, 'SetRewriteLists');
+      expect(requests.last.body['rewrite_data'], 'wordpress');
+      expect(jsonDecode(requests.last.body['sites']!), [
         {'name': 'demo.example.com'},
-      ],
-    );
-  });
+      ]);
+    },
+  );
 
   test('reads and writes TLS protocol switches', () async {
     final api = BaotaSiteExtraApi(client);
@@ -646,10 +659,10 @@ void main() {
     );
     expect(apply.index, 'order-1');
     expect(requests.last.action, 'apply_cert_api');
-    expect(
-      jsonDecode(requests.last.body['domains']!),
-      ['a.example.com', 'www.a.example.com'],
-    );
+    expect(jsonDecode(requests.last.body['domains']!), [
+      'a.example.com',
+      'www.a.example.com',
+    ]);
     expect(requests.last.body['auth_type'], 'dns');
     expect(requests.last.body['auth_to'], 'dns');
 
@@ -704,8 +717,14 @@ void main() {
     expect(users.last.name, 'paused_user');
     expect(users.last.active, isFalse);
 
-    final passwordKey = 'ftp_' 'pass' 'word';
-    final newPasswordKey = 'new_' 'pass' 'word';
+    final passwordKey =
+        'ftp_'
+        'pass'
+        'word';
+    final newPasswordKey =
+        'new_'
+        'pass'
+        'word';
 
     await api.addUser(
       username: 'ftp_user',
@@ -912,7 +931,11 @@ void main() {
   test('docker container logs and compose templates parse responses', () async {
     final api = BaotaDockerApi(client);
 
-    final logs = await api.getContainerLogs(id: 'abc', tail: 100, search: 'err');
+    final logs = await api.getContainerLogs(
+      id: 'abc',
+      tail: 100,
+      search: 'err',
+    );
     expect(logs, 'line one\nline two');
     expect(requests.last.query['id'], 'abc');
     expect(requests.last.query['tail'], '100');
@@ -994,76 +1017,79 @@ void main() {
     expect(requests.last.body['status'], '1');
   });
 
-  test('global https falls back only when the settings endpoint is missing', () async {
-    final api = BaotaHttpsApi(client);
+  test(
+    'global https falls back only when the settings endpoint is missing',
+    () async {
+      final api = BaotaHttpsApi(client);
 
-    httpsSettingsFail = true;
-    final fallback = await api.getSettings();
-    expect(fallback.strictMode, isTrue);
-    expect(fallback.globalRedirectKnown, isFalse);
-    expect(
-      requests.map((request) => request.action),
-      contains('get_https_mode'),
-    );
+      httpsSettingsFail = true;
+      final fallback = await api.getSettings();
+      expect(fallback.strictMode, isTrue);
+      expect(fallback.globalRedirectKnown, isFalse);
+      expect(
+        requests.map((request) => request.action),
+        contains('get_https_mode'),
+      );
 
-    requests.clear();
-    httpsSettingsFail = false;
-    httpsSettingsNotFound = true;
-    final notFoundFallback = await api.getSettings();
-    expect(notFoundFallback.strictMode, isTrue);
-    expect(notFoundFallback.globalRedirectKnown, isFalse);
-    expect(
-      requests.map((request) => request.action),
-      contains('get_https_mode'),
-    );
-    httpsSettingsNotFound = false;
+      requests.clear();
+      httpsSettingsFail = false;
+      httpsSettingsNotFound = true;
+      final notFoundFallback = await api.getSettings();
+      expect(notFoundFallback.strictMode, isTrue);
+      expect(notFoundFallback.globalRedirectKnown, isFalse);
+      expect(
+        requests.map((request) => request.action),
+        contains('get_https_mode'),
+      );
+      httpsSettingsNotFound = false;
 
-    httpsPartial = true;
-    final partial = await api.getSettings();
-    expect(partial.strictMode, isTrue);
-    expect(partial.strictModeKnown, isTrue);
-    expect(partial.globalRedirectKnown, isFalse);
-    httpsPartial = false;
+      httpsPartial = true;
+      final partial = await api.getSettings();
+      expect(partial.strictMode, isTrue);
+      expect(partial.strictModeKnown, isTrue);
+      expect(partial.globalRedirectKnown, isFalse);
+      httpsPartial = false;
 
-    final missingStrict = BaotaHttpsSettings.fromJson({'http2https': 1});
-    expect(missingStrict.strictModeKnown, isFalse);
-    expect(missingStrict.globalRedirect, isTrue);
+      final missingStrict = BaotaHttpsSettings.fromJson({'http2https': 1});
+      expect(missingStrict.strictModeKnown, isFalse);
+      expect(missingStrict.globalRedirect, isTrue);
 
-    final nullRedirect = BaotaHttpsSettings.fromJson({
-      'https_mode': 1,
-      'http2https': null,
-    });
-    expect(nullRedirect.strictModeKnown, isTrue);
-    expect(nullRedirect.globalRedirectKnown, isFalse);
+      final nullRedirect = BaotaHttpsSettings.fromJson({
+        'https_mode': 1,
+        'http2https': null,
+      });
+      expect(nullRedirect.strictModeKnown, isTrue);
+      expect(nullRedirect.globalRedirectKnown, isFalse);
 
-    final invalid = BaotaHttpsSettings.fromJson({
-      'https_mode': '',
-      'http2https': <String, Object?>{},
-    });
-    expect(invalid.strictModeKnown, isFalse);
-    expect(invalid.globalRedirectKnown, isFalse);
+      final invalid = BaotaHttpsSettings.fromJson({
+        'https_mode': '',
+        'http2https': <String, Object?>{},
+      });
+      expect(invalid.strictModeKnown, isFalse);
+      expect(invalid.globalRedirectKnown, isFalse);
 
-    final stringFlags = BaotaHttpsSettings.fromJson({
-      'https_mode': 'true',
-      'http2https': 'off',
-    });
-    expect(stringFlags.strictMode, isTrue);
-    expect(stringFlags.globalRedirect, isFalse);
-    expect(stringFlags.strictModeKnown, isTrue);
-    expect(stringFlags.globalRedirectKnown, isTrue);
+      final stringFlags = BaotaHttpsSettings.fromJson({
+        'https_mode': 'true',
+        'http2https': 'off',
+      });
+      expect(stringFlags.strictMode, isTrue);
+      expect(stringFlags.globalRedirect, isFalse);
+      expect(stringFlags.strictModeKnown, isTrue);
+      expect(stringFlags.globalRedirectKnown, isTrue);
 
-    requests.clear();
-    httpsSettingsFail = false;
-    httpsSettingsError = true;
-    await expectLater(api.getSettings(), throwsA(anything));
-    expect(
-      requests.map((request) => request.action),
-      isNot(contains('get_https_mode')),
-    );
+      requests.clear();
+      httpsSettingsFail = false;
+      httpsSettingsError = true;
+      await expectLater(api.getSettings(), throwsA(anything));
+      expect(
+        requests.map((request) => request.action),
+        isNot(contains('get_https_mode')),
+      );
 
-    httpsSettingsError = false;
-    httpsModeFail = true;
-    httpsSettingsFail = true;
-    await expectLater(api.getSettings(), throwsA(anything));
-  });
+      httpsSettingsError = false;
+      httpsModeFail = true;
+      httpsSettingsFail = true;
+      await expectLater(api.getSettings(), throwsA(anything));
+    },
+  );
 }

@@ -210,7 +210,9 @@ class BaotaWafLogPage {
   static int? _parseTotal(Object? pageHtml) {
     final text = pageHtml?.toString() ?? '';
     if (text.isEmpty) return null;
-    final count = RegExp(r'Pcount[^0-9]*(\d+)').firstMatch(text);
+    // 面板的 `page` 字段是 HTML 分页条；它不是标签名（如 `<div>`），
+    // 冒号后的数字才是分页控件里的页码。
+    final count = RegExp(r'Pcount(?!\s*:)[^0-9]*(\d+)').firstMatch(text);
     if (count != null) return int.tryParse(count.group(1)!);
     final chinese = RegExp(r'(\d+)\s*条').firstMatch(text);
     return chinese == null ? null : int.tryParse(chinese.group(1)!);

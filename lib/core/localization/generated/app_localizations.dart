@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// Application title shown by the Flutter app.
   ///
   /// In en, this message translates to:
-  /// **'FeatherStack'**
+  /// **'RuiPanel'**
   String get app_title;
 
   /// Generic OK action.
@@ -5309,7 +5309,7 @@ abstract class AppLocalizations {
   /// Title for the unlimited purchase entry.
   ///
   /// In en, this message translates to:
-  /// **'FeatherStack Unlimited'**
+  /// **'RuiPanel Unlimited'**
   String get settings_premium_unlimitedTitle;
 
   /// Subtitle shown when unlimited panels are unlocked.
@@ -8009,7 +8009,7 @@ abstract class AppLocalizations {
   /// Description for enabling app lock.
   ///
   /// In en, this message translates to:
-  /// **'Require a password or biometric verification before opening FeatherStack.'**
+  /// **'Require a password or biometric verification before opening RuiPanel.'**
   String get settings_appLock_description;
 
   /// Password field label for app lock.
@@ -8135,7 +8135,7 @@ abstract class AppLocalizations {
   /// Dialog content for disabling app lock.
   ///
   /// In en, this message translates to:
-  /// **'FeatherStack will open without password or biometric verification.'**
+  /// **'RuiPanel will open without password or biometric verification.'**
   String get settings_appLock_disableContent;
 
   /// Destructive action label for disabling app lock.
@@ -8231,13 +8231,13 @@ abstract class AppLocalizations {
   /// Reason shown in the system biometric prompt.
   ///
   /// In en, this message translates to:
-  /// **'Unlock FeatherStack'**
+  /// **'Unlock RuiPanel'**
   String get settings_appLock_authReason;
 
   /// Title on the app lock screen.
   ///
   /// In en, this message translates to:
-  /// **'FeatherStack is locked'**
+  /// **'RuiPanel is locked'**
   String get settings_appLock_unlockTitle;
 
   /// Subtitle on the app lock screen.
@@ -8309,7 +8309,7 @@ abstract class AppLocalizations {
   /// Subtitle for choosing whether to enable biometric unlock after setting PIN.
   ///
   /// In en, this message translates to:
-  /// **'You can unlock FeatherStack with {method} after entering your PIN once.'**
+  /// **'You can unlock RuiPanel with {method} after entering your PIN once.'**
   String settings_appLock_enableBiometricSheetSubtitle(String method);
 
   /// Settings row and page title for cache management.
@@ -8390,37 +8390,37 @@ abstract class AppLocalizations {
   /// **'Panel connection information and API Keys stay on this device and are never sent to third-party services. This build has no purchases, account login, or activation.'**
   String get settings_help_privacyContent;
 
-  /// Settings row title for the FeatherStack source repository.
+  /// Settings row title for the RuiPanel source repository.
   ///
   /// In en, this message translates to:
   /// **'Source Code'**
   String get settings_help_openSourceTitle;
 
-  /// Settings row subtitle for the FeatherStack source repository.
+  /// Settings row subtitle for the RuiPanel source repository.
   ///
   /// In en, this message translates to:
-  /// **'View the FeatherStack GitHub repository'**
+  /// **'View the RuiPanel GitHub repository'**
   String get settings_help_openSourceSubtitle;
 
   /// Open source project sheet card title.
   ///
   /// In en, this message translates to:
-  /// **'FeatherStack is open source'**
+  /// **'RuiPanel is open source'**
   String get settings_openSource_projectTitle;
 
   /// Open source project sheet content.
   ///
   /// In en, this message translates to:
-  /// **'FeatherStack source code is hosted on GitHub. You can inspect the code, submit issues, or help improve this third-party mobile management client for 1Panel.'**
+  /// **'RuiPanel source code is hosted on GitHub. You can inspect the code, submit issues, or help improve this third-party mobile management client for 1Panel.'**
   String get settings_openSource_projectContent;
 
-  /// Button label for opening the FeatherStack source repository.
+  /// Button label for opening the RuiPanel source repository.
   ///
   /// In en, this message translates to:
   /// **'Open GitHub Repository'**
   String get settings_openSource_openRepository;
 
-  /// Button label for copying the FeatherStack source repository URL.
+  /// Button label for copying the RuiPanel source repository URL.
   ///
   /// In en, this message translates to:
   /// **'Copy Repository Link'**
@@ -8495,13 +8495,13 @@ abstract class AppLocalizations {
   /// Help entry title for about dialog.
   ///
   /// In en, this message translates to:
-  /// **'About FeatherStack'**
+  /// **'About RuiPanel'**
   String get settings_help_aboutTitle;
 
   /// About dialog content.
   ///
   /// In en, this message translates to:
-  /// **'FeatherStack is a third-party mobile management client for 1Panel, maintained by qingyu.'**
+  /// **'RuiPanel is a third-party mobile management client for 1Panel, maintained by qingyu.'**
   String get settings_help_aboutContent;
 
   /// Acknowledgements section title.
@@ -8519,13 +8519,13 @@ abstract class AppLocalizations {
   /// Acknowledgement row subtitle for the upstream project.
   ///
   /// In en, this message translates to:
-  /// **'FeatherStack is built on Mono Dash. Thanks to its author and contributors.'**
+  /// **'RuiPanel is built on Mono Dash. Thanks to its author and contributors.'**
   String get settings_ack_upstreamSubtitle;
 
   /// Acknowledgement sheet content for the upstream project.
   ///
   /// In en, this message translates to:
-  /// **'FeatherStack (Qingyu Ops Stack) is built on Mono Dash, an open-source third-party 1Panel client. This project keeps the upstream commit history and remains licensed under GPL-3.0. FeatherStack is not an official 1Panel product.'**
+  /// **'RuiPanel (formerly FeatherStack / 羽栈) is built on Mono Dash, an open-source third-party 1Panel client. This project keeps the upstream commit history and remains licensed under GPL-3.0. RuiPanel is not an official 1Panel product.'**
   String get settings_ack_upstreamContent;
 
   /// Button label for opening the upstream repository.
@@ -24469,6 +24469,48 @@ abstract class AppLocalizations {
   /// **'It may already be installed — refreshing the service status…'**
   String get baota_mysqlInstallMaybeFinished;
 
+  /// Hint shown while an install runs outside the panel task queue.
+  ///
+  /// In en, this message translates to:
+  /// **'The panel handed the install to the system service manager, so no queued task appears. MySQL 5.7 usually takes a few minutes to compile and install; this page keeps checking and flips to running when it finishes.'**
+  String get baota_mysqlInstallProgressHint;
+
+  /// Title of the trimmed panel install log shown during install.
+  ///
+  /// In en, this message translates to:
+  /// **'Panel install log'**
+  String get baota_mysqlInstallLogTitle;
+
+  /// Install elapsed time
+  ///
+  /// In en, this message translates to:
+  /// **'Elapsed {duration}'**
+  String baota_mysqlInstallElapsed(String duration);
+
+  /// Shown while an install is still running, outside panel task polling.
+  ///
+  /// In en, this message translates to:
+  /// **'The install runs on the panel server. You can leave this page; results are still verified when you come back.'**
+  String get baota_mysqlInstallBackgroundHint;
+
+  /// Task card state while the install task is queued on the panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the panel queue'**
+  String get baota_mysqlInstallWaiting;
+
+  /// Task card state while the install task downloads the package.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading installer'**
+  String get baota_mysqlInstallDownloading;
+
+  /// Task card state after the install script ended while the service state is re-checked.
+  ///
+  /// In en, this message translates to:
+  /// **'Install script finished, verifying…'**
+  String get baota_mysqlInstallVerifying;
+
   /// Empty state for the Baota Docker list.
   ///
   /// In en, this message translates to:
@@ -26845,6 +26887,108 @@ abstract class AppLocalizations {
   /// **'Unable to open the download page'**
   String get update_openFailed;
 
+  /// update_checking
+  ///
+  /// In en, this message translates to:
+  /// **'Checking for updates…'**
+  String get update_checking;
+
+  /// update_now
+  ///
+  /// In en, this message translates to:
+  /// **'Update now'**
+  String get update_now;
+
+  /// update_downloadingTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading update'**
+  String get update_downloadingTitle;
+
+  /// update_downloadingSubtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the app open. The system installer opens automatically when the download finishes.'**
+  String get update_downloadingSubtitle;
+
+  /// update_cancelDownload
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel download'**
+  String get update_cancelDownload;
+
+  /// update_downloadFailed
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to download the update'**
+  String get update_downloadFailed;
+
+  /// update_invalidPackage
+  ///
+  /// In en, this message translates to:
+  /// **'The downloaded package is invalid. Please try again.'**
+  String get update_invalidPackage;
+
+  /// update_installing
+  ///
+  /// In en, this message translates to:
+  /// **'Opening the system installer…'**
+  String get update_installing;
+
+  /// update_installFailed
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to start the installer'**
+  String get update_installFailed;
+
+  /// update_installPermissionTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Install permission required'**
+  String get update_installPermissionTitle;
+
+  /// update_installPermissionHint
+  ///
+  /// In en, this message translates to:
+  /// **'Allow this app to install unknown apps in system settings. Installation continues automatically when you return.'**
+  String get update_installPermissionHint;
+
+  /// update_openSettings
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get update_openSettings;
+
+  /// update_inAppHint
+  ///
+  /// In en, this message translates to:
+  /// **'Download in the app and install with the system installer'**
+  String get update_inAppHint;
+
+  /// update_externalHint
+  ///
+  /// In en, this message translates to:
+  /// **'Opens GitHub Releases in your browser'**
+  String get update_externalHint;
+
+  /// update_assetUnavailable
+  ///
+  /// In en, this message translates to:
+  /// **'No package matches this device. Opening the release page instead.'**
+  String get update_assetUnavailable;
+
+  /// update_packageSize
+  ///
+  /// In en, this message translates to:
+  /// **'Package {size}'**
+  String update_packageSize(String size);
+
+  /// update_viewRelease
+  ///
+  /// In en, this message translates to:
+  /// **'View release page'**
+  String get update_viewRelease;
+
   /// baota_pluginCenterTitle
   ///
   /// In en, this message translates to:
@@ -26958,6 +27102,21 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Status check failed'**
   String get baota_pluginCheckFailed;
+
+  /// baota_pluginVersionUnsupported
+  ///
+  /// In en, this message translates to:
+  /// **'Version not supported'**
+  String get baota_pluginVersionUnsupported;
+
+  /// baota_pluginVersionCompatibility
+  ///
+  /// In en, this message translates to:
+  /// **'No package from this plugin matches panel version {panelVersion}; it requires panel {requiredVersion} or newer. Update the panel first.'**
+  String baota_pluginVersionCompatibility(
+    String panelVersion,
+    String requiredVersion,
+  );
 
   /// baota_pluginSiteMonitor
   ///
@@ -29461,6 +29620,84 @@ abstract class AppLocalizations {
   /// **'Share'**
   String get baota_totalRatio;
 
+  /// baota_totalTopSites
+  ///
+  /// In en, this message translates to:
+  /// **'Top sites'**
+  String get baota_totalTopSites;
+
+  /// baota_totalTrend7Days
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get baota_totalTrend7Days;
+
+  /// baota_totalNoTrend
+  ///
+  /// In en, this message translates to:
+  /// **'No trend data'**
+  String get baota_totalNoTrend;
+
+  /// baota_totalRealtime
+  ///
+  /// In en, this message translates to:
+  /// **'Realtime'**
+  String get baota_totalRealtime;
+
+  /// baota_totalDaily30
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get baota_totalDaily30;
+
+  /// baota_totalTotalRequest
+  ///
+  /// In en, this message translates to:
+  /// **'Total requests'**
+  String get baota_totalTotalRequest;
+
+  /// baota_totalAvgTake
+  ///
+  /// In en, this message translates to:
+  /// **'Avg response'**
+  String get baota_totalAvgTake;
+
+  /// baota_totalActive10Min
+  ///
+  /// In en, this message translates to:
+  /// **'Active (10 min)'**
+  String get baota_totalActive10Min;
+
+  /// baota_totalNowPv
+  ///
+  /// In en, this message translates to:
+  /// **'Today PV'**
+  String get baota_totalNowPv;
+
+  /// baota_totalNowUv
+  ///
+  /// In en, this message translates to:
+  /// **'Today UV'**
+  String get baota_totalNowUv;
+
+  /// baota_totalNowIp
+  ///
+  /// In en, this message translates to:
+  /// **'Today IP'**
+  String get baota_totalNowIp;
+
+  /// baota_totalNowRequest
+  ///
+  /// In en, this message translates to:
+  /// **'Today requests'**
+  String get baota_totalNowRequest;
+
+  /// baota_totalSitesFailed
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load sites'**
+  String get baota_totalSitesFailed;
+
   /// Tamper protection
   ///
   /// In en, this message translates to:
@@ -30030,6 +30267,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All sites already have protection rules'**
   String get baota_fail2banAllSitesAdded;
+
+  /// baota_totalDaily
+  ///
+  /// In en, this message translates to:
+  /// **'Daily report'**
+  String get baota_totalDaily;
+
+  /// baota_tasksLiveTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Live output'**
+  String get baota_tasksLiveTitle;
+
+  /// baota_tasksRecordTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Task records'**
+  String get baota_tasksRecordTitle;
+
+  /// baota_tasksDownloading
+  ///
+  /// In en, this message translates to:
+  /// **'Output'**
+  String get baota_tasksDownloading;
+
+  /// baota_tasksQueueMissHint
+  ///
+  /// In en, this message translates to:
+  /// **'The install task is not in the panel queue yet; the live log below is from this install.'**
+  String get baota_tasksQueueMissHint;
+
+  /// baota_mysqlInstallPercentIsLogHint
+  ///
+  /// In en, this message translates to:
+  /// **'The percentage is taken from a line in the panel task log, not the install progress; follow the log output below.'**
+  String get baota_mysqlInstallPercentIsLogHint;
+
+  /// baota_tasksTaskId
+  ///
+  /// In en, this message translates to:
+  /// **'Task {id}'**
+  String baota_tasksTaskId(String id);
+
+  /// baota_tasksElapsed
+  ///
+  /// In en, this message translates to:
+  /// **'Elapsed {time}'**
+  String baota_tasksElapsed(String time);
+
+  /// baota_tasksTook
+  ///
+  /// In en, this message translates to:
+  /// **'Took {time}'**
+  String baota_tasksTook(String time);
+
+  /// baota_tasksCreatedAt
+  ///
+  /// In en, this message translates to:
+  /// **'Created {time}'**
+  String baota_tasksCreatedAt(String time);
+
+  /// baota_tasksQueueUnavailableHint
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to read the task queue ({detail}); showing this install\'s task and live log.'**
+  String baota_tasksQueueUnavailableHint(String detail);
+
+  /// baota_mysqlInstallTaskMeta
+  ///
+  /// In en, this message translates to:
+  /// **'Task: {name} · output: {percent} · id {id}'**
+  String baota_mysqlInstallTaskMeta(String name, String percent, String id);
 }
 
 class _AppLocalizationsDelegate

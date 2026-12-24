@@ -167,11 +167,10 @@ echo '__FT_END__'
     final kernel = _text(sections, 'kernel');
     final arch = _text(sections, 'arch');
     final hostname = _text(sections, 'host');
-    final ips = _text(sections, 'ip').split(RegExp(r'\s+'));
-    final ipv4 = ips
-        .map((value) => value.trim())
-        .where((value) => value.isNotEmpty && !value.contains(':'))
-        .firstOrNull;
+    // 卡片与详情页展示用户配置的连接地址。云服务器（如腾讯云 CVM）的
+    // 公网 IP 走 NAT 映射，`hostname -I` 只能拿到 VPC 内网地址，因此不再
+    // 使用机器内部地址作为展示 IP。
+    final configuredHost = server.host.trim();
     final pretty = osRelease['PRETTY_NAME'] ?? osRelease['NAME'] ?? '';
     final osName = osRelease['NAME'] ?? pretty;
     final platform = osRelease['ID'] ?? '';
@@ -189,7 +188,7 @@ echo '__FT_END__'
 
     final base = DashboardBase(
       hostname: hostname.isEmpty ? server.host : hostname,
-      ipV4Addr: ipv4 ?? server.host,
+      ipV4Addr: configuredHost.isNotEmpty ? configuredHost : hostname,
       os: osName,
       platform: platform,
       platformFamily: platformFamily,

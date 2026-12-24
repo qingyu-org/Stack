@@ -11,6 +11,7 @@ import '../../../common/components/action_sheet_launcher.dart';
 import '../../../common/components/action_sheet_scaffold.dart';
 import '../../../common/components/app_empty_state.dart';
 import '../../../common/components/backup_components.dart';
+import '../../../common/components/download_progress_ring.dart';
 import '../../../common/components/frosted_dialog.dart';
 import '../../../common/components/task_log_sheet.dart';
 import '../../files/screens/files_page.dart';
@@ -193,7 +194,7 @@ class _DatabaseBackupSheetState extends ConsumerState<_DatabaseBackupSheet> {
   }
 }
 
-class _BackupRecordCard extends ConsumerWidget {
+class _BackupRecordCard extends ConsumerStatefulWidget {
   const _BackupRecordCard({
     super.key,
     required this.dbKey,
@@ -204,7 +205,18 @@ class _BackupRecordCard extends ConsumerWidget {
   final BackupRecordDto record;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_BackupRecordCard> createState() => _BackupRecordCardState();
+}
+
+class _BackupRecordCardState extends ConsumerState<_BackupRecordCard> {
+  bool _downloading = false;
+  double? _downloadProgress;
+
+  ({String type, String name, String dbName}) get dbKey => widget.dbKey;
+  BackupRecordDto get record => widget.record;
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final ok = record.status.toLowerCase() == 'success';
     final statusColor = ok
@@ -296,10 +308,25 @@ class _BackupRecordCard extends ConsumerWidget {
             children: [
               Expanded(
                 child: _CompactAction(
-                  icon: TablerIcons.download,
-                  label: l10n.databases_download,
+                  icon: _downloading ? null : TablerIcons.download,
+                  iconWidget: _downloading
+                      ? DownloadProgressRing(
+                          progress: _downloadProgress,
+                          size: 16,
+                          strokeWidth: 2,
+                          color: CupertinoColors.systemGreen.resolveFrom(
+                            context,
+                          ),
+                          showPercentage: false,
+                        )
+                      : null,
+                  label: _downloading
+                      ? (_downloadProgress == null
+                            ? l10n.download_activeSection
+                            : '${(_downloadProgress! * 100).round()}%')
+                      : l10n.databases_download,
                   color: CupertinoColors.systemGreen.resolveFrom(context),
-                  onTap: () => _download(context, ref),
+                  onTap: _downloading ? null : _download,
                 ),
               ),
               Container(
@@ -348,10 +375,35 @@ class _BackupRecordCard extends ConsumerWidget {
     );
   }
 
-  void _download(BuildContext context, WidgetRef ref) {
-    ref
-        .read(databaseBackupControllerProvider(dbKey).notifier)
-        .downloadAndShare(record);
+  Future<void> _download() async {
+    if (_downloading) return;
+    setState(() {
+      _downloading = true;
+      _downloadProgress = null;
+    });
+    var lastPercent = -1;
+    try {
+      await ref
+          .read(databaseBackupControllerProvider(dbKey).notifier)
+          .downloadAndShare(
+            record,
+            onReceiveProgress: (received, total) {
+              if (!mounted || total <= 0) return;
+              final next = (received / total).clamp(0.0, 1.0).toDouble();
+              final percent = (next * 100).floor();
+              if (percent == lastPercent) return;
+              lastPercent = percent;
+              setState(() => _downloadProgress = next);
+            },
+          );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _downloading = false;
+          _downloadProgress = null;
+        });
+      }
+    }
   }
 
   void _openFileDir(BuildContext context, WidgetRef ref) {
@@ -478,16 +530,18 @@ class _Dot extends StatelessWidget {
 
 class _CompactAction extends StatelessWidget {
   const _CompactAction({
-    required this.icon,
+    this.icon,
+    this.iconWidget,
     required this.label,
     required this.color,
     required this.onTap,
   });
 
-  final IconData icon;
+  final IconData? icon;
+  final Widget? iconWidget;
   final String label;
   final Color color;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -497,7 +551,7 @@ class _CompactAction extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, size: 15, color: color),
+          iconWidget ?? Icon(icon, size: 15, color: color),
           if (label.isNotEmpty) ...[
             const SizedBox(width: 6),
             Text(

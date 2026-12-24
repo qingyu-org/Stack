@@ -22,6 +22,7 @@ import '../../../common/components/panel_form_sheet.dart';
 import '../providers/baota_providers.dart';
 import '../screens/baota_database_status_page.dart';
 import '../screens/baota_mysql_users_page.dart';
+import '../screens/baota_tasks_page.dart';
 import '../widgets/baota_state_views.dart';
 import '../widgets/baota_mysql_service_panel.dart';
 
@@ -398,20 +399,29 @@ class _BaotaDatabasesTabState extends ConsumerState<BaotaDatabasesTab> {
                     ],
                   ),
                   const SizedBox(height: 10),
-                  if (serviceState != null && serviceState.installed) ...[
-                    BaotaMysqlServicePanel(serverId: widget.serverId),
+                  if (serviceState != null) ...[
+                    BaotaMysqlServicePanel(
+                      serverId: widget.serverId,
+                      onOpenTasks: () => Navigator.of(context).push(
+                        CupertinoPageRoute<void>(
+                          builder: (_) =>
+                              BaotaTasksPage(serverId: widget.serverId),
+                        ),
+                      ),
+                    ),
                     const SizedBox(height: 10),
                   ],
                   if (items.isEmpty)
-                    _InlineEmpty(
-                      text: serviceState == null
-                          ? l10n.baota_databasesEmpty
-                          : !serviceState.installed
-                          ? l10n.baota_databaseServiceUnavailable
-                          : serviceState.running
-                          ? l10n.baota_databasesEmpty
-                          : l10n.baota_databaseServiceStopped,
-                    )
+                    if (serviceState == null || serviceState.installed)
+                      _InlineEmpty(
+                        text: serviceState == null
+                            ? l10n.baota_databasesEmpty
+                            : (serviceState.running
+                                  ? l10n.baota_databasesEmpty
+                                  : l10n.baota_databaseServiceStopped),
+                      )
+                    else
+                      const SizedBox.shrink()
                   else
                     for (final item in items)
                       _DatabaseCard(

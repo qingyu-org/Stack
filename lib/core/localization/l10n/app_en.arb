@@ -1,7 +1,7 @@
 {
   "@@locale": "en",
   "@@last_modified": "2026-05-07T00:00:00+08:00",
-  "app_title": "FeatherStack",
+  "app_title": "RuiPanel",
   "@app_title": {
     "description": "Application title shown by the Flutter app."
   },
@@ -4027,7 +4027,7 @@
   "@settings_premium_title": {
     "description": "Settings section title for purchases."
   },
-  "settings_premium_unlimitedTitle": "FeatherStack Unlimited",
+  "settings_premium_unlimitedTitle": "RuiPanel Unlimited",
   "@settings_premium_unlimitedTitle": {
     "description": "Title for the unlimited purchase entry."
   },
@@ -6058,7 +6058,7 @@
   "@settings_appLock_pageTitle": {
     "description": "Navigation title for the app lock settings page."
   },
-  "settings_appLock_description": "Require a password or biometric verification before opening FeatherStack.",
+  "settings_appLock_description": "Require a password or biometric verification before opening RuiPanel.",
   "@settings_appLock_description": {
     "description": "Description for enabling app lock."
   },
@@ -6142,7 +6142,7 @@
   "@settings_appLock_disableTitle": {
     "description": "Dialog title for disabling app lock."
   },
-  "settings_appLock_disableContent": "FeatherStack will open without password or biometric verification.",
+  "settings_appLock_disableContent": "RuiPanel will open without password or biometric verification.",
   "@settings_appLock_disableContent": {
     "description": "Dialog content for disabling app lock."
   },
@@ -6206,11 +6206,11 @@
   "@settings_appLock_changePasswordSubtitle": {
     "description": "Settings row subtitle for changing app lock password."
   },
-  "settings_appLock_authReason": "Unlock FeatherStack",
+  "settings_appLock_authReason": "Unlock RuiPanel",
   "@settings_appLock_authReason": {
     "description": "Reason shown in the system biometric prompt."
   },
-  "settings_appLock_unlockTitle": "FeatherStack is locked",
+  "settings_appLock_unlockTitle": "RuiPanel is locked",
   "@settings_appLock_unlockTitle": {
     "description": "Title on the app lock screen."
   },
@@ -6263,7 +6263,7 @@
       }
     }
   },
-  "settings_appLock_enableBiometricSheetSubtitle": "You can unlock FeatherStack with {method} after entering your PIN once.",
+  "settings_appLock_enableBiometricSheetSubtitle": "You can unlock RuiPanel with {method} after entering your PIN once.",
   "@settings_appLock_enableBiometricSheetSubtitle": {
     "description": "Subtitle for choosing whether to enable biometric unlock after setting PIN.",
     "placeholders": {
@@ -6326,27 +6326,27 @@
   },
   "settings_help_openSourceTitle": "Source Code",
   "@settings_help_openSourceTitle": {
-    "description": "Settings row title for the FeatherStack source repository."
+    "description": "Settings row title for the RuiPanel source repository."
   },
-  "settings_help_openSourceSubtitle": "View the FeatherStack GitHub repository",
+  "settings_help_openSourceSubtitle": "View the RuiPanel GitHub repository",
   "@settings_help_openSourceSubtitle": {
-    "description": "Settings row subtitle for the FeatherStack source repository."
+    "description": "Settings row subtitle for the RuiPanel source repository."
   },
-  "settings_openSource_projectTitle": "FeatherStack is open source",
+  "settings_openSource_projectTitle": "RuiPanel is open source",
   "@settings_openSource_projectTitle": {
     "description": "Open source project sheet card title."
   },
-  "settings_openSource_projectContent": "FeatherStack source code is hosted on GitHub. You can inspect the code, submit issues, or help improve this third-party mobile management client for 1Panel.",
+  "settings_openSource_projectContent": "RuiPanel source code is hosted on GitHub. You can inspect the code, submit issues, or help improve this third-party mobile management client for 1Panel.",
   "@settings_openSource_projectContent": {
     "description": "Open source project sheet content."
   },
   "settings_openSource_openRepository": "Open GitHub Repository",
   "@settings_openSource_openRepository": {
-    "description": "Button label for opening the FeatherStack source repository."
+    "description": "Button label for opening the RuiPanel source repository."
   },
   "settings_openSource_copyRepositoryUrl": "Copy Repository Link",
   "@settings_openSource_copyRepositoryUrl": {
-    "description": "Button label for copying the FeatherStack source repository URL."
+    "description": "Button label for copying the RuiPanel source repository URL."
   },
   "settings_help_licensesTitle": "Open Source Licenses",
   "@settings_help_licensesTitle": {
@@ -6407,11 +6407,11 @@
   "@settings_licenses_emptySubtitle": {
     "description": "Empty state subtitle for the open source licenses page."
   },
-  "settings_help_aboutTitle": "About FeatherStack",
+  "settings_help_aboutTitle": "About RuiPanel",
   "@settings_help_aboutTitle": {
     "description": "Help entry title for about dialog."
   },
-  "settings_help_aboutContent": "FeatherStack is a third-party mobile management client for 1Panel, maintained by qingyu.",
+  "settings_help_aboutContent": "RuiPanel is a third-party mobile management client for 1Panel, maintained by qingyu.",
   "settings_ack_title": "Acknowledgements",
   "@settings_ack_title": {
     "description": "Acknowledgements section title."
@@ -6420,11 +6420,11 @@
   "@settings_ack_upstreamTitle": {
     "description": "Acknowledgement row title for the upstream project."
   },
-  "settings_ack_upstreamSubtitle": "FeatherStack is built on Mono Dash. Thanks to its author and contributors.",
+  "settings_ack_upstreamSubtitle": "RuiPanel is built on Mono Dash. Thanks to its author and contributors.",
   "@settings_ack_upstreamSubtitle": {
     "description": "Acknowledgement row subtitle for the upstream project."
   },
-  "settings_ack_upstreamContent": "FeatherStack (Qingyu Ops Stack) is built on Mono Dash, an open-source third-party 1Panel client. This project keeps the upstream commit history and remains licensed under GPL-3.0. FeatherStack is not an official 1Panel product.",
+  "settings_ack_upstreamContent": "RuiPanel (formerly FeatherStack / 羽栈) is built on Mono Dash, an open-source third-party 1Panel client. This project keeps the upstream commit history and remains licensed under GPL-3.0. RuiPanel is not an official 1Panel product.",
   "@settings_ack_upstreamContent": {
     "description": "Acknowledgement sheet content for the upstream project."
   },
@@ -18020,6 +18020,39 @@
   "@baota_mysqlInstallMaybeFinished": {
     "description": "Waiting line shown when the panel may have finished installing on its own."
   },
+  "baota_mysqlInstallProgressHint": "The panel handed the install to the system service manager, so no queued task appears. MySQL 5.7 usually takes a few minutes to compile and install; this page keeps checking and flips to running when it finishes.",
+  "@baota_mysqlInstallProgressHint": {
+    "description": "Hint shown while an install runs outside the panel task queue."
+  },
+  "baota_mysqlInstallLogTitle": "Panel install log",
+  "@baota_mysqlInstallLogTitle": {
+    "description": "Title of the trimmed panel install log shown during install."
+  },
+  "baota_mysqlInstallElapsed": "Elapsed {duration}",
+  "@baota_mysqlInstallElapsed": {
+    "description": "Install elapsed time",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_mysqlInstallBackgroundHint": "The install runs on the panel server. You can leave this page; results are still verified when you come back.",
+  "@baota_mysqlInstallBackgroundHint": {
+    "description": "Shown while an install is still running, outside panel task polling."
+  },
+  "baota_mysqlInstallWaiting": "Waiting for the panel queue",
+  "@baota_mysqlInstallWaiting": {
+    "description": "Task card state while the install task is queued on the panel."
+  },
+  "baota_mysqlInstallDownloading": "Downloading installer",
+  "@baota_mysqlInstallDownloading": {
+    "description": "Task card state while the install task downloads the package."
+  },
+  "baota_mysqlInstallVerifying": "Install script finished, verifying…",
+  "@baota_mysqlInstallVerifying": {
+    "description": "Task card state after the install script ended while the service state is re-checked."
+  },
   "baota_containersEmpty": "No Docker containers found",
   "@baota_containersEmpty": {
     "description": "Empty state for the Baota Docker list."
@@ -19752,6 +19785,79 @@
   "@update_openFailed": {
     "description": "update_openFailed"
   },
+  "update_checking": "Checking for updates…",
+  "@update_checking": {
+    "description": "update_checking"
+  },
+  "update_now": "Update now",
+  "@update_now": {
+    "description": "update_now"
+  },
+  "update_downloadingTitle": "Downloading update",
+  "@update_downloadingTitle": {
+    "description": "update_downloadingTitle"
+  },
+  "update_downloadingSubtitle": "Keep the app open. The system installer opens automatically when the download finishes.",
+  "@update_downloadingSubtitle": {
+    "description": "update_downloadingSubtitle"
+  },
+  "update_cancelDownload": "Cancel download",
+  "@update_cancelDownload": {
+    "description": "update_cancelDownload"
+  },
+  "update_downloadFailed": "Failed to download the update",
+  "@update_downloadFailed": {
+    "description": "update_downloadFailed"
+  },
+  "update_invalidPackage": "The downloaded package is invalid. Please try again.",
+  "@update_invalidPackage": {
+    "description": "update_invalidPackage"
+  },
+  "update_installing": "Opening the system installer…",
+  "@update_installing": {
+    "description": "update_installing"
+  },
+  "update_installFailed": "Unable to start the installer",
+  "@update_installFailed": {
+    "description": "update_installFailed"
+  },
+  "update_installPermissionTitle": "Install permission required",
+  "@update_installPermissionTitle": {
+    "description": "update_installPermissionTitle"
+  },
+  "update_installPermissionHint": "Allow this app to install unknown apps in system settings. Installation continues automatically when you return.",
+  "@update_installPermissionHint": {
+    "description": "update_installPermissionHint"
+  },
+  "update_openSettings": "Open settings",
+  "@update_openSettings": {
+    "description": "update_openSettings"
+  },
+  "update_inAppHint": "Download in the app and install with the system installer",
+  "@update_inAppHint": {
+    "description": "update_inAppHint"
+  },
+  "update_externalHint": "Opens GitHub Releases in your browser",
+  "@update_externalHint": {
+    "description": "update_externalHint"
+  },
+  "update_assetUnavailable": "No package matches this device. Opening the release page instead.",
+  "@update_assetUnavailable": {
+    "description": "update_assetUnavailable"
+  },
+  "update_packageSize": "Package {size}",
+  "@update_packageSize": {
+    "description": "update_packageSize",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "update_viewRelease": "View release page",
+  "@update_viewRelease": {
+    "description": "update_viewRelease"
+  },
   "baota_pluginCenterTitle": "Plugin center",
   "@baota_pluginCenterTitle": {
     "description": "baota_pluginCenterTitle"
@@ -19857,6 +19963,24 @@
   "baota_pluginCheckFailed": "Status check failed",
   "@baota_pluginCheckFailed": {
     "description": "baota_pluginCheckFailed"
+  },
+  "baota_pluginVersionUnsupported": "Version not supported",
+  "@baota_pluginVersionUnsupported": {
+    "description": "baota_pluginVersionUnsupported"
+  },
+  "baota_pluginVersionCompatibility": "No package from this plugin matches panel version {panelVersion}; it requires panel {requiredVersion} or newer. Update the panel first.",
+  "@baota_pluginVersionCompatibility": {
+    "description": "baota_pluginVersionCompatibility",
+    "placeholders": {
+      "panelVersion": {
+        "type": "String",
+        "example": "8.0.5"
+      },
+      "requiredVersion": {
+        "type": "String",
+        "example": "9.2.0"
+      }
+    }
   },
   "baota_pluginSiteMonitor": "Site monitor",
   "@baota_pluginSiteMonitor": {
@@ -20508,597 +20632,597 @@
       }
     }
   },
-    "baota_dockerResources": "Docker resources",
-    "@baota_dockerResources": {
-      "description": "Docker resources"
-    },
-    "baota_dockerTabImages": "Images",
-    "@baota_dockerTabImages": {
-      "description": "Images"
-    },
-    "baota_dockerTabVolumes": "Volumes",
-    "@baota_dockerTabVolumes": {
-      "description": "Volumes"
-    },
-    "baota_dockerTabNetworks": "Networks",
-    "@baota_dockerTabNetworks": {
-      "description": "Networks"
-    },
-    "baota_dockerTabProjects": "Projects",
-    "@baota_dockerTabProjects": {
-      "description": "Projects"
-    },
-    "baota_dockerImagesEmpty": "No local images",
-    "@baota_dockerImagesEmpty": {
-      "description": "No local images"
-    },
-    "baota_dockerVolumesEmpty": "No volumes",
-    "@baota_dockerVolumesEmpty": {
-      "description": "No volumes"
-    },
-    "baota_dockerNetworksEmpty": "No Docker networks",
-    "@baota_dockerNetworksEmpty": {
-      "description": "No Docker networks"
-    },
-    "baota_dockerProjectsEmpty": "No Compose projects",
-    "@baota_dockerProjectsEmpty": {
-      "description": "No Compose projects"
-    },
-    "baota_dockerImageUsed": "In use",
-    "@baota_dockerImageUsed": {
-      "description": "In use"
-    },
-    "baota_dockerImageUnused": "Unused",
-    "@baota_dockerImageUnused": {
-      "description": "Unused"
-    },
-    "baota_dockerPruneImages": "Prune images",
-    "@baota_dockerPruneImages": {
-      "description": "Prune images"
-    },
-    "baota_dockerPruneImagesConfirm": "Remove all dangling images not used by any container? This cannot be undone.",
-    "@baota_dockerPruneImagesConfirm": {
-      "description": "Remove all dangling images not used by any container? This cannot be undone."
-    },
-    "baota_dockerPruneNetworks": "Prune networks",
-    "@baota_dockerPruneNetworks": {
-      "description": "Prune networks"
-    },
-    "baota_dockerPruneNetworksConfirm": "Remove all custom networks not used by any container? This cannot be undone.",
-    "@baota_dockerPruneNetworksConfirm": {
-      "description": "Remove all custom networks not used by any container? This cannot be undone."
-    },
-    "baota_dockerAddVolume": "New volume",
-    "@baota_dockerAddVolume": {
-      "description": "New volume"
-    },
-    "baota_dockerVolumeSubtitle": "Volumes keep container data across recreations.",
-    "@baota_dockerVolumeSubtitle": {
-      "description": "Volumes keep container data across recreations."
-    },
-    "baota_dockerVolumeName": "Volume name",
-    "@baota_dockerVolumeName": {
-      "description": "Volume name"
-    },
-    "baota_dockerAddNetwork": "New network",
-    "@baota_dockerAddNetwork": {
-      "description": "New network"
-    },
-    "baota_dockerNetworkSubtitle": "Create a custom network so containers can reach each other.",
-    "@baota_dockerNetworkSubtitle": {
-      "description": "Create a custom network so containers can reach each other."
-    },
-    "baota_dockerNetworkName": "Network name",
-    "@baota_dockerNetworkName": {
-      "description": "Network name"
-    },
-    "baota_dockerDriverLabel": "Driver",
-    "@baota_dockerDriverLabel": {
-      "description": "Driver"
-    },
-    "baota_dockerProjectTemplate": "Template {id}",
-    "@baota_dockerProjectTemplate": {
-      "description": "Template {id}",
-      "placeholders": {
-        "id": {
-          "type": "String"
-        }
+  "baota_dockerResources": "Docker resources",
+  "@baota_dockerResources": {
+    "description": "Docker resources"
+  },
+  "baota_dockerTabImages": "Images",
+  "@baota_dockerTabImages": {
+    "description": "Images"
+  },
+  "baota_dockerTabVolumes": "Volumes",
+  "@baota_dockerTabVolumes": {
+    "description": "Volumes"
+  },
+  "baota_dockerTabNetworks": "Networks",
+  "@baota_dockerTabNetworks": {
+    "description": "Networks"
+  },
+  "baota_dockerTabProjects": "Projects",
+  "@baota_dockerTabProjects": {
+    "description": "Projects"
+  },
+  "baota_dockerImagesEmpty": "No local images",
+  "@baota_dockerImagesEmpty": {
+    "description": "No local images"
+  },
+  "baota_dockerVolumesEmpty": "No volumes",
+  "@baota_dockerVolumesEmpty": {
+    "description": "No volumes"
+  },
+  "baota_dockerNetworksEmpty": "No Docker networks",
+  "@baota_dockerNetworksEmpty": {
+    "description": "No Docker networks"
+  },
+  "baota_dockerProjectsEmpty": "No Compose projects",
+  "@baota_dockerProjectsEmpty": {
+    "description": "No Compose projects"
+  },
+  "baota_dockerImageUsed": "In use",
+  "@baota_dockerImageUsed": {
+    "description": "In use"
+  },
+  "baota_dockerImageUnused": "Unused",
+  "@baota_dockerImageUnused": {
+    "description": "Unused"
+  },
+  "baota_dockerPruneImages": "Prune images",
+  "@baota_dockerPruneImages": {
+    "description": "Prune images"
+  },
+  "baota_dockerPruneImagesConfirm": "Remove all dangling images not used by any container? This cannot be undone.",
+  "@baota_dockerPruneImagesConfirm": {
+    "description": "Remove all dangling images not used by any container? This cannot be undone."
+  },
+  "baota_dockerPruneNetworks": "Prune networks",
+  "@baota_dockerPruneNetworks": {
+    "description": "Prune networks"
+  },
+  "baota_dockerPruneNetworksConfirm": "Remove all custom networks not used by any container? This cannot be undone.",
+  "@baota_dockerPruneNetworksConfirm": {
+    "description": "Remove all custom networks not used by any container? This cannot be undone."
+  },
+  "baota_dockerAddVolume": "New volume",
+  "@baota_dockerAddVolume": {
+    "description": "New volume"
+  },
+  "baota_dockerVolumeSubtitle": "Volumes keep container data across recreations.",
+  "@baota_dockerVolumeSubtitle": {
+    "description": "Volumes keep container data across recreations."
+  },
+  "baota_dockerVolumeName": "Volume name",
+  "@baota_dockerVolumeName": {
+    "description": "Volume name"
+  },
+  "baota_dockerAddNetwork": "New network",
+  "@baota_dockerAddNetwork": {
+    "description": "New network"
+  },
+  "baota_dockerNetworkSubtitle": "Create a custom network so containers can reach each other.",
+  "@baota_dockerNetworkSubtitle": {
+    "description": "Create a custom network so containers can reach each other."
+  },
+  "baota_dockerNetworkName": "Network name",
+  "@baota_dockerNetworkName": {
+    "description": "Network name"
+  },
+  "baota_dockerDriverLabel": "Driver",
+  "@baota_dockerDriverLabel": {
+    "description": "Driver"
+  },
+  "baota_dockerProjectTemplate": "Template {id}",
+  "@baota_dockerProjectTemplate": {
+    "description": "Template {id}",
+    "placeholders": {
+      "id": {
+        "type": "String"
       }
-    },
-    "baota_ftpTitle": "FTP accounts",
-    "@baota_ftpTitle": {
-      "description": "FTP accounts"
-    },
-    "baota_ftpSubtitle": "Manage Pure-FTPd accounts, passwords and limits",
-    "@baota_ftpSubtitle": {
-      "description": "Manage Pure-FTPd accounts, passwords and limits"
-    },
-    "baota_ftpEmpty": "No FTP accounts",
-    "@baota_ftpEmpty": {
-      "description": "No FTP accounts"
-    },
-    "baota_ftpAdd": "New FTP account",
-    "@baota_ftpAdd": {
-      "description": "New FTP account"
-    },
-    "baota_ftpAddHint": "The home directory is usually the site root.",
-    "@baota_ftpAddHint": {
-      "description": "The home directory is usually the site root."
-    },
-    "baota_ftpUsername": "Username",
-    "@baota_ftpUsername": {
-      "description": "Username"
-    },
-    "baota_ftpPassword": "Password",
-    "@baota_ftpPassword": {
-      "description": "Password"
-    },
-    "baota_ftpPasswordHint": "Password must be at least 6 characters",
-    "@baota_ftpPasswordHint": {
-      "description": "Password must be at least 6 characters"
-    },
-    "baota_ftpPath": "Home directory",
-    "@baota_ftpPath": {
-      "description": "Home directory"
-    },
-    "baota_ftpRemark": "Note",
-    "@baota_ftpRemark": {
-      "description": "Note"
-    },
-    "baota_ftpEnable": "Enable account",
-    "@baota_ftpEnable": {
-      "description": "Enable account"
-    },
-    "baota_ftpDisable": "Suspend account",
-    "@baota_ftpDisable": {
-      "description": "Suspend account"
-    },
-    "baota_ftpChangePassword": "Change password",
-    "@baota_ftpChangePassword": {
-      "description": "Change password"
-    },
-    "baota_ftpNewPassword": "New password",
-    "@baota_ftpNewPassword": {
-      "description": "New password"
-    },
-    "baota_ftpAccess": "Bandwidth and space limits",
-    "@baota_ftpAccess": {
-      "description": "Bandwidth and space limits"
-    },
-    "baota_ftpAccessHint": "Leave blank for no limit; use values such as 100KB, 1MB or 1GB.",
-    "@baota_ftpAccessHint": {
-      "description": "Leave blank for no limit; use values such as 100KB, 1MB or 1GB."
-    },
-    "baota_ftpDownloadBandwidth": "Download bandwidth",
-    "@baota_ftpDownloadBandwidth": {
-      "description": "Download bandwidth"
-    },
-    "baota_ftpUploadBandwidth": "Upload bandwidth",
-    "@baota_ftpUploadBandwidth": {
-      "description": "Upload bandwidth"
-    },
-    "baota_ftpMaxSize": "Max space",
-    "@baota_ftpMaxSize": {
-      "description": "Max space"
-    },
-    "baota_ftpDelete": "Delete account",
-    "@baota_ftpDelete": {
-      "description": "Delete account"
-    },
-    "baota_ftpDeleteConfirm": "Delete FTP account \"{name}\"?",
-    "@baota_ftpDeleteConfirm": {
-      "description": "Delete FTP account \"{name}\"?",
-      "placeholders": {
-        "name": {
-          "type": "String"
-        }
+    }
+  },
+  "baota_ftpTitle": "FTP accounts",
+  "@baota_ftpTitle": {
+    "description": "FTP accounts"
+  },
+  "baota_ftpSubtitle": "Manage Pure-FTPd accounts, passwords and limits",
+  "@baota_ftpSubtitle": {
+    "description": "Manage Pure-FTPd accounts, passwords and limits"
+  },
+  "baota_ftpEmpty": "No FTP accounts",
+  "@baota_ftpEmpty": {
+    "description": "No FTP accounts"
+  },
+  "baota_ftpAdd": "New FTP account",
+  "@baota_ftpAdd": {
+    "description": "New FTP account"
+  },
+  "baota_ftpAddHint": "The home directory is usually the site root.",
+  "@baota_ftpAddHint": {
+    "description": "The home directory is usually the site root."
+  },
+  "baota_ftpUsername": "Username",
+  "@baota_ftpUsername": {
+    "description": "Username"
+  },
+  "baota_ftpPassword": "Password",
+  "@baota_ftpPassword": {
+    "description": "Password"
+  },
+  "baota_ftpPasswordHint": "Password must be at least 6 characters",
+  "@baota_ftpPasswordHint": {
+    "description": "Password must be at least 6 characters"
+  },
+  "baota_ftpPath": "Home directory",
+  "@baota_ftpPath": {
+    "description": "Home directory"
+  },
+  "baota_ftpRemark": "Note",
+  "@baota_ftpRemark": {
+    "description": "Note"
+  },
+  "baota_ftpEnable": "Enable account",
+  "@baota_ftpEnable": {
+    "description": "Enable account"
+  },
+  "baota_ftpDisable": "Suspend account",
+  "@baota_ftpDisable": {
+    "description": "Suspend account"
+  },
+  "baota_ftpChangePassword": "Change password",
+  "@baota_ftpChangePassword": {
+    "description": "Change password"
+  },
+  "baota_ftpNewPassword": "New password",
+  "@baota_ftpNewPassword": {
+    "description": "New password"
+  },
+  "baota_ftpAccess": "Bandwidth and space limits",
+  "@baota_ftpAccess": {
+    "description": "Bandwidth and space limits"
+  },
+  "baota_ftpAccessHint": "Leave blank for no limit; use values such as 100KB, 1MB or 1GB.",
+  "@baota_ftpAccessHint": {
+    "description": "Leave blank for no limit; use values such as 100KB, 1MB or 1GB."
+  },
+  "baota_ftpDownloadBandwidth": "Download bandwidth",
+  "@baota_ftpDownloadBandwidth": {
+    "description": "Download bandwidth"
+  },
+  "baota_ftpUploadBandwidth": "Upload bandwidth",
+  "@baota_ftpUploadBandwidth": {
+    "description": "Upload bandwidth"
+  },
+  "baota_ftpMaxSize": "Max space",
+  "@baota_ftpMaxSize": {
+    "description": "Max space"
+  },
+  "baota_ftpDelete": "Delete account",
+  "@baota_ftpDelete": {
+    "description": "Delete account"
+  },
+  "baota_ftpDeleteConfirm": "Delete FTP account \"{name}\"?",
+  "@baota_ftpDeleteConfirm": {
+    "description": "Delete FTP account \"{name}\"?",
+    "placeholders": {
+      "name": {
+        "type": "String"
       }
-    },
-    "baota_ftpPort": "FTP port",
-    "@baota_ftpPort": {
-      "description": "FTP port"
-    },
-    "baota_ftpPortHint": "The firewall rule is updated automatically.",
-    "@baota_ftpPortHint": {
-      "description": "The firewall rule is updated automatically."
-    },
-    "baota_ftpSetPort": "Set FTP port",
-    "@baota_ftpSetPort": {
-      "description": "Set FTP port"
-    },
-    "baota_databaseStatus": "Database status",
-    "@baota_databaseStatus": {
-      "description": "Database status"
-    },
-    "baota_databaseInfo": "Database details",
-    "@baota_databaseInfo": {
-      "description": "Database details"
-    },
-    "baota_databaseInfoSubtitle": "View data size and tables",
-    "@baota_databaseInfoSubtitle": {
-      "description": "View data size and tables"
-    },
-    "baota_databaseDataSize": "Data size",
-    "@baota_databaseDataSize": {
-      "description": "Data size"
-    },
-    "baota_databaseTables": "{count} tables",
-    "@baota_databaseTables": {
-      "description": "{count} tables",
-      "placeholders": {
-        "count": {
-          "type": "String"
-        }
+    }
+  },
+  "baota_ftpPort": "FTP port",
+  "@baota_ftpPort": {
+    "description": "FTP port"
+  },
+  "baota_ftpPortHint": "The firewall rule is updated automatically.",
+  "@baota_ftpPortHint": {
+    "description": "The firewall rule is updated automatically."
+  },
+  "baota_ftpSetPort": "Set FTP port",
+  "@baota_ftpSetPort": {
+    "description": "Set FTP port"
+  },
+  "baota_databaseStatus": "Database status",
+  "@baota_databaseStatus": {
+    "description": "Database status"
+  },
+  "baota_databaseInfo": "Database details",
+  "@baota_databaseInfo": {
+    "description": "Database details"
+  },
+  "baota_databaseInfoSubtitle": "View data size and tables",
+  "@baota_databaseInfoSubtitle": {
+    "description": "View data size and tables"
+  },
+  "baota_databaseDataSize": "Data size",
+  "@baota_databaseDataSize": {
+    "description": "Data size"
+  },
+  "baota_databaseTables": "{count} tables",
+  "@baota_databaseTables": {
+    "description": "{count} tables",
+    "placeholders": {
+      "count": {
+        "type": "String"
       }
-    },
-    "baota_databaseKeyMetrics": "Runtime metrics",
-    "@baota_databaseKeyMetrics": {
-      "description": "Runtime metrics"
-    },
-    "baota_databaseUptime": "Uptime",
-    "@baota_databaseUptime": {
-      "description": "Uptime"
-    },
-    "baota_databaseConnections": "Total connections",
-    "@baota_databaseConnections": {
-      "description": "Total connections"
-    },
-    "baota_databaseThreads": "Current connections",
-    "@baota_databaseThreads": {
-      "description": "Current connections"
-    },
-    "baota_databaseSlowQueries": "Slow queries",
-    "@baota_databaseSlowQueries": {
-      "description": "Slow queries"
-    },
-    "baota_databaseTraffic": "Traffic",
-    "@baota_databaseTraffic": {
-      "description": "Traffic"
-    },
-    "baota_databaseConfig": "Memory configuration",
-    "@baota_databaseConfig": {
-      "description": "Memory configuration"
-    },
-    "baota_databaseMaintenance": "Logs and maintenance",
-    "@baota_databaseMaintenance": {
-      "description": "Logs and maintenance"
-    },
-    "baota_databaseSlowLog": "Slow query log",
-    "@baota_databaseSlowLog": {
-      "description": "Slow query log"
-    },
-    "baota_databaseSlowLogSubtitle": "View the full slow query log",
-    "@baota_databaseSlowLogSubtitle": {
-      "description": "View the full slow query log"
-    },
-    "baota_databaseErrorLog": "Error log",
-    "@baota_databaseErrorLog": {
-      "description": "Error log"
-    },
-    "baota_databaseErrorLogSubtitle": "Read the error log path",
-    "@baota_databaseErrorLogSubtitle": {
-      "description": "Read the error log path"
-    },
-    "baota_databaseClearBinlog": "Clear binary logs",
-    "@baota_databaseClearBinlog": {
-      "description": "Clear binary logs"
-    },
-    "baota_databaseClearBinlogSubtitle": "Delete logs older than the chosen number of days",
-    "@baota_databaseClearBinlogSubtitle": {
-      "description": "Delete logs older than the chosen number of days"
-    },
-    "baota_databaseClearBinlogHint": "Keep recent days of logs; older entries are deleted.",
-    "@baota_databaseClearBinlogHint": {
-      "description": "Keep recent days of logs; older entries are deleted."
-    },
-    "baota_databaseBinlogDays": "Days to keep",
-    "@baota_databaseBinlogDays": {
-      "description": "Days to keep"
-    },
-    "baota_databaseClearBinlogConfirm": "Delete binary logs older than {days} days? This cannot be undone.",
-    "@baota_databaseClearBinlogConfirm": {
-      "description": "Delete binary logs older than {days} days? This cannot be undone.",
-      "placeholders": {
-        "days": {
-          "type": "String"
-        }
+    }
+  },
+  "baota_databaseKeyMetrics": "Runtime metrics",
+  "@baota_databaseKeyMetrics": {
+    "description": "Runtime metrics"
+  },
+  "baota_databaseUptime": "Uptime",
+  "@baota_databaseUptime": {
+    "description": "Uptime"
+  },
+  "baota_databaseConnections": "Total connections",
+  "@baota_databaseConnections": {
+    "description": "Total connections"
+  },
+  "baota_databaseThreads": "Current connections",
+  "@baota_databaseThreads": {
+    "description": "Current connections"
+  },
+  "baota_databaseSlowQueries": "Slow queries",
+  "@baota_databaseSlowQueries": {
+    "description": "Slow queries"
+  },
+  "baota_databaseTraffic": "Traffic",
+  "@baota_databaseTraffic": {
+    "description": "Traffic"
+  },
+  "baota_databaseConfig": "Memory configuration",
+  "@baota_databaseConfig": {
+    "description": "Memory configuration"
+  },
+  "baota_databaseMaintenance": "Logs and maintenance",
+  "@baota_databaseMaintenance": {
+    "description": "Logs and maintenance"
+  },
+  "baota_databaseSlowLog": "Slow query log",
+  "@baota_databaseSlowLog": {
+    "description": "Slow query log"
+  },
+  "baota_databaseSlowLogSubtitle": "View the full slow query log",
+  "@baota_databaseSlowLogSubtitle": {
+    "description": "View the full slow query log"
+  },
+  "baota_databaseErrorLog": "Error log",
+  "@baota_databaseErrorLog": {
+    "description": "Error log"
+  },
+  "baota_databaseErrorLogSubtitle": "Read the error log path",
+  "@baota_databaseErrorLogSubtitle": {
+    "description": "Read the error log path"
+  },
+  "baota_databaseClearBinlog": "Clear binary logs",
+  "@baota_databaseClearBinlog": {
+    "description": "Clear binary logs"
+  },
+  "baota_databaseClearBinlogSubtitle": "Delete logs older than the chosen number of days",
+  "@baota_databaseClearBinlogSubtitle": {
+    "description": "Delete logs older than the chosen number of days"
+  },
+  "baota_databaseClearBinlogHint": "Keep recent days of logs; older entries are deleted.",
+  "@baota_databaseClearBinlogHint": {
+    "description": "Keep recent days of logs; older entries are deleted."
+  },
+  "baota_databaseBinlogDays": "Days to keep",
+  "@baota_databaseBinlogDays": {
+    "description": "Days to keep"
+  },
+  "baota_databaseClearBinlogConfirm": "Delete binary logs older than {days} days? This cannot be undone.",
+  "@baota_databaseClearBinlogConfirm": {
+    "description": "Delete binary logs older than {days} days? This cannot be undone.",
+    "placeholders": {
+      "days": {
+        "type": "String"
       }
-    },
-    "baota_databaseLogEmpty": "No log content",
-    "@baota_databaseLogEmpty": {
-      "description": "No log content"
-    },
-    "baota_javaTitle": "Java projects",
-    "@baota_javaTitle": {
-      "description": "Java projects"
-    },
-    "baota_javaSubtitle": "Manage Spring Boot and Tomcat projects",
-    "@baota_javaSubtitle": {
-      "description": "Manage Spring Boot and Tomcat projects"
-    },
-    "baota_javaEmpty": "No Java projects",
-    "@baota_javaEmpty": {
-      "description": "No Java projects"
-    },
-    "baota_javaStart": "Start",
-    "@baota_javaStart": {
-      "description": "Start"
-    },
-    "baota_javaStop": "Stop",
-    "@baota_javaStop": {
-      "description": "Stop"
-    },
-    "baota_javaRestart": "Restart",
-    "@baota_javaRestart": {
-      "description": "Restart"
-    },
-    "baota_javaForceStop": "Force stop",
-    "@baota_javaForceStop": {
-      "description": "Force stop"
-    },
-    "baota_javaLogs": "Logs",
-    "@baota_javaLogs": {
-      "description": "Logs"
-    },
-    "baota_javaDetails": "Project details",
-    "@baota_javaDetails": {
-      "description": "Project details"
-    },
-    "baota_javaRemove": "Remove from panel",
-    "@baota_javaRemove": {
-      "description": "Remove from panel"
-    },
-    "baota_javaRemoveConfirm": "Remove project \"{name}\" from the panel? Project files are kept.",
-    "@baota_javaRemoveConfirm": {
-      "description": "Remove project \"{name}\" from the panel? Project files are kept.",
-      "placeholders": {
-        "name": {
-          "type": "String"
-        }
+    }
+  },
+  "baota_databaseLogEmpty": "No log content",
+  "@baota_databaseLogEmpty": {
+    "description": "No log content"
+  },
+  "baota_javaTitle": "Java projects",
+  "@baota_javaTitle": {
+    "description": "Java projects"
+  },
+  "baota_javaSubtitle": "Manage Spring Boot and Tomcat projects",
+  "@baota_javaSubtitle": {
+    "description": "Manage Spring Boot and Tomcat projects"
+  },
+  "baota_javaEmpty": "No Java projects",
+  "@baota_javaEmpty": {
+    "description": "No Java projects"
+  },
+  "baota_javaStart": "Start",
+  "@baota_javaStart": {
+    "description": "Start"
+  },
+  "baota_javaStop": "Stop",
+  "@baota_javaStop": {
+    "description": "Stop"
+  },
+  "baota_javaRestart": "Restart",
+  "@baota_javaRestart": {
+    "description": "Restart"
+  },
+  "baota_javaForceStop": "Force stop",
+  "@baota_javaForceStop": {
+    "description": "Force stop"
+  },
+  "baota_javaLogs": "Logs",
+  "@baota_javaLogs": {
+    "description": "Logs"
+  },
+  "baota_javaDetails": "Project details",
+  "@baota_javaDetails": {
+    "description": "Project details"
+  },
+  "baota_javaRemove": "Remove from panel",
+  "@baota_javaRemove": {
+    "description": "Remove from panel"
+  },
+  "baota_javaRemoveConfirm": "Remove project \"{name}\" from the panel? Project files are kept.",
+  "@baota_javaRemoveConfirm": {
+    "description": "Remove project \"{name}\" from the panel? Project files are kept.",
+    "placeholders": {
+      "name": {
+        "type": "String"
       }
-    },
-    "baota_javaNoLogs": "No log files",
-    "@baota_javaNoLogs": {
-      "description": "No log files"
-    },
-    "baota_javaPort": "Port",
-    "@baota_javaPort": {
-      "description": "Port"
-    },
-    "baota_javaType": "Type",
-    "@baota_javaType": {
-      "description": "Type"
-    },
-    "baota_cronKindPython": "Python script",
-    "@baota_cronKindPython": {
-      "description": "Python script"
-    },
-    "baota_cronKindRememory": "Free memory",
-    "@baota_cronKindRememory": {
-      "description": "Free memory"
-    },
-    "baota_cronPythonScript": "Python script",
-    "@baota_cronPythonScript": {
-      "description": "Python script"
-    },
-    "baota_cronRememoryHint": "Frees system memory cache on schedule; no extra parameters.",
-    "@baota_cronRememoryHint": {
-      "description": "Frees system memory cache on schedule; no extra parameters."
-    },
-    "baota_tasksTitle": "Background tasks",
-    "@baota_tasksTitle": {
-      "description": "Background tasks"
-    },
-    "baota_tasksSubtitle": "Async install, backup and upgrade queue",
-    "@baota_tasksSubtitle": {
-      "description": "Async install, backup and upgrade queue"
-    },
-    "baota_tasksEmpty": "The task queue is empty",
-    "@baota_tasksEmpty": {
-      "description": "The task queue is empty"
-    },
-    "baota_siteEdate": "Expiry date",
-    "@baota_siteEdate": {
-      "description": "Expiry date"
-    },
-    "baota_siteEdateSubtitle": "Stop the site automatically after expiry",
-    "@baota_siteEdateSubtitle": {
-      "description": "Stop the site automatically after expiry"
-    },
-    "baota_siteEdateHint": "Format YYYY-MM-DD; 0000-00-00 means permanent.",
-    "@baota_siteEdateHint": {
-      "description": "Format YYYY-MM-DD; 0000-00-00 means permanent."
-    },
-    "baota_siteEdateField": "Expiry date",
-    "@baota_siteEdateField": {
-      "description": "Expiry date"
-    },
-    "baota_siteEdateForever": "Set permanent",
-    "@baota_siteEdateForever": {
-      "description": "Set permanent"
-    },
-    "baota_sslDnsTitle": "DNS API",
-    "@baota_sslDnsTitle": {
-      "description": "DNS API"
-    },
-    "baota_sslDnsSubtitle": "Configure DNS provider credentials for ACME certificates",
-    "@baota_sslDnsSubtitle": {
-      "description": "Configure DNS provider credentials for ACME certificates"
-    },
-    "baota_sslDnsEmpty": "No DNS API configured",
-    "@baota_sslDnsEmpty": {
-      "description": "No DNS API configured"
-    },
-    "baota_sslDnsAdd": "Add DNS API",
-    "@baota_sslDnsAdd": {
-      "description": "Add DNS API"
-    },
-    "baota_sslDnsProvider": "Provider",
-    "@baota_sslDnsProvider": {
-      "description": "Provider"
-    },
-    "baota_sslDnsRemark": "Note",
-    "@baota_sslDnsRemark": {
-      "description": "Note"
-    },
-    "baota_sslDnsParams": "Credentials (JSON)",
-    "@baota_sslDnsParams": {
-      "description": "Credentials (JSON)"
-    },
-    "baota_sslDnsParamsFor": "Required fields: {params}",
-    "@baota_sslDnsParamsFor": {
-      "description": "Required fields: {params}",
-      "placeholders": {
-        "params": {
-          "type": "String"
-        }
+    }
+  },
+  "baota_javaNoLogs": "No log files",
+  "@baota_javaNoLogs": {
+    "description": "No log files"
+  },
+  "baota_javaPort": "Port",
+  "@baota_javaPort": {
+    "description": "Port"
+  },
+  "baota_javaType": "Type",
+  "@baota_javaType": {
+    "description": "Type"
+  },
+  "baota_cronKindPython": "Python script",
+  "@baota_cronKindPython": {
+    "description": "Python script"
+  },
+  "baota_cronKindRememory": "Free memory",
+  "@baota_cronKindRememory": {
+    "description": "Free memory"
+  },
+  "baota_cronPythonScript": "Python script",
+  "@baota_cronPythonScript": {
+    "description": "Python script"
+  },
+  "baota_cronRememoryHint": "Frees system memory cache on schedule; no extra parameters.",
+  "@baota_cronRememoryHint": {
+    "description": "Frees system memory cache on schedule; no extra parameters."
+  },
+  "baota_tasksTitle": "Background tasks",
+  "@baota_tasksTitle": {
+    "description": "Background tasks"
+  },
+  "baota_tasksSubtitle": "Async install, backup and upgrade queue",
+  "@baota_tasksSubtitle": {
+    "description": "Async install, backup and upgrade queue"
+  },
+  "baota_tasksEmpty": "The task queue is empty",
+  "@baota_tasksEmpty": {
+    "description": "The task queue is empty"
+  },
+  "baota_siteEdate": "Expiry date",
+  "@baota_siteEdate": {
+    "description": "Expiry date"
+  },
+  "baota_siteEdateSubtitle": "Stop the site automatically after expiry",
+  "@baota_siteEdateSubtitle": {
+    "description": "Stop the site automatically after expiry"
+  },
+  "baota_siteEdateHint": "Format YYYY-MM-DD; 0000-00-00 means permanent.",
+  "@baota_siteEdateHint": {
+    "description": "Format YYYY-MM-DD; 0000-00-00 means permanent."
+  },
+  "baota_siteEdateField": "Expiry date",
+  "@baota_siteEdateField": {
+    "description": "Expiry date"
+  },
+  "baota_siteEdateForever": "Set permanent",
+  "@baota_siteEdateForever": {
+    "description": "Set permanent"
+  },
+  "baota_sslDnsTitle": "DNS API",
+  "@baota_sslDnsTitle": {
+    "description": "DNS API"
+  },
+  "baota_sslDnsSubtitle": "Configure DNS provider credentials for ACME certificates",
+  "@baota_sslDnsSubtitle": {
+    "description": "Configure DNS provider credentials for ACME certificates"
+  },
+  "baota_sslDnsEmpty": "No DNS API configured",
+  "@baota_sslDnsEmpty": {
+    "description": "No DNS API configured"
+  },
+  "baota_sslDnsAdd": "Add DNS API",
+  "@baota_sslDnsAdd": {
+    "description": "Add DNS API"
+  },
+  "baota_sslDnsProvider": "Provider",
+  "@baota_sslDnsProvider": {
+    "description": "Provider"
+  },
+  "baota_sslDnsRemark": "Note",
+  "@baota_sslDnsRemark": {
+    "description": "Note"
+  },
+  "baota_sslDnsParams": "Credentials (JSON)",
+  "@baota_sslDnsParams": {
+    "description": "Credentials (JSON)"
+  },
+  "baota_sslDnsParamsFor": "Required fields: {params}",
+  "@baota_sslDnsParamsFor": {
+    "description": "Required fields: {params}",
+    "placeholders": {
+      "params": {
+        "type": "String"
       }
-    },
-    "baota_sslDnsInvalidJson": "Invalid JSON",
-    "@baota_sslDnsInvalidJson": {
-      "description": "Invalid JSON"
-    },
-    "baota_sslDnsRequired": "Enter a note and credentials",
-    "@baota_sslDnsRequired": {
-      "description": "Enter a note and credentials"
-    },
-    "baota_sslDnsEdit": "Edit note",
-    "@baota_sslDnsEdit": {
-      "description": "Edit note"
-    },
-    "baota_sslDnsDelete": "Delete configuration",
-    "@baota_sslDnsDelete": {
-      "description": "Delete configuration"
-    },
-    "baota_sslDnsDeleteConfirm": "Delete DNS API \"{name}\"?",
-    "@baota_sslDnsDeleteConfirm": {
-      "description": "Delete DNS API \"{name}\"?",
-      "placeholders": {
-        "name": {
-          "type": "String"
-        }
+    }
+  },
+  "baota_sslDnsInvalidJson": "Invalid JSON",
+  "@baota_sslDnsInvalidJson": {
+    "description": "Invalid JSON"
+  },
+  "baota_sslDnsRequired": "Enter a note and credentials",
+  "@baota_sslDnsRequired": {
+    "description": "Enter a note and credentials"
+  },
+  "baota_sslDnsEdit": "Edit note",
+  "@baota_sslDnsEdit": {
+    "description": "Edit note"
+  },
+  "baota_sslDnsDelete": "Delete configuration",
+  "@baota_sslDnsDelete": {
+    "description": "Delete configuration"
+  },
+  "baota_sslDnsDeleteConfirm": "Delete DNS API \"{name}\"?",
+  "@baota_sslDnsDeleteConfirm": {
+    "description": "Delete DNS API \"{name}\"?",
+    "placeholders": {
+      "name": {
+        "type": "String"
       }
-    },
-    "baota_sslDnsConfigure": "Configure DNS API",
-    "@baota_sslDnsConfigure": {
-      "description": "Configure DNS API"
-    },
-    "baota_sslDnsProviderEmpty": "The panel returned no DNS providers",
-    "@baota_sslDnsProviderEmpty": {
-      "description": "The panel returned no DNS providers"
-    },
-    "baota_javaCreate": "New Java project",
-    "@baota_javaCreate": {
-      "description": "New Java project"
-    },
-    "baota_javaCreateHint": "Create a Spring Boot project from an uploaded jar.",
-    "@baota_javaCreateHint": {
-      "description": "Create a Spring Boot project from an uploaded jar."
-    },
-    "baota_javaName": "Project name",
-    "@baota_javaName": {
-      "description": "Project name"
-    },
-    "baota_javaJar": "JAR path",
-    "@baota_javaJar": {
-      "description": "JAR path"
-    },
-    "baota_javaJdk": "JDK path",
-    "@baota_javaJdk": {
-      "description": "JDK path"
-    },
-    "baota_javaRunUser": "Run user",
-    "@baota_javaRunUser": {
-      "description": "Run user"
-    },
-    "baota_javaDomains": "Domains",
-    "@baota_javaDomains": {
-      "description": "Domains"
-    },
-    "baota_javaDomainsHint": "One per line, optionally with a port, e.g. app.example.com:8080",
-    "@baota_javaDomainsHint": {
-      "description": "One per line, optionally with a port, e.g. app.example.com:8080"
-    },
-    "baota_javaRemark": "Note",
-    "@baota_javaRemark": {
-      "description": "Note"
-    },
-    "baota_javaCreateSuccess": "Project created",
-    "@baota_javaCreateSuccess": {
-      "description": "Project created"
-    },
-    "baota_javaInvalid": "Enter the project name, JAR and JDK path",
-    "@baota_javaInvalid": {
-      "description": "Enter the project name, JAR and JDK path"
-    },
-    "baota_databaseMysqlInfo": "MySQL info",
-    "@baota_databaseMysqlInfo": {
-      "description": "MySQL info"
-    },
-    "baota_databaseDataDir": "Data directory",
-    "@baota_databaseDataDir": {
-      "description": "Data directory"
-    },
-    "baota_databasePort": "Port",
-    "@baota_databasePort": {
-      "description": "Port"
-    },
-    "baota_databaseBinlog": "Binary logs",
-    "@baota_databaseBinlog": {
-      "description": "Binary logs"
-    },
-    "baota_databaseBinlogStatus": "Status",
-    "@baota_databaseBinlogStatus": {
-      "description": "Status"
-    },
-    "baota_databaseBinlogEnabled": "Enabled",
-    "@baota_databaseBinlogEnabled": {
-      "description": "Enabled"
-    },
-    "baota_databaseBinlogDisabled": "Disabled",
-    "@baota_databaseBinlogDisabled": {
-      "description": "Disabled"
-    },
-    "baota_databaseBinlogSize": "Total size",
-    "@baota_databaseBinlogSize": {
-      "description": "Total size"
-    },
-    "baota_databaseBinlogFiles": "View files",
-    "@baota_databaseBinlogFiles": {
-      "description": "View files"
-    },
-    "baota_databaseBinlogFilesSubtitle": "View binlog file names and sizes",
-    "@baota_databaseBinlogFilesSubtitle": {
-      "description": "View binlog file names and sizes"
-    },
-    "baota_databaseBinlogFilesTitle": "Binary log files",
-    "@baota_databaseBinlogFilesTitle": {
-      "description": "Binary log files"
-    },
-    "baota_databaseBinlogCurrent": "current",
-    "@baota_databaseBinlogCurrent": {
-      "description": "current"
-    },
-    "baota_webTerminal": "Web terminal",
-    "@baota_webTerminal": {
-      "description": "Web terminal"
-    },
-    "baota_webTerminalSubtitle": "Run commands in the app's built-in terminal (SSH required)",
-    "@baota_webTerminalSubtitle": {
-      "description": "Run commands in the app's built-in terminal (SSH required)"
-    },
-    "baota_terminalSshRequiredTitle": "SSH connection required",
-    "@baota_terminalSshRequiredTitle": {
-      "description": "SSH connection required"
-    },
-    "baota_terminalSshRequiredSubtitle": "The built-in terminal connects over SSH. Enable SSH and enter the login credentials for this server first.",
-    "@baota_terminalSshRequiredSubtitle": {
-      "description": "The built-in terminal connects over SSH. Enable SSH and enter the login credentials for this server first."
-    },
-    "baota_terminalConfigureSsh": "Configure SSH",
-    "@baota_terminalConfigureSsh": {
-      "description": "Configure SSH"
-    },
+    }
+  },
+  "baota_sslDnsConfigure": "Configure DNS API",
+  "@baota_sslDnsConfigure": {
+    "description": "Configure DNS API"
+  },
+  "baota_sslDnsProviderEmpty": "The panel returned no DNS providers",
+  "@baota_sslDnsProviderEmpty": {
+    "description": "The panel returned no DNS providers"
+  },
+  "baota_javaCreate": "New Java project",
+  "@baota_javaCreate": {
+    "description": "New Java project"
+  },
+  "baota_javaCreateHint": "Create a Spring Boot project from an uploaded jar.",
+  "@baota_javaCreateHint": {
+    "description": "Create a Spring Boot project from an uploaded jar."
+  },
+  "baota_javaName": "Project name",
+  "@baota_javaName": {
+    "description": "Project name"
+  },
+  "baota_javaJar": "JAR path",
+  "@baota_javaJar": {
+    "description": "JAR path"
+  },
+  "baota_javaJdk": "JDK path",
+  "@baota_javaJdk": {
+    "description": "JDK path"
+  },
+  "baota_javaRunUser": "Run user",
+  "@baota_javaRunUser": {
+    "description": "Run user"
+  },
+  "baota_javaDomains": "Domains",
+  "@baota_javaDomains": {
+    "description": "Domains"
+  },
+  "baota_javaDomainsHint": "One per line, optionally with a port, e.g. app.example.com:8080",
+  "@baota_javaDomainsHint": {
+    "description": "One per line, optionally with a port, e.g. app.example.com:8080"
+  },
+  "baota_javaRemark": "Note",
+  "@baota_javaRemark": {
+    "description": "Note"
+  },
+  "baota_javaCreateSuccess": "Project created",
+  "@baota_javaCreateSuccess": {
+    "description": "Project created"
+  },
+  "baota_javaInvalid": "Enter the project name, JAR and JDK path",
+  "@baota_javaInvalid": {
+    "description": "Enter the project name, JAR and JDK path"
+  },
+  "baota_databaseMysqlInfo": "MySQL info",
+  "@baota_databaseMysqlInfo": {
+    "description": "MySQL info"
+  },
+  "baota_databaseDataDir": "Data directory",
+  "@baota_databaseDataDir": {
+    "description": "Data directory"
+  },
+  "baota_databasePort": "Port",
+  "@baota_databasePort": {
+    "description": "Port"
+  },
+  "baota_databaseBinlog": "Binary logs",
+  "@baota_databaseBinlog": {
+    "description": "Binary logs"
+  },
+  "baota_databaseBinlogStatus": "Status",
+  "@baota_databaseBinlogStatus": {
+    "description": "Status"
+  },
+  "baota_databaseBinlogEnabled": "Enabled",
+  "@baota_databaseBinlogEnabled": {
+    "description": "Enabled"
+  },
+  "baota_databaseBinlogDisabled": "Disabled",
+  "@baota_databaseBinlogDisabled": {
+    "description": "Disabled"
+  },
+  "baota_databaseBinlogSize": "Total size",
+  "@baota_databaseBinlogSize": {
+    "description": "Total size"
+  },
+  "baota_databaseBinlogFiles": "View files",
+  "@baota_databaseBinlogFiles": {
+    "description": "View files"
+  },
+  "baota_databaseBinlogFilesSubtitle": "View binlog file names and sizes",
+  "@baota_databaseBinlogFilesSubtitle": {
+    "description": "View binlog file names and sizes"
+  },
+  "baota_databaseBinlogFilesTitle": "Binary log files",
+  "@baota_databaseBinlogFilesTitle": {
+    "description": "Binary log files"
+  },
+  "baota_databaseBinlogCurrent": "current",
+  "@baota_databaseBinlogCurrent": {
+    "description": "current"
+  },
+  "baota_webTerminal": "Web terminal",
+  "@baota_webTerminal": {
+    "description": "Web terminal"
+  },
+  "baota_webTerminalSubtitle": "Run commands in the app's built-in terminal (SSH required)",
+  "@baota_webTerminalSubtitle": {
+    "description": "Run commands in the app's built-in terminal (SSH required)"
+  },
+  "baota_terminalSshRequiredTitle": "SSH connection required",
+  "@baota_terminalSshRequiredTitle": {
+    "description": "SSH connection required"
+  },
+  "baota_terminalSshRequiredSubtitle": "The built-in terminal connects over SSH. Enable SSH and enter the login credentials for this server first.",
+  "@baota_terminalSshRequiredSubtitle": {
+    "description": "The built-in terminal connects over SSH. Enable SSH and enter the login credentials for this server first."
+  },
+  "baota_terminalConfigureSsh": "Configure SSH",
+  "@baota_terminalConfigureSsh": {
+    "description": "Configure SSH"
+  },
   "baota_containerDetail": "Container details",
   "@baota_containerDetail": {
     "description": "Container details"
@@ -21480,6 +21604,19 @@
   "baota_totalOther": "Other",
   "baota_totalRegion": "Region",
   "baota_totalRatio": "Share",
+  "baota_totalTopSites": "Top sites",
+  "baota_totalTrend7Days": "Last 7 days",
+  "baota_totalNoTrend": "No trend data",
+  "baota_totalRealtime": "Realtime",
+  "baota_totalDaily30": "Last 30 days",
+  "baota_totalTotalRequest": "Total requests",
+  "baota_totalAvgTake": "Avg response",
+  "baota_totalActive10Min": "Active (10 min)",
+  "baota_totalNowPv": "Today PV",
+  "baota_totalNowUv": "Today UV",
+  "baota_totalNowIp": "Today IP",
+  "baota_totalNowRequest": "Today requests",
+  "baota_totalSitesFailed": "Failed to load sites",
   "baota_tamperTitle": "Tamper protection",
   "baota_tamperService": "Protection service",
   "baota_tamperSites": "Protected sites",
@@ -21973,5 +22110,128 @@
   },
   "@baota_fail2banAllSitesAdded": {
     "description": "All sites already have protection rules"
+  },
+  "@baota_totalTopSites": {
+    "description": "baota_totalTopSites"
+  },
+  "@baota_totalTrend7Days": {
+    "description": "baota_totalTrend7Days"
+  },
+  "@baota_totalNoTrend": {
+    "description": "baota_totalNoTrend"
+  },
+  "@baota_totalRealtime": {
+    "description": "baota_totalRealtime"
+  },
+  "@baota_totalDaily30": {
+    "description": "baota_totalDaily30"
+  },
+  "@baota_totalTotalRequest": {
+    "description": "baota_totalTotalRequest"
+  },
+  "@baota_totalAvgTake": {
+    "description": "baota_totalAvgTake"
+  },
+  "@baota_totalActive10Min": {
+    "description": "baota_totalActive10Min"
+  },
+  "@baota_totalNowPv": {
+    "description": "baota_totalNowPv"
+  },
+  "@baota_totalNowUv": {
+    "description": "baota_totalNowUv"
+  },
+  "@baota_totalNowIp": {
+    "description": "baota_totalNowIp"
+  },
+  "@baota_totalNowRequest": {
+    "description": "baota_totalNowRequest"
+  },
+  "@baota_totalSitesFailed": {
+    "description": "baota_totalSitesFailed"
+  },
+  "baota_totalDaily": "Daily report",
+  "@baota_totalDaily": {
+    "description": "baota_totalDaily"
+  },
+  "baota_tasksLiveTitle": "Live output",
+  "@baota_tasksLiveTitle": {
+    "description": "baota_tasksLiveTitle"
+  },
+  "baota_tasksRecordTitle": "Task records",
+  "@baota_tasksRecordTitle": {
+    "description": "baota_tasksRecordTitle"
+  },
+  "baota_tasksDownloading": "Output",
+  "@baota_tasksDownloading": {
+    "description": "baota_tasksDownloading"
+  },
+  "baota_tasksQueueMissHint": "The install task is not in the panel queue yet; the live log below is from this install.",
+  "@baota_tasksQueueMissHint": {
+    "description": "baota_tasksQueueMissHint"
+  },
+  "baota_mysqlInstallPercentIsLogHint": "The percentage is taken from a line in the panel task log, not the install progress; follow the log output below.",
+  "@baota_mysqlInstallPercentIsLogHint": {
+    "description": "baota_mysqlInstallPercentIsLogHint"
+  },
+  "baota_tasksTaskId": "Task {id}",
+  "@baota_tasksTaskId": {
+    "description": "baota_tasksTaskId",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_tasksElapsed": "Elapsed {time}",
+  "@baota_tasksElapsed": {
+    "description": "baota_tasksElapsed",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_tasksTook": "Took {time}",
+  "@baota_tasksTook": {
+    "description": "baota_tasksTook",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_tasksCreatedAt": "Created {time}",
+  "@baota_tasksCreatedAt": {
+    "description": "baota_tasksCreatedAt",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_tasksQueueUnavailableHint": "Failed to read the task queue ({detail}); showing this install's task and live log.",
+  "@baota_tasksQueueUnavailableHint": {
+    "description": "baota_tasksQueueUnavailableHint",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "baota_mysqlInstallTaskMeta": "Task: {name} · output: {percent} · id {id}",
+  "@baota_mysqlInstallTaskMeta": {
+    "description": "baota_mysqlInstallTaskMeta",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -38,6 +40,28 @@ class _FakeUpdateService extends AppUpdateService {
   }
 }
 
+class _DeferredUpdateService extends AppUpdateService {
+  _DeferredUpdateService(this.completer);
+
+  final Completer<AppUpdateInfo?> completer;
+
+  @override
+  Future<AppUpdateInfo?> checkForUpdate({
+    required String currentVersion,
+    bool includePrereleases = true,
+  }) => completer.future;
+}
+
+class _FailingUpdateService extends AppUpdateService {
+  @override
+  Future<AppUpdateInfo?> checkForUpdate({
+    required String currentVersion,
+    bool includePrereleases = true,
+  }) async {
+    throw const AppUpdateException('offline');
+  }
+}
+
 const _update = AppUpdateInfo(
   version: AppVersion(major: 1, minor: 3, patch: 0, prerelease: ['beta', '11']),
   tag: 'v1.3.0-beta.11',
@@ -66,9 +90,16 @@ Widget _checkButton({bool manual = true}) {
   return Consumer(
     builder: (context, ref, _) => CupertinoPageScaffold(
       child: Center(
-        child: CupertinoButton(
-          onPressed: () => runAppUpdateCheck(context, ref, manual: manual),
-          child: const Text('check'),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CupertinoButton(
+              onPressed: () => runAppUpdateCheck(context, ref, manual: manual),
+              child: const Text('check'),
+            ),
+            if (ref.watch(appUpdateCheckingProvider) > 0)
+              const Text('checking'),
+          ],
         ),
       ),
     ),
@@ -165,6 +196,54 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('You\'re up to date'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('manual check exposes loading state while request is pending', (
+    tester,
+  ) async {
+    final completer = Completer<AppUpdateInfo?>();
+    final storage = _FakeStorageService();
+    await tester.pumpWidget(
+      _host(_checkButton(), [
+        storageServiceProvider.overrideWithValue(storage),
+        appUpdateServiceProvider.overrideWithValue(
+          _DeferredUpdateService(completer),
+        ),
+      ]),
+    );
+
+    await tester.tap(find.text('check'));
+    await tester.pump();
+    expect(find.text('checking'), findsOneWidget);
+
+    completer.complete(null);
+    await tester.pumpAndSettle();
+    expect(find.text('checking'), findsNothing);
+    expect(find.text('You\'re up to date'), findsOneWidget);
+    expect(storage.values['app_update_last_check_at'], isNotNull);
+
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('manual check reports failures with the error detail', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _host(_checkButton(), [
+        storageServiceProvider.overrideWithValue(_FakeStorageService()),
+        appUpdateServiceProvider.overrideWithValue(_FailingUpdateService()),
+      ]),
+    );
+
+    await tester.tap(find.text('check'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Failed to check for updates'), findsOneWidget);
+    expect(find.text('offline'), findsOneWidget);
+
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
   });

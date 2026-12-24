@@ -62,7 +62,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   _installReleaseErrorWidget();
   await LiquidGlassWidgets.initialize();
-  debugPrint('FeatherStack booted');
+  debugPrint('RuiPanel booted');
 
   final storageService = StorageService();
   await storageService.init();

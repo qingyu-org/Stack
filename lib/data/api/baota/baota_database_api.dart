@@ -1,5 +1,6 @@
 import '../../../core/network/baota_client.dart';
 import '../../dto/baota/baota_dto.dart';
+import 'baota_plugin_api.dart';
 
 /// 宝塔数据库接口。
 ///
@@ -93,6 +94,20 @@ class BaotaDatabaseApi {
       'sid': 0,
     }, true);
   }
+
+  /// 从软件商店安装 MySQL。
+  ///
+  /// 面板会创建后台安装任务，接口返回后安装仍在进行，调用方应刷新后台
+  /// 任务队列查看进度。
+  ///
+  /// [version] / [minVersion] 来自 `get_soft_find` 的 `versions` 列表，
+  /// MySQL 依赖它们选择 5.5 / 5.7 / 8.0 等安装脚本；不传则安装面板默认版本。
+  Future<BaotaPluginInstallResult> installMysql({
+    String version = '',
+    String minVersion = '',
+  }) => BaotaPluginApi(
+    _client,
+  ).install('mysql', version: version, minVersion: minVersion);
 
   /// 启动/停止/重启本地 MySQL 服务（`ServiceAdmin`，服务名 `mysqld`）。
   Future<void> operateMysql(String type) async {

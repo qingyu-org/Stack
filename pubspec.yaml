@@ -1,5 +1,5 @@
 name: featherstack
-description: "FeatherStack (羽栈) — a third-party mobile management app for 1Panel and Baota/aaPanel."
+description: "RuiPanel — a third-party mobile management app for 1Panel and Baota/aaPanel."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev

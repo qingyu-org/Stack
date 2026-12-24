@@ -228,10 +228,10 @@ class _HttpsSettingsSection extends ConsumerStatefulWidget {
       _HttpsSettingsSectionState();
 }
 
-class _HttpsSettingsSectionState
-    extends ConsumerState<_HttpsSettingsSection> {
+class _HttpsSettingsSectionState extends ConsumerState<_HttpsSettingsSection> {
   BaotaHttpsSettings _settings = const BaotaHttpsSettings();
   bool _loading = true;
+  bool _hasLoaded = false;
   bool _busy = false;
   Object? _error;
 
@@ -242,8 +242,10 @@ class _HttpsSettingsSectionState
   }
 
   Future<void> _load() async {
+    // 切换开关后的刷新不再闪骨架：保留当前开关，只有首次进入才显示加载圈。
+    final firstLoad = !_hasLoaded;
     setState(() {
-      _loading = true;
+      if (firstLoad) _loading = true;
       _error = null;
     });
     try {
@@ -253,12 +255,14 @@ class _HttpsSettingsSectionState
       final settings = await BaotaHttpsApi(client).getSettings();
       if (!mounted) return;
       setState(() {
+        _hasLoaded = true;
         _settings = settings;
         _loading = false;
       });
     } catch (error) {
       if (!mounted) return;
       setState(() {
+        _hasLoaded = true;
         _loading = false;
         _error = error;
       });
@@ -322,41 +326,47 @@ class _HttpsSettingsSectionState
         child: Center(child: CupertinoActivityIndicator()),
       );
     }
-    if (_error != null) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+    // 读取失败时依旧显示两个开关（禁用 + 原因说明），和旧版面板“读不到
+    // 全局跳转状态”的表现一致，而不是整块区域被一张错误说明替换掉。
+    final failed = _error != null;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (failed) ...[
           Text(
             l10n.baota_httpsLoadFailed,
             style: TextStyle(
               fontSize: 12.5,
+              height: 1.35,
               color: AppColors.secondaryLabel(context),
             ),
           ),
-          const SizedBox(height: 8),
-          CupertinoButton(
-            padding: EdgeInsets.zero,
-            minimumSize: Size.zero,
-            onPressed: _load,
-            child: Text(l10n.common_retry),
+          const SizedBox(height: 2),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: CupertinoButton(
+              padding: EdgeInsets.zero,
+              minimumSize: Size.zero,
+              onPressed: _load,
+              child: Text(
+                l10n.common_retry,
+                style: const TextStyle(fontSize: 12.5),
+              ),
+            ),
           ),
+          const SizedBox(height: 6),
         ],
-      );
-    }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
         _HttpsSwitchRow(
           icon: TablerIcons.lock,
-          iconColor: _settings.strictModeKnown
+          iconColor: !failed && _settings.strictModeKnown
               ? CupertinoColors.systemGreen.resolveFrom(context)
               : AppColors.tertiaryLabel(context),
           title: l10n.baota_httpsMode,
-          subtitle: _settings.strictModeKnown
+          subtitle: !failed && _settings.strictModeKnown
               ? l10n.baota_httpsModeHint
               : l10n.baota_httpsStrictUnavailable,
           value: _settings.strictMode,
-          enabled: !_busy && _settings.strictModeKnown,
+          enabled: !failed && !_busy && _settings.strictModeKnown,
           onChanged: _toggleStrict,
         ),
         Container(
@@ -366,15 +376,15 @@ class _HttpsSettingsSectionState
         ),
         _HttpsSwitchRow(
           icon: TablerIcons.arrows_right_left,
-          iconColor: _settings.globalRedirectKnown
+          iconColor: !failed && _settings.globalRedirectKnown
               ? CupertinoColors.activeBlue.resolveFrom(context)
               : AppColors.tertiaryLabel(context),
           title: l10n.baota_httpsRedirect,
-          subtitle: _settings.globalRedirectKnown
+          subtitle: !failed && _settings.globalRedirectKnown
               ? l10n.baota_httpsRedirectHint
               : l10n.baota_httpsRedirectUnavailable,
           value: _settings.globalRedirect,
-          enabled: !_busy && _settings.globalRedirectKnown,
+          enabled: !failed && !_busy && _settings.globalRedirectKnown,
           onChanged: _toggleRedirect,
         ),
         const SizedBox(height: 8),

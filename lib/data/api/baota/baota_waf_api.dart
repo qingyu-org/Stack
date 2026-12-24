@@ -21,6 +21,12 @@ class BaotaWafApi {
   static const pluginName = 'btwaf';
   static const _attackLogRoute = '/btwaf/attack_report_log.json';
 
+  /// 面板没有可读的拦截记录时返回的空页，列表页据此显示“暂无记录”。
+  static const Map<String, dynamic> _emptyLogPage = {
+    'total': 0,
+    'data': <Object?>[],
+  };
+
   Future<BaotaWafOverview?> getOverview() async {
     try {
       final results = await Future.wait([
@@ -157,8 +163,45 @@ class BaotaWafApi {
       if (!_isRouteMissingMessage(error.message)) rethrow;
     } on ApiFormatException {
       // 部分版本该路由返回 HTML/空内容，回退到插件方法。
+    } on HttpException catch (error) {
+      // 模型路由是 `.json` 路由：旧版面板没有该路由时可能直接返回 400/404，
+      // 与插件方法不可用的表现一致；权限、限流等其他 4xx 仍需向上抛出。
+      if (error.statusCode != 400 && error.statusCode != 404) rethrow;
     }
-    return _map('get_safe_logs_sql', params);
+    // 插件分发在部分版本里 `status: false` 会以 HTTP 400 返回，客户端会把它
+    // 转成 [HttpException]，此时原始消息已经丢失；只能再按下方 SQL 接口重试。
+    // 只有旧接口/日志表不存在时才按“没有记录”处理，网络与权限错误继续抛出。
+    final Map<String, dynamic> data;
+    try {
+      data = await _map('get_safe_logs_sql', params);
+    } on HttpException catch (error) {
+      if (error.statusCode != 400 && error.statusCode != 404) rethrow;
+      return _emptyLogPage;
+    } on ApiBusinessException catch (error) {
+      if (!_isSqlLogsMissingText(error.message)) rethrow;
+      return _emptyLogPage;
+    }
+    if (!_isSqlLogsMissing(data)) return data;
+    // 面板已经对文字日志做了归档/停用（新版防火墙接管），SQL 表里没有记录，
+    // 属于“没有拦截记录”而不是加载失败。
+    return _emptyLogPage;
+  }
+
+  /// `get_safe_logs_sql` 在日志表不存在时的提示。
+  static bool _isSqlLogsMissing(Map<String, dynamic> data) {
+    return _isSqlLogsMissingText(data['msg']?.toString() ?? '');
+  }
+
+  static bool _isSqlLogsMissingText(String message) {
+    final text = message.toLowerCase();
+    if (text.isEmpty) return false;
+    return text.contains('no such table') ||
+        text.contains('sqlstate[42s02]') ||
+        text.contains('base table or view not found') ||
+        text.contains("doesn't exist") ||
+        text.contains('does not exist') ||
+        (text.contains('表') && text.contains('不存在')) ||
+        (text.contains('sql') && text.contains('不存在'));
   }
 
   Future<Map<String, dynamic>> _map(

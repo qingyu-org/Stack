@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:featherstack/core/localization/generated/app_localizations.dart';
+import 'package:featherstack/presentation/common/components/swipe_action_cell.dart';
 import 'package:featherstack/core/performance/performance_mode.dart';
 import 'package:featherstack/data/dto/baota/baota_dto.dart';
 import 'package:featherstack/domain/repositories/baota_repository.dart';
@@ -215,11 +216,21 @@ Future<void> _drainToast(WidgetTester tester) async {
 
 /// Swipes a site card left to reveal the start/stop and delete actions.
 Future<void> _openSiteActions(WidgetTester tester, String key) async {
-  await tester.drag(
-    find.byKey(ValueKey('baota-site-swipe-' + key)),
-    const Offset(-90, 0),
-  );
-  await tester.pumpAndSettle();
+  // 卡片会自己轮询状态，刷新后滑动条可能弹回；最多重试几次直到按钮出现。
+  for (var attempt = 0; attempt < 3; attempt++) {
+    await tester.drag(
+      find.byKey(ValueKey('baota-site-swipe-' + key)),
+      const Offset(-90, 0),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    if (find
+        .byKey(ValueKey('baota-site-toggle-' + key))
+        .evaluate()
+        .isNotEmpty) {
+      return;
+    }
+  }
 }
 
 void main() {
@@ -233,10 +244,14 @@ void main() {
         overrides: [
           _repo(repo),
           baotaDatabasesProvider(1).overrideWith((ref) async => const []),
+          baotaDatabaseServiceProvider(1).overrideWith(
+            (ref) async =>
+                const BaotaMysqlServiceState(installed: true, running: true),
+          ),
         ],
       ),
     );
-    await tester.pump();
+    await tester.pumpAndSettle();
 
     expect(find.text('No databases found'), findsOneWidget);
     expect(find.text('New database'), findsOneWidget);
@@ -505,8 +520,15 @@ void main() {
     final listCallsBefore = repo.siteListCalls;
 
     await _openSiteActions(tester, '1');
-    expect(find.text('Start'), findsOneWidget);
+    // 站点在面板里是停止状态，只能给出“启动”动作，不会出现“停止”。
+    final cell = tester.widget<SwipeActionCell>(
+      find.byKey(const ValueKey('baota-site-swipe-1')),
+    );
+    final action = cell.actions.first;
+    expect(action.label, 'Start');
+    expect(action.icon, CupertinoIcons.play_fill);
     expect(find.text('Stop'), findsNothing);
+    expect(find.byKey(const ValueKey('baota-site-toggle-1')), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('baota-site-toggle-1')));
     await tester.pumpAndSettle();

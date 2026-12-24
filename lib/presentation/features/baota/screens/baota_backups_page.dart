@@ -17,6 +17,7 @@ import '../../../common/app_toast.dart';
 import '../../../common/components/app_choice_sheet.dart';
 import '../../../common/components/app_confirm_sheet.dart';
 import '../../../common/components/app_empty_state.dart';
+import '../../../common/components/download_progress_ring.dart';
 import '../../../common/components/frosted_action_button.dart';
 import '../../../common/components/frosted_scaffold.dart';
 import '../../../common/components/panel_list_card.dart';
@@ -39,6 +40,8 @@ class _BaotaBackupsPageState extends ConsumerState<BaotaBackupsPage> {
   Object? _error;
   int _filter = 0; // 0 全部, 1 网站, 2 数据库
   String? _busyId;
+  String? _downloadingId;
+  double? _downloadProgress;
 
   String _errorDescription(Object error) {
     if (error is BaotaException) return error.message;
@@ -78,12 +81,14 @@ class _BaotaBackupsPageState extends ConsumerState<BaotaBackupsPage> {
 
   List<BaotaBackup> get _filtered {
     return switch (_filter) {
-      1 => _backups
-          .where((backup) => backup.kind == BaotaBackupKind.site)
-          .toList(growable: false),
-      2 => _backups
-          .where((backup) => backup.kind == BaotaBackupKind.database)
-          .toList(growable: false),
+      1 =>
+        _backups
+            .where((backup) => backup.kind == BaotaBackupKind.site)
+            .toList(growable: false),
+      2 =>
+        _backups
+            .where((backup) => backup.kind == BaotaBackupKind.database)
+            .toList(growable: false),
       _ => _backups,
     };
   }
@@ -180,6 +185,10 @@ class _BaotaBackupsPageState extends ConsumerState<BaotaBackupsPage> {
                       return _BackupCard(
                         backup: backup,
                         busy: _busyId == backup.id,
+                        downloading: _downloadingId == backup.id,
+                        downloadProgress: _downloadingId == backup.id
+                            ? _downloadProgress
+                            : null,
                         onDownload: () => _download(backup),
                         onRestore: () => _restore(backup),
                       );
@@ -193,7 +202,13 @@ class _BaotaBackupsPageState extends ConsumerState<BaotaBackupsPage> {
 
   Future<void> _download(BaotaBackup backup) async {
     if (_busyId != null) return;
-    setState(() => _busyId = backup.id);
+    setState(() {
+      _busyId = backup.id;
+      _downloadingId = backup.id;
+      _downloadProgress = null;
+    });
+    var lastPercent = -1;
+    File? tempFile;
     try {
       final client = await ref.read(
         baotaClientProvider(widget.serverId).future,
@@ -204,26 +219,33 @@ class _BaotaBackupsPageState extends ConsumerState<BaotaBackupsPage> {
       final tempPath =
           '${tempDir.path}/bt_backup_'
           '${DateTime.now().microsecondsSinceEpoch}_$safeName';
-      await BaotaBackupApi(client).downloadBackup(backup, tempPath);
       final file = File(tempPath);
-      try {
-        final bytes = await file.readAsBytes();
-        final savedUri = await FilePicker.saveFile(
-          fileName: fileName,
-          bytes: bytes,
-          mimeType: 'application/octet-stream',
-        );
-        if (!mounted) return;
-        if (savedUri == null) return;
-        showAppSuccessToast(
-          context.l10n.baota_backupDownloaded,
-          description: context.l10n.baota_backupSavedToDownloads,
-        );
-      } finally {
-        try {
-          if (await file.exists()) await file.delete();
-        } catch (_) {}
-      }
+      tempFile = file;
+      await BaotaBackupApi(client).downloadBackup(
+        backup,
+        tempPath,
+        onReceiveProgress: (received, total) {
+          if (!mounted || total <= 0) return;
+          final next = (received / total).clamp(0.0, 1.0).toDouble();
+          final percent = (next * 100).floor();
+          if (percent == lastPercent) return;
+          lastPercent = percent;
+          setState(() => _downloadProgress = next);
+        },
+      );
+      if (mounted) setState(() => _downloadProgress = 1.0);
+      final bytes = await file.readAsBytes();
+      final savedUri = await FilePicker.saveFile(
+        fileName: fileName,
+        bytes: bytes,
+        mimeType: 'application/octet-stream',
+      );
+      if (!mounted) return;
+      if (savedUri == null) return;
+      showAppSuccessToast(
+        context.l10n.baota_backupDownloaded,
+        description: context.l10n.baota_backupSavedToDownloads,
+      );
     } catch (error) {
       if (!mounted) return;
       showAppErrorToast(
@@ -231,7 +253,19 @@ class _BaotaBackupsPageState extends ConsumerState<BaotaBackupsPage> {
         description: _errorDescription(error),
       );
     } finally {
-      if (mounted) setState(() => _busyId = null);
+      final file = tempFile;
+      if (file != null) {
+        try {
+          if (await file.exists()) await file.delete();
+        } catch (_) {}
+      }
+      if (mounted) {
+        setState(() {
+          _busyId = null;
+          _downloadingId = null;
+          _downloadProgress = null;
+        });
+      }
     }
   }
 
@@ -281,7 +315,9 @@ class _BaotaBackupsPageState extends ConsumerState<BaotaBackupsPage> {
   }
 
   Future<String> _pickDatabase(String fallback) async {
-    final databases = ref.read(baotaDatabasesProvider(widget.serverId)).valueOrNull;
+    final databases = ref
+        .read(baotaDatabasesProvider(widget.serverId))
+        .valueOrNull;
     if (databases != null && databases.isNotEmpty) {
       final choice = await showAppChoiceSheet<String>(
         context,
@@ -365,12 +401,16 @@ class _BackupCard extends StatelessWidget {
   const _BackupCard({
     required this.backup,
     required this.busy,
+    required this.downloading,
+    required this.downloadProgress,
     required this.onDownload,
     required this.onRestore,
   });
 
   final BaotaBackup backup;
   final bool busy;
+  final bool downloading;
+  final double? downloadProgress;
   final VoidCallback onDownload;
   final VoidCallback onRestore;
 
@@ -433,9 +473,16 @@ class _BackupCard extends StatelessWidget {
             ),
           ),
           if (busy)
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12),
-              child: CupertinoActivityIndicator(radius: 8),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: downloading
+                  ? DownloadProgressRing(
+                      progress: downloadProgress,
+                      size: 30,
+                      strokeWidth: 2.8,
+                      color: CupertinoColors.activeBlue.resolveFrom(context),
+                    )
+                  : const CupertinoActivityIndicator(radius: 8),
             )
           else ...[
             CupertinoButton(

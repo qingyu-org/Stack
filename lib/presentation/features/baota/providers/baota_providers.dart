@@ -95,10 +95,7 @@ final baotaDatabaseServiceProvider = FutureProvider.autoDispose
         final config = await BaotaApi(client).getConcifInfo();
         final mysql = config['mysql'];
         if (mysql is! Map) {
-          return const BaotaMysqlServiceState(
-            installed: false,
-            running: false,
-          );
+          return const BaotaMysqlServiceState(installed: false, running: false);
         }
         final installed = baotaBool(mysql['setup']) ?? false;
         final running = baotaBool(mysql['status']) ?? false;
@@ -117,12 +114,103 @@ final baotaCronJobsProvider = FutureProvider.autoDispose
       return repo.listCronJobs();
     });
 
-/// 面板后台任务队列。
+/// 面板后台任务队列（排队中、执行中，以及刚结束的任务）。
+///
+/// 宝塔默认的 `get_task_lists` 最多返回 10 条并按 id 升序，任务一多就
+/// 找不到刚提交的安装任务；这里按 `0` / `-1` / `1` 逐个状态查询再合并，
+/// 安装脚本结束后的任务也能对得上，不会因为任务转入“已结束”就丢失。
 final baotaBackgroundTasksProvider = FutureProvider.autoDispose
     .family<List<BaotaBackgroundTask>, int>((ref, serverId) async {
       final client = await ref.watch(baotaClientProvider(serverId).future);
-      return BaotaTaskApi(client).listTasks();
+      return BaotaTaskApi(client).listRecentTasks();
     });
+
+/// 最近一次提交的 MySQL 安装请求。
+///
+/// 宝塔的安装接口返回成功不代表任务已经进入后台队列，而且安装等待状态
+/// 不应随着数据库页面被销毁而丢失；这里按服务器保留请求信息，页面重新
+/// 打开后仍能继续核对任务队列与服务状态。
+class BaotaMysqlInstallRequest {
+  const BaotaMysqlInstallRequest({
+    required this.version,
+    required this.requestedAt,
+    this.since,
+    this.baselineTaskId = '',
+    this.panelMessage = '',
+    this.taskId = '',
+    this.log = '',
+    this.pendingTaskId = '',
+    this.shellLog = '',
+    this.shellLogAt,
+    this.taskFinishedAt,
+    this.finishChecks = 0,
+  });
+
+  final String version;
+  final DateTime requestedAt;
+
+  /// 提交时刻，用于匹配“比这次请求更晚创建”的后台任务。
+  final DateTime? since;
+
+  /// 提交时任务队列里的最大任务 id，面板不返回任务创建时间时用它兜底。
+  final String baselineTaskId;
+
+  /// 面板对安装请求的原始返回消息，未排队时用于说明原因。
+  final String panelMessage;
+
+  /// 已匹配到的后台任务 id；任务结束后靠它继续展示结果，避免误把历史
+  /// 任务当成这次安装。
+  final String taskId;
+
+  /// 最近一次读取到的安装日志尾部。
+  final String log;
+
+  /// 面板返回的 `msg_id`：部分面板版本会把它当作后台任务 id，但
+  /// `get_task_lists` 未必能查到这条任务。
+  final String pendingTaskId;
+
+  /// 面板同步安装时写到 `/tmp/panelShell.pl` 的日志尾部。
+  final String shellLog;
+  final DateTime? shellLogAt;
+
+  /// 发现任务从活动队列消失的时间，用于确认安装结果时等待一个宽限期。
+  final DateTime? taskFinishedAt;
+  final int finishChecks;
+
+  BaotaMysqlInstallRequest copyWith({
+    String? taskId,
+    String? log,
+    String? shellLog,
+    DateTime? shellLogAt,
+    DateTime? taskFinishedAt,
+    int? finishChecks,
+  }) => BaotaMysqlInstallRequest(
+    version: version,
+    requestedAt: requestedAt,
+    since: since,
+    baselineTaskId: baselineTaskId,
+    panelMessage: panelMessage,
+    taskId: taskId ?? this.taskId,
+    log: log ?? this.log,
+    pendingTaskId: pendingTaskId,
+    shellLog: shellLog ?? this.shellLog,
+    shellLogAt: shellLogAt ?? this.shellLogAt,
+    taskFinishedAt: taskFinishedAt ?? this.taskFinishedAt,
+    finishChecks: finishChecks ?? this.finishChecks,
+  );
+
+  /// 面板可能在后台执行的安装任务 id：匹配到的任务，或面板返回的 `msg_id`。
+  String get activeTaskId => taskId.isNotEmpty ? taskId : pendingTaskId;
+
+  /// 面板尚未确认安装结束（仍可能同步安装/下载）。
+  bool get isPending =>
+      DateTime.now().difference(requestedAt) < const Duration(minutes: 30);
+}
+
+final baotaMysqlInstallRequestProvider =
+    StateProvider.family<BaotaMysqlInstallRequest?, int>(
+      (ref, serverId) => null,
+    );
 
 /// FTP 账户列表。
 final baotaFtpUsersProvider = FutureProvider.autoDispose
