@@ -102,6 +102,17 @@ class DatabaseApi {
     return raw.map((k, v) => MapEntry(k, v?.toString() ?? ''));
   }
 
+  /// 是否为 PostgreSQL 系列实例类型（含集群与 pgvector）。
+  ///
+  /// 1Panel 把 MySQL 与 PostgreSQL 的删除/改密接口分开注册，后端对
+  /// `MysqlDBDeleteCheck.Type` 只接受 `mysql mariadb mysql-cluster`，
+  /// 传 `postgresql` 会直接报 oneof 校验失败，因此 PostgreSQL 必须走
+  /// `/api/v2/databases/pg/*`。
+  static bool isPostgresType(String type) {
+    final normalized = type.trim().toLowerCase();
+    return normalized.contains('postgresql') || normalized.contains('pgvector');
+  }
+
   /// 删除前检查：是否有网站/应用占用该数据库。
   ///
   /// 返回空数组表示无占用，可以安全删除。
@@ -111,7 +122,9 @@ class DatabaseApi {
     required String database,
   }) async {
     final resp = await _client.post<Map<String, dynamic>>(
-      '/api/v2/databases/del/check',
+      isPostgresType(type)
+          ? '/api/v2/databases/pg/del/check'
+          : '/api/v2/databases/del/check',
       data: {'id': id, 'type': type, 'database': database},
     );
     final data = resp.data?['data'];
@@ -131,7 +144,9 @@ class DatabaseApi {
     bool deleteBackup = false,
   }) async {
     await _client.post<Map<String, dynamic>>(
-      '/api/v2/databases/del',
+      isPostgresType(type)
+          ? '/api/v2/databases/pg/del'
+          : '/api/v2/databases/del',
       data: {
         'id': id,
         'type': type,
@@ -153,7 +168,9 @@ class DatabaseApi {
     required String value,
   }) async {
     await _client.post<Map<String, dynamic>>(
-      '/api/v2/databases/change/password',
+      isPostgresType(type)
+          ? '/api/v2/databases/pg/password'
+          : '/api/v2/databases/change/password',
       data: {
         'id': id,
         'from': from,
